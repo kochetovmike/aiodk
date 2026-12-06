@@ -55,17 +55,31 @@ internal sealed partial class VirtualDisk : IDisposable
         {
             script.AppendLine("convert mbr")
                 .AppendLine("create partition primary")
-                .AppendLine(CultureInfo.InvariantCulture, $"format quick fs={fileSystem} label=\"{label}\"")
-                .AppendLine("assign");
+                .AppendLine(CultureInfo.InvariantCulture, $"format quick fs={fileSystem} label=\"{label}\"");
         }
 
         script.AppendLine("detail vdisk");
-        var output = DiskPart(script.ToString());
+        string output;
+        try
+        {
+            output = DiskPart(script.ToString());
+        }
+        catch (InvalidOperationException)
+        {
+            TryDetach(path);
+            throw;
+        }
+
         var m = DiskNumberRegex().Match(output);
         if (!m.Success)
         {
             TryDetach(path);
             throw new InvalidOperationException("diskpart did not report a disk number:\n" + output);
+        }
+
+        if (fileSystem is not null)
+        {
+            TryAssignLetter(path);
         }
 
         return new VirtualDisk(path, int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), sizeMb * 1024L * 1024);
@@ -103,6 +117,27 @@ internal sealed partial class VirtualDisk : IDisposable
         }
     }
 
+    /// <summary>
+    /// A drive letter is a convenience (tests find volumes by GUID path or disk number), so assigning one is best-effort.
+    /// Windows may auto-mount the new volume at the same moment, and VDS then reports "the specified drive letter is not
+    /// free"; retry a few times, then go on without one.
+    /// </summary>
+    private static void TryAssignLetter(string path)
+    {
+        for (var attempt = 0; attempt < 5; attempt++)
+        {
+            try
+            {
+                DiskPart($"select vdisk file=\"{path}\"\r\nselect partition 1\r\nassign\r\n");
+                return;
+            }
+            catch (InvalidOperationException)
+            {
+                Thread.Sleep(500);
+            }
+        }
+    }
+
     private static void TryDetach(string path)
     {
         try
@@ -114,7 +149,18 @@ internal sealed partial class VirtualDisk : IDisposable
         }
     }
 
+    /// <summary>diskpart runs one at a time: parallel tests otherwise race for drive letters and VDS locks.</summary>
+    private static readonly Lock DiskPartGate = new();
+
     private static string DiskPart(string script)
+    {
+        lock (DiskPartGate)
+        {
+            return DiskPartCore(script);
+        }
+    }
+
+    private static string DiskPartCore(string script)
     {
         var file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"aiodk-diskpart-{Guid.NewGuid():N}.txt");
         File.WriteAllText(file, script);
