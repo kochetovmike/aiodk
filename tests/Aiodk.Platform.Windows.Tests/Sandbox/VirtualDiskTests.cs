@@ -33,9 +33,8 @@ public sealed class VirtualDiskTests
         using (var raw = RawDisk.Open(vhd.Number, dryRun: false, null, TestContext.Current.CancellationToken))
         {
             Assert.Equal(vhd.SizeBytes, raw.Length);
-            raw.Stream.Position = 0;
-            raw.Stream.Write(pattern);
-            raw.Flush();
+            raw.WriteAt(0, pattern);
+            raw.Flush(null);
         }
 
         Assert.Equal(pattern, vhd.ReadStart(pattern.Length));
