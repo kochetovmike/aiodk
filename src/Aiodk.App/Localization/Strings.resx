@@ -48,8 +48,29 @@
   <data name="Nav_Ports" xml:space="preserve">
     <value>Ports</value>
   </data>
-  <data name="Nav_Tools" xml:space="preserve">
-    <value>Tools</value>
+  <data name="NavGroup_StorageTools" xml:space="preserve">
+    <value>Storage tools</value>
+  </data>
+  <data name="NavGroup_NetworkTools" xml:space="preserve">
+    <value>Network tools</value>
+  </data>
+  <data name="NavGroup_DriverTools" xml:space="preserve">
+    <value>Driver tools</value>
+  </data>
+  <data name="NavGroup_InProgress" xml:space="preserve">
+    <value>in progress</value>
+  </data>
+  <data name="NavGroup_Tbd" xml:space="preserve">
+    <value>TBD</value>
+  </data>
+  <data name="Nav_NetworkAdapters" xml:space="preserve">
+    <value>Adapters &amp; Wi-Fi</value>
+  </data>
+  <data name="Nav_ConnectionTest" xml:space="preserve">
+    <value>Connection test</value>
+  </data>
+  <data name="Nav_DriverUpdates" xml:space="preserve">
+    <value>Driver updates</value>
   </data>
   <data name="NavGroup_Diagnostics" xml:space="preserve">
     <value>Diagnostics</value>
@@ -737,5 +758,62 @@
   </data>
   <data name="Tools_CleanupDrivesSafety" xml:space="preserve">
     <value>Scan first, then you review a plan; only planned items are deleted. Known clutter patterns only, never your own files, never follows links.</value>
+  </data>
+  <data name="Tools_InProgress" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="Tools_Tbd" xml:space="preserve">
+    <value>To be decided</value>
+  </data>
+  <data name="Tools_NetworkUnavailable" xml:space="preserve">
+    <value>Not available yet: network tools are in progress.</value>
+  </data>
+  <data name="Tools_DriverUnavailable" xml:space="preserve">
+    <value>Not available yet: driver tools are planned, but their scope is still being decided.</value>
+  </data>
+  <data name="Tools_RiskReadOnly" xml:space="preserve">
+    <value>Read-only</value>
+  </data>
+  <data name="Tools_RiskNetworkTraffic" xml:space="preserve">
+    <value>Sends test traffic</value>
+  </data>
+  <data name="Tools_RiskDrivers" xml:space="preserve">
+    <value>Installs drivers</value>
+  </data>
+  <data name="Tools_NetworkAdaptersTitle" xml:space="preserve">
+    <value>Network adapters &amp; Wi-Fi</value>
+  </data>
+  <data name="Tools_NetworkAdaptersText" xml:space="preserve">
+    <value>Shows each network adapter with its addresses, link speed, gateway and DNS servers, plus Wi-Fi signal, band and channel.</value>
+  </data>
+  <data name="Tools_NetworkAdaptersTarget" xml:space="preserve">
+    <value>Network adapters on this computer</value>
+  </data>
+  <data name="Tools_NetworkAdaptersSafety" xml:space="preserve">
+    <value>Read-only: reads adapter settings from Windows and sends nothing over the network.</value>
+  </data>
+  <data name="Tools_ConnectionTestTitle" xml:space="preserve">
+    <value>Connection test</value>
+  </data>
+  <data name="Tools_ConnectionTestText" xml:space="preserve">
+    <value>Checks step by step whether your router, DNS server and an address you choose respond, and how fast.</value>
+  </data>
+  <data name="Tools_ConnectionTestTarget" xml:space="preserve">
+    <value>Your router, DNS server and addresses you enter</value>
+  </data>
+  <data name="Tools_ConnectionTestSafety" xml:space="preserve">
+    <value>Runs only when you start it and contacts only the targets shown. aiodk makes no other network calls; PRIVACY.md will list this one.</value>
+  </data>
+  <data name="Tools_DriverUpdatesTitle" xml:space="preserve">
+    <value>Driver search &amp; updates</value>
+  </data>
+  <data name="Tools_DriverUpdatesText" xml:space="preserve">
+    <value>Lists installed drivers with version and date, and looks for newer ones.</value>
+  </data>
+  <data name="Tools_DriverUpdatesTarget" xml:space="preserve">
+    <value>Device drivers on this computer</value>
+  </data>
+  <data name="Tools_DriverUpdatesSafety" xml:space="preserve">
+    <value>Searching needs an internet connection, so it would stay off until you turn it on and be listed in PRIVACY.md. Nothing is installed without your confirmation.</value>
   </data>
 </root>

@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.2.6] - 2026-12-06
+
+Tool sections for storage, network and drivers, a website that matches the app, and a release-branch workflow.
+
+### Downloads
+
+- Installer: [aiodk-0.2.6-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.6/aiodk-0.2.6-win-x64-setup.exe)
+- Portable: [aiodk-0.2.6-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.6/aiodk-0.2.6-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.6/SHA256SUMS)
+
+### Features
+
+- **Sidebar:** the Tools section is now **Storage tools** (Benchmark, Format, Flash image, Clean up computer, Clean up drives). New sections: **Network tools**, marked "in progress" (Adapters & Wi-Fi, Connection test), and **Driver tools**, marked "TBD" (Driver search & updates). All tool pages use the same layout and are informational for now.
+- **Website:** the same plain look as the app: neutral greys, violet as the only accent, 2 px corners, tighter spacing, and a sidebar caption like the app's section headers. The feature tree shows Diagnostics plus the three tool sections with their status.
+
+### Documentation
+
+- **Release branches:** each release gets a `release/X.Y.Z` branch from `main`, work branches from it, and the release branch is merged into `main` when it ships. This is guidance in CONTRIBUTING.md, README and CLAUDE.md; the only hard requirement for merging is passing CI. Claude Code skills `/work-branch` and `/release` in `.claude/skills/` follow it.
+
 ## [0.2.5] - 2026-12-06
 
 Diagnostics and Tools sections in the sidebar, and a plainer look.

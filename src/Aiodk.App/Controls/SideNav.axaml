@@ -26,7 +26,7 @@
         <TextBlock Text="aiodk" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
       </StackPanel>
 
-      <!-- Two collapsible sections: Diagnostics (read-only reports) and Tools. Each section is its own list. -->
+      <!-- Collapsible sections: Diagnostics (read-only reports), then the tool sections. Each section is its own list. -->
       <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <ItemsControl Name="NavGroups" ItemsSource="{Binding NavGroups}">
           <ItemsControl.ItemsPanel>
@@ -39,9 +39,13 @@
               <StackPanel Spacing="2">
                 <ToggleButton Theme="{StaticResource SideNavGroupHeader}"
                               IsChecked="{Binding IsExpanded}"
-                              Content="{Binding Title}"
                               ToolTip.Tip="{l:Tr Nav_ToggleGroupTip}"
-                              AutomationProperties.Name="{Binding Title}" />
+                              AutomationProperties.Name="{Binding Title}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="{Binding Title}" />
+                    <TextBlock Text="{Binding Note}" IsVisible="{Binding HasNote}" FontWeight="Normal" FontStyle="Italic" />
+                  </StackPanel>
+                </ToggleButton>
                 <ListBox Theme="{StaticResource SideNavList}"
                          ItemContainerTheme="{StaticResource SideNavItem}"
                          ItemsSource="{Binding Items}"

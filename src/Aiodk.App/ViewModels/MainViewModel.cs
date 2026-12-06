@@ -36,19 +36,29 @@ public sealed partial class NavGroup : ObservableObject
 {
     private readonly Action<NavItem> _onSelected;
 
-    public NavGroup(string titleKey, IReadOnlyList<NavItem> items, Action<NavItem> onSelected)
+    public NavGroup(string titleKey, IReadOnlyList<NavItem> items, Action<NavItem> onSelected, string? noteKey = null)
     {
         TitleKey = titleKey;
+        NoteKey = noteKey;
+        Note = noteKey is null ? null : Localizer.Instance[noteKey];
         Items = items;
         _onSelected = onSelected;
         Title = Localizer.Instance[titleKey];
     }
 
     public string TitleKey { get; }
+    public string? NoteKey { get; }
     public IReadOnlyList<NavItem> Items { get; }
 
     [ObservableProperty]
     public partial string Title { get; set; }
+
+    /// <summary>Optional short status after the title ("in progress"); null hides it.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNote))]
+    public partial string? Note { get; set; }
+
+    public bool HasNote => Note is not null;
 
     [ObservableProperty]
     public partial bool IsExpanded { get; set; } = true;
@@ -68,6 +78,7 @@ public sealed partial class NavGroup : ObservableObject
     public void Relocalize()
     {
         Title = Localizer.Instance[TitleKey];
+        Note = NoteKey is null ? null : Localizer.Instance[NoteKey];
         foreach (var item in Items)
         {
             item.Relocalize();
@@ -98,7 +109,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 new(PageKind.Storage, "Nav_Storage", "Icon.Storage"),
                 new(PageKind.Ports, "Nav_Ports", "Icon.Ports"),
             ], OnNavItemSelected),
-            new("Nav_Tools",
+            new("NavGroup_StorageTools",
             [
                 new(PageKind.Benchmark, "Nav_Benchmark", "Icon.Gauge"),
                 new(PageKind.Format, "Nav_Format", "Icon.Eraser"),
@@ -106,6 +117,15 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 new(PageKind.CleanupComputer, "Nav_CleanupComputer", "Icon.Broom"),
                 new(PageKind.CleanupDrives, "Nav_CleanupDrives", "Icon.Stick"),
             ], OnNavItemSelected),
+            new("NavGroup_NetworkTools",
+            [
+                new(PageKind.NetworkAdapters, "Nav_NetworkAdapters", "Icon.Network"),
+                new(PageKind.ConnectionTest, "Nav_ConnectionTest", "Icon.Signal"),
+            ], OnNavItemSelected, "NavGroup_InProgress"),
+            new("NavGroup_DriverTools",
+            [
+                new(PageKind.DriverUpdates, "Nav_DriverUpdates", "Icon.Driver"),
+            ], OnNavItemSelected, "NavGroup_Tbd"),
         ];
         Tabs = [.. NavGroups.SelectMany(g => g.Items)];
 

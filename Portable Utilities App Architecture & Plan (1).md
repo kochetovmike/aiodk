@@ -301,7 +301,7 @@ Humans own every commit, AI can be credited, branches and commits follow one nam
 
 ### Branches
 
-- `main` is protected and always releasable. All work happens on short-lived branches merged by pull request.
+- Every release has its own branch, `release/X.Y.Z`, created from `main`. All work happens on short-lived branches created from the release branch and merged into it by pull request. `main` holds only released code: a release branch is merged into it when that version ships.
 - Branch names are `type/short-description`, optionally with the issue number: `feat/battery-report`, `fix/42-usb-speed-crash`.
 
 | Prefix | For |
@@ -318,7 +318,7 @@ Humans own every commit, AI can be credited, branches and commits follow one nam
 ### Commits and pull requests
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `feat(battery): show cycle count`, `fix(flash): re-check disk serial before write`. A `!` or `BREAKING CHANGE:` marks a breaking change. This is what lets release notes be generated automatically.
-- Pull requests are squash-merged, so each one becomes one clean commit on `main` with a Conventional Commits title.
+- Pull requests are squash-merged, so each one becomes one clean commit on the release branch with a Conventional Commits title; the release branch then lands on `main` as one `chore(release): vX.Y.Z` commit.
 - A **ruleset on `main`** requires: a pull request, passing CI on all three OSes, signed commits, linear history, and no force pushes or deletions.
 - `CODEOWNERS` marks `src/Aiodk.Core/Safety/` and the Flash, Format and Cleanup code as needing review from a named maintainer.
 - **One catch for a solo maintainer:** GitHub doesn't let you approve your own pull request. If the ruleset requires an approval, you can't merge alone. Either add a second maintainer (a colleague or your uncle) or require approvals only for the safety-critical paths and self-review the rest against the PR checklist.
@@ -329,7 +329,7 @@ Humans own every commit, AI can be credited, branches and commits follow one nam
 
 Release steps:
 
-1. A maintainer opens a `chore/release-vX.Y.Z` branch, runs [git-cliff](https://git-cliff.org/) locally to update `CHANGELOG.md` from the Conventional Commits, bumps the version in `Directory.Build.props`, and merges it by pull request. (Bot tools like release-please would commit as a bot, which breaks the humans-only rule.)
+1. On the release branch, a maintainer runs [git-cliff](https://git-cliff.org/) locally to update `CHANGELOG.md` from the Conventional Commits, bumps the version in `Directory.Build.props`, and merges `release/X.Y.Z` into `main` by pull request. (Bot tools like release-please would commit as a bot, which breaks the humans-only rule.)
 2. The maintainer creates a signed tag on `main` (`git tag -s vX.Y.Z`) and pushes it.
 3. `release.yml` builds all three OSes from that tag, signs the binaries, and attaches build provenance (`actions/attest-build-provenance`), so anyone can verify a download came from this repo with `gh attestation verify`. CI builds files but never commits.
 4. CI uploads to a **draft** GitHub Release: `aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `aiodk-X.Y.Z-linux-x64.AppImage`, `.deb`, `aiodk-X.Y.Z-macos-arm64.dmg`, and `SHA256SUMS`, with the changelog section as release notes.

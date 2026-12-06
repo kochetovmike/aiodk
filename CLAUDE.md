@@ -19,10 +19,10 @@ dotnet format Aiodk.sln --verify-no-changes              # CI format check (LF l
 dotnet run --project src/Aiodk.App                       # run the app
 dotnet build src/Aiodk.App -p:AiodkNoPlatform=true       # UI only, with UnsupportedPlatformBackend
 dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64   # single-file, self-contained, trimmed aiodk.exe
-ISCC /DAppVersion=0.2.5 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
+ISCC /DAppVersion=0.2.6 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
 ```
 
-- Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README and CHANGELOG link to the versioned download URLs, so update them on each release (the website updates itself).
+- Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README and CHANGELOG link to the versioned download URLs, so update them on each release (the website updates itself). Release flow: see Git workflow.
 - `site/` is a template, not the finished page: `site/build.py` fills `index.template.html` from the latest published GitHub release (version, links, sizes, SHA-256) into `_site/`, and `pages.yml` deploys that to https://kochetovmike.github.io/aiodk/. The template comes from `main`; release events re-dispatch the workflow on `main`, so the `github-pages` environment never deploys from a tag. It always deploys (with a "no release yet" page if needed). CI checks the generator offline with `tests/fixtures/site/`.
 - App icon: `src/Aiodk.App/Assets/aiodk.ico` (exe, window and installer) is generated from the same geometry as `site/favicon.svg` by `packaging/icon/make_icon.py` (Pillow); change both together.
 - The installer drops `installed.txt` next to the exe, which makes the app keep settings in `%APPDATA%\aiodk` (see `SettingsStore`). Never change the installer's `AppId` GUID; Windows uses it for upgrades and uninstall.
@@ -62,14 +62,18 @@ Windows is first (Linux next, then macOS). Windows data comes from CIM/WMI class
 ## UI conventions
 
 - Dark theme by default. Colours are named tokens in `Themes/Tokens.Dark.axaml` / `Tokens.Light.axaml`; views never use raw hex. Neutral greys with white text (black on white in light mode); no tinted surfaces. Corners are 2 px (`ControlCornerRadius` in `Styles.axaml`), spacing is tight and utilitarian. Violet accent is for focus and primary actions only; destructive buttons are red. No glow, blur, acrylic or transparency.
-- Navigation: `SideNav` shows the `NavGroup`s from `MainViewModel` (collapsible **Diagnostics** and **Tools**), each a `ListBox` with its own `Selected`; `Navigate()` keeps exactly one selected across groups. Every tool page is the one standard `ToolPageViewModel`/`ToolPageView`, configured per `PageKind`.
+- Navigation: `SideNav` shows the `NavGroup`s from `MainViewModel` (collapsible **Diagnostics**, **Storage tools**, **Network tools**, **Driver tools**; a group can carry a status note such as "in progress"), each a `ListBox` with its own `Selected`; `Navigate()` keeps exactly one selected across groups. Every tool page is the one standard `ToolPageViewModel`/`ToolPageView`, configured per `PageKind`.
 - Icons and flags are vector `StreamGeometry` paths in `Assets/Icons.axaml` (no emoji flags, no image files or icon fonts, no WebView).
 - Strings in `Localization/Strings{,.de,.ru}.resx` via the `{l:Tr Key}` markup extension (live switching). Use a plural-aware formatter (Russian has three plural forms). Layouts must tolerate DE/RU text 20–35% longer. Technical terms (SMART, NVMe, USB, CIM) stay untranslated.
 - Performance budget: under 120 MB RAM and near-0% idle CPU on the dashboard (CI-enforced). Pages are created on first open and released on leave; only the visible page polls, and polling stops when minimized.
 
 ## Git workflow
 
-- Agents may be credited with a `Co-authored-by:` trailer, but **a human authors, commits, signs and reviews every change. Agents never push or merge.**
-- Branches: `type/short-description` (`feat/`, `fix/`, `docs/`, `refactor/`, `perf/`, `test/`, `ci/`, `chore/`), optionally with an issue number (`fix/42-usb-speed-crash`).
-- Commits and PR titles use Conventional Commits (`feat(battery): show cycle count`). PRs are squash-merged into protected `main`.
-- Releases: SemVer (`0.x` until Windows v1.0); changelog via git-cliff locally; version in `Directory.Build.props`; CI builds from a signed tag and never commits.
+- Agents may be credited with a `Co-authored-by:` trailer, but **a human authors, commits, signs and reviews every change. Agents never push or merge.** Agents may create local branches.
+- **Working guidance, not enforced** (the only hard gate is CI passing on a PR): every release has its own branch, and work branches off it (skills: `/work-branch`, `/release`):
+  1. `release/X.Y.Z` (no `v`) is created from the latest `main` when work on that version starts. One open release branch at a time; a hotfix is just the next patch release branch.
+  2. Work goes on `type/short-description` branches (`feat/`, `fix/`, `docs/`, `refactor/`, `perf/`, `test/`, `ci/`, `chore/`, optionally with an issue number: `fix/42-usb-speed-crash`) **created from the release branch**, never from `main`. PRs target the release branch and are squash-merged.
+  3. To release: on the release branch, bump the version everywhere the previous one appears (`Directory.Build.props`, README, CHANGELOG, `CLAUDE.md`, `site/README.md`, `packaging/windows/aiodk.iss`), finalize the CHANGELOG section, and verify (build, test, format, publish, `--self-test`).
+  4. PR `release/X.Y.Z` → `main`, titled `chore(release): vX.Y.Z`, squash-merged so `main` gets one commit per release. Then a signed `vX.Y.Z` tag on that `main` commit. Publishing the draft release makes it Latest. The release branch is kept as the record of that release.
+- Commits and PR titles use Conventional Commits (`feat(battery): show cycle count`).
+- Releases: SemVer (`0.x` until Windows v1.0); changelog via git-cliff locally; CI builds from a signed tag and never commits.

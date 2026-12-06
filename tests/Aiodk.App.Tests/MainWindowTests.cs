@@ -115,15 +115,21 @@ public sealed class MainWindowTests
     }
 
     [Fact]
-    public void Sidebar_has_diagnostics_and_tools_groups_with_one_selection()
+    public void Sidebar_has_diagnostics_and_tool_groups_with_one_selection()
     {
         Ui.Run(() =>
         {
             var (window, vm) = Open();
             try
             {
-                Assert.Equal(2, vm.NavGroups.Count);
+                Assert.Equal(
+                    ["NavGroup_Diagnostics", "NavGroup_StorageTools", "NavGroup_NetworkTools", "NavGroup_DriverTools"],
+                    vm.NavGroups.Select(g => g.TitleKey));
                 var (diagnostics, tools) = (vm.NavGroups[0], vm.NavGroups[1]);
+                Assert.Equal([PageKind.NetworkAdapters, PageKind.ConnectionTest], vm.NavGroups[2].Items.Select(i => i.Kind));
+                Assert.Equal([PageKind.DriverUpdates], vm.NavGroups[3].Items.Select(i => i.Kind));
+                Assert.False(diagnostics.HasNote);
+                Assert.True(vm.NavGroups[2].HasNote);
                 Assert.Equal(
                     [PageKind.Dashboard, PageKind.Battery, PageKind.Cpu, PageKind.Gpu, PageKind.Memory, PageKind.Storage, PageKind.Ports],
                     diagnostics.Items.Select(i => i.Kind));
@@ -131,7 +137,7 @@ public sealed class MainWindowTests
                     [PageKind.Benchmark, PageKind.Format, PageKind.Flash, PageKind.CleanupComputer, PageKind.CleanupDrives],
                     tools.Items.Select(i => i.Kind));
                 Assert.Equal(PageKind.Dashboard, diagnostics.Selected?.Kind);
-                Assert.Null(tools.Selected);
+                Assert.All(vm.NavGroups.Skip(1), g => Assert.Null(g.Selected));
 
                 // Clicking a tool (the group's list sets Selected) opens it and clears the other group.
                 tools.Selected = tools.Items[2];

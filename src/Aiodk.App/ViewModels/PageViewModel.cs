@@ -19,12 +19,20 @@ public enum PageKind
     Storage,
     Ports,
 
-    // Tools (write to disks; placeholders until the safety layer ships)
+    // Tools (placeholder pages for now). Keep them after the diagnostics: ToolPageViewModel.IsTool relies on it.
+    // Storage tools: write to disks, ship after the safety layer.
     Benchmark,
     Format,
     Flash,
     CleanupComputer,
     CleanupDrives,
+
+    // Network tools (in progress)
+    NetworkAdapters,
+    ConnectionTest,
+
+    // Driver tools (to be decided)
+    DriverUpdates,
 }
 
 /// <summary>

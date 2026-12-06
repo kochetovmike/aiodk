@@ -48,8 +48,29 @@
   <data name="Nav_Ports" xml:space="preserve">
     <value>Anschlüsse</value>
   </data>
-  <data name="Nav_Tools" xml:space="preserve">
-    <value>Werkzeuge</value>
+  <data name="NavGroup_StorageTools" xml:space="preserve">
+    <value>Speicher-Werkzeuge</value>
+  </data>
+  <data name="NavGroup_NetworkTools" xml:space="preserve">
+    <value>Netzwerk-Werkzeuge</value>
+  </data>
+  <data name="NavGroup_DriverTools" xml:space="preserve">
+    <value>Treiber-Werkzeuge</value>
+  </data>
+  <data name="NavGroup_InProgress" xml:space="preserve">
+    <value>in Arbeit</value>
+  </data>
+  <data name="NavGroup_Tbd" xml:space="preserve">
+    <value>offen</value>
+  </data>
+  <data name="Nav_NetworkAdapters" xml:space="preserve">
+    <value>Adapter &amp; WLAN</value>
+  </data>
+  <data name="Nav_ConnectionTest" xml:space="preserve">
+    <value>Verbindungstest</value>
+  </data>
+  <data name="Nav_DriverUpdates" xml:space="preserve">
+    <value>Treiber-Updates</value>
   </data>
   <data name="NavGroup_Diagnostics" xml:space="preserve">
     <value>Diagnose</value>
@@ -737,5 +758,62 @@
   </data>
   <data name="Tools_CleanupDrivesSafety" xml:space="preserve">
     <value>Erst wird gescannt, dann prüfen Sie einen Plan; gelöscht werden nur geplante Einträge. Nur bekannte Datenmüll-Muster, nie Ihre eigenen Dateien, folgt nie Verknüpfungen.</value>
+  </data>
+  <data name="Tools_InProgress" xml:space="preserve">
+    <value>In Arbeit</value>
+  </data>
+  <data name="Tools_Tbd" xml:space="preserve">
+    <value>Noch offen</value>
+  </data>
+  <data name="Tools_NetworkUnavailable" xml:space="preserve">
+    <value>Noch nicht verfügbar: Die Netzwerk-Werkzeuge sind in Arbeit.</value>
+  </data>
+  <data name="Tools_DriverUnavailable" xml:space="preserve">
+    <value>Noch nicht verfügbar: Treiber-Werkzeuge sind geplant, ihr Umfang ist aber noch offen.</value>
+  </data>
+  <data name="Tools_RiskReadOnly" xml:space="preserve">
+    <value>Nur lesend</value>
+  </data>
+  <data name="Tools_RiskNetworkTraffic" xml:space="preserve">
+    <value>Sendet Testdaten</value>
+  </data>
+  <data name="Tools_RiskDrivers" xml:space="preserve">
+    <value>Installiert Treiber</value>
+  </data>
+  <data name="Tools_NetworkAdaptersTitle" xml:space="preserve">
+    <value>Netzwerkadapter &amp; WLAN</value>
+  </data>
+  <data name="Tools_NetworkAdaptersText" xml:space="preserve">
+    <value>Zeigt jeden Netzwerkadapter mit Adressen, Verbindungsgeschwindigkeit, Gateway und DNS-Servern sowie WLAN-Signal, Band und Kanal.</value>
+  </data>
+  <data name="Tools_NetworkAdaptersTarget" xml:space="preserve">
+    <value>Netzwerkadaptern auf diesem Computer</value>
+  </data>
+  <data name="Tools_NetworkAdaptersSafety" xml:space="preserve">
+    <value>Nur lesend: liest Adaptereinstellungen aus Windows und sendet nichts über das Netzwerk.</value>
+  </data>
+  <data name="Tools_ConnectionTestTitle" xml:space="preserve">
+    <value>Verbindungstest</value>
+  </data>
+  <data name="Tools_ConnectionTestText" xml:space="preserve">
+    <value>Prüft Schritt für Schritt, ob Router, DNS-Server und eine von Ihnen gewählte Adresse antworten und wie schnell.</value>
+  </data>
+  <data name="Tools_ConnectionTestTarget" xml:space="preserve">
+    <value>Ihrem Router, DNS-Server und von Ihnen eingegebenen Adressen</value>
+  </data>
+  <data name="Tools_ConnectionTestSafety" xml:space="preserve">
+    <value>Läuft nur, wenn Sie ihn starten, und kontaktiert nur die angezeigten Ziele. aiodk stellt keine anderen Netzwerkverbindungen her; PRIVACY.md wird diese aufführen.</value>
+  </data>
+  <data name="Tools_DriverUpdatesTitle" xml:space="preserve">
+    <value>Treibersuche &amp; -Updates</value>
+  </data>
+  <data name="Tools_DriverUpdatesText" xml:space="preserve">
+    <value>Listet installierte Treiber mit Version und Datum auf und sucht nach neueren.</value>
+  </data>
+  <data name="Tools_DriverUpdatesTarget" xml:space="preserve">
+    <value>Gerätetreibern auf diesem Computer</value>
+  </data>
+  <data name="Tools_DriverUpdatesSafety" xml:space="preserve">
+    <value>Die Suche braucht eine Internetverbindung; sie bliebe daher aus, bis Sie sie einschalten, und stünde in PRIVACY.md. Ohne Ihre Bestätigung wird nichts installiert.</value>
   </data>
 </root>

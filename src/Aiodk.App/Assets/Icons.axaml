@@ -38,6 +38,8 @@
   <StreamGeometry x:Key="Icon.Eraser">M9.9,8.1 L14.5,3.5 L20.5,9.5 L15.9,14.1 Z M8.5,9.5 L14.5,15.5 L11,19 H7 L3,15 Z M13,19 H21 V21 H13 Z</StreamGeometry>
   <StreamGeometry x:Key="Icon.Flash">M11,2 H13 V7.2 L15.6,4.6 L17,6 L12,11 L7,6 L8.4,4.6 L11,7.2 Z M7,12 H17 V22 H7 Z M9,14 V20 H15 V14 Z</StreamGeometry>
   <StreamGeometry x:Key="Icon.Broom">M18.6,2 L20,3.4 L14.6,8.8 L13.2,7.4 Z M11.5,8.3 L15.7,12.5 L13.5,21 L3,10.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Signal">M3,17 H6 V21 H3 Z M8,13 H11 V21 H8 Z M13,9 H16 V21 H13 Z M18,4 H21 V21 H18 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Driver">M11,1 H13 V4.2 L15.6,1.6 L17,3 L12,8 L7,3 L8.4,1.6 L11,4.2 Z M3,10 H21 V21 H3 Z M5,12 V19 H19 V12 Z M7,14 H12 V17 H7 Z</StreamGeometry>
   <StreamGeometry x:Key="Icon.Stick">M9,2 H15 V7 H9 Z M7,8 H17 V22 H7 Z M9,10 V20 H15 V10 Z M10.5,12 H13.5 V14 H10.5 Z</StreamGeometry>
 
   <!--

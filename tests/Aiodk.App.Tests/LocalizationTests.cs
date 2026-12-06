@@ -118,7 +118,7 @@ public sealed class LocalizationTests
     private static WeakReference<TextBlock> CreateUnreferencedBlock()
     {
         var b = new TextBlock();
-        b.Bind(TextBlock.TextProperty, (Avalonia.Data.BindingBase)new TrExtension("Nav_Tools").ProvideValue(null!));
+        b.Bind(TextBlock.TextProperty, (Avalonia.Data.BindingBase)new TrExtension("Nav_Dashboard").ProvideValue(null!));
         return new WeakReference<TextBlock>(b);
     }
 

@@ -20,6 +20,7 @@
       <span>aiodk</span>
     </a>
     <nav aria-label="Sections">
+      <p class="nav-caption" aria-hidden="true">Sections</p>
       <ul class="nav-list">
         <li><a href="#download"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a></li>
         <li><a href="#features"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Features</a></li>
@@ -92,20 +93,43 @@
     <section id="features" class="section" aria-labelledby="features-title">
       <div class="wrap">
         <h2 id="features-title">What's in <!-- if:release -->{{TAG}}<!-- else:release -->aiodk<!-- end:release --></h2>
-        <p class="section-lead">Read-only reports. Nothing writes to your disks.</p>
+        <p class="section-lead">Diagnostics are read-only: nothing writes to your disks. Tools follow in later versions.</p>
 
         <ul class="tree" aria-label="aiodk feature tree">
           <li class="root">
             <span class="node node-root">aiodk</span>
             <ul>
-              <li><span class="node">Dashboard</span> <span class="leaf">live CPU, memory, battery and uptime</span></li>
-              <li><span class="node">Battery</span> <span class="leaf">wear, cycle count, charge state</span></li>
-              <li><span class="node">CPU</span> <span class="leaf">model, cores, clocks, load</span></li>
-              <li><span class="node">GPU</span> <span class="leaf">adapters, VRAM, driver</span></li>
-              <li><span class="node">Memory</span> <span class="leaf">modules, size, speed</span></li>
-              <li><span class="node">Storage</span> <span class="leaf">disks, volumes, drive health</span></li>
-              <li><span class="node">Ports</span> <span class="leaf">USB link speed, open network ports</span></li>
-              <li><span class="node">Export</span> <span class="leaf">JSON or HTML report</span></li>
+              <li><span class="node">Diagnostics</span>
+                <ul>
+                  <li><span class="node">Dashboard</span> <span class="leaf">live CPU, memory, battery and uptime</span></li>
+                  <li><span class="node">Battery</span> <span class="leaf">wear, cycle count, charge state</span></li>
+                  <li><span class="node">CPU</span> <span class="leaf">model, cores, clocks, load</span></li>
+                  <li><span class="node">GPU</span> <span class="leaf">adapters, VRAM, driver</span></li>
+                  <li><span class="node">Memory</span> <span class="leaf">modules, size, speed</span></li>
+                  <li><span class="node">Storage</span> <span class="leaf">disks, volumes, drive health</span></li>
+                  <li><span class="node">Ports</span> <span class="leaf">USB link speed, open network ports</span></li>
+                  <li><span class="node">Export</span> <span class="leaf">JSON or HTML report</span></li>
+                </ul>
+              </li>
+              <li><span class="node">Storage tools</span><span class="tag">planned</span>
+                <ul>
+                  <li><span class="node">Benchmark</span> <span class="leaf">real read/write speed, USB link check</span></li>
+                  <li><span class="node">Format</span> <span class="leaf">FAT32, exFAT, NTFS for removable drives</span></li>
+                  <li><span class="node">Flash image</span> <span class="leaf">.img and Linux ISOs to USB, verified</span></li>
+                  <li><span class="node">Cache cleanup</span> <span class="leaf">computer and portable drives, review first</span></li>
+                </ul>
+              </li>
+              <li><span class="node">Network tools</span><span class="tag">in progress</span>
+                <ul>
+                  <li><span class="node">Adapters &amp; Wi-Fi</span> <span class="leaf">addresses, link speed, signal</span></li>
+                  <li><span class="node">Connection test</span> <span class="leaf">router, DNS, an address you choose</span></li>
+                </ul>
+              </li>
+              <li><span class="node">Driver tools</span><span class="tag">TBD</span>
+                <ul>
+                  <li><span class="node">Driver search &amp; updates</span> <span class="leaf">installed drivers, newer versions</span></li>
+                </ul>
+              </li>
             </ul>
           </li>
         </ul>

@@ -48,8 +48,29 @@
   <data name="Nav_Ports" xml:space="preserve">
     <value>Порты</value>
   </data>
-  <data name="Nav_Tools" xml:space="preserve">
-    <value>Инструменты</value>
+  <data name="NavGroup_StorageTools" xml:space="preserve">
+    <value>Инструменты накопителей</value>
+  </data>
+  <data name="NavGroup_NetworkTools" xml:space="preserve">
+    <value>Сетевые инструменты</value>
+  </data>
+  <data name="NavGroup_DriverTools" xml:space="preserve">
+    <value>Драйверы</value>
+  </data>
+  <data name="NavGroup_InProgress" xml:space="preserve">
+    <value>в работе</value>
+  </data>
+  <data name="NavGroup_Tbd" xml:space="preserve">
+    <value>не решено</value>
+  </data>
+  <data name="Nav_NetworkAdapters" xml:space="preserve">
+    <value>Адаптеры и Wi-Fi</value>
+  </data>
+  <data name="Nav_ConnectionTest" xml:space="preserve">
+    <value>Проверка связи</value>
+  </data>
+  <data name="Nav_DriverUpdates" xml:space="preserve">
+    <value>Обновление драйверов</value>
   </data>
   <data name="NavGroup_Diagnostics" xml:space="preserve">
     <value>Диагностика</value>
@@ -737,5 +758,62 @@
   </data>
   <data name="Tools_CleanupDrivesSafety" xml:space="preserve">
     <value>Сначала сканирование, затем вы проверяете план; удаляется только запланированное. Только известные шаблоны мусора, никогда ваши файлы, ссылки не отслеживаются.</value>
+  </data>
+  <data name="Tools_InProgress" xml:space="preserve">
+    <value>В работе</value>
+  </data>
+  <data name="Tools_Tbd" xml:space="preserve">
+    <value>Ещё не решено</value>
+  </data>
+  <data name="Tools_NetworkUnavailable" xml:space="preserve">
+    <value>Пока недоступно: сетевые инструменты в работе.</value>
+  </data>
+  <data name="Tools_DriverUnavailable" xml:space="preserve">
+    <value>Пока недоступно: инструменты для драйверов запланированы, но их объём ещё не определён.</value>
+  </data>
+  <data name="Tools_RiskReadOnly" xml:space="preserve">
+    <value>Только чтение</value>
+  </data>
+  <data name="Tools_RiskNetworkTraffic" xml:space="preserve">
+    <value>Отправляет тестовый трафик</value>
+  </data>
+  <data name="Tools_RiskDrivers" xml:space="preserve">
+    <value>Устанавливает драйверы</value>
+  </data>
+  <data name="Tools_NetworkAdaptersTitle" xml:space="preserve">
+    <value>Сетевые адаптеры и Wi-Fi</value>
+  </data>
+  <data name="Tools_NetworkAdaptersText" xml:space="preserve">
+    <value>Показывает каждый сетевой адаптер с адресами, скоростью подключения, шлюзом и DNS-серверами, а также сигнал, диапазон и канал Wi-Fi.</value>
+  </data>
+  <data name="Tools_NetworkAdaptersTarget" xml:space="preserve">
+    <value>Сетевыми адаптерами этого компьютера</value>
+  </data>
+  <data name="Tools_NetworkAdaptersSafety" xml:space="preserve">
+    <value>Только чтение: берёт настройки адаптеров из Windows и ничего не отправляет по сети.</value>
+  </data>
+  <data name="Tools_ConnectionTestTitle" xml:space="preserve">
+    <value>Проверка связи</value>
+  </data>
+  <data name="Tools_ConnectionTestText" xml:space="preserve">
+    <value>Пошагово проверяет, отвечают ли роутер, DNS-сервер и выбранный вами адрес, и с какой задержкой.</value>
+  </data>
+  <data name="Tools_ConnectionTestTarget" xml:space="preserve">
+    <value>Вашим роутером, DNS-сервером и адресами, которые вы вводите</value>
+  </data>
+  <data name="Tools_ConnectionTestSafety" xml:space="preserve">
+    <value>Запускается только вами и обращается только к показанным адресам. Других сетевых обращений aiodk не делает; PRIVACY.md будет указывать это.</value>
+  </data>
+  <data name="Tools_DriverUpdatesTitle" xml:space="preserve">
+    <value>Поиск и обновление драйверов</value>
+  </data>
+  <data name="Tools_DriverUpdatesText" xml:space="preserve">
+    <value>Показывает установленные драйверы с версией и датой и ищет более новые.</value>
+  </data>
+  <data name="Tools_DriverUpdatesTarget" xml:space="preserve">
+    <value>Драйверами устройств этого компьютера</value>
+  </data>
+  <data name="Tools_DriverUpdatesSafety" xml:space="preserve">
+    <value>Для поиска нужен интернет, поэтому функция будет выключена, пока вы её не включите, и указана в PRIVACY.md. Без вашего подтверждения ничего не устанавливается.</value>
   </data>
 </root>
