@@ -120,7 +120,13 @@ internal sealed class FlashImageHandler(AuditLog audit) : IHelperCommandHandler
             raw.Flush();
             reporter.Log(Inv($"Wrote {written.Bytes} bytes in {sw.Elapsed.TotalSeconds:0.0} s. Image SHA-256 {written.Sha256}."));
 
-            var readBack = FlashEngine.ReadBack(raw.Stream, written.Bytes, raw.SectorSize, buffer, Report, ct);
+            // Verify with a separate unbuffered handle: reads come from the drive, not from anything Windows still caches.
+            string readBack;
+            using (var verify = UnbufferedDiskReader.Open(raw.Number, raw.Length, raw.SectorSize))
+            {
+                readBack = FlashEngine.ReadBack(verify, written.Bytes, raw.SectorSize, buffer, Report, ct);
+            }
+
             if (!string.Equals(readBack, written.Sha256, StringComparison.Ordinal))
             {
                 throw new HelperCommandException(

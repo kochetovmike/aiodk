@@ -57,8 +57,20 @@ jobs:
           Get-Content self-test.txt
           if ($p.ExitCode -ne 0) { throw "Self-test failed (exit code $($p.ExitCode))" }
 
-      # TODO before v1.0: sign aiodk.exe and the installer (SignPath Foundation or Azure Trusted Signing).
-      # Unsigned builds trigger SmartScreen warnings.
+      # Code signing (Azure Trusted Signing). Off until the repository variable AIODK_SIGNING is set to "azure" and the
+      # secrets/variables listed in packaging/windows/SIGNING.md exist; unsigned builds trigger SmartScreen warnings.
+      - name: Sign aiodk.exe
+        if: vars.AIODK_SIGNING == 'azure'
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          Install-Module -Name TrustedSigning -Force -Scope CurrentUser -Repository PSGallery
+          Invoke-TrustedSigning -Endpoint '${{ vars.AIODK_SIGNING_ENDPOINT }}' -CodeSigningAccountName '${{ vars.AIODK_SIGNING_ACCOUNT }}' `
+            -CertificateProfileName '${{ vars.AIODK_SIGNING_PROFILE }}' -FileDigest SHA256 -TimestampRfc3161 'http://timestamp.acs.microsoft.com' `
+            -TimestampDigest SHA256 -Files 'publish/win-x64/aiodk.exe'
 
       - name: Build installer (Inno Setup)
         shell: pwsh
@@ -71,6 +83,19 @@ jobs:
           $numeric = ($env:VERSION -split '-')[0]
           & $iscc /Q "/DAppVersion=$env:VERSION" "/DNumericVersion=$numeric" "/DSourceDir=..\..\publish\win-x64" "/DOutputDir=..\..\publish\installer" packaging\windows\aiodk.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+
+      - name: Sign installer
+        if: vars.AIODK_SIGNING == 'azure'
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          Install-Module -Name TrustedSigning -Force -Scope CurrentUser -Repository PSGallery
+          Invoke-TrustedSigning -Endpoint '${{ vars.AIODK_SIGNING_ENDPOINT }}' -CodeSigningAccountName '${{ vars.AIODK_SIGNING_ACCOUNT }}' `
+            -CertificateProfileName '${{ vars.AIODK_SIGNING_PROFILE }}' -FileDigest SHA256 -TimestampRfc3161 'http://timestamp.acs.microsoft.com' `
+            -TimestampDigest SHA256 -Files "publish/installer/aiodk-$env:VERSION-win-x64-setup.exe"
 
       - name: Stage assets
         shell: pwsh

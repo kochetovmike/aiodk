@@ -41,6 +41,9 @@ public sealed class App : Application
             Services.FileSaver = new StorageProviderFileSaver(window);
             desktop.MainWindow = window;
             desktop.ShutdownRequested += (_, _) => main.Dispose();
+
+            // Leftover installers from earlier in-app updates; local only, in the background, failures ignored.
+            _ = Task.Run(() => Aiodk.Core.Updates.UpdateLeftovers.Sweep(Path.GetTempPath(), DateTime.UtcNow));
         }
 
         base.OnFrameworkInitializationCompleted();

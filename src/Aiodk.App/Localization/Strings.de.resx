@@ -739,7 +739,7 @@
     <value>Freigegebenen Cache-Ordnern auf diesem Computer</value>
   </data>
   <data name="Tools_CleanupComputerSafety" xml:space="preserve">
-    <value>Erst wird gescannt, dann prüfen Sie einen Plan; gelöscht werden nur geplante Einträge, wenn möglich in den Papierkorb. Nur freigegebene Ordner, folgt nie Verknüpfungen, überspringt geöffnete Dateien, keine Registry-Bereinigung.</value>
+    <value>Erst wird gescannt, dann prüfen Sie einen Plan; gelöscht werden nur geplante Einträge. Caches und temporäre Dateien werden endgültig gelöscht, wie bei der Windows-Datenträgerbereinigung; der Papierkorb wird nur geleert, wenn Sie ihn auswählen. Nur freigegebene Ordner, folgt nie Verknüpfungen, überspringt geöffnete Dateien, keine Registry-Bereinigung.</value>
   </data>
   <data name="Tools_CleanupDrivesTitle" xml:space="preserve">
     <value>Cache-Bereinigung (mobile Laufwerke)</value>

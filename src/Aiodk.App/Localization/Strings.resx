@@ -739,7 +739,7 @@
     <value>Allow-listed cache folders on this computer</value>
   </data>
   <data name="Tools_CleanupComputerSafety" xml:space="preserve">
-    <value>Scan first, then you review a plan; only planned items are deleted, to the Recycle Bin where possible. Allow-listed folders only, never follows links, skips files in use, no registry cleaning.</value>
+    <value>Scan first, then you review a plan; only planned items are deleted. Caches and temp files are deleted permanently, like Windows Disk Cleanup; the Recycle Bin is only emptied when you tick it. Allow-listed folders only, never follows links, skips files in use, no registry cleaning.</value>
   </data>
   <data name="Tools_CleanupDrivesTitle" xml:space="preserve">
     <value>Cache cleanup (portable drives)</value>
