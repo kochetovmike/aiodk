@@ -5,3 +5,4 @@
 site/web/vendor/*.js -diff linguist-vendored
 # Feature branches each append strings; a union merge keeps both sides.
 *.resx merge=union
+src/Aiodk.Platform.Windows/NativeMethods.txt merge=union
