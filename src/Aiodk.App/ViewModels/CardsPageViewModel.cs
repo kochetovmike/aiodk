@@ -69,56 +69,6 @@ public abstract class ProbeCardsPageViewModel<T> : CardsPageViewModel where T : 
     protected static ReportField F(string labelKey, string value, Tone tone = Tone.Normal) => new(L[labelKey], value, tone);
 }
 
-public sealed class BatteryViewModel(AppServices services)
-    : ProbeCardsPageViewModel<BatteryReport>(services, PageKind.Battery, () => services.Backend.Battery, ReportSchemas.Battery)
-{
-    protected override string TitleKey => "Battery_Title";
-
-    protected override IReadOnlyList<ReportCard> BuildCards(BatteryReport data)
-    {
-        if (data.Batteries.Count == 0)
-        {
-            return [new ReportCard(L["Battery_NoneTitle"], [], Note: L["Battery_NoneText"])];
-        }
-
-        return data.Batteries.Select(b =>
-        {
-            var health = b.HealthPercent;
-            var healthTone = health switch
-            {
-                null => Tone.Normal,
-                >= 80 => Tone.Success,
-                >= 60 => Tone.Warning,
-                _ => Tone.Danger,
-            };
-
-            var badges = new List<Badge>();
-            if (b.IsOnAcPower == true)
-            {
-                badges.Add(new Badge(L["Battery_OnAc"]));
-            }
-
-            if (b.IsCharging == true)
-            {
-                badges.Add(new Badge(L["Battery_Charging"], Tone.Success));
-            }
-
-            return new ReportCard(Fmt.Text(b.Name),
-            [
-                F("Battery_Charge", Fmt.Percent(b.ChargePercent)),
-                F("Battery_Health", Fmt.Percent(health, 1), healthTone),
-                F("Battery_DesignCapacity", Fmt.MWh(b.DesignCapacityMWh)),
-                F("Battery_FullChargeCapacity", Fmt.MWh(b.FullChargeCapacityMWh)),
-                F("Battery_CycleCount", Fmt.Number(b.CycleCount)),
-                F("Battery_Chemistry", Fmt.Text(b.Chemistry)),
-                F("Common_Manufacturer", Fmt.Text(b.Manufacturer)),
-                F("Common_SerialNumber", Fmt.Text(b.SerialNumber)),
-                F("Battery_PowerSource", b.IsOnAcPower switch { true => L["Battery_OnAc"], false => L["Battery_OnBattery"], null => Fmt.Missing }),
-            ], badges, Note: L["Battery_HealthNote"]);
-        }).ToList();
-    }
-}
-
 public sealed class CpuViewModel(AppServices services)
     : ProbeCardsPageViewModel<CpuReport>(services, PageKind.Cpu, () => services.Backend.Cpu, ReportSchemas.Cpu)
 {

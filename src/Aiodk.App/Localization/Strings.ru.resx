@@ -2130,4 +2130,136 @@
   <data name="Audit_Result_refused" xml:space="preserve">
     <value>Отклонено</value>
   </data>
+  <data name="BatHist_Title" xml:space="preserve">
+    <value>История батареи</value>
+  </data>
+  <data name="BatHist_DrainTitle" xml:space="preserve">
+    <value>Недавний расход на батарее</value>
+  </data>
+  <data name="BatHist_DrainRate" xml:space="preserve">
+    <value>В среднем {0} Вт · {1} % в час</value>
+  </data>
+  <data name="BatHist_DrainRateNoPercent" xml:space="preserve">
+    <value>В среднем {0} Вт</value>
+  </data>
+  <data name="BatHist_DrainDetail" xml:space="preserve">
+    <value>{0} на батарее с {1}, израсходовано {2}</value>
+  </data>
+  <data name="BatHist_DrainNote" xml:space="preserve">
+    <value>Среднее по периодам разряда, записанным Windows за последние дни; реальный расход зависит от нагрузки.</value>
+  </data>
+  <data name="BatHist_NoDrain" xml:space="preserve">
+    <value>За последние дни периоды разряда не записаны.</value>
+  </data>
+  <data name="BatHist_CapacityTitle" xml:space="preserve">
+    <value>Ёмкость полного заряда по времени</value>
+  </data>
+  <data name="BatHist_CapacityNote" xml:space="preserve">
+    <value>Ёмкость полного заряда за период в процентах от проектной, сначала новые. С возрастом батареи она постепенно снижается.</value>
+  </data>
+  <data name="BatHist_NoHistory" xml:space="preserve">
+    <value>У Windows пока нет истории ёмкости этой батареи.</value>
+  </data>
+  <data name="Crash_Subtitle" xml:space="preserve">
+    <value>Синие экраны, неожиданные выключения и сбои приложений из журналов событий Windows</value>
+  </data>
+  <data name="Crash_Summary" xml:space="preserve">
+    <value>{0} {0:plural:синий экран|синих экрана|синих экранов}, {1} {1:plural:неожиданное выключение|неожиданных выключения|неожиданных выключений} и {2} {2:plural:сбой|сбоя|сбоев} приложений за последние {3} {3:plural:день|дня|дней}</value>
+  </data>
+  <data name="Crash_BlueScreenCode" xml:space="preserve">
+    <value>Синий экран {0}</value>
+  </data>
+  <data name="Crash_UnexpectedShutdown" xml:space="preserve">
+    <value>Неожиданное выключение</value>
+  </data>
+  <data name="Crash_KindBlueScreen" xml:space="preserve">
+    <value>Синий экран</value>
+  </data>
+  <data name="Crash_KindShutdown" xml:space="preserve">
+    <value>Системное событие</value>
+  </data>
+  <data name="Crash_KindAppCrash" xml:space="preserve">
+    <value>Сбой приложения</value>
+  </data>
+  <data name="Crash_KindAppHang" xml:space="preserve">
+    <value>Приложение не отвечает</value>
+  </data>
+  <data name="Crash_Details" xml:space="preserve">
+    <value>{0} · {1} {1:plural:раз|раза|раз} · последний раз {2}</value>
+  </data>
+  <data name="Crash_Modules" xml:space="preserve">
+    <value>модуль: {0}</value>
+  </data>
+  <data name="Crash_ShutdownExplanation" xml:space="preserve">
+    <value>Windows перезапустилась без корректного завершения работы: пропало питание, удерживалась кнопка питания, система зависла или был синий экран без дампа памяти.</value>
+  </data>
+  <data name="Crash_UnknownBugCheck" xml:space="preserve">
+    <value>Для этого кода здесь нет пояснения. Он описан в справочнике кодов bug check от Microsoft.</value>
+  </data>
+  <data name="Crash_None" xml:space="preserve">
+    <value>За этот период не было синих экранов, неожиданных выключений и сбоев приложений.</value>
+  </data>
+  <data name="Crash_SystemHeader" xml:space="preserve">
+    <value>Синие экраны и неожиданные выключения</value>
+  </data>
+  <data name="Crash_AppHeader" xml:space="preserve">
+    <value>Сбои и зависания приложений</value>
+  </data>
+  <data name="Crash_SourceNote" xml:space="preserve">
+    <value>Прочитано из журналов событий «Система» и «Приложение». События одного перезапуска считаются один раз. Пояснения — типичные причины, а не диагноз.</value>
+  </data>
+  <data name="Crash_Truncated" xml:space="preserve">
+    <value>Прочитаны только последние 200 событий из каждого журнала.</value>
+  </data>
+  <data name="Crash_Bug_A" xml:space="preserve">
+    <value>Драйвер обратился к недопустимой памяти. Обычно неисправный или устаревший драйвер, иногда неисправная RAM.</value>
+  </data>
+  <data name="Crash_Bug_19" xml:space="preserve">
+    <value>Повреждены служебные данные памяти ядра, обычно драйвером, иногда из-за неисправной RAM.</value>
+  </data>
+  <data name="Crash_Bug_1A" xml:space="preserve">
+    <value>Ошибка управления памятью. Часто неисправная RAM (запустите проверку памяти), иногда драйвер.</value>
+  </data>
+  <data name="Crash_Bug_1E" xml:space="preserve">
+    <value>Программа режима ядра (обычно драйвер) вызвала необработанную ошибку.</value>
+  </data>
+  <data name="Crash_Bug_3B" xml:space="preserve">
+    <value>Ошибка при выполнении системного кода, часто из-за драйвера видеокарты или антивируса.</value>
+  </data>
+  <data name="Crash_Bug_50" xml:space="preserve">
+    <value>Обращение к недопустимой памяти. Обычные причины: драйвер, антивирус или неисправная RAM.</value>
+  </data>
+  <data name="Crash_Bug_7E" xml:space="preserve">
+    <value>Системный поток столкнулся с необработанной ошибкой, обычно в драйвере.</value>
+  </data>
+  <data name="Crash_Bug_7F" xml:space="preserve">
+    <value>Процессор сообщил об ошибке, которую ядро не смогло обработать; часто аппаратная проблема или разгон.</value>
+  </data>
+  <data name="Crash_Bug_9C" xml:space="preserve">
+    <value>Процессор сообщил о критической аппаратной ошибке (CPU, питание или перегрев).</value>
+  </data>
+  <data name="Crash_Bug_9F" xml:space="preserve">
+    <value>Драйвер неправильно обработал сон, пробуждение или смену режима питания. Обновите драйверы чипсета, видеокарты, Wi-Fi и USB.</value>
+  </data>
+  <data name="Crash_Bug_C2" xml:space="preserve">
+    <value>Драйвер выполнил недопустимый запрос памяти ядра.</value>
+  </data>
+  <data name="Crash_Bug_D1" xml:space="preserve">
+    <value>Драйвер обратился к недопустимой памяти. Часто сетевой драйвер, драйвер накопителя или видеокарты.</value>
+  </data>
+  <data name="Crash_Bug_EF" xml:space="preserve">
+    <value>Остановился критический процесс Windows. Возможны повреждённые системные файлы или неисправный диск.</value>
+  </data>
+  <data name="Crash_Bug_124" xml:space="preserve">
+    <value>Оборудование сообщило о критической ошибке (WHEA): CPU, память, питание, перегрев или разгон.</value>
+  </data>
+  <data name="Crash_Bug_133" xml:space="preserve">
+    <value>Драйвер или устройство слишком долго не отвечали. Часто драйвер накопителя (прошивка SSD) или видеокарты.</value>
+  </data>
+  <data name="Crash_Bug_139" xml:space="preserve">
+    <value>Windows обнаружила повреждённые данные ядра, обычно из-за несовместимого или неисправного драйвера.</value>
+  </data>
+  <data name="Crash_Bug_154" xml:space="preserve">
+    <value>Ошибка хранилища памяти (сжатие памяти); часто неисправный диск или RAM.</value>
+  </data>
 </root>
