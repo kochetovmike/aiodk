@@ -9,17 +9,6 @@ using Xunit;
 
 namespace Aiodk.App.Tests;
 
-internal sealed class FixedProbe<T>(ProbeResult<T> result) : IProbe<T> where T : class
-{
-    public int Calls { get; private set; }
-
-    public Task<ProbeResult<T>> GetAsync(CancellationToken cancellationToken = default)
-    {
-        Calls++;
-        return Task.FromResult(result);
-    }
-}
-
 internal static class PageHost
 {
     /// <summary>Shows a page view in a window, activates it and pumps until <paramref name="ready"/>.</summary>

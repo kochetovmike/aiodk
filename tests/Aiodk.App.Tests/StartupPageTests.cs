@@ -11,13 +11,19 @@ using Xunit;
 
 namespace Aiodk.App.Tests;
 
-/// <summary>Returns a fixed result; shared by the Startup and Wi-Fi page tests.</summary>
+/// <summary>Returns a fixed result; shared by the page tests.</summary>
 internal sealed class FixedProbe<T>(ProbeResult<T> result) : IProbe<T>, IWifiScanner
     where T : class
 {
     public int Scans { get; private set; }
 
-    public Task<ProbeResult<T>> GetAsync(CancellationToken cancellationToken = default) => Task.FromResult(result);
+    public int Calls { get; private set; }
+
+    public Task<ProbeResult<T>> GetAsync(CancellationToken cancellationToken = default)
+    {
+        Calls++;
+        return Task.FromResult(result);
+    }
 
     public Task<bool> RequestScanAsync(CancellationToken cancellationToken = default)
     {
