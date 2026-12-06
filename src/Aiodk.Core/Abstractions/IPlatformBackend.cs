@@ -1,3 +1,6 @@
+using Aiodk.Core.Benchmark;
+using Aiodk.Core.Cleanup;
+
 namespace Aiodk.Core.Abstractions;
 
 /// <summary>One per OS. The UI only talks to this interface, never to OS APIs directly.</summary>
@@ -17,4 +20,13 @@ public interface IPlatformBackend
     INetPortProbe NetPorts { get; }
     ILiveMetricsProbe Live { get; }
     IElevation Elevation { get; }
+
+    /// <summary>Starts the elevated helper for Format, Flash and system-folder cleanup.</summary>
+    IHelperLauncher Helper { get; }
+
+    /// <summary>Cache-bypassing file I/O for the disk benchmark.</summary>
+    IBenchmarkIo BenchmarkIo { get; }
+
+    /// <summary>Known folders, Recycle Bin and in-use checks for cache cleanup.</summary>
+    ICleanupPlatform Cleanup { get; }
 }

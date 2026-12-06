@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="using:Aiodk.App.Services"
+             xmlns:l="using:Aiodk.App.Localization"
+             x:Class="Aiodk.App.Controls.DryRunBanner"
+             IsVisible="{x:Static svc:AppServices.DryRun}">
+  <!-- Shown on destructive tool pages when the app was started with dry-run. -->
+  <Border Classes="banner warning">
+    <TextBlock Text="{l:Tr Storage_DryRunBanner}" TextWrapping="Wrap" />
+  </Border>
+</UserControl>

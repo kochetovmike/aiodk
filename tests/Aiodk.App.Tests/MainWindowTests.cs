@@ -170,7 +170,7 @@ public sealed class MainWindowTests
                 Assert.Equal([PageKind.DriverUpdates], vm.NavGroups[4].Items.Select(i => i.Kind));
                 Assert.False(diagnostics.HasNote);
                 Assert.False(network.HasNote);
-                Assert.True(tools.HasNote);
+                Assert.False(tools.HasNote);
                 Assert.True(vm.NavGroups[4].HasNote);
                 Assert.Equal(
                     [PageKind.Dashboard, PageKind.Battery, PageKind.Cpu, PageKind.Gpu, PageKind.Memory, PageKind.Storage, PageKind.Ports],
@@ -187,7 +187,7 @@ public sealed class MainWindowTests
                 // Clicking a tool (the group's list sets Selected) opens it and clears the other group.
                 tools.Selected = tools.Items[2];
                 Pump();
-                var page = Assert.IsType<ToolPageViewModel>(vm.CurrentPage);
+                var page = Assert.IsType<Aiodk.App.ViewModels.Storage.FlashViewModel>(vm.CurrentPage);
                 Assert.Equal(PageKind.Flash, page.Kind);
                 Assert.False(page.CanRefresh);
                 Assert.Null(diagnostics.Selected);

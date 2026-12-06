@@ -82,6 +82,28 @@ internal static class SelfTest
             }
         }
 
+#if AIODK_WINDOWS
+        // The elevated helper, started unelevated here: proves the pipe, the handshake and the helper's JSON survive trimming.
+        if (OperatingSystem.IsWindowsVersionAtLeast(6, 0, 6000))
+        {
+            Step("helper", () =>
+            {
+                var launcher = new Aiodk.Platform.Windows.Helper.WindowsHelperLauncher(elevate: false);
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+                var client = launcher.StartAsync(cts.Token).GetAwaiter().GetResult();
+                try
+                {
+                    var ping = client.PingAsync(cts.Token).GetAwaiter().GetResult();
+                    return $"pid {ping.ProcessId} v{ping.Version} elevated={ping.IsElevated}";
+                }
+                finally
+                {
+                    client.DisposeAsync().AsTask().GetAwaiter().GetResult();
+                }
+            });
+        }
+
+#endif
         Step("adapters", () => $"{Aiodk.Core.Network.NetworkAdapterReader.Read().Count} adapter(s)");
         Step("ping", () =>
         {

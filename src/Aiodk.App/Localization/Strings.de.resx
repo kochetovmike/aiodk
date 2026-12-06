@@ -1149,4 +1149,88 @@
   <data name="Adapters_DnsSuffix" xml:space="preserve">
     <value>DNS-Suffix</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Picker_Title" xml:space="preserve">
+    <value>Ziel-Datenträger</value>
+  </data>
+  <data name="Picker_Hint" xml:space="preserve">
+    <value>Der Systemdatenträger wird nie angezeigt. Prüfen Sie Modell, Größe und Seriennummer, bevor Sie fortfahren.</value>
+  </data>
+  <data name="Picker_Empty" xml:space="preserve">
+    <value>Kein Wechseldatenträger gefunden. Schließen Sie einen USB-Stick oder eine SD-Karte an und klicken Sie auf Aktualisieren.</value>
+  </data>
+  <data name="Picker_Advanced" xml:space="preserve">
+    <value>Erweitert: auch interne Datenträger und Datenträger über 2 TB anzeigen</value>
+  </data>
+  <data name="Picker_ReadFailed" xml:space="preserve">
+    <value>Die Datenträgerliste konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Picker_DiskNumber" xml:space="preserve">
+    <value>Datenträger {0}</value>
+  </data>
+  <data name="Picker_BusVirtual" xml:space="preserve">
+    <value>virtuell</value>
+  </data>
+  <data name="Picker_BusUnknown" xml:space="preserve">
+    <value>unbekannter Bus</value>
+  </data>
+  <data name="Picker_NoSerial" xml:space="preserve">
+    <value>keine Seriennummer</value>
+  </data>
+  <data name="Picker_Serial" xml:space="preserve">
+    <value>Seriennr. {0}</value>
+  </data>
+  <data name="Picker_NoVolumes" xml:space="preserve">
+    <value>Keine Volumes</value>
+  </data>
+  <data name="Picker_NoLabel" xml:space="preserve">
+    <value>ohne Bezeichnung</value>
+  </data>
+  <data name="Picker_Free" xml:space="preserve">
+    <value>{0} frei</value>
+  </data>
+  <data name="Picker_BlockSystemDisk" xml:space="preserve">
+    <value>Systemdatenträger.</value>
+  </data>
+  <data name="Picker_BlockOffline" xml:space="preserve">
+    <value>Offline: zuerst in der Datenträgerverwaltung online schalten.</value>
+  </data>
+  <data name="Picker_BlockReadOnly" xml:space="preserve">
+    <value>Schreibgeschützt.</value>
+  </data>
+  <data name="Picker_BlockUnknownSize" xml:space="preserve">
+    <value>Größe unbekannt, daher nicht prüfbar.</value>
+  </data>
+  <data name="Picker_BlockInternal" xml:space="preserve">
+    <value>Interner Datenträger: erfordert „Erweitert“.</value>
+  </data>
+  <data name="Picker_BlockLarge" xml:space="preserve">
+    <value>Größer als 2 TB: erfordert „Erweitert“.</value>
+  </data>
+  <data name="Confirm_Title" xml:space="preserve">
+    <value>Löschen bestätigen</value>
+  </data>
+  <data name="Confirm_TypePrompt" xml:space="preserve">
+    <value>Geben Sie {0} (oder die Volumebezeichnung) zur Bestätigung ein:</value>
+  </data>
+  <data name="Confirm_StartsIn" xml:space="preserve">
+    <value>Beginnt in {0} s. Zum Anhalten „Abbrechen“.</value>
+  </data>
+  <data name="Helper_Declined" xml:space="preserve">
+    <value>Administratorrechte wurden abgelehnt, daher wurde nichts geändert.</value>
+  </data>
+  <data name="Helper_NotSupported" xml:space="preserve">
+    <value>Dieser Vorgang ist auf diesem System nicht verfügbar.</value>
+  </data>
+  <data name="Helper_Failed" xml:space="preserve">
+    <value>Der Hilfsprozess mit Administratorrechten ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Abgebrochen.</value>
+  </data>
+  <data name="Storage_DryRunBanner" xml:space="preserve">
+    <value>Probelauf: Alle Prüfungen und Schritte laufen und werden protokolliert, aber nichts wird geschrieben oder gelöscht.</value>
+  </data>
 </root>

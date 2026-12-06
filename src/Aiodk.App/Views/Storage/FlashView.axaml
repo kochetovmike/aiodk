@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:Aiodk.App.ViewModels.Storage"
+             xmlns:c="using:Aiodk.App.Controls"
+             x:Class="Aiodk.App.Views.Storage.FlashView"
+             x:DataType="s:FlashViewModel">
+  <!-- OWNED BY THE FLASH FEATURE. Stub page created by the foundation; replace freely. -->
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+      <c:PageHeader />
+      <c:DryRunBanner />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

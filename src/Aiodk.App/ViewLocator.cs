@@ -1,5 +1,7 @@
 using Aiodk.App.ViewModels;
+using Aiodk.App.ViewModels.Storage;
 using Aiodk.App.Views;
+using Aiodk.App.Views.Storage;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 
@@ -18,6 +20,10 @@ public sealed class ViewLocator : IDataTemplate
         HomeViewModel => new HomeView(),
         SpeedTestViewModel => new SpeedTestView(),
         NetToolViewModel => new NetToolView(),
+        BenchmarkViewModel => new BenchmarkView(),
+        FormatViewModel => new FormatView(),
+        FlashViewModel => new FlashView(),
+        CleanupViewModel => new CleanupView(),
         _ => new TextBlock { Text = param?.GetType().Name },
     };
 

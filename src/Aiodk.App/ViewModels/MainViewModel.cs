@@ -130,7 +130,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 new(PageKind.Flash, "Nav_Flash", "Icon.Flash"),
                 new(PageKind.CleanupComputer, "Nav_CleanupComputer", "Icon.Broom"),
                 new(PageKind.CleanupDrives, "Nav_CleanupDrives", "Icon.Stick"),
-            ], OnNavItemSelected, "NavGroup_Planned"),
+            ], OnNavItemSelected),
             new("NavGroup_DriverTools",
             [
                 new(PageKind.DriverUpdates, "Nav_DriverUpdates", "Icon.Driver"),
@@ -252,6 +252,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         PageKind.SpeedTest => new SpeedTestViewModel(_services),
         PageKind.Ping or PageKind.Traceroute or PageKind.DnsLookup or PageKind.PortCheck => new NetToolViewModel(_services, kind),
         PageKind.NetworkAdapters => new NetworkAdaptersViewModel(_services),
+        PageKind.Benchmark => new Storage.BenchmarkViewModel(_services),
+        PageKind.Format => new Storage.FormatViewModel(_services),
+        PageKind.Flash => new Storage.FlashViewModel(_services),
+        PageKind.CleanupComputer or PageKind.CleanupDrives => new Storage.CleanupViewModel(_services, kind),
         _ when ToolPageViewModel.IsPlaceholder(kind) => new ToolPageViewModel(_services, kind),
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
     };

@@ -28,6 +28,9 @@ internal sealed class FakeBackend : IPlatformBackend, IElevation, ILiveMetricsPr
     public INetPortProbe NetPorts => NetProbe;
     public ILiveMetricsProbe Live => this;
     public IElevation Elevation => this;
+    public IHelperLauncher Helper { get; set; } = UnsupportedHelperLauncher.Instance;
+    public Aiodk.Core.Benchmark.IBenchmarkIo BenchmarkIo { get; set; } = Aiodk.Core.Benchmark.UnsupportedBenchmarkIo.Instance;
+    public Aiodk.Core.Cleanup.ICleanupPlatform Cleanup { get; set; } = Aiodk.Core.Cleanup.UnsupportedCleanupPlatform.Instance;
 
     public bool IsElevated => false;
     public bool CanRestartElevated => false;

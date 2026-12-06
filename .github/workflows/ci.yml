@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/**']
   pull_request:
 
 permissions:
@@ -41,6 +41,11 @@ jobs:
         run: dotnet build Aiodk.sln -c Release --no-restore
       - name: Test
         run: dotnet test --solution Aiodk.sln -c Release --no-build
+      # Format/Flash tests against throwaway VHDX disks (tests/disk-sandbox). Runners are elevated; the variable opts in.
+      - name: Disk sandbox tests (VHDX)
+        env:
+          AIODK_DISK_SANDBOX: '1'
+        run: dotnet test --project tests/Aiodk.Platform.Windows.Tests/Aiodk.Platform.Windows.Tests.csproj -c Release --no-build --filter-namespace "Aiodk.Platform.Windows.Tests.Sandbox"
       - name: Publish portable exe (smoke)
         run: dotnet publish src/Aiodk.App/Aiodk.App.csproj -c Release -r win-x64 -o artifacts/win-x64
       # Runs every probe in the published (trimmed, single-file) exe; packaging bugs only show up there.

@@ -4,17 +4,23 @@ namespace Aiodk.App;
 
 internal static class Program
 {
-    /// <summary>Exit code used when the app is started with <c>--helper</c>, which v0.1 does not implement.</summary>
-    internal const int HelperNotAvailableExitCode = 0;
+    /// <summary>Exit code when started with <c>--helper</c> on an OS without a helper.</summary>
+    internal const int HelperNotAvailableExitCode = 64;
 
     // Avalonia configuration; don't use any Avalonia, third-party APIs or any
     // SynchronizationContext-reliant code before AppMain is called.
     [STAThread]
     public static int Main(string[] args)
     {
-        // v0.1 has no elevated helper. If something launches us as one, exit cleanly without showing UI.
+        // aiodk.exe --helper --pipe ... : the elevated helper for Format, Flash and system cleanup. No UI; serves one pipe session.
         if (args.Any(a => string.Equals(a, "--helper", StringComparison.OrdinalIgnoreCase)))
         {
+#if AIODK_WINDOWS
+            if (OperatingSystem.IsWindowsVersionAtLeast(6, 0, 6000))
+            {
+                return Aiodk.Platform.Windows.Helper.WindowsHelper.Run(args, Services.AppServices.AppVersion);
+            }
+#endif
             return HelperNotAvailableExitCode;
         }
 
@@ -24,6 +30,9 @@ internal static class Program
         {
             return SelfTest.Run(selfTest + 1 < args.Length ? args[selfTest + 1] : "aiodk-self-test.txt");
         }
+
+        // aiodk.exe --dry-run: Format, Flash and Cleanup run every check and log every step but write nothing.
+        Services.AppServices.DryRun = args.Any(a => string.Equals(a, "--dry-run", StringComparison.OrdinalIgnoreCase));
 
         return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
