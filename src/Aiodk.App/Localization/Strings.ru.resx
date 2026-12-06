@@ -1737,4 +1737,265 @@
   <data name="Format_DiskChanged" xml:space="preserve">
     <value>Выбранный диск изменился или был отключён. Ничего не записано. Проверьте список и выберите накопитель снова.</value>
   </data>
+  <data name="Clean_SubtitleComputer" xml:space="preserve">
+    <value>Удаляет временные файлы и кэши, которые Windows и приложения создают заново сами. Сначала сканирование, затем проверка плана и очистка.</value>
+  </data>
+  <data name="Clean_SubtitleDrives" xml:space="preserve">
+    <value>Удаляет скрытый мусор, который macOS и Windows оставляют на USB-накопителях и картах памяти. Сначала сканирование, затем проверка плана и очистка.</value>
+  </data>
+  <data name="Clean_NotSupported" xml:space="preserve">
+    <value>Очистка пока недоступна в этой операционной системе.</value>
+  </data>
+  <data name="Clean_Drive" xml:space="preserve">
+    <value>Накопитель</value>
+  </data>
+  <data name="Clean_RefreshDrives" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Clean_NoDrives" xml:space="preserve">
+    <value>Съёмные накопители не найдены. Подключите USB-накопитель или карту памяти и нажмите «Обновить». Системный диск никогда не показывается.</value>
+  </data>
+  <data name="Clean_DrivesReadFailed" xml:space="preserve">
+    <value>Не удалось прочитать список накопителей: {0}</value>
+  </data>
+  <data name="Clean_Scan" xml:space="preserve">
+    <value>Сканировать</value>
+  </data>
+  <data name="Clean_Ready" xml:space="preserve">
+    <value>Нажмите «Сканировать», чтобы увидеть, что можно очистить. Ничего не удаляется без вашего подтверждения.</value>
+  </data>
+  <data name="Clean_Scanning" xml:space="preserve">
+    <value>Сканирование: {0}…</value>
+  </data>
+  <data name="Clean_ScanDone" xml:space="preserve">
+    <value>Сканирование завершено. Отметьте, что удалить; раскройте категорию, чтобы увидеть самые крупные элементы.</value>
+  </data>
+  <data name="Clean_ScanCancelled" xml:space="preserve">
+    <value>Сканирование отменено.</value>
+  </data>
+  <data name="Clean_ScanFailed" xml:space="preserve">
+    <value>Сканирование не удалось: {0}</value>
+  </data>
+  <data name="Clean_PermanentComputer" xml:space="preserve">
+    <value>Временные файлы и кэши удаляются безвозвратно, как при «Очистке диска» Windows, и не попадают в корзину. Сама корзина очищается, только если вы её отметите (по умолчанию не отмечена).</value>
+  </data>
+  <data name="Clean_PermanentDrives" xml:space="preserve">
+    <value>У съёмных накопителей нет корзины: всё удалённое здесь удаляется безвозвратно. В список попадает только известный мусор, а не ваши файлы.</value>
+  </data>
+  <data name="Clean_Admin" xml:space="preserve">
+    <value>администратор</value>
+  </data>
+  <data name="Clean_SizeUnknown" xml:space="preserve">
+    <value>размер неизвестен</value>
+  </data>
+  <data name="Clean_Files" xml:space="preserve">
+    <value>{1} {0:plural:файл|файла|файлов}</value>
+  </data>
+  <data name="Clean_RecycleItems" xml:space="preserve">
+    <value>{1} {0:plural:объект|объекта|объектов}</value>
+  </data>
+  <data name="Clean_Folders" xml:space="preserve">
+    <value>{1} {0:plural:пустая папка|пустые папки|пустых папок}</value>
+  </data>
+  <data name="Clean_NothingFound" xml:space="preserve">
+    <value>Очищать нечего.</value>
+  </data>
+  <data name="Clean_NoteAdminUnreadable" xml:space="preserve">
+    <value>Некоторые папки может прочитать только администратор. Помощник администратора найдёт и удалит там то, что разрешено правилами и старше этого сканирования.</value>
+  </data>
+  <data name="Clean_NoteInaccessible" xml:space="preserve">
+    <value>Не удалось прочитать {1} {0:plural:папку|папки|папок}, они пропущены.</value>
+  </data>
+  <data name="Clean_NoteTruncated" xml:space="preserve">
+    <value>Очень много элементов: в план вошли первые {0}. После очистки просканируйте снова, чтобы найти остальное.</value>
+  </data>
+  <data name="Clean_NoteNoHelper" xml:space="preserve">
+    <value>Нужны права администратора, которые здесь недоступны.</value>
+  </data>
+  <data name="Clean_ProblemNotSupported" xml:space="preserve">
+    <value>Пока не поддерживается в этой системе.</value>
+  </data>
+  <data name="Clean_ProblemUnsafeLocation" xml:space="preserve">
+    <value>Пропущено ради безопасности: эта папка — ссылка или указывает на защищённое расположение.</value>
+  </data>
+  <data name="Clean_ProblemSystemDrive" xml:space="preserve">
+    <value>Пропущено ради безопасности: это системный диск или на нём есть системные папки.</value>
+  </data>
+  <data name="Clean_ProblemDriveUnavailable" xml:space="preserve">
+    <value>Накопитель больше недоступен. Подключите его снова и нажмите «Обновить».</value>
+  </data>
+  <data name="Clean_ProblemRecycleBinChanged" xml:space="preserve">
+    <value>Корзина изменилась после сканирования, поэтому её не трогали. Просканируйте снова.</value>
+  </data>
+  <data name="Clean_ProblemFailed" xml:space="preserve">
+    <value>Не удалось прочитать или очистить.</value>
+  </data>
+  <data name="Clean_ShowItems" xml:space="preserve">
+    <value>Показать элементы</value>
+  </data>
+  <data name="Clean_HideItems" xml:space="preserve">
+    <value>Скрыть элементы</value>
+  </data>
+  <data name="Clean_MoreItems" xml:space="preserve">
+    <value>…и ещё {1} {0:plural:элемент|элемента|элементов}</value>
+  </data>
+  <data name="Clean_Selected" xml:space="preserve">
+    <value>Выбрано: {0} в {1} {1:plural:категории|категориях|категориях}</value>
+  </data>
+  <data name="Clean_Clean" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Clean_ConfirmTitle" xml:space="preserve">
+    <value>Удалить эти элементы?</value>
+  </data>
+  <data name="Clean_ConfirmIntro" xml:space="preserve">
+    <value>Удаляются только элементы этого плана и только если они не изменились после сканирования. Открытые файлы пропускаются.</value>
+  </data>
+  <data name="Clean_ConfirmPermanent" xml:space="preserve">
+    <value>Файлы удаляются безвозвратно, не в корзину.</value>
+  </data>
+  <data name="Clean_ConfirmPermanentDrive" xml:space="preserve">
+    <value>У этого накопителя нет корзины: файлы удаляются безвозвратно.</value>
+  </data>
+  <data name="Clean_ConfirmLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="Clean_ConfirmLineRecycle" xml:space="preserve">
+    <value>{0}: очистить ({1}, {2})</value>
+  </data>
+  <data name="Clean_ConfirmLineRescan" xml:space="preserve">
+    <value>{0}: все разрешённые правилами элементы старше сканирования (итог станет известен после очистки)</value>
+  </data>
+  <data name="Clean_ConfirmAdmin" xml:space="preserve">
+    <value>Windows один раз запросит права администратора для: {0}.</value>
+  </data>
+  <data name="Clean_ConfirmDrive" xml:space="preserve">
+    <value>Накопитель: {0}</value>
+  </data>
+  <data name="Clean_ConfirmDryRun" xml:space="preserve">
+    <value>Пробный запуск: всё проверяется, ничего не удаляется.</value>
+  </data>
+  <data name="Clean_DeleteNow" xml:space="preserve">
+    <value>Удалить безвозвратно</value>
+  </data>
+  <data name="Clean_Cleaning" xml:space="preserve">
+    <value>Очистка: {0}…</value>
+  </data>
+  <data name="Clean_CleaningAdmin" xml:space="preserve">
+    <value>Очистка категорий администратора…</value>
+  </data>
+  <data name="Clean_WaitingForAdmin" xml:space="preserve">
+    <value>Ожидание прав администратора…</value>
+  </data>
+  <data name="Clean_Done" xml:space="preserve">
+    <value>Очистка завершена. Просканируйте снова, чтобы увидеть, что осталось.</value>
+  </data>
+  <data name="Clean_Cancelled" xml:space="preserve">
+    <value>Отменено. Уже удалённые элементы остаются удалёнными.</value>
+  </data>
+  <data name="Clean_CleanFailed" xml:space="preserve">
+    <value>Очистка не удалась: {0}</value>
+  </data>
+  <data name="Clean_DriveChanged" xml:space="preserve">
+    <value>Выбранный накопитель больше не значится в списке съёмных. Нажмите «Обновить» и просканируйте снова.</value>
+  </data>
+  <data name="Clean_ResultTitle" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="Clean_ResultSummary" xml:space="preserve">
+    <value>Освобождено {0}; удалено {2} {1:plural:элемент|элемента|элементов}.</value>
+  </data>
+  <data name="Clean_ResultSummaryDry" xml:space="preserve">
+    <value>Пробный запуск: было бы освобождено {0} и удалено {2} {1:plural:элемент|элемента|элементов}.</value>
+  </data>
+  <data name="Clean_ResultLine" xml:space="preserve">
+    <value>{0}: удалено {1}, освобождено {2}</value>
+  </data>
+  <data name="Clean_ResultSkipped" xml:space="preserve">
+    <value>пропущено: {0} используются, {1} нет доступа, {2} изменились после сканирования</value>
+  </data>
+  <data name="Clean_ResultRejected" xml:space="preserve">
+    <value>{0} отклонено (вне разрешённых папок), {1} с ошибкой</value>
+  </data>
+  <data name="Clean_ResultProblem" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Clean_AdminFailed" xml:space="preserve">
+    <value>Категории администратора не очищены: {0}</value>
+  </data>
+  <data name="Clean_LogTitle" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="Clean_CatUserTemp" xml:space="preserve">
+    <value>Временные файлы (ваша учётная запись)</value>
+  </data>
+  <data name="Clean_CatWindowsTemp" xml:space="preserve">
+    <value>Временные файлы Windows</value>
+  </data>
+  <data name="Clean_CatBrowserCache" xml:space="preserve">
+    <value>Кэши браузеров</value>
+  </data>
+  <data name="Clean_CatThumbnailCache" xml:space="preserve">
+    <value>Кэш эскизов</value>
+  </data>
+  <data name="Clean_CatErrorReports" xml:space="preserve">
+    <value>Отчёты об ошибках Windows</value>
+  </data>
+  <data name="Clean_CatCrashDumps" xml:space="preserve">
+    <value>Аварийные дампы</value>
+  </data>
+  <data name="Clean_CatWindowsUpdateCache" xml:space="preserve">
+    <value>Кэш загрузок Центра обновления Windows</value>
+  </data>
+  <data name="Clean_CatShaderCache" xml:space="preserve">
+    <value>Кэш шейдеров DirectX</value>
+  </data>
+  <data name="Clean_CatRecycleBin" xml:space="preserve">
+    <value>Корзина</value>
+  </data>
+  <data name="Clean_CatMacLeftovers" xml:space="preserve">
+    <value>Следы macOS</value>
+  </data>
+  <data name="Clean_CatWindowsLeftovers" xml:space="preserve">
+    <value>Следы Windows</value>
+  </data>
+  <data name="Clean_CatEmptyFolders" xml:space="preserve">
+    <value>Пустые папки</value>
+  </data>
+  <data name="Clean_CatDescUserTemp" xml:space="preserve">
+    <value>Файлы во временной папке (%TEMP%) старше 24 часов.</value>
+  </data>
+  <data name="Clean_CatDescWindowsTemp" xml:space="preserve">
+    <value>Файлы в Windows\Temp старше 24 часов.</value>
+  </data>
+  <data name="Clean_CatDescBrowserCache" xml:space="preserve">
+    <value>Кэшированные веб-данные Edge, Chrome, Brave, Vivaldi и Firefox. Никогда не cookie, история, пароли или открытые вкладки. Для лучшего результата сначала закройте браузеры.</value>
+  </data>
+  <data name="Clean_CatDescThumbnailCache" xml:space="preserve">
+    <value>Эскизы изображений Проводника (thumbcache_*.db). Создаются заново при необходимости; открытые файлы пропускаются.</value>
+  </data>
+  <data name="Clean_CatDescErrorReports" xml:space="preserve">
+    <value>Архивные и ожидающие отправки отчёты службы Windows Error Reporting.</value>
+  </data>
+  <data name="Clean_CatDescCrashDumps" xml:space="preserve">
+    <value>Дампы памяти, оставленные аварийно завершившимися приложениями (%LOCALAPPDATA%\CrashDumps).</value>
+  </data>
+  <data name="Clean_CatDescWindowsUpdateCache" xml:space="preserve">
+    <value>Уже загруженные файлы обновлений (SoftwareDistribution\Download). Если они ещё нужны, Windows загрузит их снова.</value>
+  </data>
+  <data name="Clean_CatDescShaderCache" xml:space="preserve">
+    <value>Скомпилированные графические шейдеры. Игры и приложения создадут их заново, поэтому следующий запуск может быть медленнее.</value>
+  </data>
+  <data name="Clean_CatDescRecycleBin" xml:space="preserve">
+    <value>Очищает корзину на всех дисках. Её содержимое после этого удаляется навсегда.</value>
+  </data>
+  <data name="Clean_CatDescMacLeftovers" xml:space="preserve">
+    <value>.Trashes, .Spotlight-V100, .fseventsd, .TemporaryItems, файлы ._* (AppleDouble) и .DS_Store, которые оставляет Mac.</value>
+  </data>
+  <data name="Clean_CatDescWindowsLeftovers" xml:space="preserve">
+    <value>Файлы Thumbs.db и ehthumbs.db, а также содержимое папки $RECYCLE.BIN самого накопителя.</value>
+  </data>
+  <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
+    <value>Папки, в которых совсем ничего нет. System Volume Information никогда не затрагивается.</value>
+  </data>
 </root>
