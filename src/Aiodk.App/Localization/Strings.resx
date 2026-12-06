@@ -1531,5 +1531,124 @@
   </data>
   <data name="Flash_PickerFilter" xml:space="preserve">
     <value>Disk images</value>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Version and updates</value>
+  </data>
+  <data name="Update_VersionInstalled" xml:space="preserve">
+    <value>Version {0}, installed</value>
+  </data>
+  <data name="Update_VersionPortable" xml:space="preserve">
+    <value>Version {0}, portable</value>
+  </data>
+  <data name="Update_Hint" xml:space="preserve">
+    <value>Checking asks api.github.com for the latest release, only when you press the button. Nothing about you or this computer is sent.</value>
+  </data>
+  <data name="Update_Check" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Update_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Checking GitHub…</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Check cancelled.</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>You have the latest version ({0}).</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Version {0} is available (published {1}).</value>
+  </data>
+  <data name="Update_AvailableNoDate" xml:space="preserve">
+    <value>Version {0} is available.</value>
+  </data>
+  <data name="Update_AvailableNoInstaller" xml:space="preserve">
+    <value>Version {0} is available, but this release has no installer that can be verified. Download it from the website.</value>
+  </data>
+  <data name="Update_Newer" xml:space="preserve">
+    <value>Your version ({0}) is newer than the latest release ({1}).</value>
+  </data>
+  <data name="Update_PortableSame" xml:space="preserve">
+    <value>Latest release is v{0}. You're up to date.</value>
+  </data>
+  <data name="Update_PortableAvailable" xml:space="preserve">
+    <value>Latest release is v{0}, newer than yours ({1}). Get it from the website.</value>
+  </data>
+  <data name="Update_PortableDev" xml:space="preserve">
+    <value>Latest release is v{0}. Your version ({1}) is newer.</value>
+  </data>
+  <data name="Update_NoRelease" xml:space="preserve">
+    <value>No published release was found.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>Couldn't reach GitHub. Check your internet connection.</value>
+  </data>
+  <data name="Update_Timeout" xml:space="preserve">
+    <value>GitHub didn't answer in time. Try again later.</value>
+  </data>
+  <data name="Update_RateLimited" xml:space="preserve">
+    <value>GitHub limits anonymous checks to 60 per hour; try again later.</value>
+  </data>
+  <data name="Update_BadResponse" xml:space="preserve">
+    <value>GitHub sent an unexpected response.</value>
+  </data>
+  <data name="Update_BadResponseCode" xml:space="preserve">
+    <value>GitHub sent an unexpected response (HTTP {0}).</value>
+  </data>
+  <data name="Update_ReleaseNotes" xml:space="preserve">
+    <value>Release notes</value>
+  </data>
+  <data name="Update_Website" xml:space="preserve">
+    <value>Open website</value>
+  </data>
+  <data name="Update_Offer" xml:space="preserve">
+    <value>Update…</value>
+  </data>
+  <data name="Update_ConfirmText" xml:space="preserve">
+    <value>Update to {0}: aiodk downloads the installer ({1}) from GitHub and checks its SHA-256. Then aiodk will close and the installer will run; aiodk starts again when it's done.</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="Update_NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Downloading: {0} of {1}</value>
+  </data>
+  <data name="Update_Starting" xml:space="preserve">
+    <value>Installer verified. Starting it and closing aiodk…</value>
+  </data>
+  <data name="Update_DownloadCancelled" xml:space="preserve">
+    <value>Download cancelled. Nothing was installed.</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>The installer couldn't be started. Nothing was changed.</value>
+  </data>
+  <data name="Update_DlOffline" xml:space="preserve">
+    <value>The download failed: couldn't reach GitHub. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlTimeout" xml:space="preserve">
+    <value>The download stalled and was stopped. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlHttp" xml:space="preserve">
+    <value>The download failed ({0}). Nothing was installed.</value>
+  </data>
+  <data name="Update_DlDisallowed" xml:space="preserve">
+    <value>The download was redirected to an unexpected address and was stopped. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlSize" xml:space="preserve">
+    <value>The downloaded file has the wrong size and was deleted. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlNoChecksum" xml:space="preserve">
+    <value>SHA256SUMS has no entry for the installer, so it can't be verified. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlMismatch" xml:space="preserve">
+    <value>The installer's SHA-256 doesn't match SHA256SUMS. The file was deleted and nothing was installed.</value>
+  </data>
+  <data name="Update_DlWrite" xml:space="preserve">
+    <value>The installer couldn't be saved: {0}</value>
   </data>
 </root>

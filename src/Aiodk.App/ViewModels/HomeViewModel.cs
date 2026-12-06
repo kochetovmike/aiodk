@@ -19,7 +19,8 @@ public sealed record HomeBranch(string Title, string? Tag, IReadOnlyList<HomeEnt
 
 /// <summary>
 /// Start page: what aiodk is, a feature tree built from the sidebar sections (so it never drifts from the real
-/// navigation), and an About block. It has no data to load and nothing polls.
+/// navigation), a version/update card and an About block. It has no data to load, nothing polls, and the update
+/// check runs only when the user presses its button.
 /// </summary>
 public sealed partial class HomeViewModel : PageViewModel
 {
@@ -31,12 +32,18 @@ public sealed partial class HomeViewModel : PageViewModel
     private readonly IReadOnlyList<NavGroup> _groups;
     private readonly Action<PageKind> _navigate;
 
-    public HomeViewModel(AppServices services, IReadOnlyList<NavGroup> groups, Action<PageKind> navigate) : base(services, PageKind.Home)
+    /// <param name="updates">Update-check dependencies; null uses the real GitHub client (tests pass fakes).</param>
+    public HomeViewModel(AppServices services, IReadOnlyList<NavGroup> groups, Action<PageKind> navigate, UpdateEnvironment? updates = null)
+        : base(services, PageKind.Home)
     {
         _groups = groups;
         _navigate = navigate;
         Branches = Build();
+        Update = new UpdateCardViewModel(updates ?? UpdateEnvironment.CreateDefault());
     }
+
+    /// <summary>Version and "Check for updates" card. Makes no request until its button is pressed.</summary>
+    public UpdateCardViewModel Update { get; }
 
     protected override string TitleKey => "Home_Title";
 
@@ -63,7 +70,10 @@ public sealed partial class HomeViewModel : PageViewModel
         OnPropertyChanged(nameof(Highlights));
         OnPropertyChanged(nameof(Branches));
         OnPropertyChanged(nameof(VersionText));
+        Update.Relocalize();
     }
+
+    protected override void DisposeCore() => Update.Dispose();
 
     private IReadOnlyList<HomeBranch> Build()
     {

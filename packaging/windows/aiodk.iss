@@ -80,3 +80,6 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopico
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+; In-app update (aiodk runs this setup with /SILENT after verifying its SHA-256, then exits): start aiodk again.
+; Only silent per-user installs, so admin/system-wide silent deployments never launch the app.
+Filename: "{app}\{#AppExe}"; Flags: nowait; Check: WizardSilent and not IsAdminInstallMode

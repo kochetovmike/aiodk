@@ -1531,5 +1531,124 @@
   </data>
   <data name="Flash_PickerFilter" xml:space="preserve">
     <value>Образы дисков</value>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Версия и обновления</value>
+  </data>
+  <data name="Update_VersionInstalled" xml:space="preserve">
+    <value>Версия {0}, установленная</value>
+  </data>
+  <data name="Update_VersionPortable" xml:space="preserve">
+    <value>Версия {0}, портативная</value>
+  </data>
+  <data name="Update_Hint" xml:space="preserve">
+    <value>Проверка запрашивает последний выпуск у api.github.com только по нажатию кнопки. Сведения о вас и этом компьютере не отправляются.</value>
+  </data>
+  <data name="Update_Check" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="Update_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Запрос к GitHub…</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Проверка отменена.</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>У вас последняя версия ({0}).</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Доступна версия {0} (опубликована {1}).</value>
+  </data>
+  <data name="Update_AvailableNoDate" xml:space="preserve">
+    <value>Доступна версия {0}.</value>
+  </data>
+  <data name="Update_AvailableNoInstaller" xml:space="preserve">
+    <value>Доступна версия {0}, но у этого выпуска нет установщика, который можно проверить. Скачайте его с сайта.</value>
+  </data>
+  <data name="Update_Newer" xml:space="preserve">
+    <value>Ваша версия ({0}) новее последнего выпуска ({1}).</value>
+  </data>
+  <data name="Update_PortableSame" xml:space="preserve">
+    <value>Последний выпуск — v{0}. У вас актуальная версия.</value>
+  </data>
+  <data name="Update_PortableAvailable" xml:space="preserve">
+    <value>Последний выпуск — v{0}, он новее вашей версии ({1}). Скачайте его с сайта.</value>
+  </data>
+  <data name="Update_PortableDev" xml:space="preserve">
+    <value>Последний выпуск — v{0}. Ваша версия ({1}) новее.</value>
+  </data>
+  <data name="Update_NoRelease" xml:space="preserve">
+    <value>Опубликованный выпуск не найден.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>Не удалось связаться с GitHub. Проверьте подключение к интернету.</value>
+  </data>
+  <data name="Update_Timeout" xml:space="preserve">
+    <value>GitHub не ответил вовремя. Повторите попытку позже.</value>
+  </data>
+  <data name="Update_RateLimited" xml:space="preserve">
+    <value>GitHub разрешает не более 60 анонимных проверок в час; повторите попытку позже.</value>
+  </data>
+  <data name="Update_BadResponse" xml:space="preserve">
+    <value>GitHub прислал неожиданный ответ.</value>
+  </data>
+  <data name="Update_BadResponseCode" xml:space="preserve">
+    <value>GitHub прислал неожиданный ответ (HTTP {0}).</value>
+  </data>
+  <data name="Update_ReleaseNotes" xml:space="preserve">
+    <value>Описание выпуска</value>
+  </data>
+  <data name="Update_Website" xml:space="preserve">
+    <value>Открыть сайт</value>
+  </data>
+  <data name="Update_Offer" xml:space="preserve">
+    <value>Обновить…</value>
+  </data>
+  <data name="Update_ConfirmText" xml:space="preserve">
+    <value>Обновление до {0}: aiodk скачает установщик ({1}) с GitHub и проверит его SHA-256. Затем aiodk закроется и запустится установщик; после установки aiodk откроется снова.</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Обновить сейчас</value>
+  </data>
+  <data name="Update_NotNow" xml:space="preserve">
+    <value>Не сейчас</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Загрузка: {0} из {1}</value>
+  </data>
+  <data name="Update_Starting" xml:space="preserve">
+    <value>Установщик проверен. Он запускается, aiodk закрывается…</value>
+  </data>
+  <data name="Update_DownloadCancelled" xml:space="preserve">
+    <value>Загрузка отменена. Ничего не установлено.</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>Не удалось запустить установщик. Ничего не изменено.</value>
+  </data>
+  <data name="Update_DlOffline" xml:space="preserve">
+    <value>Загрузка не удалась: нет связи с GitHub. Ничего не установлено.</value>
+  </data>
+  <data name="Update_DlTimeout" xml:space="preserve">
+    <value>Загрузка остановилась и была прервана. Ничего не установлено.</value>
+  </data>
+  <data name="Update_DlHttp" xml:space="preserve">
+    <value>Загрузка не удалась ({0}). Ничего не установлено.</value>
+  </data>
+  <data name="Update_DlDisallowed" xml:space="preserve">
+    <value>Загрузку перенаправили на неожиданный адрес, и она была прервана. Ничего не установлено.</value>
+  </data>
+  <data name="Update_DlSize" xml:space="preserve">
+    <value>Скачанный файл имеет неверный размер и удалён. Ничего не установлено.</value>
+  </data>
+  <data name="Update_DlNoChecksum" xml:space="preserve">
+    <value>В SHA256SUMS нет записи для установщика, поэтому его нельзя проверить. Ничего не установлено.</value>
+  </data>
+  <data name="Update_DlMismatch" xml:space="preserve">
+    <value>SHA-256 установщика не совпадает с SHA256SUMS. Файл удалён, ничего не установлено.</value>
+  </data>
+  <data name="Update_DlWrite" xml:space="preserve">
+    <value>Не удалось сохранить установщик: {0}</value>
   </data>
 </root>
