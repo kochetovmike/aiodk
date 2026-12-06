@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Aiodk.Core.Models;
 using Aiodk.Core.Reports;
+using Aiodk.Core.Tests.Benchmark;
 using Aiodk.Core.Tests.Fakes;
 using Json.Schema;
 
@@ -51,7 +52,7 @@ public sealed class SchemaValidationTests
     public void SchemaKeys_MatchSchemaFiles()
     {
         foreach (var key in new[] { ReportSchemas.Battery, ReportSchemas.Cpu, ReportSchemas.Gpu, ReportSchemas.Memory, ReportSchemas.Disks,
-                     ReportSchemas.Smart, ReportSchemas.UsbPorts, ReportSchemas.NetPorts, ReportSchemas.System })
+                     ReportSchemas.Smart, ReportSchemas.UsbPorts, ReportSchemas.NetPorts, ReportSchemas.System, ReportSchemas.Benchmark })
         {
             Assert.True(File.Exists(Path.Combine(SchemaDir, key + ".schema.json")), key);
         }
@@ -65,6 +66,16 @@ public sealed class SchemaValidationTests
     [Fact] public void Smart() => AssertValid("smart", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.Smart, SampleData.Smart(), Backend)));
     [Fact] public void UsbPorts() => AssertValid("usb-ports", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.UsbPorts, SampleData.Usb(), Backend)));
     [Fact] public void NetPorts() => AssertValid("net-ports", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.NetPorts, SampleData.NetPorts(), Backend)));
+
+    [Fact] public void Benchmark() => AssertValid("benchmark", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.Benchmark, BenchmarkReportTests.Sample(), Backend)));
+
+    [Fact]
+    public void Benchmark_UnknownDiskAndEmptyTests_AreValid()
+    {
+        var report = new BenchmarkReport(new BenchmarkVolumeInfo("D", null, null, null, null, null, null),
+            new BenchmarkSettings(64 * 1024 * 1024, 1, 0.5, Aiodk.Core.Benchmark.BenchmarkScore.Median), []);
+        AssertValid("benchmark", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.Benchmark, report, Backend)));
+    }
 
     [Fact]
     public void AllNullOptionalFields_AreValid()

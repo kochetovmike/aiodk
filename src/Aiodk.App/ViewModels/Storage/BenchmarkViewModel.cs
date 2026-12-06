@@ -3,6 +3,7 @@ using Aiodk.App.Localization;
 using Aiodk.App.Services;
 using Aiodk.Core.Benchmark;
 using Aiodk.Core.Models;
+using Aiodk.Core.Reports;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -125,6 +126,7 @@ public sealed partial class BenchmarkViewModel : PageViewModel
     private BenchmarkProgress? _live;
     private string? _stepKey = "Bench_StepReady";
     private bool _volumesLoaded;
+    private BenchmarkReport? _report;
 
     public BenchmarkViewModel(AppServices services) : base(services, PageKind.Benchmark)
     {
@@ -140,6 +142,18 @@ public sealed partial class BenchmarkViewModel : PageViewModel
     public override string? Subtitle => L["Bench_Subtitle"];
 
     public override bool CanRefresh => IsSupported;
+
+    /// <summary>JSON/HTML export of the last finished run; empty (button hidden) before a run finishes and while one runs.</summary>
+    public override IReadOnlyList<ExportOption> ExportOptions => _report is null || IsRunning
+        ? []
+        :
+        [
+            JsonOption("Export_AsFormat", () => ExportReportAsync(ReportSchemas.Benchmark, _report, ExportFormat.Json)),
+            HtmlOption("Export_AsFormat", () => ExportReportAsync(ReportSchemas.Benchmark, _report, ExportFormat.Html)),
+        ];
+
+    /// <summary>The report of the last finished run, if any.</summary>
+    internal BenchmarkReport? LastReport => _report;
 
     public bool IsSupported => Services.Backend.BenchmarkIo.IsSupported;
     public bool IsNotSupported => !IsSupported;
@@ -263,6 +277,7 @@ public sealed partial class BenchmarkViewModel : PageViewModel
 
         Error = null;
         TestFile = null;
+        SetReport(null);
         Progress = 0;
         _live = null;
         _stepKey = null;
@@ -297,6 +312,7 @@ public sealed partial class BenchmarkViewModel : PageViewModel
             }
 
             TestFile = result.TestFilePath;
+            SetReport(BenchmarkReport.Create(BenchmarkVolumeInfo.From(volume.Volume, volume.Disk, volume.Letter), result, options.PassDuration));
             Progress = 100;
             _stepKey = "Bench_StepDone";
         }
@@ -328,7 +344,20 @@ public sealed partial class BenchmarkViewModel : PageViewModel
             cts.Dispose();
             IsRunning = false;
             OnPropertyChanged(nameof(Step));
+            NotifyExport();
         }
+    }
+
+    private void SetReport(BenchmarkReport? report)
+    {
+        _report = report;
+        NotifyExport();
+    }
+
+    private void NotifyExport()
+    {
+        OnPropertyChanged(nameof(ExportOptions));
+        OnPropertyChanged(nameof(HasExport));
     }
 
     [RelayCommand(CanExecute = nameof(IsRunning))]

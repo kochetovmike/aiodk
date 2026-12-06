@@ -51,6 +51,19 @@ public sealed class BenchmarkPageTests
         }
     }
 
+    private sealed class CapturingSaver : Aiodk.App.Services.IFileSaver
+    {
+        public string? Name { get; private set; }
+        public string? Content { get; private set; }
+
+        public Task<string?> SaveAsync(string suggestedFileName, Aiodk.App.Services.ExportFormat format, string content)
+        {
+            Name = suggestedFileName;
+            Content = content;
+            return Task.FromResult<string?>(Path.Combine(Path.GetTempPath(), suggestedFileName));
+        }
+    }
+
     private static (MainWindow Window, MainViewModel Vm) Open()
     {
         var vm = new MainViewModel(TestAppBuilder.Services);
@@ -135,6 +148,7 @@ public sealed class BenchmarkPageTests
                 Assert.Equal(3, page.SelectedPasses);
                 Assert.Equal(4, page.Rows.Count);
                 Assert.Contains(AllText(window), t => t.Contains("Results depend on the drive", StringComparison.Ordinal));
+                Assert.False(page.HasExport); // nothing to export before a run
 
                 page.SelectedVolume = page.Volumes[1];
                 page.SelectedSize = page.Sizes[0];
@@ -161,10 +175,37 @@ public sealed class BenchmarkPageTests
                 Assert.Contains("SEQ1M Q8T1", texts);
                 Assert.Contains(texts, t => t.Contains("best of 1 pass.", StringComparison.Ordinal));
 
+                // Export after a finished run: JSON and HTML through the page's Export menu.
+                Assert.True(page.HasExport);
+                Assert.Equal(["Export as JSON", "Export as HTML"], page.ExportOptions.Select(o => o.Label));
+                var report = Assert.IsType<Aiodk.Core.Models.BenchmarkReport>(page.LastReport);
+                Assert.Equal("E", report.Volume.DriveLetter);
+                Assert.Equal(4, report.Tests.Count);
+                Assert.All(report.Tests, t => Assert.NotNull(t.ReadMBps));
+                var saver = new CapturingSaver();
+                var previousSaver = TestAppBuilder.Services.FileSaver;
+                TestAppBuilder.Services.FileSaver = saver;
+                try
+                {
+                    var export = page.ExportOptions[0].Execute();
+                    PumpUntil(() => export.IsCompleted);
+                    Assert.StartsWith("aiodk-benchmark-", saver.Name, StringComparison.Ordinal);
+                    Assert.Contains("\"schema\": \"benchmark\"", saver.Content, StringComparison.Ordinal);
+                    export = page.ExportOptions[1].Execute();
+                    PumpUntil(() => export.IsCompleted);
+                    Assert.Contains("SEQ1M Q8T1", saver.Content, StringComparison.Ordinal);
+                    Assert.EndsWith(".html", saver.Name, StringComparison.Ordinal);
+                }
+                finally
+                {
+                    TestAppBuilder.Services.FileSaver = previousSaver;
+                }
+
                 // Leaving the page during a run cancels it and deletes the test file.
                 page.PassDuration = TimeSpan.FromSeconds(30);
                 _ = page.StartCommand.ExecuteAsync(null);
                 PumpUntil(() => io.Files.Count == 2);
+                Assert.False(page.HasExport); // the previous result is dropped when a new run starts
                 vm.Navigate(PageKind.Home);
                 PumpUntil(() => io.Files[1].Disposed);
                 Assert.Null(vm.CurrentPage as BenchmarkViewModel);

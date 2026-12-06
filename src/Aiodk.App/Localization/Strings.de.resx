@@ -2034,4 +2034,100 @@
   <data name="HomeDesc_AuditLog" xml:space="preserve">
     <value>Alle Formatierungen, Flash-Vorgänge und Bereinigungen, die aiodk auf diesem PC ausgeführt hat</value>
   </data>
+  <data name="Audit_Subtitle" xml:space="preserve">
+    <value>Jeder Formatier-, Flash- und Bereinigungsschritt, den aiodk auf diesem PC ausgeführt hat, neueste zuerst. Nur in dieser lokalen Datei gespeichert.</value>
+  </data>
+  <data name="Audit_Action" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="Audit_Result" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="Audit_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Audit_OpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="Audit_Clear" xml:space="preserve">
+    <value>Protokoll löschen</value>
+  </data>
+  <data name="Audit_ClearConfirm" xml:space="preserve">
+    <value>Die Protokolldatei löschen? Die Einträge lassen sich nicht wiederherstellen. aiodk beginnt beim nächsten Formatieren, Flashen oder Bereinigen ein neues Protokoll.</value>
+  </data>
+  <data name="Audit_ClearConfirmButton" xml:space="preserve">
+    <value>Protokoll löschen</value>
+  </data>
+  <data name="Audit_Cleared" xml:space="preserve">
+    <value>Das Protokoll wurde gelöscht.</value>
+  </data>
+  <data name="Audit_ClearFailed" xml:space="preserve">
+    <value>Das Protokoll konnte nicht gelöscht werden. Es wird eventuell gerade verwendet; bitte erneut versuchen.</value>
+  </data>
+  <data name="Audit_NoFolder" xml:space="preserve">
+    <value>Der Protokollordner existiert noch nicht. Er wird beim ersten Formatieren, Flashen oder Bereinigen angelegt.</value>
+  </data>
+  <data name="Audit_OpenFailed" xml:space="preserve">
+    <value>{0} konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="Audit_ReadFailed" xml:space="preserve">
+    <value>Das Protokoll konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Audit_Empty" xml:space="preserve">
+    <value>Noch keine Einträge. Formatieren, Flashen und Bereinigen schreiben hier für jeden Schritt eine Zeile, auch für Probeläufe und abgelehnte Anfragen.</value>
+  </data>
+  <data name="Audit_Count" xml:space="preserve">
+    <value>{0} {0:plural:Eintrag|Einträge}</value>
+  </data>
+  <data name="Audit_CountFiltered" xml:space="preserve">
+    <value>{0} von {1} {1:plural:Eintrag|Einträgen}</value>
+  </data>
+  <data name="Audit_Skipped" xml:space="preserve">
+    <value>{0} {0:plural:Zeile konnte|Zeilen konnten} nicht gelesen werden und {0:plural:wurde|wurden} übersprungen.</value>
+  </data>
+  <data name="Audit_Truncated" xml:space="preserve">
+    <value>Die neuesten {0} Einträge werden angezeigt; ältere bleiben in der Datei.</value>
+  </data>
+  <data name="Audit_NoMatches" xml:space="preserve">
+    <value>Keine Einträge passen zu den Filtern.</value>
+  </data>
+  <data name="Audit_Time" xml:space="preserve">
+    <value>Zeit</value>
+  </data>
+  <data name="Audit_What" xml:space="preserve">
+    <value>Aktion und Ziel</value>
+  </data>
+  <data name="Audit_DryRun" xml:space="preserve">
+    <value>Probelauf</value>
+  </data>
+  <data name="Audit_DiskLine" xml:space="preserve">
+    <value>Datenträger {0} · {1} · Seriennummer {2} · {3}</value>
+  </data>
+  <data name="Audit_Action_format" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Audit_Action_flash" xml:space="preserve">
+    <value>Image flashen</value>
+  </data>
+  <data name="Audit_Action_clean" xml:space="preserve">
+    <value>Bereinigung</value>
+  </data>
+  <data name="Audit_Action_helper" xml:space="preserve">
+    <value>Hilfsprozess</value>
+  </data>
+  <data name="Audit_Result_started" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="Audit_Result_ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Audit_Result_failed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="Audit_Result_cancelled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="Audit_Result_refused" xml:space="preserve">
+    <value>Abgelehnt</value>
+  </data>
 </root>
