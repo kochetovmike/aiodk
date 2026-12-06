@@ -23,6 +23,7 @@ ISCC /DAppVersion=0.2.0 packaging/windows/aiodk.iss      # Inno Setup 6 installe
 ```
 
 - Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README, CHANGELOG and `site/index.html` link to the versioned download URLs, so update them on each release.
+- `site/` is deployed to GitHub Pages (https://kochetovmike.github.io/aiodk/) by `pages.yml`, always from the **latest published release's tag**, never from `main`. Site edits go live only with the next release, or after a manual run of the Pages workflow once they're part of a release.
 - The installer drops `installed.txt` next to the exe, which makes the app keep settings in `%APPDATA%\aiodk` (see `SettingsStore`). Never change the installer's `AppId` GUID; Windows uses it for upgrades and uninstall.
 
 - The repo uses SHA-256 git object ids. SourceLink is disabled in `Directory.Build.props` because of it, and workflows must not use `actions/checkout` (it creates SHA-1 repos and fails with "couldn't find remote ref"); they use the plain-git "Checkout (SHA-256 repository)" step instead.

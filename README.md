@@ -5,6 +5,8 @@
 
 One set of utilities to rule them all. Check your battery, CPU, GPU, memory, disks, drive health, USB and network ports in one light, portable app.
 
+**Website:** [kochetovmike.github.io/aiodk](https://kochetovmike.github.io/aiodk/)
+
 ## Download (v0.2.0, Windows 10/11 x64)
 
 | Package | File | Notes |
