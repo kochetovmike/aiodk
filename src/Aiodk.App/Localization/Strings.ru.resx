@@ -2262,4 +2262,169 @@
   <data name="Crash_Bug_154" xml:space="preserve">
     <value>Ошибка хранилища памяти (сжатие памяти); часто неисправный диск или RAM.</value>
   </data>
+  <data name="Temp_Subtitle" xml:space="preserve">
+    <value>Датчики, которые Windows показывает без дополнительных драйверов. Обновляется каждые 2 секунды, пока страница открыта.</value>
+  </data>
+  <data name="Temp_GroupZones" xml:space="preserve">
+    <value>Тепловые зоны (ACPI)</value>
+  </data>
+  <data name="Temp_GroupDrives" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="Temp_GroupGpu" xml:space="preserve">
+    <value>Графика</value>
+  </data>
+  <data name="Temp_GroupCpu" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Temp_GroupFans" xml:space="preserve">
+    <value>Вентиляторы</value>
+  </data>
+  <data name="Temp_SourceZoneCounter" xml:space="preserve">
+    <value>Счётчик тепловых зон Windows</value>
+  </data>
+  <data name="Temp_SourceAcpi" xml:space="preserve">
+    <value>Тепловая зона ACPI (WMI)</value>
+  </data>
+  <data name="Temp_SourceSmart" xml:space="preserve">
+    <value>Данные о состоянии накопителя (SMART/NVMe)</value>
+  </data>
+  <data name="Temp_SourceGpu" xml:space="preserve">
+    <value>Графический драйвер</value>
+  </data>
+  <data name="Temp_ZoneName" xml:space="preserve">
+    <value>Тепловая зона {0}</value>
+  </data>
+  <data name="Temp_LevelNormal" xml:space="preserve">
+    <value>Норма</value>
+  </data>
+  <data name="Temp_LevelWarm" xml:space="preserve">
+    <value>Тепло</value>
+  </data>
+  <data name="Temp_LevelHot" xml:space="preserve">
+    <value>Горячо</value>
+  </data>
+  <data name="Temp_Thresholds" xml:space="preserve">
+    <value>Тепло от {0} °C, горячо от {1} °C</value>
+  </data>
+  <data name="Temp_FanTarget" xml:space="preserve">
+    <value>Цель {0} об/мин</value>
+  </data>
+  <data name="Temp_FanNoSpeed" xml:space="preserve">
+    <value>Скорость не сообщается</value>
+  </data>
+  <data name="Temp_GapCpu" xml:space="preserve">
+    <value>Температура процессора: недоступна через Windows. Для неё нужен драйвер ядра, а aiodk драйверы не устанавливает.</value>
+  </data>
+  <data name="Temp_GapGpu" xml:space="preserve">
+    <value>Температура GPU: графический драйвер этого ПК её не сообщает.</value>
+  </data>
+  <data name="Temp_GapFan" xml:space="preserve">
+    <value>Вентиляторы: этот ПК их не сообщает. Windows знает скорость вентиляторов, только если её передаёт прошивка.</value>
+  </data>
+  <data name="Temp_GapZone" xml:space="preserve">
+    <value>Тепловые зоны: прошивка этого ПК их не предоставляет.</value>
+  </data>
+  <data name="Temp_GapZoneElevated" xml:space="preserve">
+    <value>Тепловые зоны: на этом ПК Windows показывает их только администраторам.</value>
+  </data>
+  <data name="Temp_GapDrive" xml:space="preserve">
+    <value>Температура накопителей: накопители её не сообщают (или она недоступна через их адаптер).</value>
+  </data>
+  <data name="Temp_GapDriveElevated" xml:space="preserve">
+    <value>Температура накопителей: на этом ПК нужны права администратора.</value>
+  </data>
+  <data name="Temp_ZoneNote" xml:space="preserve">
+    <value>Тепловые зоны задаёт прошивка ПК. Их названия (например, CPUZ или TZ00) и места измерения зависят от производителя, и это не температура ядер процессора.</value>
+  </data>
+  <data name="Disp_Subtitle" xml:space="preserve">
+    <value>Мониторы, подключённые к рабочему столу, по данным Windows и EDID монитора.</value>
+  </data>
+  <data name="Disp_BuiltIn" xml:space="preserve">
+    <value>Встроенный дисплей</value>
+  </data>
+  <data name="Disp_Unnamed" xml:space="preserve">
+    <value>Дисплей {0}</value>
+  </data>
+  <data name="Disp_Primary" xml:space="preserve">
+    <value>Основной</value>
+  </data>
+  <data name="Disp_HdrOn" xml:space="preserve">
+    <value>HDR вкл.</value>
+  </data>
+  <data name="Disp_Manufacturer" xml:space="preserve">
+    <value>Производитель</value>
+  </data>
+  <data name="Disp_Resolution" xml:space="preserve">
+    <value>Разрешение</value>
+  </data>
+  <data name="Disp_Refresh" xml:space="preserve">
+    <value>Частота обновления</value>
+  </data>
+  <data name="Disp_Size" xml:space="preserve">
+    <value>Размер экрана</value>
+  </data>
+  <data name="Disp_SizeFormat" xml:space="preserve">
+    <value>{0}″ ({1} × {2} см)</value>
+  </data>
+  <data name="Disp_SizeUnknown" xml:space="preserve">
+    <value>Не сообщается</value>
+  </data>
+  <data name="Disp_Connection" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="Disp_HdrSupportedOn" xml:space="preserve">
+    <value>Поддерживается, включён</value>
+  </data>
+  <data name="Disp_HdrSupportedOff" xml:space="preserve">
+    <value>Поддерживается, выключен</value>
+  </data>
+  <data name="Disp_HdrNo" xml:space="preserve">
+    <value>Не поддерживается</value>
+  </data>
+  <data name="Disp_HdrUnknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Disp_Scaling" xml:space="preserve">
+    <value>Масштаб</value>
+  </data>
+  <data name="Disp_DeviceName" xml:space="preserve">
+    <value>Устройство Windows</value>
+  </data>
+  <data name="Disp_Year" xml:space="preserve">
+    <value>Год выпуска</value>
+  </data>
+  <data name="Disp_ProductCode" xml:space="preserve">
+    <value>Код продукта</value>
+  </data>
+  <data name="Disp_Conn_Composite" xml:space="preserve">
+    <value>Композитный</value>
+  </data>
+  <data name="Disp_Conn_Component" xml:space="preserve">
+    <value>Компонентный</value>
+  </data>
+  <data name="Disp_Conn_UsbC" xml:space="preserve">
+    <value>USB-C (DisplayPort)</value>
+  </data>
+  <data name="Disp_Conn_Internal" xml:space="preserve">
+    <value>Встроенный</value>
+  </data>
+  <data name="Disp_Conn_Wireless" xml:space="preserve">
+    <value>Беспроводной (Miracast)</value>
+  </data>
+  <data name="Disp_Conn_Indirect" xml:space="preserve">
+    <value>USB или док-станция (непрямой дисплей)</value>
+  </data>
+  <data name="Disp_Conn_Virtual" xml:space="preserve">
+    <value>Виртуальный</value>
+  </data>
+  <data name="Disp_Conn_Other" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="Disp_Conn_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Disp_Note" xml:space="preserve">
+    <value>Размер экрана берётся из EDID монитора в целых сантиметрах, поэтому диагональ приблизительная; телевизоры и проекторы часто его не сообщают. HDR показывает то, что Windows сообщает для текущего подключения.</value>
+  </data>
 </root>

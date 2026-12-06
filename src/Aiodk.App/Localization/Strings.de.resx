@@ -2262,4 +2262,169 @@
   <data name="Crash_Bug_154" xml:space="preserve">
     <value>Fehler im Memory Store (Speicherkomprimierung); oft ein defektes Laufwerk oder defekter RAM.</value>
   </data>
+  <data name="Temp_Subtitle" xml:space="preserve">
+    <value>Sensoren, die Windows ohne zusätzliche Treiber bereitstellt. Aktualisiert sich alle 2 Sekunden, solange diese Seite geöffnet ist.</value>
+  </data>
+  <data name="Temp_GroupZones" xml:space="preserve">
+    <value>Thermische Zonen (ACPI)</value>
+  </data>
+  <data name="Temp_GroupDrives" xml:space="preserve">
+    <value>Laufwerke</value>
+  </data>
+  <data name="Temp_GroupGpu" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Temp_GroupCpu" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Temp_GroupFans" xml:space="preserve">
+    <value>Lüfter</value>
+  </data>
+  <data name="Temp_SourceZoneCounter" xml:space="preserve">
+    <value>Windows-Leistungsindikator für thermische Zonen</value>
+  </data>
+  <data name="Temp_SourceAcpi" xml:space="preserve">
+    <value>ACPI-Thermalzone (WMI)</value>
+  </data>
+  <data name="Temp_SourceSmart" xml:space="preserve">
+    <value>Laufwerksdaten (SMART/NVMe)</value>
+  </data>
+  <data name="Temp_SourceGpu" xml:space="preserve">
+    <value>Grafiktreiber</value>
+  </data>
+  <data name="Temp_ZoneName" xml:space="preserve">
+    <value>Thermische Zone {0}</value>
+  </data>
+  <data name="Temp_LevelNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Temp_LevelWarm" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="Temp_LevelHot" xml:space="preserve">
+    <value>Heiß</value>
+  </data>
+  <data name="Temp_Thresholds" xml:space="preserve">
+    <value>Warm ab {0} °C, heiß ab {1} °C</value>
+  </data>
+  <data name="Temp_FanTarget" xml:space="preserve">
+    <value>Soll {0} U/min</value>
+  </data>
+  <data name="Temp_FanNoSpeed" xml:space="preserve">
+    <value>Drehzahl nicht gemeldet</value>
+  </data>
+  <data name="Temp_GapCpu" xml:space="preserve">
+    <value>CPU-Temperatur: über Windows nicht verfügbar. Dafür wäre ein Kernel-Treiber nötig, den aiodk nicht installiert.</value>
+  </data>
+  <data name="Temp_GapGpu" xml:space="preserve">
+    <value>GPU-Temperatur: wird vom Grafiktreiber dieses PCs nicht gemeldet.</value>
+  </data>
+  <data name="Temp_GapFan" xml:space="preserve">
+    <value>Lüfter: werden von diesem PC nicht gemeldet. Windows kennt Lüfterdrehzahlen nur, wenn die Firmware sie bereitstellt.</value>
+  </data>
+  <data name="Temp_GapZone" xml:space="preserve">
+    <value>Thermische Zonen: werden von der Firmware dieses PCs nicht bereitgestellt.</value>
+  </data>
+  <data name="Temp_GapZoneElevated" xml:space="preserve">
+    <value>Thermische Zonen: Windows zeigt sie auf diesem PC nur Administratoren.</value>
+  </data>
+  <data name="Temp_GapDrive" xml:space="preserve">
+    <value>Laufwerkstemperaturen: werden von den Laufwerken nicht gemeldet (oder sind über deren Adapter nicht lesbar).</value>
+  </data>
+  <data name="Temp_GapDriveElevated" xml:space="preserve">
+    <value>Laufwerkstemperaturen: benötigen auf diesem PC Administratorrechte.</value>
+  </data>
+  <data name="Temp_ZoneNote" xml:space="preserve">
+    <value>Thermische Zonen werden von der Firmware des PCs festgelegt. Ihre Namen (etwa CPUZ oder TZ00) und Messpunkte unterscheiden sich je nach Hersteller, und sie entsprechen nicht der CPU-Kerntemperatur.</value>
+  </data>
+  <data name="Disp_Subtitle" xml:space="preserve">
+    <value>Mit dem Desktop verbundene Monitore, wie Windows und die EDID des Monitors sie melden.</value>
+  </data>
+  <data name="Disp_BuiltIn" xml:space="preserve">
+    <value>Integrierter Bildschirm</value>
+  </data>
+  <data name="Disp_Unnamed" xml:space="preserve">
+    <value>Bildschirm {0}</value>
+  </data>
+  <data name="Disp_Primary" xml:space="preserve">
+    <value>Hauptbildschirm</value>
+  </data>
+  <data name="Disp_HdrOn" xml:space="preserve">
+    <value>HDR an</value>
+  </data>
+  <data name="Disp_Manufacturer" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Disp_Resolution" xml:space="preserve">
+    <value>Auflösung</value>
+  </data>
+  <data name="Disp_Refresh" xml:space="preserve">
+    <value>Bildwiederholrate</value>
+  </data>
+  <data name="Disp_Size" xml:space="preserve">
+    <value>Bildschirmgröße</value>
+  </data>
+  <data name="Disp_SizeFormat" xml:space="preserve">
+    <value>{0}″ ({1} × {2} cm)</value>
+  </data>
+  <data name="Disp_SizeUnknown" xml:space="preserve">
+    <value>Nicht gemeldet</value>
+  </data>
+  <data name="Disp_Connection" xml:space="preserve">
+    <value>Anschluss</value>
+  </data>
+  <data name="Disp_HdrSupportedOn" xml:space="preserve">
+    <value>Unterstützt, an</value>
+  </data>
+  <data name="Disp_HdrSupportedOff" xml:space="preserve">
+    <value>Unterstützt, aus</value>
+  </data>
+  <data name="Disp_HdrNo" xml:space="preserve">
+    <value>Nicht unterstützt</value>
+  </data>
+  <data name="Disp_HdrUnknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Disp_Scaling" xml:space="preserve">
+    <value>Skalierung</value>
+  </data>
+  <data name="Disp_DeviceName" xml:space="preserve">
+    <value>Windows-Gerät</value>
+  </data>
+  <data name="Disp_Year" xml:space="preserve">
+    <value>Baujahr</value>
+  </data>
+  <data name="Disp_ProductCode" xml:space="preserve">
+    <value>Produktcode</value>
+  </data>
+  <data name="Disp_Conn_Composite" xml:space="preserve">
+    <value>Composite</value>
+  </data>
+  <data name="Disp_Conn_Component" xml:space="preserve">
+    <value>Komponente</value>
+  </data>
+  <data name="Disp_Conn_UsbC" xml:space="preserve">
+    <value>USB-C (DisplayPort)</value>
+  </data>
+  <data name="Disp_Conn_Internal" xml:space="preserve">
+    <value>Integriert</value>
+  </data>
+  <data name="Disp_Conn_Wireless" xml:space="preserve">
+    <value>Drahtlos (Miracast)</value>
+  </data>
+  <data name="Disp_Conn_Indirect" xml:space="preserve">
+    <value>USB oder Dock (indirekte Anzeige)</value>
+  </data>
+  <data name="Disp_Conn_Virtual" xml:space="preserve">
+    <value>Virtuell</value>
+  </data>
+  <data name="Disp_Conn_Other" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="Disp_Conn_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Disp_Note" xml:space="preserve">
+    <value>Die Bildschirmgröße stammt aus der EDID des Monitors in ganzen Zentimetern, die Diagonale ist daher ungefähr; Fernseher und Projektoren melden oft keine. HDR zeigt, was Windows für die aktuelle Verbindung meldet.</value>
+  </data>
 </root>

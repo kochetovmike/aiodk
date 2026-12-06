@@ -2262,4 +2262,169 @@
   <data name="Crash_Bug_154" xml:space="preserve">
     <value>An error in the memory store (memory compression); often a failing disk or RAM.</value>
   </data>
+  <data name="Temp_Subtitle" xml:space="preserve">
+    <value>Sensors Windows exposes without extra drivers. Updates every 2 seconds while this page is open.</value>
+  </data>
+  <data name="Temp_GroupZones" xml:space="preserve">
+    <value>Thermal zones (ACPI)</value>
+  </data>
+  <data name="Temp_GroupDrives" xml:space="preserve">
+    <value>Drives</value>
+  </data>
+  <data name="Temp_GroupGpu" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="Temp_GroupCpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Temp_GroupFans" xml:space="preserve">
+    <value>Fans</value>
+  </data>
+  <data name="Temp_SourceZoneCounter" xml:space="preserve">
+    <value>Windows thermal zone counter</value>
+  </data>
+  <data name="Temp_SourceAcpi" xml:space="preserve">
+    <value>ACPI thermal zone (WMI)</value>
+  </data>
+  <data name="Temp_SourceSmart" xml:space="preserve">
+    <value>Drive health data (SMART/NVMe)</value>
+  </data>
+  <data name="Temp_SourceGpu" xml:space="preserve">
+    <value>Graphics driver</value>
+  </data>
+  <data name="Temp_ZoneName" xml:space="preserve">
+    <value>Thermal zone {0}</value>
+  </data>
+  <data name="Temp_LevelNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Temp_LevelWarm" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="Temp_LevelHot" xml:space="preserve">
+    <value>Hot</value>
+  </data>
+  <data name="Temp_Thresholds" xml:space="preserve">
+    <value>Warm from {0} °C, hot from {1} °C</value>
+  </data>
+  <data name="Temp_FanTarget" xml:space="preserve">
+    <value>Target {0} rpm</value>
+  </data>
+  <data name="Temp_FanNoSpeed" xml:space="preserve">
+    <value>Speed not reported</value>
+  </data>
+  <data name="Temp_GapCpu" xml:space="preserve">
+    <value>CPU package temperature: not available through Windows. Reading it needs a kernel driver, which aiodk does not install.</value>
+  </data>
+  <data name="Temp_GapGpu" xml:space="preserve">
+    <value>GPU temperature: not reported by the graphics driver on this PC.</value>
+  </data>
+  <data name="Temp_GapFan" xml:space="preserve">
+    <value>Fans: not reported by this PC. Windows only knows fan speeds when the firmware publishes them.</value>
+  </data>
+  <data name="Temp_GapZone" xml:space="preserve">
+    <value>Thermal zones: not exposed by this PC's firmware.</value>
+  </data>
+  <data name="Temp_GapZoneElevated" xml:space="preserve">
+    <value>Thermal zones: on this PC Windows shows them to administrators only.</value>
+  </data>
+  <data name="Temp_GapDrive" xml:space="preserve">
+    <value>Drive temperatures: not reported by the drives (or not readable through their adapter).</value>
+  </data>
+  <data name="Temp_GapDriveElevated" xml:space="preserve">
+    <value>Drive temperatures: need administrator rights on this PC.</value>
+  </data>
+  <data name="Temp_ZoneNote" xml:space="preserve">
+    <value>Thermal zones are defined by the PC's firmware. Their names (such as CPUZ or TZ00) and positions differ between manufacturers, and they are not the CPU core temperature.</value>
+  </data>
+  <data name="Disp_Subtitle" xml:space="preserve">
+    <value>Monitors connected to the desktop, as reported by Windows and the monitor's EDID.</value>
+  </data>
+  <data name="Disp_BuiltIn" xml:space="preserve">
+    <value>Built-in display</value>
+  </data>
+  <data name="Disp_Unnamed" xml:space="preserve">
+    <value>Display {0}</value>
+  </data>
+  <data name="Disp_Primary" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="Disp_HdrOn" xml:space="preserve">
+    <value>HDR on</value>
+  </data>
+  <data name="Disp_Manufacturer" xml:space="preserve">
+    <value>Manufacturer</value>
+  </data>
+  <data name="Disp_Resolution" xml:space="preserve">
+    <value>Resolution</value>
+  </data>
+  <data name="Disp_Refresh" xml:space="preserve">
+    <value>Refresh rate</value>
+  </data>
+  <data name="Disp_Size" xml:space="preserve">
+    <value>Screen size</value>
+  </data>
+  <data name="Disp_SizeFormat" xml:space="preserve">
+    <value>{0}″ ({1} × {2} cm)</value>
+  </data>
+  <data name="Disp_SizeUnknown" xml:space="preserve">
+    <value>Not reported</value>
+  </data>
+  <data name="Disp_Connection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="Disp_HdrSupportedOn" xml:space="preserve">
+    <value>Supported, on</value>
+  </data>
+  <data name="Disp_HdrSupportedOff" xml:space="preserve">
+    <value>Supported, off</value>
+  </data>
+  <data name="Disp_HdrNo" xml:space="preserve">
+    <value>Not supported</value>
+  </data>
+  <data name="Disp_HdrUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Disp_Scaling" xml:space="preserve">
+    <value>Scaling</value>
+  </data>
+  <data name="Disp_DeviceName" xml:space="preserve">
+    <value>Windows device</value>
+  </data>
+  <data name="Disp_Year" xml:space="preserve">
+    <value>Year of manufacture</value>
+  </data>
+  <data name="Disp_ProductCode" xml:space="preserve">
+    <value>Product code</value>
+  </data>
+  <data name="Disp_Conn_Composite" xml:space="preserve">
+    <value>Composite</value>
+  </data>
+  <data name="Disp_Conn_Component" xml:space="preserve">
+    <value>Component</value>
+  </data>
+  <data name="Disp_Conn_UsbC" xml:space="preserve">
+    <value>USB-C (DisplayPort)</value>
+  </data>
+  <data name="Disp_Conn_Internal" xml:space="preserve">
+    <value>Built-in</value>
+  </data>
+  <data name="Disp_Conn_Wireless" xml:space="preserve">
+    <value>Wireless (Miracast)</value>
+  </data>
+  <data name="Disp_Conn_Indirect" xml:space="preserve">
+    <value>USB or dock (indirect display)</value>
+  </data>
+  <data name="Disp_Conn_Virtual" xml:space="preserve">
+    <value>Virtual</value>
+  </data>
+  <data name="Disp_Conn_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Disp_Conn_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Disp_Note" xml:space="preserve">
+    <value>Screen size comes from the monitor's EDID in whole centimetres, so the diagonal is approximate; TVs and projectors often report none. HDR shows what Windows reports for the current connection.</value>
+  </data>
 </root>
