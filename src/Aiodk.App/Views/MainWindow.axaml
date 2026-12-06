@@ -6,8 +6,8 @@
         x:DataType="vm:MainViewModel"
         Title="{Binding WindowTitle}"
         Icon="/Assets/aiodk.ico"
-        Width="1200" Height="780"
-        MinWidth="960" MinHeight="640"
+        Width="1320" Height="800"
+        MinWidth="1040" MinHeight="640"
         WindowStartupLocation="CenterScreen">
   <DockPanel>
     <c:SideNav DockPanel.Dock="Left" />

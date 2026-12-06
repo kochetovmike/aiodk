@@ -25,7 +25,7 @@ public sealed class MainWindowTests
         }
     }
 
-    private static (MainWindow Window, MainViewModel Vm) Open(double width = 1200, double height = 780)
+    private static (MainWindow Window, MainViewModel Vm) Open(double width = 1320, double height = 800)
     {
         var services = TestAppBuilder.Services;
         var vm = new MainViewModel(services);
@@ -212,6 +212,38 @@ public sealed class MainWindowTests
     }
 
     [Fact]
+    public void Sidebar_has_the_same_width_in_every_language()
+    {
+        Ui.Run(() =>
+        {
+            var (window, vm) = Open();
+            try
+            {
+                foreach (var g in vm.NavGroups)
+                {
+                    g.IsExpanded = true;
+                }
+
+                var widths = new List<double>();
+                foreach (var lang in new[] { "en", "de", "ru" })
+                {
+                    vm.SetLanguageCommand.Execute(lang);
+                    Pump();
+                    widths.Add(window.GetVisualDescendants().OfType<Aiodk.App.Controls.SideNav>().Single().Bounds.Width);
+                }
+
+                Assert.All(widths, w => Assert.Equal(230, w));
+            }
+            finally
+            {
+                vm.SetLanguageCommand.Execute("en");
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
     public void Language_switch_updates_tabs_and_page_without_restart()
     {
         Ui.Run(() =>
@@ -355,7 +387,7 @@ public sealed class MainWindowTests
             var services = TestAppBuilder.Services;
             services.SetLanguage(language);
             services.SetTheme(theme == "dark");
-            var (window, vm) = Open(960, 640);
+            var (window, vm) = Open(1040, 640);
             try
             {
                 vm.Navigate(page);
@@ -411,7 +443,7 @@ public sealed class MainWindowTests
         Ui.Run(() =>
         {
             TestAppBuilder.Services.SetLanguage("en");
-            var (window, vm) = Open(960, 640);
+            var (window, vm) = Open(1040, 640);
             try
             {
                 var button = window.GetVisualDescendants().OfType<Button>().First(b => b.Name == "LanguageButton");
