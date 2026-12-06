@@ -1331,5 +1331,205 @@
   </data>
   <data name="Bench_NoteFile" xml:space="preserve">
     <value>Тестовый файл создаётся в скрытой папке aiodk-bench на выбранном диске и удаляется после теста, в том числе при остановке или уходе со страницы. Запись немного изнашивает флеш-память.</value>
+  <data name="Flash_Subtitle" xml:space="preserve">
+    <value>Записывает образ диска побайтно на USB-накопитель, затем считывает его обратно и сравнивает SHA-256.</value>
+  </data>
+  <data name="Flash_ImageTitle" xml:space="preserve">
+    <value>Образ</value>
+  </data>
+  <data name="Flash_Browse" xml:space="preserve">
+    <value>Выбрать образ…</value>
+  </data>
+  <data name="Flash_Formats" xml:space="preserve">
+    <value>Поддерживаются .img, .iso, .raw, .bin и .dd, а также сжатые в .gz или .zip (один образ в архиве). .xz и .bz2 не поддерживаются: сначала распакуйте их.</value>
+  </data>
+  <data name="Flash_NoImage" xml:space="preserve">
+    <value>Образ не выбран.</value>
+  </data>
+  <data name="Flash_Inspecting" xml:space="preserve">
+    <value>Чтение образа…</value>
+  </data>
+  <data name="Flash_FileLabel" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Flash_SizeLabel" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="Flash_TypeLabel" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Flash_SizeUnknown" xml:space="preserve">
+    <value>Станет известен при записи (файл {0}, gzip)</value>
+  </data>
+  <data name="Flash_SizeUnknownShort" xml:space="preserve">
+    <value>размер неизвестен</value>
+  </data>
+  <data name="Flash_SizeCompressed" xml:space="preserve">
+    <value>{0} (файл {1})</value>
+  </data>
+  <data name="Flash_TypeHybridIso" xml:space="preserve">
+    <value>Гибридный ISO (ISO 9660 с таблицей разделов): загружается с USB при побайтной записи</value>
+  </data>
+  <data name="Flash_TypeIso" xml:space="preserve">
+    <value>ISO 9660 без таблицы разделов</value>
+  </data>
+  <data name="Flash_TypeGpt" xml:space="preserve">
+    <value>Образ диска с таблицей разделов GPT</value>
+  </data>
+  <data name="Flash_TypeMbr" xml:space="preserve">
+    <value>Образ диска с таблицей разделов MBR</value>
+  </data>
+  <data name="Flash_TypeUnknown" xml:space="preserve">
+    <value>Необработанные данные (таблица разделов не найдена)</value>
+  </data>
+  <data name="Flash_InGzip" xml:space="preserve">
+    <value>{0}, сжато gzip</value>
+  </data>
+  <data name="Flash_InZip" xml:space="preserve">
+    <value>{0}, внутри ZIP-архива</value>
+  </data>
+  <data name="Flash_WarnPlainIso" xml:space="preserve">
+    <value>Этот ISO не гибридный. При побайтной записи он обычно не загружается с USB. Так устроено большинство установочных ISO Windows: используйте программу, которая создаёт из них загрузочный USB-накопитель, например Media Creation Tool от Microsoft. Записать его всё равно можно.</value>
+  </data>
+  <data name="Flash_WarnNoPartitionTable" xml:space="preserve">
+    <value>В начале образа нет ни таблицы разделов, ни заголовка ISO 9660. Убедитесь, что это действительно образ диска.</value>
+  </data>
+  <data name="Flash_WarnSizeUnknown" xml:space="preserve">
+    <value>Файл .gz не хранит надёжно свой распакованный размер, поэтому помещается ли он, проверяется во время записи. Если он больше накопителя, запись остановится с ошибкой, а на накопителе останется неполный образ.</value>
+  </data>
+  <data name="Flash_ErrUnsupportedType" xml:space="preserve">
+    <value>Этот тип файла не поддерживается. Выберите файл .img, .iso, .raw, .bin, .dd, .gz или .zip.</value>
+  </data>
+  <data name="Flash_ErrUnsupportedCompression" xml:space="preserve">
+    <value>aiodk не умеет распаковывать этот формат (.xz, .bz2, .7z, .zst и подобные). Сначала распакуйте файл, затем выберите образ из него.</value>
+  </data>
+  <data name="Flash_ErrNotGzip" xml:space="preserve">
+    <value>Файл назван .gz, но не содержит данных gzip.</value>
+  </data>
+  <data name="Flash_ErrNotZip" xml:space="preserve">
+    <value>Файл назван .zip, но не является ZIP-архивом.</value>
+  </data>
+  <data name="Flash_ErrZipNoImage" xml:space="preserve">
+    <value>В ZIP-архиве нет образа (.img, .iso, .raw, .bin или .dd).</value>
+  </data>
+  <data name="Flash_ErrZipSeveralImages" xml:space="preserve">
+    <value>В ZIP-архиве {0} {0:plural:образ|образа|образов}. Извлеките нужный и выберите его напрямую.</value>
+  </data>
+  <data name="Flash_ErrCorrupt" xml:space="preserve">
+    <value>Не удаётся прочитать образ: архив, похоже, повреждён.</value>
+  </data>
+  <data name="Flash_ErrEmpty" xml:space="preserve">
+    <value>Образ пуст.</value>
+  </data>
+  <data name="Flash_ErrRead" xml:space="preserve">
+    <value>Не удалось прочитать образ: {0}</value>
+  </data>
+  <data name="Flash_ErrNotLocal" xml:space="preserve">
+    <value>Можно использовать только файлы на дисках этого компьютера.</value>
+  </data>
+  <data name="Flash_HashTitle" xml:space="preserve">
+    <value>Ожидаемая SHA-256 (необязательно)</value>
+  </data>
+  <data name="Flash_HashHint" xml:space="preserve">
+    <value>Вставьте контрольную сумму, опубликованную вместе с файлом, чтобы проверить его перед записью.</value>
+  </data>
+  <data name="Flash_HashCheck" xml:space="preserve">
+    <value>Проверить файл</value>
+  </data>
+  <data name="Flash_HashInvalid" xml:space="preserve">
+    <value>Это не значение SHA-256 (64 шестнадцатеричные цифры).</value>
+  </data>
+  <data name="Flash_HashRunning" xml:space="preserve">
+    <value>Вычисление хеша файла… {0}</value>
+  </data>
+  <data name="Flash_HashMatch" xml:space="preserve">
+    <value>Совпадает: это опубликованный файл.</value>
+  </data>
+  <data name="Flash_HashMismatch" xml:space="preserve">
+    <value>Не совпадает. Файл повреждён или это не опубликованный файл. Его SHA-256: {0}</value>
+  </data>
+  <data name="Flash_WriteTitle" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="Flash_ChooseBoth" xml:space="preserve">
+    <value>Выберите образ и целевой накопитель.</value>
+  </data>
+  <data name="Flash_Summary" xml:space="preserve">
+    <value>Записывает {0} ({1}) на {2} ({3}). Всё содержимое этого накопителя будет стёрто.</value>
+  </data>
+  <data name="Flash_BlockTooLarge" xml:space="preserve">
+    <value>Образ ({0}) больше накопителя ({1}).</value>
+  </data>
+  <data name="Flash_BlockOnTarget" xml:space="preserve">
+    <value>Файл образа находится на том накопителе, на который выполняется запись. Сначала скопируйте его на другой диск.</value>
+  </data>
+  <data name="Flash_Start" xml:space="preserve">
+    <value>Записать</value>
+  </data>
+  <data name="Flash_SafetyNote" xml:space="preserve">
+    <value>Сначала все тома накопителя блокируются и отключаются. После записи данные считываются обратно и сравниваются по SHA-256.</value>
+  </data>
+  <data name="Flash_ConfirmAction" xml:space="preserve">
+    <value>Стереть и записать</value>
+  </data>
+  <data name="Flash_ConfirmSummary" xml:space="preserve">
+    <value>{0} ({1}) будет полностью перезаписан образом {2}. Все разделы и файлы на нём будут потеряны.</value>
+  </data>
+  <data name="Flash_DiskChanged" xml:space="preserve">
+    <value>Выбранный накопитель изменился или был отключён. Список обновлён: выберите накопитель снова.</value>
+  </data>
+  <data name="Flash_ProgressTitle" xml:space="preserve">
+    <value>Ход выполнения</value>
+  </data>
+  <data name="Flash_Starting" xml:space="preserve">
+    <value>Ожидание прав администратора…</value>
+  </data>
+  <data name="Flash_PhaseWipe" xml:space="preserve">
+    <value>Очистка конца накопителя…</value>
+  </data>
+  <data name="Flash_PhaseWrite" xml:space="preserve">
+    <value>Запись: {0} из {1} · {2}</value>
+  </data>
+  <data name="Flash_PhaseWriteNoTotal" xml:space="preserve">
+    <value>Запись: {0} · {1}</value>
+  </data>
+  <data name="Flash_PhaseVerify" xml:space="preserve">
+    <value>Проверка: {0} из {1} · {2}</value>
+  </data>
+  <data name="Flash_PhaseHash" xml:space="preserve">
+    <value>Чтение образа: {0} · {1}</value>
+  </data>
+  <data name="Flash_Speed" xml:space="preserve">
+    <value>{0} МБ/с</value>
+  </data>
+  <data name="Flash_CancelledNote" xml:space="preserve">
+    <value>Отменено. Если запись уже началась, на накопителе неполный образ: запишите его заново или отформатируйте накопитель.</value>
+  </data>
+  <data name="Flash_LogTitle" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="Flash_Verified" xml:space="preserve">
+    <value>Проверено: считанные с накопителя данные в точности совпадают с образом.</value>
+  </data>
+  <data name="Flash_DryRunDone" xml:space="preserve">
+    <value>Пробный запуск завершён: все проверки пройдены, образ прочитан целиком. Ничего не записано.</value>
+  </data>
+  <data name="Flash_ResultBytes" xml:space="preserve">
+    <value>Размер образа</value>
+  </data>
+  <data name="Flash_ResultDuration" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="Flash_ResultSource" xml:space="preserve">
+    <value>SHA-256 образа</value>
+  </data>
+  <data name="Flash_ResultReadBack" xml:space="preserve">
+    <value>SHA-256 после чтения</value>
+  </data>
+  <data name="Flash_PickerTitle" xml:space="preserve">
+    <value>Выберите образ диска</value>
+  </data>
+  <data name="Flash_PickerFilter" xml:space="preserve">
+    <value>Образы дисков</value>
   </data>
 </root>
