@@ -67,6 +67,57 @@ internal static class SelfTest
             sb.AppendLine($"FAIL live       threw {ex.GetType().Name}: {ex.Message}");
         }
 
+        // Network tools, offline only (loopback): proves Ping, sockets, DNS and HttpClient survive trimming.
+        void Step(string name, Func<string> run)
+        {
+            var sw = Stopwatch.StartNew();
+            try
+            {
+                sb.AppendLine($"ok   {name,-10} {run()} ({sw.ElapsedMilliseconds} ms)");
+            }
+            catch (Exception ex)
+            {
+                failed++;
+                sb.AppendLine($"FAIL {name,-10} threw {ex.GetType().Name}: {ex.Message}");
+            }
+        }
+
+        Step("adapters", () => $"{Aiodk.Core.Network.NetworkAdapterReader.Read().Count} adapter(s)");
+        Step("ping", () =>
+        {
+            var replies = new List<Aiodk.Core.Network.PingReply>();
+            var e = Aiodk.Core.Network.NetDiagnostics.PingAsync(System.Net.IPAddress.Loopback, 1, TimeSpan.FromSeconds(2), TimeSpan.Zero)
+                .GetAsyncEnumerator();
+            while (e.MoveNextAsync().AsTask().GetAwaiter().GetResult())
+            {
+                replies.Add(e.Current);
+            }
+
+            return replies.Single().Outcome == Aiodk.Core.Network.PingOutcome.Reply ? "loopback replied" : throw new InvalidOperationException("no reply");
+        });
+        Step("portcheck", () =>
+        {
+            var listener = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+            listener.Start();
+            try
+            {
+                var port = ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
+                var r = Aiodk.Core.Network.NetDiagnostics.CheckPortAsync(System.Net.IPAddress.Loopback, port, TimeSpan.FromSeconds(3), default)
+                    .GetAwaiter().GetResult();
+                return r.State == Aiodk.Core.Network.PortState.Open ? "loopback open" : throw new InvalidOperationException(r.State.ToString());
+            }
+            finally
+            {
+                listener.Stop();
+            }
+        });
+        Step("dns", () => $"localhost: {Aiodk.Core.Network.NetDiagnostics.LookupAsync("localhost", default).GetAwaiter().GetResult().Count} answer(s)");
+        Step("http", () =>
+        {
+            using var client = Aiodk.Core.Network.SpeedTest.CreateClient("aiodk/self-test");
+            return "client ready (no request sent)";
+        });
+
         sb.AppendLine(failed == 0 ? "PASS" : $"FAILED: {failed} probe(s)");
         File.WriteAllText(reportPath, sb.ToString());
         return failed == 0 ? 0 : 1;

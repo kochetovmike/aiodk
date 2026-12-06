@@ -15,6 +15,9 @@ public sealed class ViewLocator : IDataTemplate
         StorageViewModel => new StorageView(),
         PortsViewModel => new PortsView(),
         ToolPageViewModel => new ToolPageView(),
+        HomeViewModel => new HomeView(),
+        SpeedTestViewModel => new SpeedTestView(),
+        NetToolViewModel => new NetToolView(),
         _ => new TextBlock { Text = param?.GetType().Name },
     };
 

@@ -7,15 +7,23 @@ namespace Aiodk.App.Tests;
 public sealed class SettingsTests
 {
     [Theory]
-    [InlineData("de-DE", "de")]
-    [InlineData("ru-RU", "ru")]
-    [InlineData("fr-FR", "en")]
-    [InlineData("en-GB", "en")]
-    public void First_launch_is_dark_and_follows_os_language(string os, string expected)
+    [InlineData("de-DE")]
+    [InlineData("ru-RU")]
+    [InlineData("en-GB")]
+    public void First_launch_is_dark_and_english_whatever_the_os_language(string os)
     {
-        var s = AppSettings.CreateDefault(CultureInfo.GetCultureInfo(os));
-        Assert.Equal(AppSettings.DarkTheme, s.Theme);
-        Assert.Equal(expected, s.Language);
+        var before = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(os);
+            var s = AppSettings.CreateDefault();
+            Assert.Equal(AppSettings.DarkTheme, s.Theme);
+            Assert.Equal("en", s.Language);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = before;
+        }
     }
 
     [Fact]

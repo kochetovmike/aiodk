@@ -57,17 +57,11 @@
   <data name="NavGroup_DriverTools" xml:space="preserve">
     <value>Driver tools</value>
   </data>
-  <data name="NavGroup_InProgress" xml:space="preserve">
-    <value>in progress</value>
-  </data>
   <data name="NavGroup_Tbd" xml:space="preserve">
     <value>TBD</value>
   </data>
   <data name="Nav_NetworkAdapters" xml:space="preserve">
-    <value>Adapters &amp; Wi-Fi</value>
-  </data>
-  <data name="Nav_ConnectionTest" xml:space="preserve">
-    <value>Connection test</value>
+    <value>Adapters</value>
   </data>
   <data name="Nav_DriverUpdates" xml:space="preserve">
     <value>Driver updates</value>
@@ -759,50 +753,14 @@
   <data name="Tools_CleanupDrivesSafety" xml:space="preserve">
     <value>Scan first, then you review a plan; only planned items are deleted. Known clutter patterns only, never your own files, never follows links.</value>
   </data>
-  <data name="Tools_InProgress" xml:space="preserve">
-    <value>In progress</value>
-  </data>
   <data name="Tools_Tbd" xml:space="preserve">
     <value>To be decided</value>
-  </data>
-  <data name="Tools_NetworkUnavailable" xml:space="preserve">
-    <value>Not available yet: network tools are in progress.</value>
   </data>
   <data name="Tools_DriverUnavailable" xml:space="preserve">
     <value>Not available yet: driver tools are planned, but their scope is still being decided.</value>
   </data>
-  <data name="Tools_RiskReadOnly" xml:space="preserve">
-    <value>Read-only</value>
-  </data>
-  <data name="Tools_RiskNetworkTraffic" xml:space="preserve">
-    <value>Sends test traffic</value>
-  </data>
   <data name="Tools_RiskDrivers" xml:space="preserve">
     <value>Installs drivers</value>
-  </data>
-  <data name="Tools_NetworkAdaptersTitle" xml:space="preserve">
-    <value>Network adapters &amp; Wi-Fi</value>
-  </data>
-  <data name="Tools_NetworkAdaptersText" xml:space="preserve">
-    <value>Shows each network adapter with its addresses, link speed, gateway and DNS servers, plus Wi-Fi signal, band and channel.</value>
-  </data>
-  <data name="Tools_NetworkAdaptersTarget" xml:space="preserve">
-    <value>Network adapters on this computer</value>
-  </data>
-  <data name="Tools_NetworkAdaptersSafety" xml:space="preserve">
-    <value>Read-only: reads adapter settings from Windows and sends nothing over the network.</value>
-  </data>
-  <data name="Tools_ConnectionTestTitle" xml:space="preserve">
-    <value>Connection test</value>
-  </data>
-  <data name="Tools_ConnectionTestText" xml:space="preserve">
-    <value>Checks step by step whether your router, DNS server and an address you choose respond, and how fast.</value>
-  </data>
-  <data name="Tools_ConnectionTestTarget" xml:space="preserve">
-    <value>Your router, DNS server and addresses you enter</value>
-  </data>
-  <data name="Tools_ConnectionTestSafety" xml:space="preserve">
-    <value>Runs only when you start it and contacts only the targets shown. aiodk makes no other network calls; PRIVACY.md will list this one.</value>
   </data>
   <data name="Tools_DriverUpdatesTitle" xml:space="preserve">
     <value>Driver search &amp; updates</value>
@@ -815,5 +773,380 @@
   </data>
   <data name="Tools_DriverUpdatesSafety" xml:space="preserve">
     <value>Searching needs an internet connection, so it would stay off until you turn it on and be listed in PRIVACY.md. Nothing is installed without your confirmation.</value>
+  </data>
+  <data name="Common_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Unit_MsFormat" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="NavGroup_Planned" xml:space="preserve">
+    <value>planned</value>
+  </data>
+  <data name="Nav_SpeedTest" xml:space="preserve">
+    <value>Speed test</value>
+  </data>
+  <data name="Nav_Ping" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="Nav_Traceroute" xml:space="preserve">
+    <value>Traceroute</value>
+  </data>
+  <data name="Nav_DnsLookup" xml:space="preserve">
+    <value>DNS lookup</value>
+  </data>
+  <data name="Nav_PortCheck" xml:space="preserve">
+    <value>Port check</value>
+  </data>
+  <data name="Home_Title" xml:space="preserve">
+    <value>Welcome to aiodk</value>
+  </data>
+  <data name="Home_Subtitle" xml:space="preserve">
+    <value>All-in-One Device Kit: a small, portable Windows app for checking your hardware and network.</value>
+  </data>
+  <data name="Home_WhatTitle" xml:space="preserve">
+    <value>What it does</value>
+  </data>
+  <data name="Home_Point1" xml:space="preserve">
+    <value>Reports on battery wear, CPU, GPU, memory, disks and drive health (SMART), USB and network ports.</value>
+  </data>
+  <data name="Home_Point2" xml:space="preserve">
+    <value>Network tools without admin rights: speed test, ping, traceroute, DNS lookup, port check and adapter details.</value>
+  </data>
+  <data name="Home_Point3" xml:space="preserve">
+    <value>Export any report as JSON or a self-contained HTML file.</value>
+  </data>
+  <data name="Home_Point4" xml:space="preserve">
+    <value>Private by design: no telemetry, no accounts, and no network traffic unless you start a network test.</value>
+  </data>
+  <data name="Home_Point5" xml:space="preserve">
+    <value>Small and portable: one file that runs without installing, in English, German and Russian.</value>
+  </data>
+  <data name="Home_FeaturesTitle" xml:space="preserve">
+    <value>Features</value>
+  </data>
+  <data name="Home_FeaturesHint" xml:space="preserve">
+    <value>Click a page to open it.</value>
+  </data>
+  <data name="Home_AboutTitle" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Home_AboutText" xml:space="preserve">
+    <value>aiodk is made by Michael Kochetov in Austria. It is free and open source under the MIT license.</value>
+  </data>
+  <data name="Home_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Home_LinkWebsite" xml:space="preserve">
+    <value>aiodk website</value>
+  </data>
+  <data name="Home_LinkAuthor" xml:space="preserve">
+    <value>Michael Kochetov · kochetovmike.github.io</value>
+  </data>
+  <data name="Home_LinkSource" xml:space="preserve">
+    <value>Source code</value>
+  </data>
+  <data name="Home_LinkPrivacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="HomeDesc_Dashboard" xml:space="preserve">
+    <value>live CPU, memory, battery and uptime</value>
+  </data>
+  <data name="HomeDesc_Battery" xml:space="preserve">
+    <value>wear, cycle count, charge state</value>
+  </data>
+  <data name="HomeDesc_Cpu" xml:space="preserve">
+    <value>model, cores, clocks, load</value>
+  </data>
+  <data name="HomeDesc_Gpu" xml:space="preserve">
+    <value>adapters, VRAM, driver</value>
+  </data>
+  <data name="HomeDesc_Memory" xml:space="preserve">
+    <value>modules, size, speed</value>
+  </data>
+  <data name="HomeDesc_Storage" xml:space="preserve">
+    <value>disks, volumes, drive health</value>
+  </data>
+  <data name="HomeDesc_Ports" xml:space="preserve">
+    <value>USB link speed, open network ports</value>
+  </data>
+  <data name="HomeDesc_SpeedTest" xml:space="preserve">
+    <value>download, upload, ping and jitter</value>
+  </data>
+  <data name="HomeDesc_Ping" xml:space="preserve">
+    <value>reachability and round-trip time</value>
+  </data>
+  <data name="HomeDesc_Traceroute" xml:space="preserve">
+    <value>every router on the way to a host</value>
+  </data>
+  <data name="HomeDesc_DnsLookup" xml:space="preserve">
+    <value>addresses of a name, or the name of an address</value>
+  </data>
+  <data name="HomeDesc_PortCheck" xml:space="preserve">
+    <value>is a TCP port open?</value>
+  </data>
+  <data name="HomeDesc_NetworkAdapters" xml:space="preserve">
+    <value>addresses, link speed, gateway, DNS</value>
+  </data>
+  <data name="HomeDesc_Benchmark" xml:space="preserve">
+    <value>real read/write speed, USB link check</value>
+  </data>
+  <data name="HomeDesc_Format" xml:space="preserve">
+    <value>FAT32, exFAT, NTFS for removable drives</value>
+  </data>
+  <data name="HomeDesc_Flash" xml:space="preserve">
+    <value>.img and Linux ISOs to USB, verified</value>
+  </data>
+  <data name="HomeDesc_CleanupComputer" xml:space="preserve">
+    <value>temp files and caches, reviewed first</value>
+  </data>
+  <data name="HomeDesc_CleanupDrives" xml:space="preserve">
+    <value>clutter on USB drives and memory cards</value>
+  </data>
+  <data name="HomeDesc_DriverUpdates" xml:space="preserve">
+    <value>installed drivers and newer versions</value>
+  </data>
+  <data name="Speed_Title" xml:space="preserve">
+    <value>Speed test</value>
+  </data>
+  <data name="Speed_Subtitle" xml:space="preserve">
+    <value>Download and upload speed, ping and jitter of your internet connection.</value>
+  </data>
+  <data name="Speed_Start" xml:space="preserve">
+    <value>Start test</value>
+  </data>
+  <data name="Speed_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Speed_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Speed_PhaseLatency" xml:space="preserve">
+    <value>Measuring ping…</value>
+  </data>
+  <data name="Speed_PhaseDownload" xml:space="preserve">
+    <value>Testing download…</value>
+  </data>
+  <data name="Speed_PhaseUpload" xml:space="preserve">
+    <value>Testing upload…</value>
+  </data>
+  <data name="Speed_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Speed_Upload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Speed_Ping" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="Speed_Jitter" xml:space="preserve">
+    <value>Jitter</value>
+  </data>
+  <data name="Speed_DataUsed" xml:space="preserve">
+    <value>Data used</value>
+  </data>
+  <data name="Speed_Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Speed_ServerFormat" xml:space="preserve">
+    <value>Cloudflare {0}</value>
+  </data>
+  <data name="Speed_PublicIp" xml:space="preserve">
+    <value>Public IP</value>
+  </data>
+  <data name="Speed_Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Speed_Failed" xml:space="preserve">
+    <value>The test failed: {0}</value>
+  </data>
+  <data name="Speed_Note" xml:space="preserve">
+    <value>Measured against Cloudflare's network (speed.cloudflare.com) with the same method as kochetovmike.github.io/netspeedtest. Nothing is sent until you press Start. A test takes about 25 seconds and can transfer several hundred megabytes on a fast line. Results depend on your Wi-Fi and device as well as your line.</value>
+  </data>
+  <data name="Net_PingTitle" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="Net_PingText" xml:space="preserve">
+    <value>Sends four echo requests and shows whether and how fast the host answers.</value>
+  </data>
+  <data name="Net_TraceTitle" xml:space="preserve">
+    <value>Traceroute</value>
+  </data>
+  <data name="Net_TraceText" xml:space="preserve">
+    <value>Lists the routers between this computer and the host, up to 30 hops.</value>
+  </data>
+  <data name="Net_DnsTitle" xml:space="preserve">
+    <value>DNS lookup</value>
+  </data>
+  <data name="Net_DnsText" xml:space="preserve">
+    <value>Resolves a name to its addresses, or an address to its name, using this computer's DNS servers.</value>
+  </data>
+  <data name="Net_PortTitle" xml:space="preserve">
+    <value>Port check</value>
+  </data>
+  <data name="Net_PortText" xml:space="preserve">
+    <value>Tries to open a TCP connection to see whether a port is reachable. Nothing is sent over it.</value>
+  </data>
+  <data name="Net_Host" xml:space="preserve">
+    <value>Host name or IP address</value>
+  </data>
+  <data name="Net_HostHint" xml:space="preserve">
+    <value>e.g. 1.1.1.1 or example.com</value>
+  </data>
+  <data name="Net_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Net_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Net_BadHost" xml:space="preserve">
+    <value>Enter a host name (like example.com) or an IP address.</value>
+  </data>
+  <data name="Net_BadPort" xml:space="preserve">
+    <value>Enter a port from 1 to 65535.</value>
+  </data>
+  <data name="Net_NotFound" xml:space="preserve">
+    <value>"{0}" couldn't be found. Check the spelling and your connection.</value>
+  </data>
+  <data name="Net_Failed" xml:space="preserve">
+    <value>The test failed: {0}</value>
+  </data>
+  <data name="Net_Stopped" xml:space="preserve">
+    <value>Stopped.</value>
+  </data>
+  <data name="Net_ColSeq" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Net_ColReplyFrom" xml:space="preserve">
+    <value>Reply from</value>
+  </data>
+  <data name="Net_ColTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Net_ColTtl" xml:space="preserve">
+    <value>TTL</value>
+  </data>
+  <data name="Net_ColHop" xml:space="preserve">
+    <value>Hop</value>
+  </data>
+  <data name="Net_ColAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Net_ColType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Net_ColValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Net_ColPort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Net_ColState" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Net_TimedOut" xml:space="preserve">
+    <value>No reply (timed out)</value>
+  </data>
+  <data name="Net_Unreachable" xml:space="preserve">
+    <value>Unreachable</value>
+  </data>
+  <data name="Net_UnreachableFrom" xml:space="preserve">
+    <value>Unreachable (reported by {0})</value>
+  </data>
+  <data name="Net_NoAnswer" xml:space="preserve">
+    <value>* no answer</value>
+  </data>
+  <data name="Net_PingSummary" xml:space="preserve">
+    <value>{0} sent, {1} received, {2}% lost · min {3}, avg {4}, max {5} · {6}</value>
+  </data>
+  <data name="Net_PingSummaryNone" xml:space="preserve">
+    <value>{0} sent, no replies from {1}.</value>
+  </data>
+  <data name="Net_TraceReached" xml:space="preserve">
+    <value>Reached {0} in {1} {1:plural:hop|hops}.</value>
+  </data>
+  <data name="Net_TraceNotReached" xml:space="preserve">
+    <value>{0} not reached within {1} {1:plural:hop|hops}.</value>
+  </data>
+  <data name="Net_DnsSummary" xml:space="preserve">
+    <value>{0} {0:plural:answer|answers} · DNS servers: {1}</value>
+  </data>
+  <data name="Net_PortOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Net_PortClosed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="Net_PortTimedOut" xml:space="preserve">
+    <value>No answer</value>
+  </data>
+  <data name="Net_PortUnreachable" xml:space="preserve">
+    <value>Unreachable</value>
+  </data>
+  <data name="Net_PortOpenSummary" xml:space="preserve">
+    <value>Port {1} on {0} is open.</value>
+  </data>
+  <data name="Net_PortClosedSummary" xml:space="preserve">
+    <value>Port {1} on {0} is closed: the host answered but refused the connection.</value>
+  </data>
+  <data name="Net_PortTimedOutSummary" xml:space="preserve">
+    <value>No answer from port {1} on {0} within 4 seconds. A firewall may be dropping the connection.</value>
+  </data>
+  <data name="Net_PortUnreachableSummary" xml:space="preserve">
+    <value>{0} can't be reached from this computer.</value>
+  </data>
+  <data name="Net_Note" xml:space="preserve">
+    <value>Runs only when you press Start, contacts only the host you entered, and needs no administrator rights.</value>
+  </data>
+  <data name="Adapters_Title" xml:space="preserve">
+    <value>Network adapters</value>
+  </data>
+  <data name="Adapters_Subtitle" xml:space="preserve">
+    <value>Every network adapter with its addresses, link speed, gateway and DNS servers. Read from Windows; nothing is sent.</value>
+  </data>
+  <data name="Adapters_KindEthernet" xml:space="preserve">
+    <value>Ethernet</value>
+  </data>
+  <data name="Adapters_KindWiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Adapters_KindMobile" xml:space="preserve">
+    <value>Mobile broadband</value>
+  </data>
+  <data name="Adapters_KindOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Adapters_Connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="Adapters_Disconnected" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="Adapters_Description" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="Adapters_LinkSpeed" xml:space="preserve">
+    <value>Link speed</value>
+  </data>
+  <data name="Adapters_Mac" xml:space="preserve">
+    <value>MAC address</value>
+  </data>
+  <data name="Adapters_IPv4" xml:space="preserve">
+    <value>IPv4</value>
+  </data>
+  <data name="Adapters_IPv6" xml:space="preserve">
+    <value>IPv6</value>
+  </data>
+  <data name="Adapters_Gateway" xml:space="preserve">
+    <value>Gateway</value>
+  </data>
+  <data name="Adapters_Dns" xml:space="preserve">
+    <value>DNS servers</value>
+  </data>
+  <data name="Adapters_DnsSuffix" xml:space="preserve">
+    <value>DNS suffix</value>
   </data>
 </root>

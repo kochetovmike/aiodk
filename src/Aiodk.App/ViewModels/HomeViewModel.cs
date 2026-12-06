@@ -1,0 +1,79 @@
+using Aiodk.App.Services;
+using CommunityToolkit.Mvvm.Input;
+
+namespace Aiodk.App.ViewModels;
+
+/// <summary>A page link in the Home feature tree; clicking it opens the page.</summary>
+public sealed class HomeEntry(string title, string description, IRelayCommand open)
+{
+    public string Title { get; } = title;
+    public string Description { get; } = description;
+    public IRelayCommand Open { get; } = open;
+}
+
+/// <summary>One branch of the Home feature tree (a sidebar section), with an optional status tag.</summary>
+public sealed record HomeBranch(string Title, string? Tag, IReadOnlyList<HomeEntry> Entries)
+{
+    public bool HasTag => Tag is not null;
+}
+
+/// <summary>
+/// Start page: what aiodk is, a feature tree built from the sidebar sections (so it never drifts from the real
+/// navigation), and an About block. It has no data to load and nothing polls.
+/// </summary>
+public sealed partial class HomeViewModel : PageViewModel
+{
+    public const string WebsiteUrl = "https://kochetovmike.github.io/aiodk/";
+    public const string AuthorUrl = "https://kochetovmike.github.io/";
+    public const string SourceUrl = "https://github.com/kochetovmike/aiodk";
+    public const string PrivacyUrl = "https://github.com/kochetovmike/aiodk/blob/main/PRIVACY.md";
+
+    private readonly IReadOnlyList<NavGroup> _groups;
+    private readonly Action<PageKind> _navigate;
+
+    public HomeViewModel(AppServices services, IReadOnlyList<NavGroup> groups, Action<PageKind> navigate) : base(services, PageKind.Home)
+    {
+        _groups = groups;
+        _navigate = navigate;
+        Branches = Build();
+    }
+
+    protected override string TitleKey => "Home_Title";
+
+    public override string? Subtitle => L["Home_Subtitle"];
+
+    public override bool CanRefresh => false;
+
+    public IReadOnlyList<string> Highlights { get; private set; } = [];
+
+    public IReadOnlyList<HomeBranch> Branches { get; private set; }
+
+    public string VersionText => L.Format("Home_Version", AppServices.AppVersion);
+
+    public static string Website => WebsiteUrl;
+    public static string AuthorSite => AuthorUrl;
+    public static string Source => SourceUrl;
+    public static string Privacy => PrivacyUrl;
+
+    protected override Task LoadAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+
+    protected override void Relocalize()
+    {
+        Branches = Build();
+        OnPropertyChanged(nameof(Highlights));
+        OnPropertyChanged(nameof(Branches));
+        OnPropertyChanged(nameof(VersionText));
+    }
+
+    private IReadOnlyList<HomeBranch> Build()
+    {
+        Highlights = [L["Home_Point1"], L["Home_Point2"], L["Home_Point3"], L["Home_Point4"], L["Home_Point5"]];
+        return
+        [
+            .. _groups.Where(g => g.HasHeader).Select(g => new HomeBranch(
+                L[g.TitleKey!],
+                g.Note,
+                [.. g.Items.Select(i => new HomeEntry(L[i.TitleKey], L["HomeDesc_" + i.Kind], new RelayCommand(() => _navigate(i.Kind))))])),
+        ];
+    }
+}

@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [Unreleased]
+
+Home page, network tools and a network speed test.
+
+### Features
+
+- **Home:** a new start page above the sidebar sections. It describes aiodk, shows the feature tree (each tool opens from it) and an About section with links to the website, the author's site, the source and the privacy notes.
+- **First launch:** always dark theme and English, whatever the OS language. Both can be changed in Settings as before.
+- **Network tools:** Speed test (download, upload, ping and jitter against speed.cloudflare.com, the same method as netspeedtest), Ping, Traceroute, DNS lookup, Port check and Adapters (addresses, gateways, DNS servers and link speed). None of them need admin rights. They send traffic only when you press Start.
+- **Self-test:** offline network checks (adapters, loopback ping and port check, `localhost` lookup, HTTP client) so trimming bugs in the network code show up in CI.
+- **Website:** a short bullet list of what aiodk does, an About section and a link to the author's site.
+
+### Documentation
+
+- **Privacy:** the rule is now "no network calls on its own". PRIVACY.md lists every call each network tool makes.
+
 ## [0.2.6] - 2026-12-06
 
 Tool sections for storage, network and drivers, a website that matches the app, and a release-branch workflow.

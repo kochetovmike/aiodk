@@ -184,6 +184,12 @@ h3 { font-size: 1rem; }
 .hero h1 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem); margin-bottom: 0.5rem; }
 .lead { font-size: 1.05rem; color: var(--muted); margin: 0 0 0.75rem; }
 .hero-note { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.points { margin: 0 0 1rem; padding: 0; list-style: none; max-width: 46rem; }
+.points li { position: relative; padding: 0.2rem 0 0.2rem 1.1rem; }
+/* Square violet bullets, like the app's Home page. */
+.points li::before { content: ""; position: absolute; left: 0.1rem; top: 0.75em; width: 5px; height: 5px; background: var(--accent); }
+.about { max-width: 46rem; }
+.about > p { margin: 0 0 0.75rem; }
 
 /* Buttons */
 .btn {
