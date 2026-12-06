@@ -1,64 +1,104 @@
 name: Pages
 
-# Deploys site/ to GitHub Pages from the latest published release (never from an unreleased main).
-# Runs when a release is published, or manually to redeploy the latest release.
-# Drafts and pre-releases are never "latest", so they don't change the site.
+# Builds the website from site/index.template.html (on the default branch) plus the data of the
+# latest published GitHub release (version, date, download links, sizes, SHA-256), then deploys it
+# to GitHub Pages. It always deploys: with no published release yet, the page says so.
+#
+# Triggers:
+# - a release is published, edited, unpublished or deleted
+# - site/ or this workflow changes on the default branch
+# - manually (Actions -> Pages -> Run workflow), optionally for a specific release tag
+# - daily, as a safety net
+#
+# Release events run in the context of the release tag, which the github-pages environment doesn't
+# allow to deploy by default. So a release event only re-dispatches this workflow on the default
+# branch; every build and deploy runs from there.
 
 on:
   release:
-    types: [published]
+    types: [published, edited, unpublished, deleted]
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build for (empty = latest published release)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
-  deploy:
+  redispatch:
+    name: Re-run on default branch
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      actions: write
     steps:
-      - name: Find latest release
-        id: latest
+      - name: Dispatch Pages on ${{ github.event.repository.default_branch }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          if ! tag=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null); then
-            echo "::error title=No published release::There is no published (non-draft, non-pre-release) release yet. Publish the draft release first; that also triggers this workflow."
-            exit 1
-          fi
-          echo "Latest release: $tag"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "${{ github.event.repository.default_branch }}"
+          echo "Release ${{ github.event.release.tag_name }} was ${{ github.event.action }}; dispatched Pages on the default branch." >> "$GITHUB_STEP_SUMMARY"
 
+  build:
+    if: github.event_name != 'release'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.site.outputs.tag }}
+    steps:
       # This repo uses SHA-256 object ids; actions/checkout only creates SHA-1 repositories, so check out with plain git.
-      - name: Checkout latest release (SHA-256 repository)
+      - name: Checkout (SHA-256 repository)
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.latest.outputs.tag }}
         run: |
           set -euo pipefail
           git init --quiet --object-format=sha256 .
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
-          git -c http.extraheader="$auth" fetch --no-tags --depth=1 origin "refs/tags/${TAG}"
+          git -c http.extraheader="$auth" fetch --no-tags --depth=1 origin "$GITHUB_SHA"
           git checkout --quiet --detach FETCH_HEAD
-          git log -1 --format="Checked out ${TAG} (%H)"
-          test -f site/index.html
+          git log -1 --format='Checked out %H'
+
+      - name: Generate site from release data
+        id: site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "${TAG:-}" ]; then
+            python3 site/build.py --out _site --tag "$TAG"
+          else
+            python3 site/build.py --out _site
+          fi
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [Unreleased]
+
+### Features
+
+- **Website:** generated from the latest published release at deploy time. The version, release date, download links, file sizes and SHA-256 hashes are baked into the page, so it makes no API calls in the visitor's browser. The site always deploys; with no published release it shows a "no release yet" page.
+- **Pages workflow:** runs on release changes, on `site/` changes, daily, and manually (optionally for a specific tag). Release events re-run it on `main`, so deploys never need a tag rule on the `github-pages` environment.
+
 ## [0.2.1] - 2026-12-06
 
 Release pipeline fixes. The app itself is unchanged from 0.2.0.

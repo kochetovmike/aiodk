@@ -425,3 +425,9 @@ h3 { font-size: 1.1rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Generated download section (site/build.py) */
+.asset-hash { margin: 0 0 0.75rem; font-size: 0.75rem; line-height: 1.4; }
+.asset-hash code { color: var(--muted); word-break: break-all; }
+.no-release { max-width: 46rem; }
+.no-release h3 { margin-top: 0; }

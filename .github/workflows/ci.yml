@@ -79,3 +79,13 @@ jobs:
           dotnet build src/Aiodk.App/Aiodk.App.csproj -c Release
       - name: Test Core
         run: dotnet test --project tests/Aiodk.Core.Tests/Aiodk.Core.Tests.csproj -c Release --no-build
+      - name: Website generator (offline)
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          python3 site/build.py --release-json tests/fixtures/site/release.json --sums-file tests/fixtures/site/SHA256SUMS --out _site-release
+          python3 site/build.py --no-release --out _site-none
+          grep -q 'aiodk-9.8.7-win-x64-setup.exe' _site-release/index.html
+          grep -q '53b28e05c93e21121886814d550721bf323911c5708b9f8aff66451f91ed22ec' _site-release/index.html
+          grep -q 'No release published yet' _site-none/index.html
+          ! grep -n '{{\|<!-- if:\|<!-- end:' _site-release/index.html _site-none/index.html

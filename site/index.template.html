@@ -33,7 +33,7 @@
     <!-- Hero -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-text">
-        <p class="badge"><span class="dot" aria-hidden="true"></span>v0.2 draft · Windows · read-only</p>
+        <p class="badge"><span class="dot" aria-hidden="true"></span><!-- if:release -->{{TAG}} · <!-- end:release -->Windows · read-only</p>
         <h1 id="hero-title">aiodk <span class="dash">—</span> <span class="subtitle">All-in-One Device Kit</span></h1>
         <p class="lead">One set of utilities to rule them all. Check your battery, CPU, GPU, memory, disks, drive health, USB and network ports in one light, portable app.</p>
         <p class="privacy-note">
@@ -96,45 +96,72 @@
     <section id="download" class="section" aria-labelledby="download-title">
       <div class="wrap">
         <h2 id="download-title">Download</h2>
-        <p class="section-lead">Requires <strong>Windows 10 or 11, x64</strong>. <span id="release-status" aria-live="polite">Latest release on GitHub.</span></p>
+        <!-- Download section: filled in by site/build.py from the GitHub release at deploy time. -->
+        <!-- if:release -->
+        <p class="section-lead">Requires <strong>Windows 10 or 11, x64</strong>. Latest release: <a href="{{RELEASE_URL}}">{{TAG}}</a>, published {{RELEASE_DATE}}.</p>
 
         <div class="download-grid">
           <article class="dl-card" aria-labelledby="dl-portable-title">
             <h3 id="dl-portable-title">Portable</h3>
             <p>A single <code>.exe</code>. No install, nothing left behind. Settings are saved next to the file.</p>
-            <p class="asset-name"><code id="portable-name">aiodk-0.2.1-win-x64-portable.exe</code></p>
-            <a id="dl-portable" class="btn btn-primary btn-block" href="https://github.com/kochetovmike/aiodk/releases/download/v0.2.1/aiodk-0.2.1-win-x64-portable.exe">
-              Download portable <span class="btn-meta" id="portable-meta"></span>
+            <!-- if:portable -->
+            <p class="asset-name"><code>{{PORTABLE_NAME}}</code></p>
+            <!-- if:portable_sha -->
+            <p class="asset-hash"><span class="muted">SHA-256</span> <code>{{PORTABLE_SHA256}}</code></p>
+            <!-- end:portable_sha -->
+            <a class="btn btn-primary btn-block" href="{{PORTABLE_URL}}">
+              Download portable <span class="btn-meta">{{PORTABLE_SIZE}}</span>
             </a>
+            <!-- else:portable -->
+            <div class="setup-missing">
+              <span class="btn btn-disabled btn-block" aria-disabled="true" role="link">Not in {{TAG}}</span>
+              <p class="small"><a href="https://github.com/kochetovmike/aiodk/releases">See all releases</a>.</p>
+            </div>
+            <!-- end:portable -->
           </article>
 
           <article class="dl-card" aria-labelledby="dl-setup-title">
             <h3 id="dl-setup-title">Full version <span class="muted">(installer)</span></h3>
             <p>A standard Windows installer for everyday use. Installs for your user account without admin rights, adds a Start menu entry and a clean uninstaller, and shows the MIT license during setup. Settings are kept in <code>%APPDATA%\aiodk</code>.</p>
-            <p class="asset-name"><code id="setup-name">aiodk-0.2.1-win-x64-setup.exe</code></p>
-            <a id="dl-setup" class="btn btn-secondary btn-block" href="https://github.com/kochetovmike/aiodk/releases/download/v0.2.1/aiodk-0.2.1-win-x64-setup.exe">
-              Download installer <span class="btn-meta" id="setup-meta"></span>
+            <!-- if:setup -->
+            <p class="asset-name"><code>{{SETUP_NAME}}</code></p>
+            <!-- if:setup_sha -->
+            <p class="asset-hash"><span class="muted">SHA-256</span> <code>{{SETUP_SHA256}}</code></p>
+            <!-- end:setup_sha -->
+            <a class="btn btn-secondary btn-block" href="{{SETUP_URL}}">
+              Download installer <span class="btn-meta">{{SETUP_SIZE}}</span>
             </a>
-            <div id="dl-setup-missing" class="setup-missing" hidden>
-              <span class="btn btn-disabled btn-block" aria-disabled="true" role="link">Coming in a later version</span>
-              <p class="small">The installer isn't built yet. <a href="https://github.com/kochetovmike/aiodk/releases">See all releases</a>.</p>
+            <!-- else:setup -->
+            <div class="setup-missing">
+              <span class="btn btn-disabled btn-block" aria-disabled="true" role="link">Not in {{TAG}}</span>
+              <p class="small"><a href="https://github.com/kochetovmike/aiodk/releases">See all releases</a>.</p>
             </div>
+            <!-- end:setup -->
           </article>
         </div>
 
         <div class="verify">
           <h3>Verify your download</h3>
-          <p>Each release includes <a id="sums-link" href="https://github.com/kochetovmike/aiodk/releases/download/v0.2.1/SHA256SUMS"><code>SHA256SUMS</code></a> and a signed build-provenance attestation. With the GitHub CLI:</p>
+          <p>Each release includes <!-- if:sums --><a href="{{SUMS_URL}}"><code>SHA256SUMS</code></a><!-- else:sums --><code>SHA256SUMS</code><!-- end:sums --> and a signed build-provenance attestation. Compare the SHA-256 above, or with the GitHub CLI:</p>
           <pre><code>gh attestation verify &lt;file&gt; --repo kochetovmike/aiodk</code></pre>
           <p class="small muted">Builds are not code-signed yet, so Windows SmartScreen may warn on first run. Choose <em>More info → Run anyway</em> once you've checked the hash.</p>
         </div>
+        <!-- else:release -->
+        <p class="section-lead">Requires <strong>Windows 10 or 11, x64</strong>.</p>
+        <div class="dl-card no-release">
+          <h3>No release published yet</h3>
+          <p>The first downloads will appear here as soon as a release is published. Until then you can <a href="https://github.com/kochetovmike/aiodk#building-from-source">build aiodk from source</a> or <a href="https://github.com/kochetovmike/aiodk/releases">watch the releases page</a>.</p>
+        </div>
+        <!-- end:release -->
 
         <div class="verify" id="source">
           <h3>Open source: check the code yourself</h3>
           <p>aiodk is MIT-licensed and every line is public. Both downloads are built by GitHub Actions straight from the tagged source, never on someone's laptop, and the attestation above proves which commit a file came from.</p>
           <ul>
             <li><a href="https://github.com/kochetovmike/aiodk">Source code on GitHub</a></li>
-            <li><a href="https://github.com/kochetovmike/aiodk/tree/v0.2.1">Exact source of v0.2.1</a></li>
+            <!-- if:release -->
+            <li><a href="{{SOURCE_URL}}">Exact source of {{TAG}}</a></li>
+            <!-- end:release -->
             <li><a href="https://github.com/kochetovmike/aiodk/blob/main/.github/workflows/release.yml">The release build workflow</a></li>
             <li><a href="https://github.com/kochetovmike/aiodk#building-from-source">Build it yourself</a></li>
           </ul>
@@ -145,13 +172,13 @@
     <!-- Feature tree -->
     <section id="features" class="section" aria-labelledby="features-title">
       <div class="wrap">
-        <h2 id="features-title">What's in v0.2</h2>
+        <h2 id="features-title">What's in <!-- if:release -->{{TAG}}<!-- else:release -->aiodk<!-- end:release --></h2>
         <p class="section-lead">Every page is read-only. Nothing writes to your disks.</p>
 
         <div class="tree-wrap">
-          <ul class="tree" aria-label="aiodk v0.2 feature tree">
+          <ul class="tree" aria-label="aiodk feature tree">
             <li class="root">
-              <span class="node node-root">aiodk v0.2</span>
+              <span class="node node-root">aiodk<!-- if:release --> {{TAG}}<!-- end:release --></span>
               <ul>
                 <li>
                   <span class="node">Dashboard</span>
@@ -266,68 +293,8 @@
         <li><a href="https://github.com/kochetovmike/aiodk/blob/main/SECURITY.md">Security</a></li>
         <li><a href="https://github.com/kochetovmike/aiodk/releases">All releases</a></li>
       </ul>
+      <p class="small muted">Site generated {{BUILT_AT}}<!-- if:release --> from release {{TAG}}<!-- end:release -->.</p>
     </div>
   </footer>
-
-  <script>
-    // Resolve versioned asset links from the latest GitHub release.
-    // This runs on the website only; the aiodk app itself makes no network calls.
-    // Without JS or on any error, both buttons keep their fallback link to /releases/latest.
-    (function () {
-      var REPO = 'kochetovmike/aiodk';
-      var status = document.getElementById('release-status');
-
-      function fmtSize(bytes) {
-        if (!bytes) return '';
-        return (bytes / 1048576).toFixed(1) + ' MB';
-      }
-      function find(assets, suffix) {
-        for (var i = 0; i < assets.length; i++) {
-          if (assets[i].name && assets[i].name.slice(-suffix.length) === suffix) return assets[i];
-        }
-        return null;
-      }
-      function apply(asset, ids) {
-        document.getElementById(ids.link).href = asset.browser_download_url;
-        document.getElementById(ids.name).textContent = asset.name;
-        document.getElementById(ids.meta).textContent = fmtSize(asset.size);
-      }
-
-      if (!window.fetch) return;
-      fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {
-        headers: { 'Accept': 'application/vnd.github+json' }
-      })
-        .then(function (r) {
-          if (r.status === 404) { status.textContent = 'No release has been published yet; check back soon.'; return null; }
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        })
-        .then(function (rel) {
-          if (!rel || !rel.assets) return;
-          var version = rel.tag_name || rel.name || '';
-          var released = rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '';
-          status.textContent = 'Latest release: ' + version + (released ? ' (' + released + ')' : '') + '.';
-
-          var portable = find(rel.assets, '-win-x64-portable.exe');
-          if (portable) apply(portable, { link: 'dl-portable', name: 'portable-name', meta: 'portable-meta' });
-
-          var setup = find(rel.assets, '-win-x64-setup.exe');
-          if (setup) {
-            apply(setup, { link: 'dl-setup', name: 'setup-name', meta: 'setup-meta' });
-          } else {
-            document.getElementById('dl-setup').hidden = true;
-            document.getElementById('dl-setup-missing').hidden = false;
-            document.getElementById('setup-name').textContent = 'not in ' + version;
-          }
-
-          var sums = find(rel.assets, 'SHA256SUMS');
-          if (sums) document.getElementById('sums-link').href = sums.browser_download_url;
-        })
-        .catch(function () {
-          // Network error or API rate limit: keep fallback links.
-          status.textContent = 'Downloads open the latest release page on GitHub.';
-        });
-    })();
-  </script>
 </body>
 </html>

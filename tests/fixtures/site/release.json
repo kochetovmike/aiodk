@@ -1,0 +1,25 @@
+{
+  "tag_name": "v9.8.7",
+  "name": "aiodk 9.8.7",
+  "draft": false,
+  "prerelease": false,
+  "html_url": "https://github.com/kochetovmike/aiodk/releases/tag/v9.8.7",
+  "published_at": "2026-12-24T10:00:00Z",
+  "assets": [
+    {
+      "name": "aiodk-9.8.7-win-x64-portable.exe",
+      "size": 22526177,
+      "browser_download_url": "https://github.com/kochetovmike/aiodk/releases/download/v9.8.7/aiodk-9.8.7-win-x64-portable.exe"
+    },
+    {
+      "name": "aiodk-9.8.7-win-x64-setup.exe",
+      "size": 17852937,
+      "browser_download_url": "https://github.com/kochetovmike/aiodk/releases/download/v9.8.7/aiodk-9.8.7-win-x64-setup.exe"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 200,
+      "browser_download_url": "https://github.com/kochetovmike/aiodk/releases/download/v9.8.7/SHA256SUMS"
+    }
+  ]
+}
