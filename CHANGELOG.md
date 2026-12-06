@@ -16,7 +16,7 @@ Storage tools: Benchmark, Format, Flash image and Clean up, behind a safety laye
 
 ### Added
 
-- **Benchmark:** sequential and random 4K read/write speed (SEQ1M Q8T1/Q1T1, RND4K Q32T1/Q1T1) in MB/s, with IOPS for the 4K tests, on any lettered volume. Bypasses the Windows cache and uses incompressible data. Test size 64 MiB–4 GiB, 1–5 passes, best pass reported. The test file sits in a hidden `aiodk-bench` folder and is always deleted. No administrator rights needed.
+- **Benchmark:** sequential and random 4K read/write speed (SEQ1M Q8T1/Q1T1, RND4K Q32T1/Q1T1) in MB/s, with IOPS for the 4K tests, on any lettered volume. Bypasses the Windows cache and uses incompressible data. Test size 64 MiB-4 GiB, 1-5 passes, best pass reported. The test file sits in a hidden `aiodk-bench` folder and is always deleted. No administrator rights needed.
 - **Format:** erases a removable drive and creates one FAT32, exFAT or NTFS partition with MBR or GPT (quick format). FAT32 on drives over 32 GB, which Windows refuses, is written by aiodk itself and checked against Microsoft's FAT specification.
 - **Flash image:** writes `.img`, `.iso`, `.raw`, `.bin` and `.dd` images, also inside `.gz` or single-image `.zip` files, byte for byte to a USB drive or SD card, then reads the drive back and compares SHA-256. Warns about ISOs that won't boot from USB when written raw. Refuses images larger than the drive or stored on it. Optional check against a published SHA-256.
 - **Clean up computer:** temp files, browser caches (never cookies, history or passwords), thumbnail cache, error reports, crash dumps, Windows Update download cache, DirectX shader cache and, optionally, the Recycle Bin. Scan, review the plan, then confirm. Cache files are deleted permanently, like Windows Disk Cleanup.
@@ -108,7 +108,7 @@ Diagnostics and Tools sections in the sidebar, and a plainer look.
 ### Features
 
 - **Sidebar sections:** the sidebar now has two collapsible sections. **Diagnostics** holds the read-only pages (Dashboard, Battery, CPU, GPU, Memory, Storage, Ports). **Tools** has one page per planned tool: Benchmark, Format, Flash image, Clean up computer and Clean up drives. Every tool page uses the same layout (what it does, status, risk, admin rights, what it works on, safety rules). The tools are not available yet; they ship after the safety layer passes its tests.
-- **Plainer look:** neutral dark greys with white text (white with black text in light mode); violet stays the only accent. Corners are 2 px instead of 6–10 px, and spacing is tighter.
+- **Plainer look:** neutral dark greys with white text (white with black text in light mode); violet stays the only accent. Corners are 2 px instead of 6-10 px, and spacing is tighter.
 
 ### Fixes
 

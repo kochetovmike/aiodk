@@ -13,7 +13,7 @@ internal static class HtmlReportWriter
 {
     internal const string FooterText = "Generated locally by aiodk. This file was not uploaded anywhere.";
 
-    private const string Dash = "—";
+    private const string Dash = "-";
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
     // ---------------------------------------------------------------- entry points
@@ -556,7 +556,7 @@ internal static class HtmlReportWriter
           .Append("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n")
           .Append("<meta name=\"color-scheme\" content=\"dark light\">\n")
           .Append("<meta name=\"generator\" content=\"aiodk\">\n")
-          .Append("<title>aiodk — ").Append(E(title)).Append("</title>\n<style>").Append(Css).Append("</style>\n</head>\n<body>\n<main>\n");
+          .Append("<title>aiodk - ").Append(E(title)).Append("</title>\n<style>").Append(Css).Append("</style>\n</head>\n<body>\n<main>\n");
     }
 
     private static void Header(StringBuilder sb, string title, string appVersion, string machine, string os, string osVersion, DateTimeOffset capturedAt)

@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App_WindowTitle" xml:space="preserve">
-    <value>aiodk — All-in-One Device Kit</value>
+    <value>aiodk - All-in-One Device Kit</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
     <value>All-in-One Device Kit</value>
@@ -169,7 +169,7 @@
     <value>Export failed: {0}</value>
   </data>
   <data name="Export_NothingToExport" xml:space="preserve">
-    <value>Nothing to export yet — this report has no data.</value>
+    <value>Nothing to export yet - this report has no data.</value>
   </data>
   <data name="Unit_B" xml:space="preserve">
     <value>B</value>
@@ -283,10 +283,10 @@
     <value>No problems reported</value>
   </data>
   <data name="Dashboard_Elevated" xml:space="preserve">
-    <value>Running as administrator — all data is available.</value>
+    <value>Running as administrator - all data is available.</value>
   </data>
   <data name="Dashboard_NotElevated" xml:space="preserve">
-    <value>Running as standard user — some data (SMART, other users' ports) needs admin.</value>
+    <value>Running as standard user - some data (SMART, other users' ports) needs admin.</value>
   </data>
   <data name="Dashboard_ExportFull" xml:space="preserve">
     <value>Full system report ({0})</value>
@@ -613,7 +613,7 @@
     <value>Device max:</value>
   </data>
   <data name="Ports_SlowLinkWarning" xml:space="preserve">
-    <value>Device supports {0}, linked at {1} — the cable or port may be the bottleneck.</value>
+    <value>Device supports {0}, linked at {1} - the cable or port may be the bottleneck.</value>
   </data>
   <data name="Ports_ColProtocol" xml:space="preserve">
     <value>Protocol</value>
@@ -667,7 +667,7 @@
     <value>Disk benchmark &amp; link speed test</value>
   </data>
   <data name="Tools_BenchmarkText" xml:space="preserve">
-    <value>Measures real read/write speed with OS caches bypassed. With a fast SSD on the other end it shows whether a USB link runs at full speed — it can't test the cable itself.</value>
+    <value>Measures real read/write speed with OS caches bypassed. With a fast SSD on the other end it shows whether a USB link runs at full speed - it can't test the cable itself.</value>
   </data>
   <data name="Tools_FormatTitle" xml:space="preserve">
     <value>Format</value>

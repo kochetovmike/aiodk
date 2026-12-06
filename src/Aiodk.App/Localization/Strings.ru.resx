@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App_WindowTitle" xml:space="preserve">
-    <value>aiodk — All-in-One Device Kit</value>
+    <value>aiodk - All-in-One Device Kit</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
     <value>All-in-One Device Kit</value>
@@ -169,7 +169,7 @@
     <value>Не удалось экспортировать: {0}</value>
   </data>
   <data name="Export_NothingToExport" xml:space="preserve">
-    <value>Пока нечего экспортировать — в этом отчёте нет данных.</value>
+    <value>Пока нечего экспортировать - в этом отчёте нет данных.</value>
   </data>
   <data name="Unit_B" xml:space="preserve">
     <value>Б</value>
@@ -283,10 +283,10 @@
     <value>Проблем не обнаружено</value>
   </data>
   <data name="Dashboard_Elevated" xml:space="preserve">
-    <value>Запущено от имени администратора — доступны все данные.</value>
+    <value>Запущено от имени администратора - доступны все данные.</value>
   </data>
   <data name="Dashboard_NotElevated" xml:space="preserve">
-    <value>Запущено от обычного пользователя — для некоторых данных (SMART, порты других пользователей) нужны права администратора.</value>
+    <value>Запущено от обычного пользователя - для некоторых данных (SMART, порты других пользователей) нужны права администратора.</value>
   </data>
   <data name="Dashboard_ExportFull" xml:space="preserve">
     <value>Полный отчёт о системе ({0})</value>
@@ -331,7 +331,7 @@
     <value>Этот компьютер не сообщает о батарее.</value>
   </data>
   <data name="Battery_HealthNote" xml:space="preserve">
-    <value>Состояние — это отношение текущей ёмкости при полном заряде к паспортной. Ниже примерно 80 % время работы заметно сокращается.</value>
+    <value>Состояние - это отношение текущей ёмкости при полном заряде к паспортной. Ниже примерно 80 % время работы заметно сокращается.</value>
   </data>
   <data name="Cpu_Title" xml:space="preserve">
     <value>Отчёт о CPU</value>
@@ -400,7 +400,7 @@
     <value>Сбросы драйвера (30 дней)</value>
   </data>
   <data name="Gpu_ResetsNote" xml:space="preserve">
-    <value>Сбросы драйвера — это восстановления видеодрайвера (событие Windows 4101). Частые сбросы могут указывать на проблемы с драйвером, питанием или оборудованием.</value>
+    <value>Сбросы драйвера - это восстановления видеодрайвера (событие Windows 4101). Частые сбросы могут указывать на проблемы с драйвером, питанием или оборудованием.</value>
   </data>
   <data name="Memory_Title" xml:space="preserve">
     <value>Отчёт о памяти</value>
@@ -595,7 +595,7 @@
     <value>Сеть</value>
   </data>
   <data name="Ports_CableNote" xml:space="preserve">
-    <value>Показывает согласованную скорость подключения каждого устройства. Ни одна операционная система не может прочитать возможности самого кабеля; если быстрое устройство подключилось на меньшей скорости, вероятно, узкое место — кабель или порт.</value>
+    <value>Показывает согласованную скорость подключения каждого устройства. Ни одна операционная система не может прочитать возможности самого кабеля; если быстрое устройство подключилось на меньшей скорости, вероятно, узкое место - кабель или порт.</value>
   </data>
   <data name="Ports_ControllerCount" xml:space="preserve">
     <value>USB-контроллеры ({0})</value>
@@ -613,7 +613,7 @@
     <value>Макс. устройства:</value>
   </data>
   <data name="Ports_SlowLinkWarning" xml:space="preserve">
-    <value>Устройство поддерживает {0}, но подключено на {1} — узким местом может быть кабель или порт.</value>
+    <value>Устройство поддерживает {0}, но подключено на {1} - узким местом может быть кабель или порт.</value>
   </data>
   <data name="Ports_ColProtocol" xml:space="preserve">
     <value>Протокол</value>
@@ -667,7 +667,7 @@
     <value>Тест скорости диска и подключения</value>
   </data>
   <data name="Tools_BenchmarkText" xml:space="preserve">
-    <value>Измеряет реальную скорость чтения и записи в обход кэшей ОС. С быстрым SSD на другом конце показывает, работает ли USB-подключение на полной скорости, — сам кабель проверить нельзя.</value>
+    <value>Измеряет реальную скорость чтения и записи в обход кэшей ОС. С быстрым SSD на другом конце показывает, работает ли USB-подключение на полной скорости, - сам кабель проверить нельзя.</value>
   </data>
   <data name="Tools_FormatTitle" xml:space="preserve">
     <value>Форматирование</value>
@@ -718,7 +718,7 @@
     <value>Обходит кэши ОС, чтобы результат отражал диск, а не ОЗУ, и затем удаляет тестовый файл. Запись немного изнашивает флеш-память.</value>
   </data>
   <data name="Tools_FormatTarget" xml:space="preserve">
-    <value>Целым съёмным накопителем; внутренние диски — только в расширенном режиме</value>
+    <value>Целым съёмным накопителем; внутренние диски - только в расширенном режиме</value>
   </data>
   <data name="Tools_FormatSafety" xml:space="preserve">
     <value>Системный диск всегда скрыт. Цель проверяется по номеру, серийному номеру и размеру непосредственно перед записью; вы подтверждаете вводом размера или метки, затем идёт 3-секундный отсчёт, который можно отменить.</value>
@@ -805,7 +805,7 @@
     <value>Добро пожаловать в aiodk</value>
   </data>
   <data name="Home_Subtitle" xml:space="preserve">
-    <value>All-in-One Device Kit — небольшое портативное приложение для Windows для проверки оборудования и сети.</value>
+    <value>All-in-One Device Kit - небольшое портативное приложение для Windows для проверки оборудования и сети.</value>
   </data>
   <data name="Home_WhatTitle" xml:space="preserve">
     <value>Что умеет</value>
@@ -1303,7 +1303,7 @@
     <value>{0}, запись, проход {1} из {2}</value>
   </data>
   <data name="Bench_ScoreBest" xml:space="preserve">
-    <value>Каждое значение — лучший результат из {0} {0:plural:прохода|проходов|проходов}. 1 МБ/с = 1 000 000 байт в секунду.</value>
+    <value>Каждое значение - лучший результат из {0} {0:plural:прохода|проходов|проходов}. 1 МБ/с = 1 000 000 байт в секунду.</value>
   </data>
   <data name="Bench_NoSpace" xml:space="preserve">
     <value>Недостаточно свободного места: тесту нужно {0} (размер теста плюс 10 %), свободно {1}. Выберите меньший размер теста или другой диск.</value>
@@ -1573,13 +1573,13 @@
     <value>Ваша версия ({0}) новее последнего выпуска ({1}).</value>
   </data>
   <data name="Update_PortableSame" xml:space="preserve">
-    <value>Последний выпуск — v{0}. У вас актуальная версия.</value>
+    <value>Последний выпуск - v{0}. У вас актуальная версия.</value>
   </data>
   <data name="Update_PortableAvailable" xml:space="preserve">
-    <value>Последний выпуск — v{0}, он новее вашей версии ({1}). Скачайте его с сайта.</value>
+    <value>Последний выпуск - v{0}, он новее вашей версии ({1}). Скачайте его с сайта.</value>
   </data>
   <data name="Update_PortableDev" xml:space="preserve">
-    <value>Последний выпуск — v{0}. Ваша версия ({1}) новее.</value>
+    <value>Последний выпуск - v{0}. Ваша версия ({1}) новее.</value>
   </data>
   <data name="Update_NoRelease" xml:space="preserve">
     <value>Опубликованный выпуск не найден.</value>
@@ -1816,7 +1816,7 @@
     <value>Пока не поддерживается в этой системе.</value>
   </data>
   <data name="Clean_ProblemUnsafeLocation" xml:space="preserve">
-    <value>Пропущено ради безопасности: эта папка — ссылка или указывает на защищённое расположение.</value>
+    <value>Пропущено ради безопасности: эта папка - ссылка или указывает на защищённое расположение.</value>
   </data>
   <data name="Clean_ProblemSystemDrive" xml:space="preserve">
     <value>Пропущено ради безопасности: это системный диск или на нём есть системные папки.</value>
@@ -2206,7 +2206,7 @@
     <value>Сбои и зависания приложений</value>
   </data>
   <data name="Crash_SourceNote" xml:space="preserve">
-    <value>Прочитано из журналов событий «Система» и «Приложение». События одного перезапуска считаются один раз. Пояснения — типичные причины, а не диагноз.</value>
+    <value>Прочитано из журналов событий «Система» и «Приложение». События одного перезапуска считаются один раз. Пояснения - типичные причины, а не диагноз.</value>
   </data>
   <data name="Crash_Truncated" xml:space="preserve">
     <value>Прочитаны только последние 200 событий из каждого журнала.</value>

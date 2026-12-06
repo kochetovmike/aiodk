@@ -86,8 +86,8 @@
         <figure class="gauge" id="gauge-down" data-label="Download"></figure>
         <div class="center">
           <div class="metrics">
-            <div class="metric"><span>Ping</span><b id="ping">—</b><small>ms</small></div>
-            <div class="metric"><span>Jitter</span><b id="jitter">—</b><small>ms</small></div>
+            <div class="metric"><span>Ping</span><b id="ping">-</b><small>ms</small></div>
+            <div class="metric"><span>Jitter</span><b id="jitter">-</b><small>ms</small></div>
           </div>
           <button id="start" class="btn btn-primary btn-block" type="button">Start</button>
           <ol class="steps" aria-label="Test progress">
@@ -109,13 +109,13 @@
       </div>
       <dl class="kv">
         <dt>Public IP</dt>
-        <dd><span id="ip" class="mono">—</span><span id="ip-type" class="badge" hidden></span>
+        <dd><span id="ip" class="mono">-</span><span id="ip-type" class="badge" hidden></span>
           <button class="btn btn-secondary btn-sm" data-copy-from="ip" type="button" hidden id="ip-copy">Copy</button></dd>
-        <dt>Network</dt><dd id="asn" class="mono">—</dd>
-        <dt>Location</dt><dd id="location">—</dd>
-        <dt>Timezone</dt><dd id="timezone">—</dd>
-        <dt>Coordinates</dt><dd id="coords" class="mono">—</dd>
-        <dt>Test server</dt><dd id="colo">—</dd>
+        <dt>Network</dt><dd id="asn" class="mono">-</dd>
+        <dt>Location</dt><dd id="location">-</dd>
+        <dt>Timezone</dt><dd id="timezone">-</dd>
+        <dt>Coordinates</dt><dd id="coords" class="mono">-</dd>
+        <dt>Test server</dt><dd id="colo">-</dd>
       </dl>
       <p class="note">Filled in from Cloudflare's reply when you run the test or press Look up; no other service is asked. The location is estimated from your IP address and often points to your provider's hub, not to where you are.</p>
     </section>
@@ -228,7 +228,7 @@ class Gauge {
         <text class="unit" x="${G.CX}" y="${G.CY + 28}">MBPS</text>
         <text class="glabel" x="${G.CX}" y="${G.CY + 66}">${label.toUpperCase()}</text>
       </svg>
-      <figcaption><span>Peak <b data-f="peak">—</b></span><span>Data <b data-f="bytes">—</b></span></figcaption>`;
+      <figcaption><span>Peak <b data-f="peak">-</b></span><span>Data <b data-f="bytes">-</b></span></figcaption>`;
     this.valueEl = el.querySelector('.value');
     this.readout = el.querySelector('.readout');
     this.peakEl = el.querySelector('.peak');
@@ -244,8 +244,8 @@ class Gauge {
     this.peakEl.classList.add('show');
     this.peakText.textContent = fmtSpeed(v) + ' Mbps';
   }
-  setBytes(b) { this.bytesText.textContent = b ? fmtBytes(b) : '—'; }
-  reset() { this.set(0); this.peak = 0; this.peakEl.classList.remove('show'); this.peakText.textContent = '—'; this.setBytes(0); }
+  setBytes(b) { this.bytesText.textContent = b ? fmtBytes(b) : '-'; }
+  reset() { this.set(0); this.peak = 0; this.peakEl.classList.remove('show'); this.peakText.textContent = '-'; this.setBytes(0); }
   animate() {
     if (this.raf) return;
     const step = () => {
@@ -399,7 +399,7 @@ function countryName(cc) {
   try { return new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' }).of(cc); } catch (_) { return cc; }
 }
 function renderConn() {
-  const dash = conn.looked ? 'Not provided by Cloudflare for this connection' : '—';
+  const dash = conn.looked ? 'Not provided by Cloudflare for this connection' : '-';
   $('ip').textContent = conn.ip || dash;
   $('ip-copy').hidden = !conn.ip;
   const type = conn.ip ? (conn.ip.includes(':') ? 'IPv6' : 'IPv4') : '';
@@ -462,7 +462,7 @@ startBtn.addEventListener('click', async () => {
   startBtn.disabled = true;
   startBtn.textContent = 'Testing…';
   gDown.reset(); gUp.reset();
-  $('ping').textContent = '—'; $('jitter').textContent = '—';
+  $('ping').textContent = '-'; $('jitter').textContent = '-';
   $('progress').style.width = '0';
   try {
     setStep('latency');

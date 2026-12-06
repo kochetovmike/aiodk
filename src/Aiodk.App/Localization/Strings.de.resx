@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App_WindowTitle" xml:space="preserve">
-    <value>aiodk — All-in-One Device Kit</value>
+    <value>aiodk - All-in-One Device Kit</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
     <value>All-in-One Device Kit</value>
@@ -169,7 +169,7 @@
     <value>Export fehlgeschlagen: {0}</value>
   </data>
   <data name="Export_NothingToExport" xml:space="preserve">
-    <value>Noch nichts zu exportieren – dieser Bericht enthält keine Daten.</value>
+    <value>Noch nichts zu exportieren - dieser Bericht enthält keine Daten.</value>
   </data>
   <data name="Unit_B" xml:space="preserve">
     <value>B</value>
@@ -283,10 +283,10 @@
     <value>Keine Probleme gemeldet</value>
   </data>
   <data name="Dashboard_Elevated" xml:space="preserve">
-    <value>Läuft als Administrator – alle Daten sind verfügbar.</value>
+    <value>Läuft als Administrator - alle Daten sind verfügbar.</value>
   </data>
   <data name="Dashboard_NotElevated" xml:space="preserve">
-    <value>Läuft als Standardbenutzer – manche Daten (SMART, Ports anderer Benutzer) erfordern Administratorrechte.</value>
+    <value>Läuft als Standardbenutzer - manche Daten (SMART, Ports anderer Benutzer) erfordern Administratorrechte.</value>
   </data>
   <data name="Dashboard_ExportFull" xml:space="preserve">
     <value>Vollständiger Systembericht ({0})</value>
@@ -376,7 +376,7 @@
     <value>GPU-Bericht</value>
   </data>
   <data name="Gpu_Subtitle" xml:space="preserve">
-    <value>Modell, Speicher, Treiber und Stabilitätsverlauf. Einen herstellerübergreifenden „GPU-Zustand“ gibt es nicht – dies ist ein Bericht, kein Gesundheitscheck.</value>
+    <value>Modell, Speicher, Treiber und Stabilitätsverlauf. Einen herstellerübergreifenden „GPU-Zustand“ gibt es nicht - dies ist ein Bericht, kein Gesundheitscheck.</value>
   </data>
   <data name="Gpu_Vendor" xml:space="preserve">
     <value>Hersteller</value>
@@ -613,7 +613,7 @@
     <value>Gerät max.:</value>
   </data>
   <data name="Ports_SlowLinkWarning" xml:space="preserve">
-    <value>Gerät unterstützt {0}, verbunden mit {1} – Kabel oder Anschluss könnten der Engpass sein.</value>
+    <value>Gerät unterstützt {0}, verbunden mit {1} - Kabel oder Anschluss könnten der Engpass sein.</value>
   </data>
   <data name="Ports_ColProtocol" xml:space="preserve">
     <value>Protokoll</value>
@@ -667,7 +667,7 @@
     <value>Datenträger-Benchmark &amp; Verbindungstest</value>
   </data>
   <data name="Tools_BenchmarkText" xml:space="preserve">
-    <value>Misst die echte Lese-/Schreibgeschwindigkeit unter Umgehung der Betriebssystem-Caches. Mit einer schnellen SSD am anderen Ende zeigt er, ob eine USB-Verbindung mit voller Geschwindigkeit läuft – das Kabel selbst kann er nicht prüfen.</value>
+    <value>Misst die echte Lese-/Schreibgeschwindigkeit unter Umgehung der Betriebssystem-Caches. Mit einer schnellen SSD am anderen Ende zeigt er, ob eine USB-Verbindung mit voller Geschwindigkeit läuft - das Kabel selbst kann er nicht prüfen.</value>
   </data>
   <data name="Tools_FormatTitle" xml:space="preserve">
     <value>Formatieren</value>

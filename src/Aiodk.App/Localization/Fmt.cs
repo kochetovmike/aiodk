@@ -3,10 +3,10 @@ using Aiodk.Core.Models;
 
 namespace Aiodk.App.Localization;
 
-/// <summary>Culture-aware display formatting for values shown in the UI. Every method returns "—" for missing values.</summary>
+/// <summary>Culture-aware display formatting for values shown in the UI. Every method returns "-" for missing values.</summary>
 public static class Fmt
 {
-    public const string Missing = "—";
+    public const string Missing = "-";
 
     private static Localizer L => Localizer.Instance;
     private static CultureInfo C => Localizer.Instance.Culture;

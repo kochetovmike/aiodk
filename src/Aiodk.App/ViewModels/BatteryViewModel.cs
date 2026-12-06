@@ -71,7 +71,7 @@ public sealed partial class BatteryViewModel : ProbeCardsPageViewModel<BatteryRe
             {
                 var pct = p.HealthPercent;
                 return new CapacityBar(
-                    $"{p.Start.LocalDateTime.ToString("d", c)} – {p.End.LocalDateTime.ToString("d", c)}",
+                    $"{p.Start.LocalDateTime.ToString("d", c)} - {p.End.LocalDateTime.ToString("d", c)}",
                     Math.Clamp(pct ?? 0, 0, 100),
                     $"{Fmt.MWh(p.FullChargeCapacityMWh)} ({Fmt.Percent(pct, 0)})",
                     pct is < 80);
