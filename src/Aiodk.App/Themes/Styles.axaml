@@ -224,6 +224,31 @@
     <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
   </Style>
 
+  <!-- Tree nodes (Home feature tree), like the website's tree: a bordered box. Clickable ones open their page. -->
+  <Style Selector="Border.node">
+    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Padding" Value="8,2" />
+  </Style>
+  <Style Selector="Button.node">
+    <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.node:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="HyperlinkButton.link">
+    <Setter Property="Padding" Value="0,2" />
+    <Setter Property="Margin" Value="0,0,12,0" />
+  </Style>
+
   <!-- Badges -->
   <Style Selector="Border.badge">
     <Setter Property="CornerRadius" Value="2" />

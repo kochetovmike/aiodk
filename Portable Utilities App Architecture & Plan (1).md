@@ -10,7 +10,7 @@ Windows comes first and gets each tool's data from the same CIM/WMI classes the 
 
 Ship read-only reports first. Tools that write to disks (benchmark, format, flash, cleanup) wait until the safety layer passes its tests. Three features are weaker than their names suggest: **GPU health**, **cable testing**, and **SMART through USB enclosures**. The plan scopes them honestly below.
 
-Hard rule from day one: the app makes **no network calls**, except an update check that is off by default.
+Hard rule from day one: the app makes **no network calls on its own**. Traffic comes only from Network tools the user starts (speed test, ping, traceroute, DNS lookup, port check) and an update check that is off by default.
 
 ## Tech stack
 
@@ -126,7 +126,7 @@ One solution: a shared UI and core, plus one thin platform project per OS. Addin
 ```
 aiodk/                                # github.com/kochetovmike/aiodk
 ├─ README.md                          # what it does, "no telemetry" statement, downloads
-├─ PRIVACY.md                         # every network call that exists (none by default)
+├─ PRIVACY.md                         # every network call that exists (none in the background)
 ├─ SECURITY.md                        # reporting issues; what destructive tools do
 ├─ LICENSE                            # MIT or GPL-3 (see open questions)
 ├─ THIRD_PARTY.md                     # smartmontools (GPL-2), Avalonia (MIT), ...

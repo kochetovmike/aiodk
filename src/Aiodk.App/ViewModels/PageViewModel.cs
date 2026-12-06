@@ -10,6 +10,9 @@ namespace Aiodk.App.ViewModels;
 
 public enum PageKind
 {
+    // Start page: what aiodk is, what it can do, about.
+    Home,
+
     // Diagnostics (read-only)
     Dashboard,
     Battery,
@@ -19,19 +22,22 @@ public enum PageKind
     Storage,
     Ports,
 
-    // Tools (placeholder pages for now). Keep them after the diagnostics: ToolPageViewModel.IsTool relies on it.
-    // Storage tools: write to disks, ship after the safety layer.
+    // Storage tools: write to disks; placeholder pages until the safety layer ships.
     Benchmark,
     Format,
     Flash,
     CleanupComputer,
     CleanupDrives,
 
-    // Network tools (in progress)
+    // Network tools: no admin rights; network traffic only when the user starts a test.
+    SpeedTest,
+    Ping,
+    Traceroute,
+    DnsLookup,
+    PortCheck,
     NetworkAdapters,
-    ConnectionTest,
 
-    // Driver tools (to be decided)
+    // Driver tools (to be decided): placeholder page.
     DriverUpdates,
 }
 

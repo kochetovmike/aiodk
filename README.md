@@ -3,7 +3,9 @@
 [![Latest release](https://img.shields.io/github/v/release/kochetovmike/aiodk?include_prereleases&label=release)](https://github.com/kochetovmike/aiodk/releases/latest)
 [![CI](https://github.com/kochetovmike/aiodk/actions/workflows/ci.yml/badge.svg)](https://github.com/kochetovmike/aiodk/actions/workflows/ci.yml)
 
-One set of utilities to rule them all. Check your battery, CPU, GPU, memory, disks, drive health, USB and network ports in one light, portable app.
+One set of utilities to rule them all. Check your battery, CPU, GPU, memory, disks, drive health, USB and network ports, and test your internet connection, in one light, portable app.
+
+Made by [Michael Kochetov](https://kochetovmike.github.io/) in Austria.
 
 **Website:** [kochetovmike.github.io/aiodk](https://kochetovmike.github.io/aiodk/)
 
@@ -20,7 +22,7 @@ Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/
 
 ## No telemetry
 
-aiodk makes **no network calls**. It never uploads anything. Reports are exported only to files you choose. The only planned network feature is an update check against GitHub Releases, and it will be off by default. See [PRIVACY.md](PRIVACY.md).
+aiodk makes **no network calls on its own** and never uploads anything. Network traffic happens only when you start a Network tool (speed test, ping, traceroute, DNS lookup, port check), and only to the server or host that tool names. Reports are exported only to files you choose. See [PRIVACY.md](PRIVACY.md).
 
 ## What's in it
 
@@ -34,9 +36,21 @@ aiodk makes **no network calls**. It never uploads anything. Reports are exporte
 | Storage | Disks, partitions and volumes; drive health (SMART) |
 | Ports | USB devices with negotiated link speed; open TCP/UDP ports with owning process |
 
+Network tools, no admin rights needed:
+
+| Tool | What it does |
+| --- | --- |
+| Speed test | Download, upload, ping and jitter against Cloudflare (`speed.cloudflare.com`), same method as [netspeedtest](https://kochetovmike.github.io/netspeedtest/) |
+| Ping, Traceroute | Reachability, round-trip times, and every router on the way |
+| DNS lookup | Addresses of a name, or the name of an address |
+| Port check | Whether a TCP port on a host accepts connections |
+| Adapters | Each network adapter's addresses, link speed, gateway and DNS servers |
+
+Storage tools (benchmark, format, flash, cleanup) are planned and ship after the safety layer; driver tools are to be decided. The app opens on a Home page with an overview of everything above.
+
 Every report can be exported as JSON (validated by the schemas in [`schemas/`](schemas/)) or as a self-contained HTML page.
 
-The UI comes in English, German and Russian, with a dark theme by default and a light theme one click away.
+The UI comes in English, German and Russian. It starts in English with a dark theme; both switch with one click.
 
 ### Known limits
 

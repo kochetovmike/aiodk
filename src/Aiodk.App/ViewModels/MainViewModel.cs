@@ -36,17 +36,21 @@ public sealed partial class NavGroup : ObservableObject
 {
     private readonly Action<NavItem> _onSelected;
 
-    public NavGroup(string titleKey, IReadOnlyList<NavItem> items, Action<NavItem> onSelected, string? noteKey = null)
+    /// <param name="titleKey">Section header; null for a standalone link without a header (Home).</param>
+    public NavGroup(string? titleKey, IReadOnlyList<NavItem> items, Action<NavItem> onSelected, string? noteKey = null)
     {
         TitleKey = titleKey;
         NoteKey = noteKey;
         Note = noteKey is null ? null : Localizer.Instance[noteKey];
+        Title = titleKey is null ? string.Empty : Localizer.Instance[titleKey];
         Items = items;
         _onSelected = onSelected;
-        Title = Localizer.Instance[titleKey];
     }
 
-    public string TitleKey { get; }
+    public string? TitleKey { get; }
+
+    /// <summary>False for the standalone Home link: no header, never collapses.</summary>
+    public bool HasHeader => TitleKey is not null;
     public string? NoteKey { get; }
     public IReadOnlyList<NavItem> Items { get; }
 
@@ -77,7 +81,7 @@ public sealed partial class NavGroup : ObservableObject
 
     public void Relocalize()
     {
-        Title = Localizer.Instance[TitleKey];
+        Title = TitleKey is null ? string.Empty : Localizer.Instance[TitleKey];
         Note = NoteKey is null ? null : Localizer.Instance[NoteKey];
         foreach (var item in Items)
         {
@@ -99,6 +103,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _services = services;
         NavGroups =
         [
+            new(null, [new(PageKind.Home, "Nav_Home", "Icon.Home")], OnNavItemSelected),
             new("NavGroup_Diagnostics",
             [
                 new(PageKind.Dashboard, "Nav_Dashboard", "Icon.Dashboard"),
@@ -109,19 +114,23 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 new(PageKind.Storage, "Nav_Storage", "Icon.Storage"),
                 new(PageKind.Ports, "Nav_Ports", "Icon.Ports"),
             ], OnNavItemSelected),
+            new("NavGroup_NetworkTools",
+            [
+                new(PageKind.SpeedTest, "Nav_SpeedTest", "Icon.Gauge"),
+                new(PageKind.Ping, "Nav_Ping", "Icon.Signal"),
+                new(PageKind.Traceroute, "Nav_Traceroute", "Icon.Route"),
+                new(PageKind.DnsLookup, "Nav_DnsLookup", "Icon.Globe"),
+                new(PageKind.PortCheck, "Nav_PortCheck", "Icon.Plug"),
+                new(PageKind.NetworkAdapters, "Nav_NetworkAdapters", "Icon.Network"),
+            ], OnNavItemSelected),
             new("NavGroup_StorageTools",
             [
-                new(PageKind.Benchmark, "Nav_Benchmark", "Icon.Gauge"),
+                new(PageKind.Benchmark, "Nav_Benchmark", "Icon.Speedometer"),
                 new(PageKind.Format, "Nav_Format", "Icon.Eraser"),
                 new(PageKind.Flash, "Nav_Flash", "Icon.Flash"),
                 new(PageKind.CleanupComputer, "Nav_CleanupComputer", "Icon.Broom"),
                 new(PageKind.CleanupDrives, "Nav_CleanupDrives", "Icon.Stick"),
-            ], OnNavItemSelected),
-            new("NavGroup_NetworkTools",
-            [
-                new(PageKind.NetworkAdapters, "Nav_NetworkAdapters", "Icon.Network"),
-                new(PageKind.ConnectionTest, "Nav_ConnectionTest", "Icon.Signal"),
-            ], OnNavItemSelected, "NavGroup_InProgress"),
+            ], OnNavItemSelected, "NavGroup_Planned"),
             new("NavGroup_DriverTools",
             [
                 new(PageKind.DriverUpdates, "Nav_DriverUpdates", "Icon.Driver"),
@@ -239,7 +248,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         PageKind.Memory => new MemoryViewModel(_services),
         PageKind.Storage => new StorageViewModel(_services),
         PageKind.Ports => new PortsViewModel(_services),
-        _ when ToolPageViewModel.IsTool(kind) => new ToolPageViewModel(_services, kind),
+        PageKind.Home => new HomeViewModel(_services, NavGroups, Navigate),
+        PageKind.SpeedTest => new SpeedTestViewModel(_services),
+        PageKind.Ping or PageKind.Traceroute or PageKind.DnsLookup or PageKind.PortCheck => new NetToolViewModel(_services, kind),
+        PageKind.NetworkAdapters => new NetworkAdaptersViewModel(_services),
+        _ when ToolPageViewModel.IsPlaceholder(kind) => new ToolPageViewModel(_services, kind),
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
     };
 

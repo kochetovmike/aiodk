@@ -59,7 +59,7 @@ Hardware differs wildly. If a report looks wrong on your machine, export it as J
 
 ## Ground rules for code
 
-- **No network calls**, except the opt-in update check. A PR that adds one must also update [PRIVACY.md](PRIVACY.md).
+- **No network calls on its own.** Traffic only from a Network tool the user starts, or the opt-in update check. A PR that adds a network call must also update [PRIVACY.md](PRIVACY.md).
 - The UI talks only to `Aiodk.Core` interfaces, never to OS APIs.
 - Anything that writes to a disk goes through the safety layer and is tested against virtual disks only, never real hardware.
 - Views use theme tokens, never raw colours. Every user-visible string goes into all three `.resx` files (EN, DE, RU).

@@ -57,17 +57,11 @@
   <data name="NavGroup_DriverTools" xml:space="preserve">
     <value>Драйверы</value>
   </data>
-  <data name="NavGroup_InProgress" xml:space="preserve">
-    <value>в работе</value>
-  </data>
   <data name="NavGroup_Tbd" xml:space="preserve">
     <value>не решено</value>
   </data>
   <data name="Nav_NetworkAdapters" xml:space="preserve">
-    <value>Адаптеры и Wi-Fi</value>
-  </data>
-  <data name="Nav_ConnectionTest" xml:space="preserve">
-    <value>Проверка связи</value>
+    <value>Адаптеры</value>
   </data>
   <data name="Nav_DriverUpdates" xml:space="preserve">
     <value>Обновление драйверов</value>
@@ -79,7 +73,7 @@
     <value>Показать или скрыть раздел</value>
   </data>
   <data name="Nav_Benchmark" xml:space="preserve">
-    <value>Тест скорости</value>
+    <value>Тест диска</value>
   </data>
   <data name="Nav_Format" xml:space="preserve">
     <value>Форматирование</value>
@@ -759,50 +753,14 @@
   <data name="Tools_CleanupDrivesSafety" xml:space="preserve">
     <value>Сначала сканирование, затем вы проверяете план; удаляется только запланированное. Только известные шаблоны мусора, никогда ваши файлы, ссылки не отслеживаются.</value>
   </data>
-  <data name="Tools_InProgress" xml:space="preserve">
-    <value>В работе</value>
-  </data>
   <data name="Tools_Tbd" xml:space="preserve">
     <value>Ещё не решено</value>
-  </data>
-  <data name="Tools_NetworkUnavailable" xml:space="preserve">
-    <value>Пока недоступно: сетевые инструменты в работе.</value>
   </data>
   <data name="Tools_DriverUnavailable" xml:space="preserve">
     <value>Пока недоступно: инструменты для драйверов запланированы, но их объём ещё не определён.</value>
   </data>
-  <data name="Tools_RiskReadOnly" xml:space="preserve">
-    <value>Только чтение</value>
-  </data>
-  <data name="Tools_RiskNetworkTraffic" xml:space="preserve">
-    <value>Отправляет тестовый трафик</value>
-  </data>
   <data name="Tools_RiskDrivers" xml:space="preserve">
     <value>Устанавливает драйверы</value>
-  </data>
-  <data name="Tools_NetworkAdaptersTitle" xml:space="preserve">
-    <value>Сетевые адаптеры и Wi-Fi</value>
-  </data>
-  <data name="Tools_NetworkAdaptersText" xml:space="preserve">
-    <value>Показывает каждый сетевой адаптер с адресами, скоростью подключения, шлюзом и DNS-серверами, а также сигнал, диапазон и канал Wi-Fi.</value>
-  </data>
-  <data name="Tools_NetworkAdaptersTarget" xml:space="preserve">
-    <value>Сетевыми адаптерами этого компьютера</value>
-  </data>
-  <data name="Tools_NetworkAdaptersSafety" xml:space="preserve">
-    <value>Только чтение: берёт настройки адаптеров из Windows и ничего не отправляет по сети.</value>
-  </data>
-  <data name="Tools_ConnectionTestTitle" xml:space="preserve">
-    <value>Проверка связи</value>
-  </data>
-  <data name="Tools_ConnectionTestText" xml:space="preserve">
-    <value>Пошагово проверяет, отвечают ли роутер, DNS-сервер и выбранный вами адрес, и с какой задержкой.</value>
-  </data>
-  <data name="Tools_ConnectionTestTarget" xml:space="preserve">
-    <value>Вашим роутером, DNS-сервером и адресами, которые вы вводите</value>
-  </data>
-  <data name="Tools_ConnectionTestSafety" xml:space="preserve">
-    <value>Запускается только вами и обращается только к показанным адресам. Других сетевых обращений aiodk не делает; PRIVACY.md будет указывать это.</value>
   </data>
   <data name="Tools_DriverUpdatesTitle" xml:space="preserve">
     <value>Поиск и обновление драйверов</value>
@@ -815,5 +773,380 @@
   </data>
   <data name="Tools_DriverUpdatesSafety" xml:space="preserve">
     <value>Для поиска нужен интернет, поэтому функция будет выключена, пока вы её не включите, и указана в PRIVACY.md. Без вашего подтверждения ничего не устанавливается.</value>
+  </data>
+  <data name="Common_Stop" xml:space="preserve">
+    <value>Стоп</value>
+  </data>
+  <data name="Unit_MsFormat" xml:space="preserve">
+    <value>{0} мс</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Главная</value>
+  </data>
+  <data name="NavGroup_Planned" xml:space="preserve">
+    <value>в планах</value>
+  </data>
+  <data name="Nav_SpeedTest" xml:space="preserve">
+    <value>Тест скорости</value>
+  </data>
+  <data name="Nav_Ping" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="Nav_Traceroute" xml:space="preserve">
+    <value>Трассировка</value>
+  </data>
+  <data name="Nav_DnsLookup" xml:space="preserve">
+    <value>DNS-запрос</value>
+  </data>
+  <data name="Nav_PortCheck" xml:space="preserve">
+    <value>Проверка порта</value>
+  </data>
+  <data name="Home_Title" xml:space="preserve">
+    <value>Добро пожаловать в aiodk</value>
+  </data>
+  <data name="Home_Subtitle" xml:space="preserve">
+    <value>All-in-One Device Kit — небольшое портативное приложение для Windows для проверки оборудования и сети.</value>
+  </data>
+  <data name="Home_WhatTitle" xml:space="preserve">
+    <value>Что умеет</value>
+  </data>
+  <data name="Home_Point1" xml:space="preserve">
+    <value>Отчёты об износе батареи, CPU, GPU, памяти, дисках и состоянии накопителей (SMART), портах USB и сетевых портах.</value>
+  </data>
+  <data name="Home_Point2" xml:space="preserve">
+    <value>Сетевые инструменты без прав администратора: тест скорости, ping, трассировка, DNS-запрос, проверка порта и сведения об адаптерах.</value>
+  </data>
+  <data name="Home_Point3" xml:space="preserve">
+    <value>Экспорт любого отчёта в JSON или автономный HTML-файл.</value>
+  </data>
+  <data name="Home_Point4" xml:space="preserve">
+    <value>Конфиденциальность по умолчанию: без телеметрии, без учётных записей и без сетевого трафика, пока вы сами не запустите сетевой тест.</value>
+  </data>
+  <data name="Home_Point5" xml:space="preserve">
+    <value>Компактно и портативно: один файл, работает без установки, на английском, немецком и русском.</value>
+  </data>
+  <data name="Home_FeaturesTitle" xml:space="preserve">
+    <value>Возможности</value>
+  </data>
+  <data name="Home_FeaturesHint" xml:space="preserve">
+    <value>Нажмите на страницу, чтобы открыть её.</value>
+  </data>
+  <data name="Home_AboutTitle" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="Home_AboutText" xml:space="preserve">
+    <value>aiodk разрабатывает Михаил Кочетов (Австрия). Программа бесплатна и распространяется с открытым исходным кодом по лицензии MIT.</value>
+  </data>
+  <data name="Home_Version" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="Home_LinkWebsite" xml:space="preserve">
+    <value>Сайт aiodk</value>
+  </data>
+  <data name="Home_LinkAuthor" xml:space="preserve">
+    <value>Михаил Кочетов · kochetovmike.github.io</value>
+  </data>
+  <data name="Home_LinkSource" xml:space="preserve">
+    <value>Исходный код</value>
+  </data>
+  <data name="Home_LinkPrivacy" xml:space="preserve">
+    <value>Конфиденциальность</value>
+  </data>
+  <data name="HomeDesc_Dashboard" xml:space="preserve">
+    <value>CPU, память, батарея и время работы в реальном времени</value>
+  </data>
+  <data name="HomeDesc_Battery" xml:space="preserve">
+    <value>износ, циклы, уровень заряда</value>
+  </data>
+  <data name="HomeDesc_Cpu" xml:space="preserve">
+    <value>модель, ядра, частоты, нагрузка</value>
+  </data>
+  <data name="HomeDesc_Gpu" xml:space="preserve">
+    <value>видеоадаптеры, VRAM, драйвер</value>
+  </data>
+  <data name="HomeDesc_Memory" xml:space="preserve">
+    <value>модули, объём, скорость</value>
+  </data>
+  <data name="HomeDesc_Storage" xml:space="preserve">
+    <value>диски, тома, состояние накопителей</value>
+  </data>
+  <data name="HomeDesc_Ports" xml:space="preserve">
+    <value>скорость USB, открытые сетевые порты</value>
+  </data>
+  <data name="HomeDesc_SpeedTest" xml:space="preserve">
+    <value>загрузка, отдача, пинг и джиттер</value>
+  </data>
+  <data name="HomeDesc_Ping" xml:space="preserve">
+    <value>доступность и время отклика</value>
+  </data>
+  <data name="HomeDesc_Traceroute" xml:space="preserve">
+    <value>все маршрутизаторы на пути к узлу</value>
+  </data>
+  <data name="HomeDesc_DnsLookup" xml:space="preserve">
+    <value>адреса по имени или имя по адресу</value>
+  </data>
+  <data name="HomeDesc_PortCheck" xml:space="preserve">
+    <value>открыт ли TCP-порт</value>
+  </data>
+  <data name="HomeDesc_NetworkAdapters" xml:space="preserve">
+    <value>адреса, скорость, шлюз, DNS</value>
+  </data>
+  <data name="HomeDesc_Benchmark" xml:space="preserve">
+    <value>реальная скорость чтения и записи, проверка USB</value>
+  </data>
+  <data name="HomeDesc_Format" xml:space="preserve">
+    <value>FAT32, exFAT, NTFS для съёмных накопителей</value>
+  </data>
+  <data name="HomeDesc_Flash" xml:space="preserve">
+    <value>.img и ISO Linux на USB с проверкой</value>
+  </data>
+  <data name="HomeDesc_CleanupComputer" xml:space="preserve">
+    <value>временные файлы и кэши с предварительной проверкой</value>
+  </data>
+  <data name="HomeDesc_CleanupDrives" xml:space="preserve">
+    <value>мусор на USB-накопителях и картах памяти</value>
+  </data>
+  <data name="HomeDesc_DriverUpdates" xml:space="preserve">
+    <value>установленные драйверы и новые версии</value>
+  </data>
+  <data name="Speed_Title" xml:space="preserve">
+    <value>Тест скорости</value>
+  </data>
+  <data name="Speed_Subtitle" xml:space="preserve">
+    <value>Скорость загрузки и отдачи, пинг и джиттер вашего интернет-подключения.</value>
+  </data>
+  <data name="Speed_Start" xml:space="preserve">
+    <value>Начать тест</value>
+  </data>
+  <data name="Speed_Ready" xml:space="preserve">
+    <value>Готово к запуску</value>
+  </data>
+  <data name="Speed_Done" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="Speed_PhaseLatency" xml:space="preserve">
+    <value>Измерение пинга…</value>
+  </data>
+  <data name="Speed_PhaseDownload" xml:space="preserve">
+    <value>Проверка загрузки…</value>
+  </data>
+  <data name="Speed_PhaseUpload" xml:space="preserve">
+    <value>Проверка отдачи…</value>
+  </data>
+  <data name="Speed_Download" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="Speed_Upload" xml:space="preserve">
+    <value>Отдача</value>
+  </data>
+  <data name="Speed_Ping" xml:space="preserve">
+    <value>Пинг</value>
+  </data>
+  <data name="Speed_Jitter" xml:space="preserve">
+    <value>Джиттер</value>
+  </data>
+  <data name="Speed_DataUsed" xml:space="preserve">
+    <value>Передано данных</value>
+  </data>
+  <data name="Speed_Server" xml:space="preserve">
+    <value>Сервер</value>
+  </data>
+  <data name="Speed_ServerFormat" xml:space="preserve">
+    <value>Cloudflare {0}</value>
+  </data>
+  <data name="Speed_PublicIp" xml:space="preserve">
+    <value>Публичный IP</value>
+  </data>
+  <data name="Speed_Network" xml:space="preserve">
+    <value>Сеть</value>
+  </data>
+  <data name="Speed_Failed" xml:space="preserve">
+    <value>Тест не удался: {0}</value>
+  </data>
+  <data name="Speed_Note" xml:space="preserve">
+    <value>Измерение через сеть Cloudflare (speed.cloudflare.com) тем же методом, что и kochetovmike.github.io/netspeedtest. Ничего не отправляется, пока вы не нажмёте «Начать тест». Тест длится около 25 секунд и на быстрой линии может передать несколько сотен мегабайт. Результат зависит не только от линии, но и от Wi-Fi и устройства.</value>
+  </data>
+  <data name="Net_PingTitle" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="Net_PingText" xml:space="preserve">
+    <value>Отправляет четыре эхо-запроса и показывает, отвечает ли узел и как быстро.</value>
+  </data>
+  <data name="Net_TraceTitle" xml:space="preserve">
+    <value>Трассировка</value>
+  </data>
+  <data name="Net_TraceText" xml:space="preserve">
+    <value>Показывает маршрутизаторы между этим компьютером и узлом, до 30 переходов.</value>
+  </data>
+  <data name="Net_DnsTitle" xml:space="preserve">
+    <value>DNS-запрос</value>
+  </data>
+  <data name="Net_DnsText" xml:space="preserve">
+    <value>Определяет адреса по имени или имя по адресу через DNS-серверы этого компьютера.</value>
+  </data>
+  <data name="Net_PortTitle" xml:space="preserve">
+    <value>Проверка порта</value>
+  </data>
+  <data name="Net_PortText" xml:space="preserve">
+    <value>Пытается открыть TCP-соединение, чтобы проверить доступность порта. Данные по нему не передаются.</value>
+  </data>
+  <data name="Net_Host" xml:space="preserve">
+    <value>Имя узла или IP-адрес</value>
+  </data>
+  <data name="Net_HostHint" xml:space="preserve">
+    <value>например, 1.1.1.1 или example.com</value>
+  </data>
+  <data name="Net_Port" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="Net_Start" xml:space="preserve">
+    <value>Начать</value>
+  </data>
+  <data name="Net_BadHost" xml:space="preserve">
+    <value>Введите имя узла (например, example.com) или IP-адрес.</value>
+  </data>
+  <data name="Net_BadPort" xml:space="preserve">
+    <value>Введите порт от 1 до 65535.</value>
+  </data>
+  <data name="Net_NotFound" xml:space="preserve">
+    <value>«{0}» не найден. Проверьте написание и подключение.</value>
+  </data>
+  <data name="Net_Failed" xml:space="preserve">
+    <value>Тест не удался: {0}</value>
+  </data>
+  <data name="Net_Stopped" xml:space="preserve">
+    <value>Остановлено.</value>
+  </data>
+  <data name="Net_ColSeq" xml:space="preserve">
+    <value>№</value>
+  </data>
+  <data name="Net_ColReplyFrom" xml:space="preserve">
+    <value>Ответ от</value>
+  </data>
+  <data name="Net_ColTime" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="Net_ColTtl" xml:space="preserve">
+    <value>TTL</value>
+  </data>
+  <data name="Net_ColHop" xml:space="preserve">
+    <value>Переход</value>
+  </data>
+  <data name="Net_ColAddress" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="Net_ColType" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Net_ColValue" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="Net_ColPort" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="Net_ColState" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="Net_TimedOut" xml:space="preserve">
+    <value>Нет ответа (тайм-аут)</value>
+  </data>
+  <data name="Net_Unreachable" xml:space="preserve">
+    <value>Недоступен</value>
+  </data>
+  <data name="Net_UnreachableFrom" xml:space="preserve">
+    <value>Недоступен (сообщил {0})</value>
+  </data>
+  <data name="Net_NoAnswer" xml:space="preserve">
+    <value>* нет ответа</value>
+  </data>
+  <data name="Net_PingSummary" xml:space="preserve">
+    <value>Отправлено {0}, получено {1}, потеряно {2}% · мин. {3}, сред. {4}, макс. {5} · {6}</value>
+  </data>
+  <data name="Net_PingSummaryNone" xml:space="preserve">
+    <value>Отправлено {0}, ответов от {1} нет.</value>
+  </data>
+  <data name="Net_TraceReached" xml:space="preserve">
+    <value>{0} достигнут за {1} {1:plural:переход|перехода|переходов}.</value>
+  </data>
+  <data name="Net_TraceNotReached" xml:space="preserve">
+    <value>{0} не достигнут за {1} {1:plural:переход|перехода|переходов}.</value>
+  </data>
+  <data name="Net_DnsSummary" xml:space="preserve">
+    <value>{0} {0:plural:ответ|ответа|ответов} · DNS-серверы: {1}</value>
+  </data>
+  <data name="Net_PortOpen" xml:space="preserve">
+    <value>Открыт</value>
+  </data>
+  <data name="Net_PortClosed" xml:space="preserve">
+    <value>Закрыт</value>
+  </data>
+  <data name="Net_PortTimedOut" xml:space="preserve">
+    <value>Нет ответа</value>
+  </data>
+  <data name="Net_PortUnreachable" xml:space="preserve">
+    <value>Недоступен</value>
+  </data>
+  <data name="Net_PortOpenSummary" xml:space="preserve">
+    <value>Порт {1} на {0} открыт.</value>
+  </data>
+  <data name="Net_PortClosedSummary" xml:space="preserve">
+    <value>Порт {1} на {0} закрыт: узел ответил, но отклонил соединение.</value>
+  </data>
+  <data name="Net_PortTimedOutSummary" xml:space="preserve">
+    <value>Порт {1} на {0} не ответил за 4 секунды. Возможно, соединение блокирует брандмауэр.</value>
+  </data>
+  <data name="Net_PortUnreachableSummary" xml:space="preserve">
+    <value>{0} недоступен с этого компьютера.</value>
+  </data>
+  <data name="Net_Note" xml:space="preserve">
+    <value>Запускается только по кнопке «Начать», обращается только к введённому узлу и не требует прав администратора.</value>
+  </data>
+  <data name="Adapters_Title" xml:space="preserve">
+    <value>Сетевые адаптеры</value>
+  </data>
+  <data name="Adapters_Subtitle" xml:space="preserve">
+    <value>Все сетевые адаптеры с адресами, скоростью, шлюзом и DNS-серверами. Данные берутся из Windows, ничего не отправляется.</value>
+  </data>
+  <data name="Adapters_KindEthernet" xml:space="preserve">
+    <value>Ethernet</value>
+  </data>
+  <data name="Adapters_KindWiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Adapters_KindMobile" xml:space="preserve">
+    <value>Мобильная сеть</value>
+  </data>
+  <data name="Adapters_KindOther" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="Adapters_Connected" xml:space="preserve">
+    <value>Подключён</value>
+  </data>
+  <data name="Adapters_Disconnected" xml:space="preserve">
+    <value>Отключён</value>
+  </data>
+  <data name="Adapters_Description" xml:space="preserve">
+    <value>Устройство</value>
+  </data>
+  <data name="Adapters_LinkSpeed" xml:space="preserve">
+    <value>Скорость подключения</value>
+  </data>
+  <data name="Adapters_Mac" xml:space="preserve">
+    <value>MAC-адрес</value>
+  </data>
+  <data name="Adapters_IPv4" xml:space="preserve">
+    <value>IPv4</value>
+  </data>
+  <data name="Adapters_IPv6" xml:space="preserve">
+    <value>IPv6</value>
+  </data>
+  <data name="Adapters_Gateway" xml:space="preserve">
+    <value>Шлюз</value>
+  </data>
+  <data name="Adapters_Dns" xml:space="preserve">
+    <value>DNS-серверы</value>
+  </data>
+  <data name="Adapters_DnsSuffix" xml:space="preserve">
+    <value>DNS-суффикс</value>
   </data>
 </root>

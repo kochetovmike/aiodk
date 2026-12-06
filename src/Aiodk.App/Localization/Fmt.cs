@@ -81,6 +81,26 @@ public static class Fmt
     }
 
     /// <summary>USB negotiated link speed: "480 Mb/s", "5 Gb/s", ...</summary>
+    /// <summary>Measured throughput: 94.37 Mbps, or 1.25 Gbps from 1000 Mbps up.</summary>
+    public static string Throughput(double? mbps) => mbps switch
+    {
+        null => Missing,
+        >= 1000 => L.Format("Unit_GbpsFormat", (mbps.Value / 1000).ToString("0.00", C)),
+        _ => L.Format("Unit_MbpsFormat", mbps.Value.ToString("0.00", C)),
+    };
+
+    /// <summary>Adapter link speed from bits per second: 100 Mbps, 1 Gbps, 2.4 Gbps.</summary>
+    public static string LinkSpeed(long? bitsPerSecond) => bitsPerSecond switch
+    {
+        null or <= 0 => Missing,
+        >= 1_000_000_000 => L.Format("Unit_GbpsFormat", (bitsPerSecond.Value / 1e9).ToString("0.#", C)),
+        _ => L.Format("Unit_MbpsFormat", (bitsPerSecond.Value / 1e6).ToString("0.#", C)),
+    };
+
+    /// <summary>Milliseconds: 12 ms, or 12.4 ms with <paramref name="decimals"/> = 1.</summary>
+    public static string Ms(double? ms, int decimals = 0) =>
+        ms is { } v ? L.Format("Unit_MsFormat", v.ToString(decimals == 0 ? "0" : "0." + new string('0', decimals), C)) : Missing;
+
     public static string UsbSpeed(UsbSpeed? speed) => speed switch
     {
         Core.Models.UsbSpeed.Low => L.Format("Unit_MbpsFormat", 1.5.ToString("0.#", C)),

@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.Json.Serialization;
 
 namespace Aiodk.App.Settings;
@@ -15,16 +14,8 @@ public sealed class AppSettings
     /// <summary>"en", "de" or "ru".</summary>
     public string Language { get; set; } = "en";
 
-    /// <summary>First-launch defaults: dark theme; language follows the OS if it is German or Russian, else English.</summary>
-    public static AppSettings CreateDefault(CultureInfo? osUiCulture = null)
-    {
-        var os = (osUiCulture ?? CultureInfo.CurrentUICulture).TwoLetterISOLanguageName;
-        return new AppSettings
-        {
-            Theme = DarkTheme,
-            Language = os is "de" or "ru" ? os : "en",
-        };
-    }
+    /// <summary>First-launch defaults (fresh install or new portable copy): dark theme, English. The user can switch both.</summary>
+    public static AppSettings CreateDefault() => new() { Theme = DarkTheme, Language = "en" };
 
     /// <summary>Repairs values from a hand-edited or older file.</summary>
     public AppSettings Normalize()

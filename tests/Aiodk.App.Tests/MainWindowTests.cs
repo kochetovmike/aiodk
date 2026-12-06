@@ -63,6 +63,8 @@ public sealed class MainWindowTests
             var (window, vm) = Open();
             try
             {
+                vm.Navigate(PageKind.Dashboard);
+                Pump();
                 var dash = Assert.IsType<DashboardViewModel>(vm.CurrentPage);
                 Assert.True(dash.IsPolling);
                 Assert.Equal("23%", dash.CpuTile.Value);
@@ -89,6 +91,8 @@ public sealed class MainWindowTests
             var (window, vm) = Open();
             try
             {
+                vm.Navigate(PageKind.Dashboard);
+                Pump();
                 var dash = Assert.IsType<DashboardViewModel>(vm.CurrentPage);
                 Assert.True(dash.IsPolling);
 
@@ -115,7 +119,39 @@ public sealed class MainWindowTests
     }
 
     [Fact]
-    public void Sidebar_has_diagnostics_and_tool_groups_with_one_selection()
+    public void Fresh_start_opens_home_with_feature_tree_and_about()
+    {
+        Ui.Run(() =>
+        {
+            var (window, vm) = Open();
+            try
+            {
+                var home = Assert.IsType<HomeViewModel>(vm.CurrentPage);
+                Assert.Equal(PageKind.Home, vm.SelectedTab?.Kind);
+                Assert.False(home.CanRefresh);
+
+                // The tree mirrors the sidebar sections (everything except the standalone Home link).
+                Assert.Equal(vm.NavGroups.Count - 1, home.Branches.Count);
+                Assert.Equal(vm.Tabs.Count - 1, home.Branches.Sum(b => b.Entries.Count));
+                var texts = AllText(window).ToList();
+                Assert.Contains(texts, t => t.Contains("Michael Kochetov", StringComparison.Ordinal));
+
+                // Clicking a tree entry opens that page.
+                home.Branches.Single(b => b.Entries.Any(e => e.Title == vm.Tabs.Single(t => t.Kind == PageKind.SpeedTest).Title))
+                    .Entries.First(e => e.Title == vm.Tabs.Single(t => t.Kind == PageKind.SpeedTest).Title).Open.Execute(null);
+                Pump();
+                Assert.IsType<SpeedTestViewModel>(vm.CurrentPage);
+            }
+            finally
+            {
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
+    public void Sidebar_has_home_then_diagnostics_and_tool_groups_with_one_selection()
     {
         Ui.Run(() =>
         {
@@ -123,21 +159,30 @@ public sealed class MainWindowTests
             try
             {
                 Assert.Equal(
-                    ["NavGroup_Diagnostics", "NavGroup_StorageTools", "NavGroup_NetworkTools", "NavGroup_DriverTools"],
+                    [null, "NavGroup_Diagnostics", "NavGroup_NetworkTools", "NavGroup_StorageTools", "NavGroup_DriverTools"],
                     vm.NavGroups.Select(g => g.TitleKey));
-                var (diagnostics, tools) = (vm.NavGroups[0], vm.NavGroups[1]);
-                Assert.Equal([PageKind.NetworkAdapters, PageKind.ConnectionTest], vm.NavGroups[2].Items.Select(i => i.Kind));
-                Assert.Equal([PageKind.DriverUpdates], vm.NavGroups[3].Items.Select(i => i.Kind));
+                var (homeGroup, diagnostics, network, tools) = (vm.NavGroups[0], vm.NavGroups[1], vm.NavGroups[2], vm.NavGroups[3]);
+                Assert.False(homeGroup.HasHeader);
+                Assert.Equal([PageKind.Home], homeGroup.Items.Select(i => i.Kind));
+                Assert.Equal(
+                    [PageKind.SpeedTest, PageKind.Ping, PageKind.Traceroute, PageKind.DnsLookup, PageKind.PortCheck, PageKind.NetworkAdapters],
+                    network.Items.Select(i => i.Kind));
+                Assert.Equal([PageKind.DriverUpdates], vm.NavGroups[4].Items.Select(i => i.Kind));
                 Assert.False(diagnostics.HasNote);
-                Assert.True(vm.NavGroups[2].HasNote);
+                Assert.False(network.HasNote);
+                Assert.True(tools.HasNote);
+                Assert.True(vm.NavGroups[4].HasNote);
                 Assert.Equal(
                     [PageKind.Dashboard, PageKind.Battery, PageKind.Cpu, PageKind.Gpu, PageKind.Memory, PageKind.Storage, PageKind.Ports],
                     diagnostics.Items.Select(i => i.Kind));
                 Assert.Equal(
                     [PageKind.Benchmark, PageKind.Format, PageKind.Flash, PageKind.CleanupComputer, PageKind.CleanupDrives],
                     tools.Items.Select(i => i.Kind));
-                Assert.Equal(PageKind.Dashboard, diagnostics.Selected?.Kind);
+                Assert.Equal(PageKind.Home, homeGroup.Selected?.Kind);
                 Assert.All(vm.NavGroups.Skip(1), g => Assert.Null(g.Selected));
+                vm.Navigate(PageKind.Dashboard);
+                Pump();
+                Assert.Null(homeGroup.Selected);
 
                 // Clicking a tool (the group's list sets Selected) opens it and clears the other group.
                 tools.Selected = tools.Items[2];
@@ -151,7 +196,7 @@ public sealed class MainWindowTests
                 // Collapsing hides a section; navigating into it expands it again.
                 diagnostics.IsExpanded = false;
                 Pump();
-                Assert.DoesNotContain(vm.Tabs[1].Title, AllText(window));
+                Assert.DoesNotContain(vm.Tabs[2].Title, AllText(window));
                 vm.Navigate(PageKind.Memory);
                 Pump();
                 Assert.True(diagnostics.IsExpanded);
