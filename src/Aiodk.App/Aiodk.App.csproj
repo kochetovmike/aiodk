@@ -21,6 +21,21 @@
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 
+  <!--
+    Microsoft.Management.Infrastructure (CIM/WMI) ships its runtime DLLs with lowercase file names, so ILLink
+    can't match them to the referenced assembly and silently drops them: every CIM probe then fails with
+    FileNotFoundException in the published exe only. Keep those two assemblies untrimmed.
+    `aiodk.exe -\-self-test` (run by CI on the published exe) catches regressions.
+  -->
+  <Target Name="KeepCimAssembliesUntrimmed" AfterTargets="PrepareForILLink">
+    <ItemGroup>
+      <ManagedAssemblyToLink Condition="$([System.String]::Copy('%(Filename)').StartsWith('microsoft.management.infrastructure', System.StringComparison.OrdinalIgnoreCase))">
+        <TrimMode>copy</TrimMode>
+        <IsTrimmable>false</IsTrimmable>
+      </ManagedAssemblyToLink>
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <InternalsVisibleTo Include="Aiodk.App.Tests" />
   </ItemGroup>

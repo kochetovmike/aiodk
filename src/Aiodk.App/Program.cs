@@ -18,6 +18,13 @@ internal static class Program
             return HelperNotAvailableExitCode;
         }
 
+        // aiodk.exe --self-test <report-file>: run every probe headless (used by CI on the published exe).
+        var selfTest = Array.FindIndex(args, a => string.Equals(a, SelfTest.Flag, StringComparison.OrdinalIgnoreCase));
+        if (selfTest >= 0)
+        {
+            return SelfTest.Run(selfTest + 1 < args.Length ? args[selfTest + 1] : "aiodk-self-test.txt");
+        }
+
         return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 

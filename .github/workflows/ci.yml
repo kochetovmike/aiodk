@@ -43,6 +43,13 @@ jobs:
         run: dotnet test --solution Aiodk.sln -c Release --no-build
       - name: Publish portable exe (smoke)
         run: dotnet publish src/Aiodk.App/Aiodk.App.csproj -c Release -r win-x64 -o artifacts/win-x64
+      # Runs every probe in the published (trimmed, single-file) exe; packaging bugs only show up there.
+      - name: Self-test published exe
+        shell: pwsh
+        run: |
+          $p = Start-Process artifacts/win-x64/aiodk.exe -ArgumentList '--self-test', 'self-test.txt' -Wait -PassThru
+          Get-Content self-test.txt
+          if ($p.ExitCode -ne 0) { throw "Self-test failed (exit code $($p.ExitCode))" }
       - uses: actions/upload-artifact@v4
         with:
           name: aiodk-win-x64-ci

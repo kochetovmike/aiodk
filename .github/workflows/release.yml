@@ -49,6 +49,14 @@ jobs:
       - name: Publish portable exe
         run: dotnet publish src/Aiodk.App/Aiodk.App.csproj -c Release -r win-x64 -o publish/win-x64
 
+      # Runs every probe in the published (trimmed, single-file) exe; packaging bugs only show up there.
+      - name: Self-test published exe
+        shell: pwsh
+        run: |
+          $p = Start-Process publish/win-x64/aiodk.exe -ArgumentList '--self-test', 'self-test.txt' -Wait -PassThru
+          Get-Content self-test.txt
+          if ($p.ExitCode -ne 0) { throw "Self-test failed (exit code $($p.ExitCode))" }
+
       # TODO before v1.0: sign aiodk.exe and the installer (SignPath Foundation or Azure Trusted Signing).
       # Unsigned builds trigger SmartScreen warnings.
 

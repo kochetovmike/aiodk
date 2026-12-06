@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.2.3] - 2026-12-06
+
+Fixes the published app showing "Couldn't read this data" on almost every page.
+
+### Downloads
+
+- Installer: [aiodk-0.2.3-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.3/aiodk-0.2.3-win-x64-setup.exe)
+- Portable: [aiodk-0.2.3-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.3/aiodk-0.2.3-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.3/SHA256SUMS)
+
+### Bug fixes
+
+- **All Windows reports failed in the published exe** (portable and installed, with or without admin): trimming silently dropped the CIM/WMI library (`Microsoft.Management.Infrastructure`), because its DLLs have lowercase file names. Those two assemblies are now kept untrimmed. Debug builds were never affected, which is why tests missed it.
+
+### Tests
+
+- New `aiodk.exe --self-test <file>` mode runs every probe without opening a window. CI and the release workflow now run it against the published exe and fail if any probe errors.
+
 ## [0.2.2] - 2026-12-06
 
 Website generated from the latest release. The app is unchanged from 0.2.0.

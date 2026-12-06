@@ -19,7 +19,7 @@ dotnet format Aiodk.sln --verify-no-changes              # CI format check (LF l
 dotnet run --project src/Aiodk.App                       # run the app
 dotnet build src/Aiodk.App -p:AiodkNoPlatform=true       # UI only, with UnsupportedPlatformBackend
 dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64   # single-file, self-contained, trimmed aiodk.exe
-ISCC /DAppVersion=0.2.2 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
+ISCC /DAppVersion=0.2.3 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
 ```
 
 - Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README and CHANGELOG link to the versioned download URLs, so update them on each release (the website updates itself).
@@ -29,6 +29,7 @@ ISCC /DAppVersion=0.2.2 packaging/windows/aiodk.iss      # Inno Setup 6 installe
 - The repo uses SHA-256 git object ids. SourceLink is disabled in `Directory.Build.props` because of it, and workflows must not use `actions/checkout` (it creates SHA-1 repos and fails with "couldn't find remote ref"); they use the plain-git "Checkout (SHA-256 repository)" step instead.
 - Package versions are central in `Directory.Packages.props`; `nuget.config` pins nuget.org as the only source.
 - `Directory.Build.props` holds `<Version>` (bumped at release), .NET 10, nullable, warnings as errors, and workstation non-concurrent GC. Don't enable `InvariantGlobalization`: it breaks DE/RU number formatting.
+- **Always test the published exe, not just Debug:** `aiodk.exe --self-test out.txt` runs every probe headless and exits 1 on any Error (CI and release run it). Trimming once dropped `Microsoft.Management.Infrastructure` (lowercase DLL names confuse ILLink), breaking every CIM probe only in the published exe; the `KeepCimAssembliesUntrimmed` target in `Aiodk.App.csproj` prevents that.
 - The app uses software rendering (`Win32RenderingMode.Software` in `Program.cs`). The GPU renderer pushed the working set to ~180 MB vs ~100 MB, over the 120 MB budget.
 
 ## Architecture
