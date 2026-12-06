@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/kochetovmike/aiodk/schemas/benchmark.schema.json",
-  "title": "aiodk disk benchmark result (DRAFT)",
-  "description": "DRAFT for a later milestone (disk benchmark). Not produced by aiodk v0.1; the layout may change before it ships.",
-  "$comment": "Draft. Keep in sync with Aiodk.Core/Benchmark models once they exist.",
+  "title": "aiodk disk benchmark result",
+  "description": "Result of one finished, non-destructive disk benchmark run (temporary test file on a volume). Speeds are decimal MB/s (1 MB = 1,000,000 bytes).",
+  "$comment": "Keep in sync with Aiodk.Core/Models/BenchmarkReport.cs.",
   "type": "object",
   "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
   "additionalProperties": false,
@@ -15,35 +15,50 @@
     "os": { "type": "string" },
     "osVersion": { "type": "string" },
     "machineName": { "type": "string" },
-    "data": { "$ref": "#/$defs/benchmarkResult" }
+    "data": { "$ref": "#/$defs/benchmarkReport" }
   },
   "$defs": {
-    "benchmarkResult": {
+    "nullableString": { "type": ["string", "null"] },
+    "nullableRate": { "type": ["number", "null"], "minimum": 0 },
+    "benchmarkReport": {
       "type": "object",
-      "required": ["disk", "targetPath", "testFileSizeBytes", "dryRun", "tests"],
+      "required": ["volume", "options", "tests"],
       "additionalProperties": false,
       "properties": {
-        "disk": {
-          "type": "object",
-          "description": "Disk identity (number + serial + size), as used by the safety layer.",
-          "required": ["number", "model", "serialNumber", "sizeBytes"],
-          "additionalProperties": false,
-          "properties": {
-            "number": { "type": "integer", "minimum": 0 },
-            "model": { "type": "string" },
-            "serialNumber": { "type": ["string", "null"] },
-            "sizeBytes": { "type": "integer", "minimum": 0 }
-          }
-        },
-        "targetPath": { "type": "string", "description": "Volume or directory the temporary test file was written to." },
-        "testFileSizeBytes": { "type": "integer", "minimum": 0 },
-        "dryRun": { "type": "boolean" },
-        "tests": { "type": "array", "items": { "$ref": "#/$defs/benchmarkTest" } }
+        "volume": { "$ref": "#/$defs/volume" },
+        "options": { "$ref": "#/$defs/options" },
+        "tests": { "type": "array", "items": { "$ref": "#/$defs/test" } }
       }
     },
-    "benchmarkTest": {
+    "volume": {
       "type": "object",
-      "required": ["name", "pattern", "blockSizeBytes", "queueDepth", "threads", "readMBps", "writeMBps", "readIops", "writeIops", "averageLatencyMicroseconds"],
+      "description": "The volume the temporary test file was written to, and its disk when known.",
+      "required": ["driveLetter", "label", "fileSystem", "sizeBytes", "diskNumber", "diskModel", "diskBusType"],
+      "additionalProperties": false,
+      "properties": {
+        "driveLetter": { "type": "string", "pattern": "^[A-Z]$" },
+        "label": { "$ref": "#/$defs/nullableString" },
+        "fileSystem": { "$ref": "#/$defs/nullableString" },
+        "sizeBytes": { "type": ["integer", "null"], "minimum": 0 },
+        "diskNumber": { "type": ["integer", "null"], "minimum": 0 },
+        "diskModel": { "$ref": "#/$defs/nullableString" },
+        "diskBusType": { "enum": ["Unknown", "Sata", "Sas", "Nvme", "Usb", "Sd", "Mmc", "Scsi", "Raid", "Virtual", "Other", null] }
+      }
+    },
+    "options": {
+      "type": "object",
+      "required": ["testSizeBytes", "passes", "passDurationSeconds", "score"],
+      "additionalProperties": false,
+      "properties": {
+        "testSizeBytes": { "type": "integer", "minimum": 0 },
+        "passes": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "passDurationSeconds": { "type": "number", "minimum": 0 },
+        "score": { "enum": ["Best", "Median"], "description": "Best: the fastest pass. Median: the middle pass." }
+      }
+    },
+    "test": {
+      "type": "object",
+      "required": ["name", "pattern", "blockSizeBytes", "queueDepth", "threads", "readMBps", "writeMBps", "readIops", "writeIops"],
       "additionalProperties": false,
       "properties": {
         "name": { "type": "string", "examples": ["SEQ1M Q8T1", "RND4K Q32T1", "RND4K Q1T1"] },
@@ -51,11 +66,10 @@
         "blockSizeBytes": { "type": "integer", "minimum": 512 },
         "queueDepth": { "type": "integer", "minimum": 1 },
         "threads": { "type": "integer", "minimum": 1 },
-        "readMBps": { "type": ["number", "null"], "minimum": 0 },
-        "writeMBps": { "type": ["number", "null"], "minimum": 0 },
-        "readIops": { "type": ["number", "null"], "minimum": 0 },
-        "writeIops": { "type": ["number", "null"], "minimum": 0 },
-        "averageLatencyMicroseconds": { "type": ["number", "null"], "minimum": 0 }
+        "readMBps": { "$ref": "#/$defs/nullableRate" },
+        "writeMBps": { "$ref": "#/$defs/nullableRate" },
+        "readIops": { "$ref": "#/$defs/nullableRate" },
+        "writeIops": { "$ref": "#/$defs/nullableRate" }
       }
     }
   }

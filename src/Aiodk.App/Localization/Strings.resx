@@ -2034,4 +2034,100 @@
   <data name="HomeDesc_AuditLog" xml:space="preserve">
     <value>Every format, flash and cleanup aiodk has run on this PC</value>
   </data>
+  <data name="Audit_Subtitle" xml:space="preserve">
+    <value>Every format, flash and cleanup step aiodk ran on this PC, newest first. Kept only in this local file.</value>
+  </data>
+  <data name="Audit_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Audit_Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Audit_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Audit_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Audit_Clear" xml:space="preserve">
+    <value>Clear log</value>
+  </data>
+  <data name="Audit_ClearConfirm" xml:space="preserve">
+    <value>Delete the audit log file? Its entries can't be restored. aiodk starts a new log at the next format, flash or cleanup.</value>
+  </data>
+  <data name="Audit_ClearConfirmButton" xml:space="preserve">
+    <value>Delete log</value>
+  </data>
+  <data name="Audit_Cleared" xml:space="preserve">
+    <value>The audit log was deleted.</value>
+  </data>
+  <data name="Audit_ClearFailed" xml:space="preserve">
+    <value>The audit log couldn't be deleted. It may be in use; try again.</value>
+  </data>
+  <data name="Audit_NoFolder" xml:space="preserve">
+    <value>The log folder doesn't exist yet. It is created at the first format, flash or cleanup.</value>
+  </data>
+  <data name="Audit_OpenFailed" xml:space="preserve">
+    <value>Couldn't open {0}.</value>
+  </data>
+  <data name="Audit_ReadFailed" xml:space="preserve">
+    <value>The audit log couldn't be read: {0}</value>
+  </data>
+  <data name="Audit_Empty" xml:space="preserve">
+    <value>No entries yet. Format, flash and cleanup write a line here for every step, including dry runs and refused requests.</value>
+  </data>
+  <data name="Audit_Count" xml:space="preserve">
+    <value>{0} {0:plural:entry|entries}</value>
+  </data>
+  <data name="Audit_CountFiltered" xml:space="preserve">
+    <value>{0} of {1} {1:plural:entry|entries}</value>
+  </data>
+  <data name="Audit_Skipped" xml:space="preserve">
+    <value>{0} {0:plural:line|lines} couldn't be read and {0:plural:was|were} skipped.</value>
+  </data>
+  <data name="Audit_Truncated" xml:space="preserve">
+    <value>Showing the newest {0} entries; older ones remain in the file.</value>
+  </data>
+  <data name="Audit_NoMatches" xml:space="preserve">
+    <value>No entries match the filters.</value>
+  </data>
+  <data name="Audit_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Audit_What" xml:space="preserve">
+    <value>Action and target</value>
+  </data>
+  <data name="Audit_DryRun" xml:space="preserve">
+    <value>Dry run</value>
+  </data>
+  <data name="Audit_DiskLine" xml:space="preserve">
+    <value>Disk {0} · {1} · serial {2} · {3}</value>
+  </data>
+  <data name="Audit_Action_format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Audit_Action_flash" xml:space="preserve">
+    <value>Flash image</value>
+  </data>
+  <data name="Audit_Action_clean" xml:space="preserve">
+    <value>Cleanup</value>
+  </data>
+  <data name="Audit_Action_helper" xml:space="preserve">
+    <value>Helper</value>
+  </data>
+  <data name="Audit_Result_started" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="Audit_Result_ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Audit_Result_failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Audit_Result_cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Audit_Result_refused" xml:space="preserve">
+    <value>Refused</value>
+  </data>
 </root>

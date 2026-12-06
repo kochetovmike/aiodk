@@ -151,6 +151,7 @@ public static class ReportSchemas
     public const string UsbPorts = "usb-ports";
     public const string NetPorts = "net-ports";
     public const string System = "system";
+    public const string Benchmark = "benchmark";
 }
 
 /// <summary>Every report section; each one carries its own probe status.</summary>

@@ -2034,4 +2034,100 @@
   <data name="HomeDesc_AuditLog" xml:space="preserve">
     <value>Все форматирования, записи образов и очистки, выполненные aiodk на этом ПК</value>
   </data>
+  <data name="Audit_Subtitle" xml:space="preserve">
+    <value>Все шаги форматирования, записи образов и очистки, выполненные aiodk на этом ПК, сначала новые. Хранится только в этом локальном файле.</value>
+  </data>
+  <data name="Audit_Action" xml:space="preserve">
+    <value>Действие</value>
+  </data>
+  <data name="Audit_Result" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="Audit_All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Audit_OpenFolder" xml:space="preserve">
+    <value>Открыть папку</value>
+  </data>
+  <data name="Audit_Clear" xml:space="preserve">
+    <value>Очистить журнал</value>
+  </data>
+  <data name="Audit_ClearConfirm" xml:space="preserve">
+    <value>Удалить файл журнала? Записи нельзя будет восстановить. aiodk начнёт новый журнал при следующем форматировании, записи образа или очистке.</value>
+  </data>
+  <data name="Audit_ClearConfirmButton" xml:space="preserve">
+    <value>Удалить журнал</value>
+  </data>
+  <data name="Audit_Cleared" xml:space="preserve">
+    <value>Журнал удалён.</value>
+  </data>
+  <data name="Audit_ClearFailed" xml:space="preserve">
+    <value>Не удалось удалить журнал. Возможно, он используется; попробуйте ещё раз.</value>
+  </data>
+  <data name="Audit_NoFolder" xml:space="preserve">
+    <value>Папки журнала ещё нет. Она создаётся при первом форматировании, записи образа или очистке.</value>
+  </data>
+  <data name="Audit_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть {0}.</value>
+  </data>
+  <data name="Audit_ReadFailed" xml:space="preserve">
+    <value>Не удалось прочитать журнал: {0}</value>
+  </data>
+  <data name="Audit_Empty" xml:space="preserve">
+    <value>Записей пока нет. Форматирование, запись образов и очистка добавляют сюда строку на каждый шаг, включая пробные запуски и отклонённые запросы.</value>
+  </data>
+  <data name="Audit_Count" xml:space="preserve">
+    <value>{0} {0:plural:запись|записи|записей}</value>
+  </data>
+  <data name="Audit_CountFiltered" xml:space="preserve">
+    <value>{0} из {1} {1:plural:записи|записей|записей}</value>
+  </data>
+  <data name="Audit_Skipped" xml:space="preserve">
+    <value>Пропущено нечитаемых строк: {0}.</value>
+  </data>
+  <data name="Audit_Truncated" xml:space="preserve">
+    <value>Показаны последние записи ({0}); более старые остаются в файле.</value>
+  </data>
+  <data name="Audit_NoMatches" xml:space="preserve">
+    <value>Нет записей, подходящих под фильтры.</value>
+  </data>
+  <data name="Audit_Time" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="Audit_What" xml:space="preserve">
+    <value>Действие и цель</value>
+  </data>
+  <data name="Audit_DryRun" xml:space="preserve">
+    <value>Пробный запуск</value>
+  </data>
+  <data name="Audit_DiskLine" xml:space="preserve">
+    <value>Диск {0} · {1} · серийный номер {2} · {3}</value>
+  </data>
+  <data name="Audit_Action_format" xml:space="preserve">
+    <value>Форматирование</value>
+  </data>
+  <data name="Audit_Action_flash" xml:space="preserve">
+    <value>Запись образа</value>
+  </data>
+  <data name="Audit_Action_clean" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
+  <data name="Audit_Action_helper" xml:space="preserve">
+    <value>Вспомогательный процесс</value>
+  </data>
+  <data name="Audit_Result_started" xml:space="preserve">
+    <value>Запущено</value>
+  </data>
+  <data name="Audit_Result_ok" xml:space="preserve">
+    <value>Успешно</value>
+  </data>
+  <data name="Audit_Result_failed" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Audit_Result_cancelled" xml:space="preserve">
+    <value>Отменено</value>
+  </data>
+  <data name="Audit_Result_refused" xml:space="preserve">
+    <value>Отклонено</value>
+  </data>
 </root>
