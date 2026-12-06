@@ -2034,4 +2034,154 @@
   <data name="HomeDesc_AuditLog" xml:space="preserve">
     <value>Alle Formatierungen, Flash-Vorgänge und Bereinigungen, die aiodk auf diesem PC ausgeführt hat</value>
   </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Programme, die mit Windows starten, und was gerade CPU und Arbeitsspeicher belegt. aiodk zeigt sie nur an und ändert nichts.</value>
+  </data>
+  <data name="Startup_TaskManagerNote" xml:space="preserve">
+    <value>Um ein Autostart-Programm auszuschalten, verwende Task-Manager → Autostart-Apps.</value>
+  </data>
+  <data name="Startup_OpenTaskManager" xml:space="preserve">
+    <value>Task-Manager öffnen</value>
+  </data>
+  <data name="Startup_TaskManagerFailed" xml:space="preserve">
+    <value>Task-Manager konnte nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="Startup_EntriesHeader" xml:space="preserve">
+    <value>{0} {0:plural:Autostart-Programm|Autostart-Programme}</value>
+  </data>
+  <data name="Startup_EntriesSummary" xml:space="preserve">
+    <value>{0} aktiviert · {1} deaktiviert</value>
+  </data>
+  <data name="Startup_NoEntries" xml:space="preserve">
+    <value>Keine Autostart-Programme gefunden.</value>
+  </data>
+  <data name="Startup_Enabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Startup_Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="Startup_LocRunUser" xml:space="preserve">
+    <value>Registrierung · aktueller Benutzer</value>
+  </data>
+  <data name="Startup_LocRunOnceUser" xml:space="preserve">
+    <value>Registrierung, einmalig · aktueller Benutzer</value>
+  </data>
+  <data name="Startup_LocRunMachine" xml:space="preserve">
+    <value>Registrierung · alle Benutzer</value>
+  </data>
+  <data name="Startup_LocRunOnceMachine" xml:space="preserve">
+    <value>Registrierung, einmalig · alle Benutzer</value>
+  </data>
+  <data name="Startup_LocRunMachine32" xml:space="preserve">
+    <value>Registrierung (32-Bit) · alle Benutzer</value>
+  </data>
+  <data name="Startup_LocFolderUser" xml:space="preserve">
+    <value>Autostart-Ordner · aktueller Benutzer</value>
+  </data>
+  <data name="Startup_LocFolderCommon" xml:space="preserve">
+    <value>Autostart-Ordner · alle Benutzer</value>
+  </data>
+  <data name="Startup_ProcessesHeader" xml:space="preserve">
+    <value>Aufwendigste Prozesse</value>
+  </data>
+  <data name="Startup_ProcessesNote" xml:space="preserve">
+    <value>Momentaufnahme von {0} {0:plural:Prozess|Prozessen}; CPU über {1} s gemessen. Für eine neue Aufnahme auf Aktualisieren klicken.</value>
+  </data>
+  <data name="Startup_CpuUnreadable" xml:space="preserve">
+    <value>Die CPU-Zeit von {0} {0:plural:Prozess|Prozessen} konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Startup_ByCpu" xml:space="preserve">
+    <value>Nach CPU</value>
+  </data>
+  <data name="Startup_ByMemory" xml:space="preserve">
+    <value>Nach Arbeitsspeicher</value>
+  </data>
+  <data name="Startup_ColProcess" xml:space="preserve">
+    <value>Prozess</value>
+  </data>
+  <data name="Startup_ColMemory" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Startup_MemoryNote" xml:space="preserve">
+    <value>CPU ist der Anteil an allen Prozessorkernen. Speicher ist der private Arbeitssatz, wie in der Spalte „Arbeitsspeicher“ im Task-Manager.</value>
+  </data>
+  <data name="Wifi_Subtitle" xml:space="preserve">
+    <value>Deine Wi-Fi-Verbindung und die Netzwerke in der Umgebung, aus den Daten des Adapters. Es wird nichts ins Internet gesendet.</value>
+  </data>
+  <data name="Wifi_ConnectionHeader" xml:space="preserve">
+    <value>Aktuelle Verbindung</value>
+  </data>
+  <data name="Wifi_AdapterFormat" xml:space="preserve">
+    <value>Adapter: {0}</value>
+  </data>
+  <data name="Wifi_NotConnected" xml:space="preserve">
+    <value>Mit keinem Wi-Fi-Netzwerk verbunden.</value>
+  </data>
+  <data name="Wifi_HiddenSsid" xml:space="preserve">
+    <value>(verborgenes Netzwerk)</value>
+  </data>
+  <data name="Wifi_Signal" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Wifi_Channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+  <data name="Wifi_Band" xml:space="preserve">
+    <value>Band</value>
+  </data>
+  <data name="Wifi_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Wifi_RxRate" xml:space="preserve">
+    <value>Empfangsrate</value>
+  </data>
+  <data name="Wifi_TxRate" xml:space="preserve">
+    <value>Senderate</value>
+  </data>
+  <data name="Wifi_Security" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Wifi_RateFormat" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="Wifi_NearbyHeader" xml:space="preserve">
+    <value>{0} {0:plural:Zugangspunkt|Zugangspunkte} in der Nähe</value>
+  </data>
+  <data name="Wifi_Scan" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="Wifi_Scanning" xml:space="preserve">
+    <value>Suche läuft…</value>
+  </data>
+  <data name="Wifi_ScanNote" xml:space="preserve">
+    <value>Die Liste zeigt, was der Adapter zuletzt empfangen hat. „Suchen“ lässt ihn erneut lauschen: ein lokaler Funkvorgang, nichts geht ins Internet.</value>
+  </data>
+  <data name="Wifi_ScanFailed" xml:space="preserve">
+    <value>Der Adapter hat die Suchanfrage nicht angenommen.</value>
+  </data>
+  <data name="Wifi_LocationNote" xml:space="preserve">
+    <value>Windows verbirgt Wi-Fi-Netzwerkdetails vor Desktop-Apps. Aktiviere die Ortungsdienste und „Desktop-Apps den Zugriff auf deinen Standort erlauben“ unter Einstellungen → Datenschutz und Sicherheit → Standort und klicke dann auf Aktualisieren.</value>
+  </data>
+  <data name="Wifi_OpenLocationSettings" xml:space="preserve">
+    <value>Standorteinstellungen öffnen</value>
+  </data>
+  <data name="Wifi_SettingsFailed" xml:space="preserve">
+    <value>Einstellungen konnten nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="Wifi_CongestionHeader" xml:space="preserve">
+    <value>Kanalauslastung ({0})</value>
+  </data>
+  <data name="Wifi_CongestionNote" xml:space="preserve">
+    <value>Zählt die Netzwerke, die der Adapter auf jedem Kanal empfangen hat (alle Zugangspunkte, auch deine). Kanalbreite und wie stark jedes Netzwerk genutzt wird, sind hier nicht sichtbar.</value>
+  </data>
+  <data name="Wifi_AdviceGood" xml:space="preserve">
+    <value>Dein Kanal {0} gehört hier zu den am wenigsten belegten: {1} {1:plural:anderes Netzwerk überschneidet|andere Netzwerke überschneiden} sich damit.</value>
+  </data>
+  <data name="Wifi_AdviceBetter" xml:space="preserve">
+    <value>Mit deinem Kanal {0} {1:plural:überschneidet|überschneiden} sich {1} {1:plural:anderes Netzwerk|andere Netzwerke}; auf Kanal {2} sind es {3}. Kanal {2} am Router könnte eine stabilere Verbindung bringen.</value>
+  </data>
+  <data name="Wifi_AdviceNoData" xml:space="preserve">
+    <value>Verbinde dich mit einem Wi-Fi-Netzwerk, um eine Kanalempfehlung zu erhalten.</value>
+  </data>
 </root>

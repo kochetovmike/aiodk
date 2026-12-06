@@ -2034,4 +2034,154 @@
   <data name="HomeDesc_AuditLog" xml:space="preserve">
     <value>Все форматирования, записи образов и очистки, выполненные aiodk на этом ПК</value>
   </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Программы, которые запускаются вместе с Windows, и что сейчас нагружает процессор и память. aiodk только показывает их и ничего не меняет.</value>
+  </data>
+  <data name="Startup_TaskManagerNote" xml:space="preserve">
+    <value>Чтобы отключить программу в автозагрузке, откройте Диспетчер задач → Автозагрузка приложений.</value>
+  </data>
+  <data name="Startup_OpenTaskManager" xml:space="preserve">
+    <value>Открыть Диспетчер задач</value>
+  </data>
+  <data name="Startup_TaskManagerFailed" xml:space="preserve">
+    <value>Не удалось открыть Диспетчер задач: {0}</value>
+  </data>
+  <data name="Startup_EntriesHeader" xml:space="preserve">
+    <value>{0} {0:plural:программа|программы|программ} в автозагрузке</value>
+  </data>
+  <data name="Startup_EntriesSummary" xml:space="preserve">
+    <value>Включено: {0} · отключено: {1}</value>
+  </data>
+  <data name="Startup_NoEntries" xml:space="preserve">
+    <value>Программы в автозагрузке не найдены.</value>
+  </data>
+  <data name="Startup_Enabled" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="Startup_Disabled" xml:space="preserve">
+    <value>Отключено</value>
+  </data>
+  <data name="Startup_LocRunUser" xml:space="preserve">
+    <value>Реестр · текущий пользователь</value>
+  </data>
+  <data name="Startup_LocRunOnceUser" xml:space="preserve">
+    <value>Реестр, однократно · текущий пользователь</value>
+  </data>
+  <data name="Startup_LocRunMachine" xml:space="preserve">
+    <value>Реестр · все пользователи</value>
+  </data>
+  <data name="Startup_LocRunOnceMachine" xml:space="preserve">
+    <value>Реестр, однократно · все пользователи</value>
+  </data>
+  <data name="Startup_LocRunMachine32" xml:space="preserve">
+    <value>Реестр (32-бит) · все пользователи</value>
+  </data>
+  <data name="Startup_LocFolderUser" xml:space="preserve">
+    <value>Папка автозагрузки · текущий пользователь</value>
+  </data>
+  <data name="Startup_LocFolderCommon" xml:space="preserve">
+    <value>Папка автозагрузки · все пользователи</value>
+  </data>
+  <data name="Startup_ProcessesHeader" xml:space="preserve">
+    <value>Самые тяжёлые процессы</value>
+  </data>
+  <data name="Startup_ProcessesNote" xml:space="preserve">
+    <value>Снимок {0} {0:plural:процесса|процессов|процессов}; загрузка CPU измерена за {1} с. Для нового снимка нажмите «Обновить».</value>
+  </data>
+  <data name="Startup_CpuUnreadable" xml:space="preserve">
+    <value>Не удалось прочитать время CPU {0} {0:plural:процесса|процессов|процессов}.</value>
+  </data>
+  <data name="Startup_ByCpu" xml:space="preserve">
+    <value>По CPU</value>
+  </data>
+  <data name="Startup_ByMemory" xml:space="preserve">
+    <value>По памяти</value>
+  </data>
+  <data name="Startup_ColProcess" xml:space="preserve">
+    <value>Процесс</value>
+  </data>
+  <data name="Startup_ColMemory" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Startup_MemoryNote" xml:space="preserve">
+    <value>CPU — доля от всех ядер процессора. Память — частный рабочий набор, как в столбце «Память» Диспетчера задач.</value>
+  </data>
+  <data name="Wifi_Subtitle" xml:space="preserve">
+    <value>Ваше подключение Wi-Fi и сети вокруг по данным самого адаптера. В интернет ничего не отправляется.</value>
+  </data>
+  <data name="Wifi_ConnectionHeader" xml:space="preserve">
+    <value>Текущее подключение</value>
+  </data>
+  <data name="Wifi_AdapterFormat" xml:space="preserve">
+    <value>Адаптер: {0}</value>
+  </data>
+  <data name="Wifi_NotConnected" xml:space="preserve">
+    <value>Нет подключения к сети Wi-Fi.</value>
+  </data>
+  <data name="Wifi_HiddenSsid" xml:space="preserve">
+    <value>(скрытая сеть)</value>
+  </data>
+  <data name="Wifi_Signal" xml:space="preserve">
+    <value>Сигнал</value>
+  </data>
+  <data name="Wifi_Channel" xml:space="preserve">
+    <value>Канал</value>
+  </data>
+  <data name="Wifi_Band" xml:space="preserve">
+    <value>Диапазон</value>
+  </data>
+  <data name="Wifi_Standard" xml:space="preserve">
+    <value>Стандарт</value>
+  </data>
+  <data name="Wifi_RxRate" xml:space="preserve">
+    <value>Скорость приёма</value>
+  </data>
+  <data name="Wifi_TxRate" xml:space="preserve">
+    <value>Скорость передачи</value>
+  </data>
+  <data name="Wifi_Security" xml:space="preserve">
+    <value>Безопасность</value>
+  </data>
+  <data name="Wifi_RateFormat" xml:space="preserve">
+    <value>{0} Мбит/с</value>
+  </data>
+  <data name="Wifi_NearbyHeader" xml:space="preserve">
+    <value>{0} {0:plural:точка доступа|точки доступа|точек доступа} рядом</value>
+  </data>
+  <data name="Wifi_Scan" xml:space="preserve">
+    <value>Сканировать</value>
+  </data>
+  <data name="Wifi_Scanning" xml:space="preserve">
+    <value>Сканирование…</value>
+  </data>
+  <data name="Wifi_ScanNote" xml:space="preserve">
+    <value>В списке то, что адаптер слышал в последний раз. «Сканировать» просит его послушать эфир снова: это локальная радиооперация, в интернет ничего не уходит.</value>
+  </data>
+  <data name="Wifi_ScanFailed" xml:space="preserve">
+    <value>Адаптер не принял запрос на сканирование.</value>
+  </data>
+  <data name="Wifi_LocationNote" xml:space="preserve">
+    <value>Windows скрывает сведения о сетях Wi-Fi от классических приложений. Включите службы определения местоположения и «Разрешить классическим приложениям доступ к вашему местоположению» в Параметры → Конфиденциальность и защита → Расположение, затем нажмите «Обновить».</value>
+  </data>
+  <data name="Wifi_OpenLocationSettings" xml:space="preserve">
+    <value>Открыть параметры расположения</value>
+  </data>
+  <data name="Wifi_SettingsFailed" xml:space="preserve">
+    <value>Не удалось открыть Параметры: {0}</value>
+  </data>
+  <data name="Wifi_CongestionHeader" xml:space="preserve">
+    <value>Загруженность каналов ({0})</value>
+  </data>
+  <data name="Wifi_CongestionNote" xml:space="preserve">
+    <value>Число сетей, которые адаптер услышал на каждом канале (все точки доступа, включая ваши). Ширина канала и загруженность каждой сети здесь не видны.</value>
+  </data>
+  <data name="Wifi_AdviceGood" xml:space="preserve">
+    <value>Ваш канал {0} — один из наименее загруженных: с ним {1:plural:пересекается|пересекаются|пересекаются} {1} {1:plural:другая сеть|другие сети|других сетей}.</value>
+  </data>
+  <data name="Wifi_AdviceBetter" xml:space="preserve">
+    <value>С вашим каналом {0} {1:plural:пересекается|пересекаются|пересекаются} {1} {1:plural:другая сеть|другие сети|других сетей}, а на канале {2} — {3}. Если переключить роутер на канал {2}, связь может стать стабильнее.</value>
+  </data>
+  <data name="Wifi_AdviceNoData" xml:space="preserve">
+    <value>Подключитесь к сети Wi-Fi, чтобы получить рекомендацию по каналу.</value>
+  </data>
 </root>
