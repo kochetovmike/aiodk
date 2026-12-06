@@ -19,6 +19,15 @@ The **Adapters** page and everything outside Network tools read local informatio
 
 Planned for a later version: an **update check** against GitHub Releases (`api.github.com/repos/kochetovmike/aiodk/releases/latest`). It will be **off by default**. This file will be updated when it ships.
 
+## Website web tools
+
+The aiodk website has two browser tools, [Speed test & diagnostics](https://kochetovmike.github.io/aiodk/web/speedtest/) and [PDF & formatting](https://kochetovmike.github.io/aiodk/web/pdf-tools/). They follow the same rule as the app:
+
+- **Speed test & diagnostics** contacts `speed.cloudflare.com` only when you press **Start** or **Look up**, and Cloudflare's resolver `cloudflare-dns.com` only when you run a DNS lookup. Your IP and approximate location come from Cloudflare's response headers; no geolocation service is used.
+- **PDF & formatting** works entirely in your browser. Files and text are never uploaded. Its libraries are served from the aiodk site itself, not from a third-party CDN.
+- No analytics, cookies or trackers. The pages only remember which operating system tab you picked for the network commands (in your browser's local storage).
+- The site is hosted on GitHub Pages, so GitHub sees requests for the pages like for any website.
+
 ## Telemetry
 
 None. No analytics, no crash reporting, no usage statistics.

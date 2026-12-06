@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speed test &amp; diagnostics · aiodk web tools</title>
+  <meta name="description" content="Browser network speed test (download, upload, ping, jitter) against Cloudflare, your public IP and network, DNS lookup over HTTPS, and network commands for Windows, macOS and Linux. Part of aiodk by Michael Kochetov.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../web.css">
+  <style>
+    /* Gauges and the centre column */
+    .dash { display: grid; gap: 1rem; align-items: center; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .dash { grid-template-columns: 1fr minmax(200px, 240px) 1fr; } }
+    .gauge { margin: 0 auto; width: 100%; max-width: 300px; }
+    .gauge svg { display: block; width: 100%; height: auto; }
+    .gauge .track { fill: none; stroke: var(--raised); stroke-width: 12; }
+    .gauge .value { fill: none; stroke: var(--accent); stroke-width: 12; }
+    .gauge .tick { stroke: var(--border); stroke-width: 1.5; }
+    .gauge .scale { fill: var(--muted); font: 600 9px var(--font); text-anchor: middle; dominant-baseline: middle; }
+    .gauge .peak { stroke: var(--text); stroke-width: 2.5; opacity: 0; }
+    .gauge .peak.show { opacity: 1; }
+    .gauge .readout { fill: var(--text); font: 700 32px var(--font); text-anchor: middle; font-variant-numeric: tabular-nums; }
+    .gauge .unit { fill: var(--muted); font: 600 10px var(--font); text-anchor: middle; letter-spacing: 0.08em; }
+    .gauge .glabel { fill: var(--text); font: 600 12px var(--font); text-anchor: middle; letter-spacing: 0.06em; }
+    .gauge figcaption { display: flex; justify-content: center; gap: 1.25rem; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .gauge figcaption b { color: var(--text); font-weight: 600; }
+    .center { display: flex; flex-direction: column; gap: 0.6rem; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .metric { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.45rem 0.6rem; }
+    .metric span { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+    .metric b { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+    .metric small { color: var(--muted); margin-left: 0.2rem; }
+    .steps { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .steps li { flex: 1; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--muted); border-top: 3px solid var(--raised); padding-top: 0.2rem; }
+    .steps li.active { color: var(--text); border-top-color: var(--accent); }
+    .steps li.done { color: var(--text); border-top-color: var(--border); }
+    .status { margin: 0; color: var(--muted); font-size: 0.9rem; min-height: 1.4em; text-align: center; }
+    .status.error { color: var(--danger); }
+    .badge { display: inline-block; margin-left: 0.4rem; padding: 0 0.4rem; border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+    .cmds { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+    @media (min-width: 900px) { .cmds { grid-template-columns: 1fr 1fr; } }
+    .cmds li { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0.65rem; min-width: 0; }
+    .cmds .t { font-weight: 600; }
+    .cmds .d { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem; }
+    .cmds .line { display: flex; align-items: flex-start; gap: 0.5rem; }
+    .cmds code { flex: 1; min-width: 0; overflow-wrap: anywhere; background: var(--surface); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="layout">
+  <aside class="sidenav">
+    <a class="brand" href="../../" aria-label="aiodk home">
+      <img src="../../favicon.svg" alt="" width="24" height="24">
+      <span>aiodk</span>
+    </a>
+    <nav aria-label="Sections">
+      <p class="nav-caption" aria-hidden="true">Sections</p>
+      <ul class="nav-list">
+        <li><a href="../../#download"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a></li>
+        <li><a href="../../#features"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Features</a></li>
+        <li><a href="../../#about"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.6v.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About</a></li>
+        <li><a href="https://github.com/kochetovmike/aiodk"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></li>
+      </ul>
+      <details class="nav-group" open>
+        <summary><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>AIODK web tools</summary>
+        <ul class="nav-list">
+          <li><a href="./" aria-current="page"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5a5.5 5.5 0 1 1 11 0M8 11.5l3-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Speed test &amp; diagnostics</a></li>
+          <li><a href="../pdf-tools/"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5zM9.5 1.5v3h3M6 8h4.5M6 10.5h4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>PDF &amp; formatting</a></li>
+        </ul>
+      </details>
+    </nav>
+  </aside>
+
+  <div class="content">
+  <main id="main" class="wrap tool-page">
+    <header>
+      <h1>Speed test &amp; diagnostics</h1>
+      <p class="lead">Measures your connection against Cloudflare's network, the same way the aiodk app does. Results depend on this device, the browser and Wi-Fi as well as your line.</p>
+    </header>
+
+    <section class="card" aria-label="Speed test">
+      <div class="dash">
+        <figure class="gauge" id="gauge-down" data-label="Download"></figure>
+        <div class="center">
+          <div class="metrics">
+            <div class="metric"><span>Ping</span><b id="ping">—</b><small>ms</small></div>
+            <div class="metric"><span>Jitter</span><b id="jitter">—</b><small>ms</small></div>
+          </div>
+          <button id="start" class="btn btn-primary btn-block" type="button">Start</button>
+          <ol class="steps" aria-label="Test progress">
+            <li data-step="latency">Ping</li>
+            <li data-step="down">Download</li>
+            <li data-step="up">Upload</li>
+          </ol>
+          <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+          <p class="status" id="status" role="status" aria-live="polite">Ready. Nothing is sent until you press Start.</p>
+        </div>
+        <figure class="gauge" id="gauge-up" data-label="Upload"></figure>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="conn-title">
+      <div class="card-head">
+        <h2 id="conn-title">Your connection</h2>
+        <button id="conn-btn" class="btn btn-secondary btn-sm" type="button">Look up</button>
+      </div>
+      <dl class="kv">
+        <dt>Public IP</dt>
+        <dd><span id="ip" class="mono">—</span><span id="ip-type" class="badge" hidden></span>
+          <button class="btn btn-secondary btn-sm" data-copy-from="ip" type="button" hidden id="ip-copy">Copy</button></dd>
+        <dt>Network</dt><dd id="asn" class="mono">—</dd>
+        <dt>Location</dt><dd id="location">—</dd>
+        <dt>Timezone</dt><dd id="timezone">—</dd>
+        <dt>Coordinates</dt><dd id="coords" class="mono">—</dd>
+        <dt>Test server</dt><dd id="colo">—</dd>
+      </dl>
+      <p class="note">Filled in from Cloudflare's reply when you run the test or press Look up; no other service is asked. The location is estimated from your IP address and often points to your provider's hub, not to where you are.</p>
+    </section>
+
+    <section class="card" aria-labelledby="dns-title">
+      <h2 id="dns-title">DNS lookup</h2>
+      <form class="row" id="dns-form">
+        <input type="text" id="dns-name" class="grow" value="example.com" aria-label="Host name or IP address" placeholder="example.com or 1.1.1.1" autocomplete="off" spellcheck="false">
+        <select id="dns-type" aria-label="Record type">
+          <option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option>
+          <option>NS</option><option>SOA</option><option>CAA</option><option>PTR</option>
+        </select>
+        <button class="btn btn-primary" type="submit" id="dns-btn">Look up</button>
+      </form>
+      <div class="table-wrap" id="dns-result" hidden>
+        <table class="data">
+          <thead><tr><th>Name</th><th>Type</th><th>TTL</th><th>Value</th></tr></thead>
+          <tbody id="dns-rows"></tbody>
+        </table>
+      </div>
+      <p class="note" id="dns-status" hidden></p>
+      <p class="err" id="dns-err" role="alert"></p>
+      <p class="note">Asks Cloudflare's public resolver (1.1.1.1) over HTTPS, so the answer can differ from what your own DNS server says. An IP address is looked up in reverse (PTR). Ping, traceroute and port checks need network access that browsers don't allow; the <a href="../../#download">aiodk app</a> has them.</p>
+    </section>
+
+    <section class="card" aria-labelledby="cmd-title">
+      <div class="card-head">
+        <h2 id="cmd-title">Network commands</h2>
+        <div class="seg" role="tablist" aria-label="Operating system" id="os-tabs">
+          <button role="tab" type="button" data-os="win">Windows</button>
+          <button role="tab" type="button" data-os="mac">macOS</button>
+          <button role="tab" type="button" data-os="linux">Linux</button>
+        </div>
+      </div>
+      <ul class="cmds" id="cmds"></ul>
+    </section>
+
+    <p class="note">Privacy: this page contacts <code>speed.cloudflare.com</code> only when you press Start or Look up, and <code>cloudflare-dns.com</code> only when you run a DNS lookup. No analytics, no geolocation services, nothing stored. Method and code: <a href="https://github.com/kochetovmike/aiodk/tree/main/site/web">site/web</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>MIT license · © 2026 <a href="https://kochetovmike.github.io/">Michael Kochetov</a>, Austria</p>
+      <ul class="footer-links">
+        <li><a href="../../">aiodk</a></li>
+        <li><a href="https://github.com/kochetovmike/aiodk">Source</a></li>
+        <li><a href="https://github.com/kochetovmike/aiodk/blob/main/PRIVACY.md">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+  </div>
+  </div>
+
+<script>
+'use strict';
+/* Speed test: same method as the aiodk app (src/Aiodk.Core/Network/SpeedTest.cs) and netspeedtest.
+   Latency: 1 warm-up + 20 empty requests; ping = median, jitter = mean difference between consecutive samples.
+   Download/upload: 10 s each over parallel streams, request size doubling while requests finish in under 1.5 s;
+   the first 25 % of each phase is TCP ramp-up and left out of the result. */
+const CF = 'https://speed.cloudflare.com';
+const CFG = {
+  latencySamples: 20,
+  warmupFrac: 0.25,
+  windowMs: 800,
+  down: { duration: 10000, streams: 6, startBytes: 1e6, maxBytes: 1e8 },
+  up:   { duration: 10000, streams: 4, startBytes: 5e5, maxBytes: 5e7 },
+};
+const SCALE = [0, 1, 5, 10, 25, 50, 100, 250, 500, 1000]; // Mbps, evenly spaced along the arc
+
+const $ = (id) => document.getElementById(id);
+const now = () => performance.now();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const fmtSpeed = (v) => (v > 0 ? v.toFixed(2) : '0.00');
+function fmtBytes(b) {
+  if (b < 1e6) return (b / 1e3).toFixed(0) + ' kB';
+  if (b < 1e9) return (b / 1e6).toFixed(1) + ' MB';
+  return (b / 1e9).toFixed(2) + ' GB';
+}
+
+/* ---------- Gauge: a plain arc, violet fill, no glow ---------- */
+const G = { CX: 120, CY: 118, R: 92, A0: -120, A1: 120 };
+const SVGNS = 'http://www.w3.org/2000/svg';
+function polar(r, deg) { const a = (deg * Math.PI) / 180; return [G.CX + r * Math.sin(a), G.CY - r * Math.cos(a)]; }
+function fracOf(v) {
+  if (!(v > 0)) return 0;
+  const n = SCALE.length - 1;
+  for (let i = 1; i <= n; i++) if (v <= SCALE[i]) return (i - 1 + (v - SCALE[i - 1]) / (SCALE[i] - SCALE[i - 1])) / n;
+  return 1;
+}
+
+class Gauge {
+  constructor(el) {
+    this.el = el; this.value = 0; this.shown = 0; this.shownNum = 0; this.peak = 0; this.raf = 0;
+    const [x0, y0] = polar(G.R, G.A0), [x1, y1] = polar(G.R, G.A1);
+    const arc = `M${x0.toFixed(2)} ${y0.toFixed(2)}A${G.R} ${G.R} 0 1 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+    let marks = '';
+    SCALE.forEach((v, i) => {
+      const deg = G.A0 + (i / (SCALE.length - 1)) * (G.A1 - G.A0);
+      const [ax, ay] = polar(G.R - 9, deg), [bx, by] = polar(G.R - 14, deg), [lx, ly] = polar(G.R - 24, deg);
+      marks += `<line class="tick" x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}"/>`;
+      marks += `<text class="scale" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">${v}</text>`;
+    });
+    const label = el.dataset.label;
+    el.innerHTML = `<svg viewBox="0 0 240 200" role="img" aria-label="${label} speed">
+        <path class="track" d="${arc}"/>
+        <path class="value" d="${arc}" pathLength="1000" stroke-dasharray="0 1000"/>
+        ${marks}
+        <line class="peak" x1="${G.CX}" y1="${G.CY - G.R - 8}" x2="${G.CX}" y2="${G.CY - G.R + 8}"/>
+        <text class="readout" x="${G.CX}" y="${G.CY + 10}">0.00</text>
+        <text class="unit" x="${G.CX}" y="${G.CY + 28}">MBPS</text>
+        <text class="glabel" x="${G.CX}" y="${G.CY + 66}">${label.toUpperCase()}</text>
+      </svg>
+      <figcaption><span>Peak <b data-f="peak">—</b></span><span>Data <b data-f="bytes">—</b></span></figcaption>`;
+    this.valueEl = el.querySelector('.value');
+    this.readout = el.querySelector('.readout');
+    this.peakEl = el.querySelector('.peak');
+    this.peakText = el.querySelector('[data-f="peak"]');
+    this.bytesText = el.querySelector('[data-f="bytes"]');
+  }
+  set(v) { this.value = Math.max(0, v || 0); this.animate(); }
+  setPeak(v) {
+    if (v <= this.peak) return;
+    this.peak = v;
+    const deg = G.A0 + fracOf(v) * (G.A1 - G.A0);
+    this.peakEl.setAttribute('transform', `rotate(${deg.toFixed(2)} ${G.CX} ${G.CY})`);
+    this.peakEl.classList.add('show');
+    this.peakText.textContent = fmtSpeed(v) + ' Mbps';
+  }
+  setBytes(b) { this.bytesText.textContent = b ? fmtBytes(b) : '—'; }
+  reset() { this.set(0); this.peak = 0; this.peakEl.classList.remove('show'); this.peakText.textContent = '—'; this.setBytes(0); }
+  animate() {
+    if (this.raf) return;
+    const step = () => {
+      const target = fracOf(this.value);
+      this.shown += (target - this.shown) * 0.18;
+      this.shownNum += (this.value - this.shownNum) * 0.22;
+      const settled = Math.abs(target - this.shown) < 0.001 && Math.abs(this.value - this.shownNum) < 0.005;
+      if (settled) { this.shown = target; this.shownNum = this.value; }
+      this.valueEl.setAttribute('stroke-dasharray', `${(this.shown * 1000).toFixed(1)} 1000`);
+      const text = fmtSpeed(this.shownNum);
+      if (this.readout.textContent !== text) {
+        this.readout.textContent = text;
+        this.readout.style.fontSize = ({ 4: 32, 5: 30, 6: 27, 7: 22 })[text.length] + 'px';
+      }
+      this.raf = settled ? 0 : requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+}
+
+/* ---------- Measurement ---------- */
+async function measureLatency(n, onSample) {
+  const samples = [];
+  for (let i = 0; i <= n; i++) {
+    const t0 = now();
+    const r = await fetch(`${CF}/__down?bytes=0`, { cache: 'no-store' });
+    await r.arrayBuffer();
+    const dt = now() - t0;
+    if (i === 0) { readCfMeta(r.headers); continue; } // the first request pays for the connection setup
+    samples.push(dt);
+    onSample(i / n, summarizeLatency(samples));
+  }
+  return summarizeLatency(samples);
+}
+
+function summarizeLatency(s) {
+  const sorted = [...s].sort((a, b) => a - b);
+  const ping = sorted[Math.floor((sorted.length - 1) / 2)];
+  let jitter = 0;
+  for (let i = 1; i < s.length; i++) jitter += Math.abs(s[i] - s[i - 1]);
+  return { ping, jitter: s.length > 1 ? jitter / (s.length - 1) : 0 };
+}
+
+let uploadBase = null;
+function uploadBlob(size) {
+  if (!uploadBase) {
+    uploadBase = new Uint8Array(1 << 20);
+    for (let o = 0; o < uploadBase.length; o += 65536) crypto.getRandomValues(uploadBase.subarray(o, o + 65536));
+  }
+  const parts = [];
+  for (let left = size; left > 0; left -= uploadBase.length) {
+    const n = Math.min(left, uploadBase.length);
+    parts.push(n === uploadBase.length ? uploadBase : uploadBase.subarray(0, n));
+  }
+  return new Blob(parts, { type: 'application/octet-stream' });
+}
+
+/* Multi-stream transfer for a fixed time. Bytes are counted as they move (download: stream reader,
+   upload: XHR progress), so the live reading is real throughput, not per-request completions. */
+async function runTransfer(kind, { onLive, onProgress }) {
+  const c = CFG[kind];
+  const start = now(), end = start + c.duration;
+  let total = 0, errors = 0;
+  const aborters = new Set();
+  const samples = [{ t: start, b: 0 }];
+
+  async function downStream() {
+    let size = c.startBytes;
+    while (now() < end) {
+      const ac = new AbortController();
+      const abort = () => ac.abort();
+      aborters.add(abort);
+      const t0 = now();
+      try {
+        const r = await fetch(`${CF}/__down?bytes=${size}`, { cache: 'no-store', signal: ac.signal });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const reader = r.body.getReader();
+        for (;;) { const { done, value } = await reader.read(); if (done) break; total += value.length; }
+      } catch (e) {
+        if (now() >= end) break;
+        errors++;
+        await sleep(250);
+      }
+      aborters.delete(abort);
+      if (now() - t0 < 1500) size = Math.min(size * 2, c.maxBytes);
+      if (errors > 20) break;
+    }
+  }
+
+  function upOnce(size) {
+    return new Promise((resolve) => {
+      const x = new XMLHttpRequest();
+      let sent = 0;
+      const abort = () => x.abort();
+      aborters.add(abort);
+      x.open('POST', `${CF}/__up`);
+      x.upload.onprogress = (e) => { total += e.loaded - sent; sent = e.loaded; };
+      x.onloadend = () => {
+        aborters.delete(abort);
+        if (x.status === 200) { total += size - sent; sent = size; } else if (now() < end) errors++;
+        resolve();
+      };
+      x.send(uploadBlob(size));
+    });
+  }
+
+  async function upStream() {
+    let size = c.startBytes;
+    while (now() < end) {
+      const t0 = now();
+      await upOnce(size);
+      if (now() - t0 < 1500) size = Math.min(size * 2, c.maxBytes);
+      if (errors > 20) break;
+    }
+  }
+
+  const streams = Array.from({ length: c.streams }, (_, i) => sleep(i * 60).then(kind === 'down' ? downStream : upStream));
+  const sampler = setInterval(() => {
+    const t = now();
+    samples.push({ t, b: total });
+    let j = samples.length - 1;
+    while (j > 0 && t - samples[j - 1].t <= CFG.windowMs) j--;
+    const ref = samples[Math.max(0, j - 1)];
+    onLive(t > ref.t ? ((total - ref.b) * 8) / (t - ref.t) / 1000 : 0, total);
+    onProgress(Math.min(1, (t - start) / c.duration));
+    if (t >= end) for (const a of aborters) a();
+  }, 100);
+
+  await Promise.all(streams);
+  clearInterval(sampler);
+  for (const a of aborters) a();
+  const tEnd = now();
+  if (total === 0) throw new Error(`${kind === 'down' ? 'Download' : 'Upload'} failed: speed.cloudflare.com is unreachable (offline, or blocked by a content blocker?)`);
+  const warmT = start + c.duration * CFG.warmupFrac;
+  const warm = samples.find((s) => s.t >= warmT) || samples[0];
+  return { mbps: ((total - warm.b) * 8) / (tEnd - warm.t) / 1000, bytes: total };
+}
+
+/* ---------- Connection info: only Cloudflare's own response headers ---------- */
+const conn = {};
+function readCfMeta(h) {
+  const get = (k) => h.get('cf-meta-' + k) || undefined;
+  conn.looked = true;
+  Object.assign(conn, {
+    ip: get('ip'), city: get('city'), country: get('country'), colo: get('colo'),
+    asn: get('asn'), lat: get('latitude'), lon: get('longitude'), tz: get('timezone'),
+  });
+  renderConn();
+}
+function countryName(cc) {
+  try { return new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' }).of(cc); } catch (_) { return cc; }
+}
+function renderConn() {
+  const dash = conn.looked ? 'Not provided by Cloudflare for this connection' : '—';
+  $('ip').textContent = conn.ip || dash;
+  $('ip-copy').hidden = !conn.ip;
+  const type = conn.ip ? (conn.ip.includes(':') ? 'IPv6' : 'IPv4') : '';
+  $('ip-type').hidden = !type;
+  $('ip-type').textContent = type;
+  $('asn').textContent = conn.asn ? 'AS' + conn.asn : dash;
+  $('location').textContent = [conn.city, conn.country && countryName(conn.country)].filter(Boolean).join(', ') || dash;
+  $('timezone').textContent = conn.tz || dash;
+  $('colo').textContent = conn.colo ? `Cloudflare ${conn.colo}` : dash;
+  const coords = $('coords');
+  coords.textContent = '';
+  if (conn.lat != null && conn.lon != null && !isNaN(conn.lat) && !isNaN(conn.lon)) {
+    const lat = Number(conn.lat), lon = Number(conn.lon);
+    const a = document.createElement('a');
+    a.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=10/${lat}/${lon}`;
+    a.rel = 'noopener';
+    a.textContent = `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+    coords.appendChild(a);
+  } else {
+    coords.textContent = dash;
+  }
+}
+$('conn-btn').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    const r = await fetch(`${CF}/__down?bytes=0`, { cache: 'no-store' });
+    readCfMeta(r.headers);
+  } catch (_) {
+    $('ip').textContent = 'Unavailable (offline or blocked)';
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ---------- Test run ---------- */
+const gDown = new Gauge($('gauge-down'));
+const gUp = new Gauge($('gauge-up'));
+const startBtn = $('start');
+let running = false;
+
+function setStatus(text, error) { $('status').textContent = text; $('status').classList.toggle('error', !!error); }
+function setStep(step) {
+  const order = ['latency', 'down', 'up'];
+  const idx = order.indexOf(step);
+  document.querySelectorAll('.steps li').forEach((li) => {
+    const i = order.indexOf(li.dataset.step);
+    li.classList.toggle('active', i === idx);
+    li.classList.toggle('done', step === 'done' || (idx >= 0 && i < idx));
+  });
+}
+function phaseProgress(phase, frac) {
+  const w = { latency: [0, 0.08], down: [0.08, 0.54], up: [0.54, 1] }[phase];
+  $('progress').style.width = ((w[0] + (w[1] - w[0]) * frac) * 100).toFixed(1) + '%';
+}
+
+startBtn.addEventListener('click', async () => {
+  if (running) return;
+  running = true;
+  startBtn.disabled = true;
+  startBtn.textContent = 'Testing…';
+  gDown.reset(); gUp.reset();
+  $('ping').textContent = '—'; $('jitter').textContent = '—';
+  $('progress').style.width = '0';
+  try {
+    setStep('latency');
+    setStatus('Measuring latency…');
+    const lat = await measureLatency(CFG.latencySamples, (f, s) => {
+      phaseProgress('latency', f);
+      $('ping').textContent = s.ping.toFixed(0);
+      $('jitter').textContent = s.jitter.toFixed(1);
+    });
+    $('ping').textContent = lat.ping.toFixed(0);
+    $('jitter').textContent = lat.jitter.toFixed(1);
+    for (const [kind, gauge, label] of [['down', gDown, 'download'], ['up', gUp, 'upload']]) {
+      setStep(kind);
+      setStatus(`Testing ${label}, ${CFG[kind].streams} parallel streams…`);
+      const res = await runTransfer(kind, {
+        onLive: (mbps, bytes) => { gauge.set(mbps); gauge.setPeak(mbps); gauge.setBytes(bytes); },
+        onProgress: (f) => phaseProgress(kind, f),
+      });
+      gauge.set(res.mbps);
+      gauge.setBytes(res.bytes);
+    }
+    setStep('done');
+    $('progress').style.width = '100%';
+    setStatus(`Done: ↓ ${fmtSpeed(gDown.value)} / ↑ ${fmtSpeed(gUp.value)} Mbps${conn.colo ? ', via Cloudflare ' + conn.colo : ''}`);
+  } catch (e) {
+    setStatus(e && e.message ? e.message.replace('Failed to fetch', 'speed.cloudflare.com is unreachable (offline, or blocked by a content blocker?)') : 'Test failed', true);
+    setStep('none');
+  } finally {
+    running = false;
+    startBtn.disabled = false;
+    startBtn.textContent = 'Run again';
+  }
+});
+
+/* ---------- DNS over HTTPS (Cloudflare 1.1.1.1, JSON API) ---------- */
+const DNS_TYPES = { 1: 'A', 2: 'NS', 5: 'CNAME', 6: 'SOA', 12: 'PTR', 15: 'MX', 16: 'TXT', 28: 'AAAA', 33: 'SRV', 46: 'RRSIG', 65: 'HTTPS', 257: 'CAA' };
+const DNS_STATUS = { 0: 'OK', 1: 'Format error', 2: 'Server failure', 3: 'No such domain (NXDOMAIN)', 4: 'Not implemented', 5: 'Refused' };
+const IPV4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+
+function reverseName(ip) {
+  if (IPV4.test(ip)) return ip.split('.').reverse().join('.') + '.in-addr.arpa';
+  if (ip.includes(':')) {
+    const [head, tail = ''] = ip.split('::');
+    const h = head ? head.split(':') : [], t = tail ? tail.split(':') : [];
+    if (!ip.includes('::') && h.length !== 8) return null;
+    const groups = [...h, ...Array(8 - h.length - t.length).fill('0'), ...t];
+    if (groups.length !== 8 || !groups.every((g) => /^[0-9a-f]{1,4}$/i.test(g))) return null;
+    return groups.map((g) => g.padStart(4, '0')).join('').split('').reverse().join('.') + '.ip6.arpa';
+  }
+  return null;
+}
+function normalizeHost(input) {
+  let s = input.trim().toLowerCase();
+  s = s.replace(/^[a-z]+:\/\//, '').replace(/[/?#].*$/, '');
+  if (s.startsWith('[')) s = s.slice(1, s.indexOf(']'));
+  else if ((s.match(/:/g) || []).length === 1) s = s.split(':')[0];
+  s = s.replace(/\.$/, '');
+  return s;
+}
+const HOSTNAME = /^(?=.{1,253}$)([a-z0-9_]([a-z0-9-_]{0,61}[a-z0-9])?)(\.[a-z0-9_]([a-z0-9-_]{0,61}[a-z0-9])?)*$/;
+
+$('dns-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = $('dns-err'), rows = $('dns-rows'), status = $('dns-status');
+  err.textContent = ''; status.hidden = true; $('dns-result').hidden = true; rows.textContent = '';
+  const host = normalizeHost($('dns-name').value);
+  let type = $('dns-type').value;
+  let name = host;
+  const rev = reverseName(host);
+  if (rev) { name = rev; type = 'PTR'; $('dns-type').value = 'PTR'; }
+  else if (!HOSTNAME.test(host)) { err.textContent = 'Enter a host name such as example.com, or an IP address.'; return; }
+  const btn = $('dns-btn');
+  btn.disabled = true;
+  try {
+    const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
+      headers: { accept: 'application/dns-json' }, cache: 'no-store',
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    const answers = (d.Answer || []);
+    for (const a of answers) {
+      const tr = document.createElement('tr');
+      for (const v of [a.name.replace(/\.$/, ''), DNS_TYPES[a.type] || String(a.type), a.TTL + ' s', a.data]) {
+        const td = document.createElement('td');
+        td.textContent = v;
+        tr.appendChild(td);
+      }
+      rows.appendChild(tr);
+    }
+    $('dns-result').hidden = answers.length === 0;
+    const flags = [d.AD ? 'DNSSEC validated' : null].filter(Boolean).join(', ');
+    status.textContent = answers.length
+      ? `${answers.length} record${answers.length === 1 ? '' : 's'}${flags ? ' · ' + flags : ''}`
+      : `${DNS_STATUS[d.Status] || 'Status ' + d.Status}: no ${type} records for ${name}.`;
+    status.hidden = false;
+  } catch (ex) {
+    err.textContent = 'Lookup failed: ' + (ex.message === 'Failed to fetch' ? 'cloudflare-dns.com is unreachable (offline, or blocked?)' : ex.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ---------- Network commands ---------- */
+const T = '1.1.1.1';
+const COMMANDS = [
+  { t: 'Network configuration', d: 'Interfaces, local IP, gateway, DNS servers', win: 'ipconfig /all', mac: 'ifconfig', linux: 'ip addr show' },
+  { t: 'Public IP from the terminal', d: 'What the internet sees you as', win: 'curl.exe -s ifconfig.me', mac: 'curl -s ifconfig.me', linux: 'curl -s ifconfig.me' },
+  { t: 'Ping', d: 'Reachability and round-trip time', win: `ping -n 10 ${T}`, mac: `ping -c 10 ${T}`, linux: `ping -c 10 ${T}` },
+  { t: 'Traceroute', d: 'Every hop between you and a host', win: `tracert ${T}`, mac: `traceroute ${T}`, linux: `traceroute ${T}` },
+  { t: 'Packet loss per hop', d: 'Ping and traceroute combined, over time', win: `pathping ${T}`, mac: `sudo mtr ${T}`, linux: `mtr -rw ${T}` },
+  { t: 'DNS lookup', d: 'Resolve a name with a specific resolver', win: `nslookup example.com ${T}`, mac: `dig @${T} example.com`, linux: `dig @${T} example.com` },
+  { t: 'Flush the DNS cache', d: 'Clear stale DNS entries', win: 'ipconfig /flushdns', mac: 'sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder', linux: 'resolvectl flush-caches' },
+  { t: 'Routing table', d: 'Default gateway and routes', win: 'route print', mac: 'netstat -rn', linux: 'ip route' },
+  { t: 'Listening ports and connections', d: 'What is open and talking on this machine', win: 'netstat -ano', mac: 'lsof -i -P -n | grep LISTEN', linux: 'ss -tulpn' },
+  { t: 'Test a TCP port', d: 'Is a remote port reachable?', win: 'Test-NetConnection example.com -Port 443', mac: 'nc -vz example.com 443', linux: 'nc -vz example.com 443' },
+  { t: 'Wi-Fi details', d: 'Signal, channel, link rate', win: 'netsh wlan show interfaces', mac: 'system_profiler SPAirPortDataType', linux: 'nmcli dev wifi' },
+  { t: 'Renew the DHCP lease', d: 'Get a fresh address from the router', win: 'ipconfig /release; ipconfig /renew', mac: 'sudo ipconfig set en0 DHCP', linux: 'sudo dhclient -r; sudo dhclient' },
+  { t: 'ARP table', d: 'Devices seen on your local network', win: 'arp -a', mac: 'arp -a', linux: 'ip neigh' },
+  { t: 'Speed test from the terminal', d: 'Download throughput (macOS: full test)',
+    win: 'curl.exe -o NUL -w "%{speed_download} bytes/s" "https://speed.cloudflare.com/__down?bytes=100000000"',
+    mac: 'networkQuality -v',
+    linux: 'curl -o /dev/null -w "%{speed_download} bytes/s\\n" "https://speed.cloudflare.com/__down?bytes=100000000"' },
+];
+function detectOS() {
+  const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
+  if (/win/i.test(p)) return 'win';
+  if (/mac|iphone|ipad/i.test(p)) return 'mac';
+  return 'linux';
+}
+function renderCommands(os) {
+  document.querySelectorAll('#os-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.os === os)));
+  const list = $('cmds');
+  list.textContent = '';
+  for (const c of COMMANDS) {
+    const li = document.createElement('li');
+    li.innerHTML = '<div class="t"></div><div class="d"></div><div class="line"><code></code><button class="btn btn-secondary btn-sm" type="button">Copy</button></div>';
+    li.querySelector('.t').textContent = c.t;
+    li.querySelector('.d').textContent = c.d;
+    li.querySelector('code').textContent = c[os];
+    li.querySelector('button').dataset.copy = c[os];
+    list.appendChild(li);
+  }
+  try { localStorage.setItem('aiodk-web-os', os); } catch (_) {}
+}
+$('os-tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-os]'); if (b) renderCommands(b.dataset.os); });
+
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); } catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+  }
+  const label = btn.textContent;
+  btn.textContent = 'Copied'; btn.classList.add('ok');
+  setTimeout(() => { btn.textContent = label; btn.classList.remove('ok'); }, 1200);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-copy], [data-copy-from]');
+  if (!b) return;
+  const text = b.dataset.copy || $(b.dataset.copyFrom).textContent;
+  if (text) copyText(text, b);
+});
+
+let savedOS = null;
+try { savedOS = localStorage.getItem('aiodk-web-os'); } catch (_) {}
+renderCommands(['win', 'mac', 'linux'].includes(savedOS) ? savedOS : detectOS());
+</script>
+</body>
+</html>

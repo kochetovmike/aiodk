@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.2.8] - 2026-12-06
+
+AIODK web tools on the website, and Claude Code skills for releases.
+
+### Downloads
+
+- Installer: [aiodk-0.2.8-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.8/aiodk-0.2.8-win-x64-setup.exe)
+- Portable: [aiodk-0.2.8-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.8/aiodk-0.2.8-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.8/SHA256SUMS)
+
+### Features
+
+- **Website: AIODK web tools**, an expandable sidebar section and a section on the home page, with two pages in the aiodk look:
+  - **Speed test & diagnostics**: download, upload, ping and jitter against Cloudflare (same method as the app), your public IP, network and approximate location from Cloudflare's reply, DNS lookup over HTTPS (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, reverse PTR), and copy-ready network commands for Windows, macOS and Linux. Nothing is sent until you press a button; no geolocation services.
+  - **PDF & formatting**: merge and split PDFs (ZIP download), JSON/YAML/TOML and CSV/JSON/Markdown-table conversion, Markdown to HTML with a sandboxed preview, Base64 (text and files, URL-safe option), URL encoding, HTML/XML/regex/SQL/JSON escaping, Unix timestamps, random keys without modulo bias, lorem ipsum and QR codes. Everything runs in the browser; libraries are served from the site, not a CDN.
+
+### Documentation
+
+- **Release skills:** `/release` now covers the whole flow with commands that work on this setup (unsigned commits and annotated tags when no signing key is configured, PR links instead of the GitHub CLI), `/ship` tags `main` after the release PR is merged and recovers from a wrong tag, and `/release-status` shows where a release stands.
+- **PRIVACY.md:** what the website's web tools contact, and when.
+
 ## [0.2.7] - 2026-12-06
 
 Home page, network tools and a network speed test.

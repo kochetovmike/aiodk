@@ -96,3 +96,8 @@ jobs:
           grep -q '53b28e05c93e21121886814d550721bf323911c5708b9f8aff66451f91ed22ec' _site-release/index.html
           grep -q 'No release published yet' _site-none/index.html
           ! grep -n '{{\|<!-- if:\|<!-- end:' _site-release/index.html _site-none/index.html
+          # Web tools are copied as-is, and their vendored libraries must match site/web/vendor/README.md.
+          test -f _site-release/web/speedtest/index.html
+          test -f _site-release/web/pdf-tools/index.html
+          grep -q 'web/speedtest/' _site-release/index.html
+          (cd site/web/vendor && awk -F'|' '/^\| `[a-z.-]+\.js`/ { gsub(/[` ]/, "", $2); gsub(/[` ]/, "", $5); print $5 "  " $2 }' README.md | sha256sum -c -)

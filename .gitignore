@@ -68,3 +68,6 @@ dist/
 # Generated website
 _site/
 _site-*/
+
+# The Claude Code release skill lives in a folder named "release", which the [Rr]elease/ rule above would hide.
+!/.claude/skills/release/
