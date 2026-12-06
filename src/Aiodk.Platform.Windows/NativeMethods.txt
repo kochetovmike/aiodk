@@ -45,3 +45,4 @@ WLAN_BSS_LIST
 WLAN_INTERFACE_INFO_LIST
 WLAN_INTF_OPCODE
 NtQuerySystemInformation
+FlushFileBuffers

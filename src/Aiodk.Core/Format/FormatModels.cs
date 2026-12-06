@@ -23,7 +23,9 @@ public enum PartitionScheme
 /// <param name="Target">The disk the user confirmed (number + serial + size + model); the helper re-checks it.</param>
 /// <param name="Advanced">The user turned on the advanced toggle (internal disks, disks over 2 TiB).</param>
 /// <param name="Label">Volume label, already normalized (<see cref="FormatRules.NormalizeLabel"/>); may be empty.</param>
-public sealed record FormatRequest(DiskIdentity Target, bool Advanced, FormatFileSystem FileSystem, PartitionScheme Scheme, string Label);
+/// <param name="Full">Full format: zero-fill the whole disk first (<see cref="FullFormat"/>). False (quick) when missing.</param>
+public sealed record FormatRequest(DiskIdentity Target, bool Advanced, FormatFileSystem FileSystem, PartitionScheme Scheme, string Label,
+    bool Full = false);
 
 /// <summary>What the helper did (or, in a dry run, would do).</summary>
 /// <param name="CustomFat32">FAT32 above 32 GiB, written by aiodk because Windows refuses to.</param>

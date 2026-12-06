@@ -2577,4 +2577,28 @@
   <data name="Wifi_AdviceNoData" xml:space="preserve">
     <value>Подключитесь к сети Wi-Fi, чтобы получить рекомендацию по каналу.</value>
   </data>
+  <data name="Format_Mode" xml:space="preserve">
+    <value>Способ форматирования</value>
+  </data>
+  <data name="Format_Quick" xml:space="preserve">
+    <value>Быстрое форматирование</value>
+  </data>
+  <data name="Format_QuickHint" xml:space="preserve">
+    <value>За секунды записывает новую таблицу разделов и файловую систему. Старые файлы становятся недоступны, но их данные не перезаписываются.</value>
+  </data>
+  <data name="Format_Full" xml:space="preserve">
+    <value>Полное форматирование (перезаписать весь накопитель нулями - дольше, заодно проверяет, что каждый сектор записывается)</value>
+  </data>
+  <data name="Format_FullEstimate" xml:space="preserve">
+    <value>Оценка: около {0} при 30 МБ/с. Реальные накопители бывают заметно быстрее или медленнее.</value>
+  </data>
+  <data name="Format_SummaryFull" xml:space="preserve">
+    <value>Полное форматирование: каждый сектор {0} ({1}) будет перезаписан нулями: {2}. Восстановить данные потом будет невозможно. Примерное время: около {3}.</value>
+  </data>
+  <data name="Format_ConfirmActionFull" xml:space="preserve">
+    <value>Стереть и перезаписать нулями</value>
+  </data>
+  <data name="Format_Filling" xml:space="preserve">
+    <value>Перезапись нулями… {0} ({1} из {2}, {3}, осталось около {4})</value>
+  </data>
 </root>

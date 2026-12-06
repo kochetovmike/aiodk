@@ -2577,4 +2577,28 @@
   <data name="Wifi_AdviceNoData" xml:space="preserve">
     <value>Verbinde dich mit einem Wi-Fi-Netzwerk, um eine Kanalempfehlung zu erhalten.</value>
   </data>
+  <data name="Format_Mode" xml:space="preserve">
+    <value>Formatierungsart</value>
+  </data>
+  <data name="Format_Quick" xml:space="preserve">
+    <value>Schnellformatierung</value>
+  </data>
+  <data name="Format_QuickHint" xml:space="preserve">
+    <value>Schreibt in Sekunden eine neue Partitionstabelle und ein neues Dateisystem. Die alten Dateien sind nicht mehr erreichbar, ihre Daten werden aber nicht überschrieben.</value>
+  </data>
+  <data name="Format_Full" xml:space="preserve">
+    <value>Vollständige Formatierung (das ganze Laufwerk mit Nullen überschreiben - langsamer, prüft dabei auch, ob jeder Sektor beschreibbar ist)</value>
+  </data>
+  <data name="Format_FullEstimate" xml:space="preserve">
+    <value>Schätzung: etwa {0} bei 30 MB/s. Echte Laufwerke können deutlich schneller oder langsamer sein.</value>
+  </data>
+  <data name="Format_SummaryFull" xml:space="preserve">
+    <value>Vollständige Formatierung: Jeder Sektor von {0} ({1}) wird mit Nullen überschrieben: {2}. Danach lässt sich nichts wiederherstellen. Geschätzte Dauer: etwa {3}.</value>
+  </data>
+  <data name="Format_ConfirmActionFull" xml:space="preserve">
+    <value>Löschen und mit Nullen überschreiben</value>
+  </data>
+  <data name="Format_Filling" xml:space="preserve">
+    <value>Überschreiben mit Nullen… {0} ({1} von {2}, {3}, noch etwa {4})</value>
+  </data>
 </root>

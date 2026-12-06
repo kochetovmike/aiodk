@@ -105,6 +105,24 @@ internal sealed partial class VirtualDisk : IDisposable
         return buffer[..Math.Min(count, read)];
     }
 
+    /// <summary>Reads <paramref name="count"/> bytes at a sector-aligned <paramref name="offset"/>.</summary>
+    public byte[] ReadAt(long offset, int count)
+    {
+        using var fs = new FileStream($@"\\.\PhysicalDrive{Number}", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        fs.Position = offset;
+        var buffer = new byte[(count + 511) / 512 * 512];
+        fs.ReadExactly(buffer);
+        return buffer[..count];
+    }
+
+    /// <summary>Writes a sector-aligned pattern to a raw (unpartitioned) sandbox disk, to see later whether it was overwritten.</summary>
+    public void WriteAt(long offset, byte[] data)
+    {
+        using var fs = new FileStream($@"\\.\PhysicalDrive{Number}", FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
+        fs.Position = offset;
+        fs.Write(data);
+    }
+
     public void Dispose()
     {
         TryDetach(Path);

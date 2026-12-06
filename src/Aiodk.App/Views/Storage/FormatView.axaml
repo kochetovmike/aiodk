@@ -39,7 +39,23 @@
           <TextBlock Classes="caption" Text="{Binding LabelHint}" TextWrapping="Wrap" />
           <TextBlock Classes="caption danger" Text="{Binding LabelError}" IsVisible="{Binding HasLabelError}" TextWrapping="Wrap" />
           <TextBlock Classes="caption" Text="{l:Tr Format_SchemeHint}" TextWrapping="Wrap" />
-          <TextBlock Classes="caption" Text="{l:Tr Format_QuickOnly}" TextWrapping="Wrap" />
+          <TextBlock Classes="label" Text="{l:Tr Format_Mode}" TextWrapping="Wrap" />
+          <StackPanel Spacing="6">
+            <RadioButton Name="QuickRadio" GroupName="FormatMode" IsChecked="{Binding IsQuick}"
+                         AutomationProperties.Name="{l:Tr Format_Quick}">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{l:Tr Format_Quick}" TextWrapping="Wrap" />
+                <TextBlock Classes="caption" Text="{l:Tr Format_QuickHint}" TextWrapping="Wrap" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Name="FullRadio" GroupName="FormatMode" IsChecked="{Binding IsFull}"
+                         AutomationProperties.Name="{l:Tr Format_Full}">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{l:Tr Format_Full}" TextWrapping="Wrap" />
+                <TextBlock Classes="caption" Text="{Binding FullEstimate}" IsVisible="{Binding ShowFullEstimate}" TextWrapping="Wrap" />
+              </StackPanel>
+            </RadioButton>
+          </StackPanel>
           <Border Classes="banner" IsVisible="{Binding ShowCustomFat32Note}">
             <Grid ColumnDefinitions="Auto,*">
               <PathIcon Classes="muted" Data="{StaticResource Icon.Info}" Width="14" Height="14" Margin="0,2,8,0" VerticalAlignment="Top" />

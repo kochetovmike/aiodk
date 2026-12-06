@@ -28,7 +28,8 @@ public sealed record SchemeChoice(PartitionScheme Value)
 }
 
 /// <summary>
-/// Format: erase a whole drive and create one partition (FAT32 / exFAT / NTFS, MBR or GPT, quick format only).
+/// Format: erase a whole drive and create one partition (FAT32 / exFAT / NTFS, MBR or GPT), as a quick format or a full
+/// format that first overwrites the whole drive with zeros.
 /// The page picks the target, checks the options, asks for a typed confirmation plus countdown, re-checks the disk
 /// identity, and hands the job to the elevated helper, which repeats every check itself.
 /// </summary>
@@ -77,6 +78,23 @@ public sealed partial class FormatViewModel : PageViewModel
 
     [ObservableProperty]
     public partial string? Label { get; set; } = "";
+
+    /// <summary>Full format (zero-fill the whole drive first). Quick is the default.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsQuick))]
+    public partial bool IsFull { get; set; }
+
+    /// <summary>The other radio button of <see cref="IsFull"/>.</summary>
+    public bool IsQuick
+    {
+        get => !IsFull;
+        set => IsFull = !value;
+    }
+
+    /// <summary>"Estimate: about 35 min at 30 MB/s." for the selected drive.</summary>
+    public string? FullEstimate => Disk is { } d ? L.Format("Format_FullEstimate", Fmt.Duration(FullFormat.Estimate(d.SizeBytes))) : null;
+
+    public bool ShowFullEstimate => IsFull && FullEstimate is not null;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsIdle))]
@@ -161,6 +179,7 @@ public sealed partial class FormatViewModel : PageViewModel
         var label = NormalizedLabel;
         var expected = choice.Identity;
         var advanced = Picker.Advanced;
+        var full = IsFull;
 
         _runCts = new CancellationTokenSource();
         var token = _runCts.Token;
@@ -174,7 +193,8 @@ public sealed partial class FormatViewModel : PageViewModel
                 return;
             }
 
-            var confirmed = await Confirm.AskAsync(BuildSummary(disk), Confirmation.SizeText(disk.SizeBytes), L["Format_ConfirmAction"],
+            var confirmed = await Confirm.AskAsync(full ? BuildFullSummary(disk) : BuildSummary(disk), Confirmation.SizeText(disk.SizeBytes),
+                full ? L["Format_ConfirmActionFull"] : L["Format_ConfirmAction"],
                 t => Confirmation.Matches(t, disk));
             if (!confirmed || token.IsCancellationRequested || await RecheckAsync(expected, token) is null)
             {
@@ -205,11 +225,13 @@ public sealed partial class FormatViewModel : PageViewModel
                 else if (p.Fraction is { } f)
                 {
                     Progress = 100 * f;
-                    Status = L.Format("Format_Running", Fmt.Percent(Progress));
+                    Status = FullFormatProgress.FromWire(p.Text) is { } fill
+                        ? DescribeFill(fill)
+                        : L.Format("Format_Running", Fmt.Percent(Progress));
                 }
             });
 
-            var request = new FormatRequest(expected, advanced, fs, scheme, label);
+            var request = new FormatRequest(expected, advanced, fs, scheme, label, full);
             var payload = JsonSerializer.SerializeToElement(request, FormatJsonContext.Default.FormatRequest);
             var json = await HelperRunner.RunAsync(Services, HelperCommands.FormatDisk, payload, progress, token);
             var result = json?.Deserialize(FormatJsonContext.Default.FormatResult);
@@ -277,6 +299,24 @@ public sealed partial class FormatViewModel : PageViewModel
         return L.Format("Format_Summary", name, Fmt.Bytes(d.SizeBytes), volumes);
     }
 
+    /// <summary>The confirmation text for a full format: stronger, with the estimated time.</summary>
+    private string BuildFullSummary(DiskInfo d)
+    {
+        var name = string.IsNullOrWhiteSpace(d.Model) ? L.Format("Picker_DiskNumber", d.Number) : d.Model.Trim();
+        var volumes = d.Volumes.Count == 0
+            ? L["Format_NoVolumes"]
+            : string.Join(", ", d.Volumes.Select(v =>
+                $"{(string.IsNullOrEmpty(v.DriveLetter) ? "" : v.DriveLetter.TrimEnd(':') + ": ")}{(string.IsNullOrWhiteSpace(v.Label) ? L["Picker_NoLabel"] : v.Label.Trim())}"));
+        return L.Format("Format_SummaryFull", name, Fmt.Bytes(d.SizeBytes), volumes, Fmt.Duration(FullFormat.Estimate(d.SizeBytes)));
+    }
+
+    private string DescribeFill(FullFormatProgress p)
+    {
+        var speed = L.Format("Flash_Speed", (p.BytesPerSecond / 1e6).ToString("0.0", L.Culture));
+        var eta = p.EtaSeconds is { } s ? Fmt.Duration(TimeSpan.FromSeconds(s)) : Fmt.Missing;
+        return L.Format("Format_Filling", Fmt.Percent(Progress), Fmt.Bytes(p.Bytes), Fmt.Bytes(p.Total), speed, eta);
+    }
+
     private void OnSelectionChanged(object? sender, EventArgs e)
     {
         // New disk: suggest the defaults for its size (FAT32 up to 32 GiB, exFAT above; MBR unless too big).
@@ -304,6 +344,8 @@ public sealed partial class FormatViewModel : PageViewModel
 
     partial void OnLabelChanged(string? value) => RefreshOptions();
 
+    partial void OnIsFullChanged(bool value) => RefreshOptions();
+
     partial void OnIsRunningChanged(bool value)
     {
         CancelCommand.NotifyCanExecuteChanged();
@@ -328,6 +370,8 @@ public sealed partial class FormatViewModel : PageViewModel
         OnPropertyChanged(nameof(ShowCustomFat32Note));
         OnPropertyChanged(nameof(Summary));
         OnPropertyChanged(nameof(HasSummary));
+        OnPropertyChanged(nameof(FullEstimate));
+        OnPropertyChanged(nameof(ShowFullEstimate));
         OnPropertyChanged(nameof(CanFormat));
         FormatCommand.NotifyCanExecuteChanged();
     }
