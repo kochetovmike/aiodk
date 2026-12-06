@@ -1233,4 +1233,124 @@
   <data name="Storage_DryRunBanner" xml:space="preserve">
     <value>Probelauf: Alle Prüfungen und Schritte laufen und werden protokolliert, aber nichts wird geschrieben oder gelöscht.</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Version und Updates</value>
+  </data>
+  <data name="Update_VersionInstalled" xml:space="preserve">
+    <value>Version {0}, installiert</value>
+  </data>
+  <data name="Update_VersionPortable" xml:space="preserve">
+    <value>Version {0}, portabel</value>
+  </data>
+  <data name="Update_Hint" xml:space="preserve">
+    <value>Die Prüfung fragt api.github.com nach der neuesten Version, nur wenn Sie auf die Schaltfläche klicken. Über Sie oder diesen Computer wird nichts gesendet.</value>
+  </data>
+  <data name="Update_Check" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="Update_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>GitHub wird abgefragt…</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Prüfung abgebrochen.</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Sie haben die neueste Version ({0}).</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Version {0} ist verfügbar (veröffentlicht am {1}).</value>
+  </data>
+  <data name="Update_AvailableNoDate" xml:space="preserve">
+    <value>Version {0} ist verfügbar.</value>
+  </data>
+  <data name="Update_AvailableNoInstaller" xml:space="preserve">
+    <value>Version {0} ist verfügbar, aber diese Version hat keinen überprüfbaren Installer. Laden Sie sie von der Website herunter.</value>
+  </data>
+  <data name="Update_Newer" xml:space="preserve">
+    <value>Ihre Version ({0}) ist neuer als die neueste Veröffentlichung ({1}).</value>
+  </data>
+  <data name="Update_PortableSame" xml:space="preserve">
+    <value>Neueste Version ist v{0}. Sie sind auf dem aktuellen Stand.</value>
+  </data>
+  <data name="Update_PortableAvailable" xml:space="preserve">
+    <value>Neueste Version ist v{0}, neuer als Ihre ({1}). Sie finden sie auf der Website.</value>
+  </data>
+  <data name="Update_PortableDev" xml:space="preserve">
+    <value>Neueste Version ist v{0}. Ihre Version ({1}) ist neuer.</value>
+  </data>
+  <data name="Update_NoRelease" xml:space="preserve">
+    <value>Es wurde keine veröffentlichte Version gefunden.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>GitHub ist nicht erreichbar. Prüfen Sie Ihre Internetverbindung.</value>
+  </data>
+  <data name="Update_Timeout" xml:space="preserve">
+    <value>GitHub hat nicht rechtzeitig geantwortet. Versuchen Sie es später erneut.</value>
+  </data>
+  <data name="Update_RateLimited" xml:space="preserve">
+    <value>GitHub erlaubt nur 60 anonyme Abfragen pro Stunde; versuchen Sie es später erneut.</value>
+  </data>
+  <data name="Update_BadResponse" xml:space="preserve">
+    <value>GitHub hat eine unerwartete Antwort gesendet.</value>
+  </data>
+  <data name="Update_BadResponseCode" xml:space="preserve">
+    <value>GitHub hat eine unerwartete Antwort gesendet (HTTP {0}).</value>
+  </data>
+  <data name="Update_ReleaseNotes" xml:space="preserve">
+    <value>Versionshinweise</value>
+  </data>
+  <data name="Update_Website" xml:space="preserve">
+    <value>Website öffnen</value>
+  </data>
+  <data name="Update_Offer" xml:space="preserve">
+    <value>Aktualisieren…</value>
+  </data>
+  <data name="Update_ConfirmText" xml:space="preserve">
+    <value>Update auf {0}: aiodk lädt den Installer ({1}) von GitHub herunter und prüft seine SHA-256. Dann wird aiodk geschlossen und der Installer ausgeführt; danach startet aiodk wieder.</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Jetzt aktualisieren</value>
+  </data>
+  <data name="Update_NotNow" xml:space="preserve">
+    <value>Nicht jetzt</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Download: {0} von {1}</value>
+  </data>
+  <data name="Update_Starting" xml:space="preserve">
+    <value>Installer überprüft. Er wird gestartet und aiodk geschlossen…</value>
+  </data>
+  <data name="Update_DownloadCancelled" xml:space="preserve">
+    <value>Download abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>Der Installer konnte nicht gestartet werden. Es wurde nichts geändert.</value>
+  </data>
+  <data name="Update_DlOffline" xml:space="preserve">
+    <value>Download fehlgeschlagen: GitHub ist nicht erreichbar. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlTimeout" xml:space="preserve">
+    <value>Der Download kam nicht voran und wurde abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlHttp" xml:space="preserve">
+    <value>Download fehlgeschlagen ({0}). Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlDisallowed" xml:space="preserve">
+    <value>Der Download wurde auf eine unerwartete Adresse umgeleitet und abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlSize" xml:space="preserve">
+    <value>Die heruntergeladene Datei hat die falsche Größe und wurde gelöscht. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlNoChecksum" xml:space="preserve">
+    <value>SHA256SUMS enthält keinen Eintrag für den Installer, daher kann er nicht überprüft werden. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlMismatch" xml:space="preserve">
+    <value>Die SHA-256 des Installers stimmt nicht mit SHA256SUMS überein. Die Datei wurde gelöscht, es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlWrite" xml:space="preserve">
+    <value>Der Installer konnte nicht gespeichert werden: {0}</value>
+  </data>
 </root>
