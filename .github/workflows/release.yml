@@ -71,9 +71,11 @@ jobs:
           Copy-Item publish/win-x64/aiodk.exe "dist/aiodk-$env:VERSION-win-x64-portable.exe"
           Copy-Item "publish/installer/aiodk-$env:VERSION-win-x64-setup.exe" dist/
           Push-Location dist
-          Get-ChildItem -File | ForEach-Object {
-            "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name
-          } | Out-File -Encoding ascii SHA256SUMS
+          # Collect the list first: a streamed Get-ChildItem would also pick up SHA256SUMS while Out-File holds it open.
+          $files = @(Get-ChildItem -File | Where-Object Name -ne 'SHA256SUMS' | Sort-Object Name)
+          $sums = foreach ($f in $files) { "{0}  {1}" -f (Get-FileHash $f.Name -Algorithm SHA256).Hash.ToLower(), $f.Name }
+          $sums | Out-File -Encoding ascii SHA256SUMS
+          Get-Content SHA256SUMS
           Pop-Location
 
       - name: Attest build provenance
