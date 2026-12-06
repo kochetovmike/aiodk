@@ -4,7 +4,7 @@ aiodk reads information about your own device and shows it to you. That's all it
 
 ## Network calls
 
-aiodk sends nothing on its own: no background requests, no update check, no telemetry. The only network traffic comes from the **Network tools**, and only when you press Start on one of them.
+aiodk sends nothing on its own: no background requests, no automatic update check, no telemetry. The only network traffic comes from the **Network tools** and the **Check for updates** button, and only when you press them.
 
 | Tool | Contacts | What is sent | When |
 | --- | --- | --- | --- |
@@ -17,7 +17,23 @@ The speed test shows your public IP and Cloudflare location from Cloudflare's ow
 
 The **Adapters** page and everything outside Network tools read local information only. The links on the Home page open in your browser; aiodk itself doesn't fetch them.
 
-Planned for a later version: an **update check** against GitHub Releases (`api.github.com/repos/kochetovmike/aiodk/releases/latest`). It will be **off by default**. This file will be updated when it ships.
+**Check for updates** (Home page) contacts GitHub only when you press its buttons:
+
+| Feature | Contacts | What is sent | When |
+| --- | --- | --- | --- |
+| Check for updates | `api.github.com` (`/repos/kochetovmike/aiodk/releases/latest`) | One HTTPS GET with a generic `aiodk/<version>` user agent. No cookies, IDs, hardware or system data. GitHub sees your IP address, as with any website. | Only when you press **Check for updates**; never at startup or on a timer |
+| In-app update (installed copies only) | `github.com` and GitHub's release-file servers it redirects to (`objects.githubusercontent.com`, `release-assets.githubusercontent.com`) | HTTPS GETs of that release's `SHA256SUMS` and setup `.exe`, same user agent, nothing else | Only after **Update…** and then **Update now** |
+
+The setup is saved to `%TEMP%\aiodk-update-<random>\`. aiodk checks its size and SHA-256 against the release's `SHA256SUMS` before running it and deletes it if the check fails or you cancel. Portable copies never download anything; they show the latest version and link to the website.
+
+## Storage tools and local files
+
+The storage tools (Benchmark, Format, Flash image, Clean up) work only on this computer and make no network calls.
+
+- **Benchmark** writes one temporary test file (`aiodk-bench\aiodk-bench-*.tmp` on the volume you test) and deletes it when the test ends.
+- **Format, Flash image and system-folder cleanup** run in an administrator helper (`aiodk.exe --helper`) that aiodk starts through the Windows UAC prompt. It talks only to the aiodk window that started it, over a local named pipe that only your user account can open.
+- Every format, flash and cleanup run adds one line per step to a local **audit log**, `%LOCALAPPDATA%\aiodk\audit.log`: time, action, disk model/serial/size or cleanup category, result, and counts or bytes. It never leaves your computer; delete it whenever you like.
+- **Clean up** deletes only what you reviewed in the scan. It never touches cookies, browsing history, saved passwords or the registry.
 
 ## Website web tools
 

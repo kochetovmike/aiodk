@@ -22,6 +22,11 @@ internal sealed class FakeBackend : IPlatformBackend,
     public ILiveMetricsProbe Live => this;
     public IElevation Elevation => this;
 
+    // Storage tools: unsupported unless a test swaps in a fake.
+    public IHelperLauncher Helper { get; set; } = UnsupportedHelperLauncher.Instance;
+    public Aiodk.Core.Benchmark.IBenchmarkIo BenchmarkIo { get; set; } = Aiodk.Core.Benchmark.UnsupportedBenchmarkIo.Instance;
+    public Aiodk.Core.Cleanup.ICleanupPlatform Cleanup { get; set; } = Aiodk.Core.Cleanup.UnsupportedCleanupPlatform.Instance;
+
     public bool IsElevated { get; set; }
     public bool CanRestartElevated => true;
     public int RestartRequests { get; private set; }

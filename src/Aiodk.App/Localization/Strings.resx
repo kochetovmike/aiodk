@@ -1149,4 +1149,853 @@
   <data name="Adapters_DnsSuffix" xml:space="preserve">
     <value>DNS suffix</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Picker_Title" xml:space="preserve">
+    <value>Target disk</value>
+  </data>
+  <data name="Picker_Hint" xml:space="preserve">
+    <value>The system disk is never listed. Check the model, size and serial before you continue.</value>
+  </data>
+  <data name="Picker_Empty" xml:space="preserve">
+    <value>No removable drive found. Plug in a USB drive or SD card and press Refresh.</value>
+  </data>
+  <data name="Picker_Advanced" xml:space="preserve">
+    <value>Advanced: also show internal disks and disks over 2 TB</value>
+  </data>
+  <data name="Picker_ReadFailed" xml:space="preserve">
+    <value>Could not read the disk list.</value>
+  </data>
+  <data name="Picker_DiskNumber" xml:space="preserve">
+    <value>Disk {0}</value>
+  </data>
+  <data name="Picker_BusVirtual" xml:space="preserve">
+    <value>virtual</value>
+  </data>
+  <data name="Picker_BusUnknown" xml:space="preserve">
+    <value>unknown bus</value>
+  </data>
+  <data name="Picker_NoSerial" xml:space="preserve">
+    <value>no serial number</value>
+  </data>
+  <data name="Picker_Serial" xml:space="preserve">
+    <value>serial {0}</value>
+  </data>
+  <data name="Picker_NoVolumes" xml:space="preserve">
+    <value>No volumes</value>
+  </data>
+  <data name="Picker_NoLabel" xml:space="preserve">
+    <value>no label</value>
+  </data>
+  <data name="Picker_Free" xml:space="preserve">
+    <value>{0} free</value>
+  </data>
+  <data name="Picker_BlockSystemDisk" xml:space="preserve">
+    <value>System disk.</value>
+  </data>
+  <data name="Picker_BlockOffline" xml:space="preserve">
+    <value>Offline: bring it online in Disk Management first.</value>
+  </data>
+  <data name="Picker_BlockReadOnly" xml:space="preserve">
+    <value>Write-protected.</value>
+  </data>
+  <data name="Picker_BlockUnknownSize" xml:space="preserve">
+    <value>Size unknown, so it can't be checked.</value>
+  </data>
+  <data name="Picker_BlockInternal" xml:space="preserve">
+    <value>Internal disk: needs Advanced.</value>
+  </data>
+  <data name="Picker_BlockLarge" xml:space="preserve">
+    <value>Larger than 2 TB: needs Advanced.</value>
+  </data>
+  <data name="Confirm_Title" xml:space="preserve">
+    <value>Confirm erase</value>
+  </data>
+  <data name="Confirm_TypePrompt" xml:space="preserve">
+    <value>Type {0} (or the volume label) to confirm:</value>
+  </data>
+  <data name="Confirm_StartsIn" xml:space="preserve">
+    <value>Starts in {0} s. Cancel to stop.</value>
+  </data>
+  <data name="Helper_Declined" xml:space="preserve">
+    <value>Administrator rights were declined, so nothing was changed.</value>
+  </data>
+  <data name="Helper_NotSupported" xml:space="preserve">
+    <value>This operation isn't available on this system.</value>
+  </data>
+  <data name="Helper_Failed" xml:space="preserve">
+    <value>The elevated helper failed: {0}</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="Storage_DryRunBanner" xml:space="preserve">
+    <value>Dry run: every check and step runs and is logged, but nothing is written or deleted.</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Measures read and write speed with a temporary test file, bypassing the OS cache. Needs no administrator rights.</value>
+  </data>
+  <data name="Bench_NotSupported" xml:space="preserve">
+    <value>The disk benchmark isn't available on this system yet.</value>
+  </data>
+  <data name="Bench_Volume" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+  <data name="Bench_Size" xml:space="preserve">
+    <value>Test size</value>
+  </data>
+  <data name="Bench_Passes" xml:space="preserve">
+    <value>Passes</value>
+  </data>
+  <data name="Bench_NoVolumes" xml:space="preserve">
+    <value>No drive with a drive letter was found. Connect a drive or assign a letter, then refresh.</value>
+  </data>
+  <data name="Bench_NoLabel" xml:space="preserve">
+    <value>No label</value>
+  </data>
+  <data name="Bench_Free" xml:space="preserve">
+    <value>{0} free</value>
+  </data>
+  <data name="Bench_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Bench_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Bench_Read" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="Bench_Write" xml:space="preserve">
+    <value>Write</value>
+  </data>
+  <data name="Bench_DescSeq" xml:space="preserve">
+    <value>Sequential, 1 MiB blocks, queue depth {0}</value>
+  </data>
+  <data name="Bench_DescRnd" xml:space="preserve">
+    <value>Random, 4 KiB blocks, queue depth {0}</value>
+  </data>
+  <data name="Bench_MBps" xml:space="preserve">
+    <value>{0} MB/s</value>
+  </data>
+  <data name="Bench_Iops" xml:space="preserve">
+    <value>{0} IOPS</value>
+  </data>
+  <data name="Bench_StepReady" xml:space="preserve">
+    <value>Ready. Choose a drive and press Start.</value>
+  </data>
+  <data name="Bench_StepDone" xml:space="preserve">
+    <value>Done. The test file was deleted.</value>
+  </data>
+  <data name="Bench_StepCancelled" xml:space="preserve">
+    <value>Stopped. The test file was deleted.</value>
+  </data>
+  <data name="Bench_StepFailed" xml:space="preserve">
+    <value>The benchmark failed.</value>
+  </data>
+  <data name="Bench_StepFilling" xml:space="preserve">
+    <value>Writing the {0} test file with random data…</value>
+  </data>
+  <data name="Bench_StepRead" xml:space="preserve">
+    <value>{0} read, pass {1} of {2}</value>
+  </data>
+  <data name="Bench_StepWrite" xml:space="preserve">
+    <value>{0} write, pass {1} of {2}</value>
+  </data>
+  <data name="Bench_ScoreBest" xml:space="preserve">
+    <value>Each value is the best of {0} {0:plural:pass|passes}. 1 MB/s = 1,000,000 bytes per second.</value>
+  </data>
+  <data name="Bench_NoSpace" xml:space="preserve">
+    <value>Not enough free space: the test needs {0} (test size plus 10 %), {1} is free. Choose a smaller test size or another drive.</value>
+  </data>
+  <data name="Bench_VolumesFailed" xml:space="preserve">
+    <value>Could not read the list of drives. {0}</value>
+  </data>
+  <data name="Bench_VolumeUnavailable" xml:space="preserve">
+    <value>The drive can't be read: {0}</value>
+  </data>
+  <data name="Bench_CannotCreate" xml:space="preserve">
+    <value>The test file couldn't be created (read-only drive or no write access?): {0}</value>
+  </data>
+  <data name="Bench_SectorSize" xml:space="preserve">
+    <value>This drive uses a sector size larger than 4 KiB, which the 4K tests can't use.</value>
+  </data>
+  <data name="Bench_Failed" xml:space="preserve">
+    <value>The benchmark failed: {0}</value>
+  </data>
+  <data name="Bench_TestFileDeleted" xml:space="preserve">
+    <value>Test file (deleted): {0}</value>
+  </data>
+  <data name="Bench_Note" xml:space="preserve">
+    <value>Results depend on the drive, its cache, the connection and the file system. With a fast SSD on the other end, low numbers can point to a slow USB link, but this doesn't test the cable itself.</value>
+  </data>
+  <data name="Bench_NoteFile" xml:space="preserve">
+    <value>The test file goes into a hidden aiodk-bench folder on the chosen drive and is deleted afterwards, also when you stop or leave this page. Writing causes slight wear on flash memory.</value>
+  </data>
+  <data name="Flash_Subtitle" xml:space="preserve">
+    <value>Writes a disk image byte for byte to a USB drive, then reads it back and compares SHA-256.</value>
+  </data>
+  <data name="Flash_ImageTitle" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Flash_Browse" xml:space="preserve">
+    <value>Choose image…</value>
+  </data>
+  <data name="Flash_Formats" xml:space="preserve">
+    <value>Supported: .img, .iso, .raw, .bin and .dd, also compressed as .gz or .zip (one image per archive). .xz and .bz2 aren't supported: decompress them first.</value>
+  </data>
+  <data name="Flash_NoImage" xml:space="preserve">
+    <value>No image chosen.</value>
+  </data>
+  <data name="Flash_Inspecting" xml:space="preserve">
+    <value>Reading the image…</value>
+  </data>
+  <data name="Flash_FileLabel" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Flash_SizeLabel" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Flash_TypeLabel" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Flash_SizeUnknown" xml:space="preserve">
+    <value>Unknown until written (file {0}, gzip)</value>
+  </data>
+  <data name="Flash_SizeUnknownShort" xml:space="preserve">
+    <value>size unknown</value>
+  </data>
+  <data name="Flash_SizeCompressed" xml:space="preserve">
+    <value>{0} (file {1})</value>
+  </data>
+  <data name="Flash_TypeHybridIso" xml:space="preserve">
+    <value>Hybrid ISO (ISO 9660 with a partition table): boots from USB when written as-is</value>
+  </data>
+  <data name="Flash_TypeIso" xml:space="preserve">
+    <value>ISO 9660 without a partition table</value>
+  </data>
+  <data name="Flash_TypeGpt" xml:space="preserve">
+    <value>Disk image with a GPT partition table</value>
+  </data>
+  <data name="Flash_TypeMbr" xml:space="preserve">
+    <value>Disk image with an MBR partition table</value>
+  </data>
+  <data name="Flash_TypeUnknown" xml:space="preserve">
+    <value>Raw data (no partition table found)</value>
+  </data>
+  <data name="Flash_InGzip" xml:space="preserve">
+    <value>{0}, gzip-compressed</value>
+  </data>
+  <data name="Flash_InZip" xml:space="preserve">
+    <value>{0}, inside a ZIP archive</value>
+  </data>
+  <data name="Flash_WarnPlainIso" xml:space="preserve">
+    <value>This ISO isn't a hybrid image. Written byte for byte it usually won't boot from USB. Most Windows installer ISOs are like this: use a tool that builds a bootable USB drive from them, such as Microsoft's Media Creation Tool. You can still write it.</value>
+  </data>
+  <data name="Flash_WarnNoPartitionTable" xml:space="preserve">
+    <value>No partition table or ISO 9660 header at the start of the image. Make sure it really is a disk image.</value>
+  </data>
+  <data name="Flash_WarnSizeUnknown" xml:space="preserve">
+    <value>A .gz file doesn't reliably record its uncompressed size, so whether it fits is checked while writing. If it is larger than the drive, writing stops with an error and the drive holds a partial image.</value>
+  </data>
+  <data name="Flash_ErrUnsupportedType" xml:space="preserve">
+    <value>This file type isn't supported. Choose an .img, .iso, .raw, .bin, .dd, .gz or .zip file.</value>
+  </data>
+  <data name="Flash_ErrUnsupportedCompression" xml:space="preserve">
+    <value>aiodk can't decompress this format (.xz, .bz2, .7z, .zst and similar). Decompress the file first, then choose the image inside.</value>
+  </data>
+  <data name="Flash_ErrNotGzip" xml:space="preserve">
+    <value>The file is named .gz but isn't gzip data.</value>
+  </data>
+  <data name="Flash_ErrNotZip" xml:space="preserve">
+    <value>The file is named .zip but isn't a ZIP archive.</value>
+  </data>
+  <data name="Flash_ErrZipNoImage" xml:space="preserve">
+    <value>The ZIP archive contains no image (.img, .iso, .raw, .bin or .dd).</value>
+  </data>
+  <data name="Flash_ErrZipSeveralImages" xml:space="preserve">
+    <value>The ZIP archive contains {0} images. Extract the one you want and choose it directly.</value>
+  </data>
+  <data name="Flash_ErrCorrupt" xml:space="preserve">
+    <value>The image can't be read: the archive looks damaged.</value>
+  </data>
+  <data name="Flash_ErrEmpty" xml:space="preserve">
+    <value>The image is empty.</value>
+  </data>
+  <data name="Flash_ErrRead" xml:space="preserve">
+    <value>Couldn't read the image: {0}</value>
+  </data>
+  <data name="Flash_ErrNotLocal" xml:space="preserve">
+    <value>Only files on this computer's drives can be used.</value>
+  </data>
+  <data name="Flash_HashTitle" xml:space="preserve">
+    <value>Expected SHA-256 (optional)</value>
+  </data>
+  <data name="Flash_HashHint" xml:space="preserve">
+    <value>Paste the checksum published with the download to check the file before writing.</value>
+  </data>
+  <data name="Flash_HashCheck" xml:space="preserve">
+    <value>Check file</value>
+  </data>
+  <data name="Flash_HashInvalid" xml:space="preserve">
+    <value>That isn't a SHA-256 value (64 hex digits).</value>
+  </data>
+  <data name="Flash_HashRunning" xml:space="preserve">
+    <value>Hashing the file… {0}</value>
+  </data>
+  <data name="Flash_HashMatch" xml:space="preserve">
+    <value>Matches: the file is the one that was published.</value>
+  </data>
+  <data name="Flash_HashMismatch" xml:space="preserve">
+    <value>Does not match. The file is damaged or not the published one. Its SHA-256 is {0}</value>
+  </data>
+  <data name="Flash_WriteTitle" xml:space="preserve">
+    <value>Write</value>
+  </data>
+  <data name="Flash_ChooseBoth" xml:space="preserve">
+    <value>Choose an image and a target drive.</value>
+  </data>
+  <data name="Flash_Summary" xml:space="preserve">
+    <value>Writes {0} ({1}) to {2} ({3}). Everything on that drive is erased.</value>
+  </data>
+  <data name="Flash_BlockTooLarge" xml:space="preserve">
+    <value>The image ({0}) is larger than the drive ({1}).</value>
+  </data>
+  <data name="Flash_BlockOnTarget" xml:space="preserve">
+    <value>The image file is on the drive you want to write to. Copy it to another drive first.</value>
+  </data>
+  <data name="Flash_Start" xml:space="preserve">
+    <value>Flash</value>
+  </data>
+  <data name="Flash_SafetyNote" xml:space="preserve">
+    <value>All volumes on the drive are locked and dismounted first. Afterwards the written data is read back and compared by SHA-256.</value>
+  </data>
+  <data name="Flash_ConfirmAction" xml:space="preserve">
+    <value>Erase and flash</value>
+  </data>
+  <data name="Flash_ConfirmSummary" xml:space="preserve">
+    <value>{0} ({1}) will be completely overwritten with {2}. All partitions and files on it are lost.</value>
+  </data>
+  <data name="Flash_DiskChanged" xml:space="preserve">
+    <value>The selected drive changed or was disconnected. The list was refreshed: choose the drive again.</value>
+  </data>
+  <data name="Flash_ProgressTitle" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Flash_Starting" xml:space="preserve">
+    <value>Waiting for administrator rights…</value>
+  </data>
+  <data name="Flash_PhaseWipe" xml:space="preserve">
+    <value>Clearing the end of the drive…</value>
+  </data>
+  <data name="Flash_PhaseWrite" xml:space="preserve">
+    <value>Writing: {0} of {1} · {2}</value>
+  </data>
+  <data name="Flash_PhaseWriteNoTotal" xml:space="preserve">
+    <value>Writing: {0} · {1}</value>
+  </data>
+  <data name="Flash_PhaseVerify" xml:space="preserve">
+    <value>Verifying: {0} of {1} · {2}</value>
+  </data>
+  <data name="Flash_PhaseHash" xml:space="preserve">
+    <value>Reading the image: {0} · {1}</value>
+  </data>
+  <data name="Flash_Speed" xml:space="preserve">
+    <value>{0} MB/s</value>
+  </data>
+  <data name="Flash_CancelledNote" xml:space="preserve">
+    <value>Cancelled. If writing had started, the drive now holds a partial image: flash it again or format it.</value>
+  </data>
+  <data name="Flash_LogTitle" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Flash_Verified" xml:space="preserve">
+    <value>Verified: the drive reads back exactly the image.</value>
+  </data>
+  <data name="Flash_DryRunDone" xml:space="preserve">
+    <value>Dry run finished: every check passed and the whole image was read. Nothing was written.</value>
+  </data>
+  <data name="Flash_ResultBytes" xml:space="preserve">
+    <value>Image size</value>
+  </data>
+  <data name="Flash_ResultDuration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Flash_ResultSource" xml:space="preserve">
+    <value>Image SHA-256</value>
+  </data>
+  <data name="Flash_ResultReadBack" xml:space="preserve">
+    <value>Read-back SHA-256</value>
+  </data>
+  <data name="Flash_PickerTitle" xml:space="preserve">
+    <value>Choose a disk image</value>
+  </data>
+  <data name="Flash_PickerFilter" xml:space="preserve">
+    <value>Disk images</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Version and updates</value>
+  </data>
+  <data name="Update_VersionInstalled" xml:space="preserve">
+    <value>Version {0}, installed</value>
+  </data>
+  <data name="Update_VersionPortable" xml:space="preserve">
+    <value>Version {0}, portable</value>
+  </data>
+  <data name="Update_Hint" xml:space="preserve">
+    <value>Checking asks api.github.com for the latest release, only when you press the button. Nothing about you or this computer is sent.</value>
+  </data>
+  <data name="Update_Check" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Update_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Checking GitHub…</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Check cancelled.</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>You have the latest version ({0}).</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Version {0} is available (published {1}).</value>
+  </data>
+  <data name="Update_AvailableNoDate" xml:space="preserve">
+    <value>Version {0} is available.</value>
+  </data>
+  <data name="Update_AvailableNoInstaller" xml:space="preserve">
+    <value>Version {0} is available, but this release has no installer that can be verified. Download it from the website.</value>
+  </data>
+  <data name="Update_Newer" xml:space="preserve">
+    <value>Your version ({0}) is newer than the latest release ({1}).</value>
+  </data>
+  <data name="Update_PortableSame" xml:space="preserve">
+    <value>Latest release is v{0}. You're up to date.</value>
+  </data>
+  <data name="Update_PortableAvailable" xml:space="preserve">
+    <value>Latest release is v{0}, newer than yours ({1}). Get it from the website.</value>
+  </data>
+  <data name="Update_PortableDev" xml:space="preserve">
+    <value>Latest release is v{0}. Your version ({1}) is newer.</value>
+  </data>
+  <data name="Update_NoRelease" xml:space="preserve">
+    <value>No published release was found.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>Couldn't reach GitHub. Check your internet connection.</value>
+  </data>
+  <data name="Update_Timeout" xml:space="preserve">
+    <value>GitHub didn't answer in time. Try again later.</value>
+  </data>
+  <data name="Update_RateLimited" xml:space="preserve">
+    <value>GitHub limits anonymous checks to 60 per hour; try again later.</value>
+  </data>
+  <data name="Update_BadResponse" xml:space="preserve">
+    <value>GitHub sent an unexpected response.</value>
+  </data>
+  <data name="Update_BadResponseCode" xml:space="preserve">
+    <value>GitHub sent an unexpected response (HTTP {0}).</value>
+  </data>
+  <data name="Update_ReleaseNotes" xml:space="preserve">
+    <value>Release notes</value>
+  </data>
+  <data name="Update_Website" xml:space="preserve">
+    <value>Open website</value>
+  </data>
+  <data name="Update_Offer" xml:space="preserve">
+    <value>Update…</value>
+  </data>
+  <data name="Update_ConfirmText" xml:space="preserve">
+    <value>Update to {0}: aiodk downloads the installer ({1}) from GitHub and checks its SHA-256. Then aiodk will close and the installer will run; aiodk starts again when it's done.</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="Update_NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Downloading: {0} of {1}</value>
+  </data>
+  <data name="Update_Starting" xml:space="preserve">
+    <value>Installer verified. Starting it and closing aiodk…</value>
+  </data>
+  <data name="Update_DownloadCancelled" xml:space="preserve">
+    <value>Download cancelled. Nothing was installed.</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>The installer couldn't be started. Nothing was changed.</value>
+  </data>
+  <data name="Update_DlOffline" xml:space="preserve">
+    <value>The download failed: couldn't reach GitHub. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlTimeout" xml:space="preserve">
+    <value>The download stalled and was stopped. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlHttp" xml:space="preserve">
+    <value>The download failed ({0}). Nothing was installed.</value>
+  </data>
+  <data name="Update_DlDisallowed" xml:space="preserve">
+    <value>The download was redirected to an unexpected address and was stopped. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlSize" xml:space="preserve">
+    <value>The downloaded file has the wrong size and was deleted. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlNoChecksum" xml:space="preserve">
+    <value>SHA256SUMS has no entry for the installer, so it can't be verified. Nothing was installed.</value>
+  </data>
+  <data name="Update_DlMismatch" xml:space="preserve">
+    <value>The installer's SHA-256 doesn't match SHA256SUMS. The file was deleted and nothing was installed.</value>
+  </data>
+  <data name="Update_DlWrite" xml:space="preserve">
+    <value>The installer couldn't be saved: {0}</value>
+  </data>
+  <data name="Format_Subtitle" xml:space="preserve">
+    <value>Erase a whole drive and create one partition with a new file system.</value>
+  </data>
+  <data name="Format_Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Format_FileSystem" xml:space="preserve">
+    <value>File system</value>
+  </data>
+  <data name="Format_Scheme" xml:space="preserve">
+    <value>Partition scheme</value>
+  </data>
+  <data name="Format_Label" xml:space="preserve">
+    <value>Volume label</value>
+  </data>
+  <data name="Format_LabelHint" xml:space="preserve">
+    <value>Up to {0} characters, or leave it empty. FAT32 labels are saved in capital letters.</value>
+  </data>
+  <data name="Format_LabelTooLong" xml:space="preserve">
+    <value>{0} labels can have at most {1} characters.</value>
+  </data>
+  <data name="Format_LabelInvalid" xml:space="preserve">
+    <value>The label contains a character {0} does not allow. FAT32 allows only Latin letters, digits, spaces and a few symbols.</value>
+  </data>
+  <data name="Format_SchemeHint" xml:space="preserve">
+    <value>MBR works almost everywhere (cameras, TVs, car radios, older PCs). GPT is needed for disks over 2 TB and preferred by UEFI.</value>
+  </data>
+  <data name="Format_QuickOnly" xml:space="preserve">
+    <value>Quick format only: the drive gets a new partition table and file system, and the old files become inaccessible, but their data is not overwritten.</value>
+  </data>
+  <data name="Format_CustomFat32Note" xml:space="preserve">
+    <value>Windows does not create FAT32 above 32 GB, so aiodk writes this FAT32 volume itself (32 KB clusters). Single files are still limited to 4 GB.</value>
+  </data>
+  <data name="Format_ProblemUnsupportedSectorSize" xml:space="preserve">
+    <value>This disk's sector size is not supported.</value>
+  </data>
+  <data name="Format_ProblemDiskTooSmall" xml:space="preserve">
+    <value>This drive is too small to format.</value>
+  </data>
+  <data name="Format_ProblemMbrTooLarge" xml:space="preserve">
+    <value>This disk is too big for MBR. Choose GPT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooSmall" xml:space="preserve">
+    <value>This drive is too small for FAT32. Choose exFAT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooLarge" xml:space="preserve">
+    <value>This drive is too big for FAT32. Choose exFAT or NTFS.</value>
+  </data>
+  <data name="Format_Summary" xml:space="preserve">
+    <value>This erases everything on {0} ({1}): {2}.</value>
+  </data>
+  <data name="Format_NoVolumes" xml:space="preserve">
+    <value>no volumes</value>
+  </data>
+  <data name="Format_Button" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Format_ConfirmAction" xml:space="preserve">
+    <value>Erase and format</value>
+  </data>
+  <data name="Format_ProgressTitle" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Format_Starting" xml:space="preserve">
+    <value>Starting the administrator helper…</value>
+  </data>
+  <data name="Format_Running" xml:space="preserve">
+    <value>Formatting… {0}</value>
+  </data>
+  <data name="Format_Done" xml:space="preserve">
+    <value>Done.</value>
+  </data>
+  <data name="Format_DoneDryRun" xml:space="preserve">
+    <value>Dry run finished. Nothing was written.</value>
+  </data>
+  <data name="Format_DoneLetter" xml:space="preserve">
+    <value>Done: new {0} volume on {1}:</value>
+  </data>
+  <data name="Format_DoneNoLetter" xml:space="preserve">
+    <value>Done: new {0} volume. Windows did not assign a drive letter; you can add one in Disk Management.</value>
+  </data>
+  <data name="Format_DiskChanged" xml:space="preserve">
+    <value>The selected disk changed or was unplugged. Nothing was written. Check the list and select the drive again.</value>
+  </data>
+  <data name="Clean_SubtitleComputer" xml:space="preserve">
+    <value>Deletes temp files and caches that Windows and your apps rebuild on their own. Scan first, review the plan, then clean up.</value>
+  </data>
+  <data name="Clean_SubtitleDrives" xml:space="preserve">
+    <value>Removes the hidden clutter macOS and Windows leave on USB drives and memory cards. Scan first, review the plan, then clean up.</value>
+  </data>
+  <data name="Clean_NotSupported" xml:space="preserve">
+    <value>Cleanup isn't available on this operating system yet.</value>
+  </data>
+  <data name="Clean_Drive" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+  <data name="Clean_RefreshDrives" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Clean_NoDrives" xml:space="preserve">
+    <value>No removable drives found. Plug in a USB drive or memory card and press Refresh. The system drive is never listed.</value>
+  </data>
+  <data name="Clean_DrivesReadFailed" xml:space="preserve">
+    <value>Couldn't read the list of drives: {0}</value>
+  </data>
+  <data name="Clean_Scan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Clean_Ready" xml:space="preserve">
+    <value>Press Scan to see what can be cleaned up. Nothing is deleted until you confirm.</value>
+  </data>
+  <data name="Clean_Scanning" xml:space="preserve">
+    <value>Scanning: {0}…</value>
+  </data>
+  <data name="Clean_ScanDone" xml:space="preserve">
+    <value>Scan finished. Tick what to delete; expand a category to see its biggest items.</value>
+  </data>
+  <data name="Clean_ScanCancelled" xml:space="preserve">
+    <value>Scan cancelled.</value>
+  </data>
+  <data name="Clean_ScanFailed" xml:space="preserve">
+    <value>The scan failed: {0}</value>
+  </data>
+  <data name="Clean_PermanentComputer" xml:space="preserve">
+    <value>Temp files and caches are deleted permanently, like Windows Disk Cleanup does; they don't go to the Recycle Bin. The Recycle Bin itself is only emptied if you tick it (it is unticked by default).</value>
+  </data>
+  <data name="Clean_PermanentDrives" xml:space="preserve">
+    <value>Removable drives have no Recycle Bin: anything deleted here is deleted permanently. Only known clutter is listed, never your own files.</value>
+  </data>
+  <data name="Clean_Admin" xml:space="preserve">
+    <value>administrator</value>
+  </data>
+  <data name="Clean_SizeUnknown" xml:space="preserve">
+    <value>size unknown</value>
+  </data>
+  <data name="Clean_Files" xml:space="preserve">
+    <value>{1} {0:plural:file|files}</value>
+  </data>
+  <data name="Clean_RecycleItems" xml:space="preserve">
+    <value>{1} {0:plural:item|items}</value>
+  </data>
+  <data name="Clean_Folders" xml:space="preserve">
+    <value>{1} {0:plural:empty folder|empty folders}</value>
+  </data>
+  <data name="Clean_NothingFound" xml:space="preserve">
+    <value>Nothing to clean up.</value>
+  </data>
+  <data name="Clean_NoteAdminUnreadable" xml:space="preserve">
+    <value>Some folders can only be read by an administrator. The administrator helper finds and deletes what the rules allow there, older than this scan.</value>
+  </data>
+  <data name="Clean_NoteInaccessible" xml:space="preserve">
+    <value>{1} {0:plural:folder|folders} couldn't be read and {0:plural:was|were} skipped.</value>
+  </data>
+  <data name="Clean_NoteTruncated" xml:space="preserve">
+    <value>Very many items: this plan holds the first {0}. Scan again after cleaning up to get the rest.</value>
+  </data>
+  <data name="Clean_NoteNoHelper" xml:space="preserve">
+    <value>Needs administrator rights, which aren't available here.</value>
+  </data>
+  <data name="Clean_ProblemNotSupported" xml:space="preserve">
+    <value>Not supported on this system yet.</value>
+  </data>
+  <data name="Clean_ProblemUnsafeLocation" xml:space="preserve">
+    <value>Skipped for safety: this folder is a link or points to a protected location.</value>
+  </data>
+  <data name="Clean_ProblemSystemDrive" xml:space="preserve">
+    <value>Skipped for safety: this is the system drive or it holds system folders.</value>
+  </data>
+  <data name="Clean_ProblemDriveUnavailable" xml:space="preserve">
+    <value>The drive isn't available any more. Plug it in again and press Refresh.</value>
+  </data>
+  <data name="Clean_ProblemRecycleBinChanged" xml:space="preserve">
+    <value>The Recycle Bin changed since the scan, so it was left alone. Scan again.</value>
+  </data>
+  <data name="Clean_ProblemFailed" xml:space="preserve">
+    <value>Couldn't be read or cleaned up.</value>
+  </data>
+  <data name="Clean_ShowItems" xml:space="preserve">
+    <value>Show items</value>
+  </data>
+  <data name="Clean_HideItems" xml:space="preserve">
+    <value>Hide items</value>
+  </data>
+  <data name="Clean_MoreItems" xml:space="preserve">
+    <value>…and {1} more {0:plural:item|items}</value>
+  </data>
+  <data name="Clean_Selected" xml:space="preserve">
+    <value>Selected: {0} in {1} {1:plural:category|categories}</value>
+  </data>
+  <data name="Clean_Clean" xml:space="preserve">
+    <value>Clean up</value>
+  </data>
+  <data name="Clean_ConfirmTitle" xml:space="preserve">
+    <value>Delete these items?</value>
+  </data>
+  <data name="Clean_ConfirmIntro" xml:space="preserve">
+    <value>Only the items in this plan are deleted, and only if they haven't changed since the scan. Files in use are skipped.</value>
+  </data>
+  <data name="Clean_ConfirmPermanent" xml:space="preserve">
+    <value>Files are deleted permanently; they don't go to the Recycle Bin.</value>
+  </data>
+  <data name="Clean_ConfirmPermanentDrive" xml:space="preserve">
+    <value>This drive has no Recycle Bin: the files are deleted permanently.</value>
+  </data>
+  <data name="Clean_ConfirmLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="Clean_ConfirmLineRecycle" xml:space="preserve">
+    <value>{0}: empty it ({1}, {2})</value>
+  </data>
+  <data name="Clean_ConfirmLineRescan" xml:space="preserve">
+    <value>{0}: every item its rules allow that is older than the scan (the total is known after cleaning up)</value>
+  </data>
+  <data name="Clean_ConfirmAdmin" xml:space="preserve">
+    <value>Windows asks for administrator rights once, for: {0}.</value>
+  </data>
+  <data name="Clean_ConfirmDrive" xml:space="preserve">
+    <value>Drive: {0}</value>
+  </data>
+  <data name="Clean_ConfirmDryRun" xml:space="preserve">
+    <value>Dry run: everything is checked, nothing is deleted.</value>
+  </data>
+  <data name="Clean_DeleteNow" xml:space="preserve">
+    <value>Delete permanently</value>
+  </data>
+  <data name="Clean_Cleaning" xml:space="preserve">
+    <value>Cleaning up: {0}…</value>
+  </data>
+  <data name="Clean_CleaningAdmin" xml:space="preserve">
+    <value>Cleaning up the administrator categories…</value>
+  </data>
+  <data name="Clean_WaitingForAdmin" xml:space="preserve">
+    <value>Waiting for administrator rights…</value>
+  </data>
+  <data name="Clean_Done" xml:space="preserve">
+    <value>Cleanup finished. Scan again to see what is left.</value>
+  </data>
+  <data name="Clean_Cancelled" xml:space="preserve">
+    <value>Cancelled. Items deleted before that stay deleted.</value>
+  </data>
+  <data name="Clean_CleanFailed" xml:space="preserve">
+    <value>The cleanup failed: {0}</value>
+  </data>
+  <data name="Clean_DriveChanged" xml:space="preserve">
+    <value>The selected drive is no longer a removable drive in the list. Press Refresh and scan again.</value>
+  </data>
+  <data name="Clean_ResultTitle" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Clean_ResultSummary" xml:space="preserve">
+    <value>Freed {0}; {2} {1:plural:item|items} deleted.</value>
+  </data>
+  <data name="Clean_ResultSummaryDry" xml:space="preserve">
+    <value>Dry run: would free {0} and delete {2} {1:plural:item|items}.</value>
+  </data>
+  <data name="Clean_ResultLine" xml:space="preserve">
+    <value>{0}: {1} deleted, {2} freed</value>
+  </data>
+  <data name="Clean_ResultSkipped" xml:space="preserve">
+    <value>skipped: {0} in use, {1} access denied, {2} changed since the scan</value>
+  </data>
+  <data name="Clean_ResultRejected" xml:space="preserve">
+    <value>{0} refused (outside the allowed folders), {1} failed</value>
+  </data>
+  <data name="Clean_ResultProblem" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Clean_AdminFailed" xml:space="preserve">
+    <value>The administrator categories weren't cleaned up: {0}</value>
+  </data>
+  <data name="Clean_LogTitle" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Clean_CatUserTemp" xml:space="preserve">
+    <value>Temporary files (your account)</value>
+  </data>
+  <data name="Clean_CatWindowsTemp" xml:space="preserve">
+    <value>Windows temporary files</value>
+  </data>
+  <data name="Clean_CatBrowserCache" xml:space="preserve">
+    <value>Browser caches</value>
+  </data>
+  <data name="Clean_CatThumbnailCache" xml:space="preserve">
+    <value>Thumbnail cache</value>
+  </data>
+  <data name="Clean_CatErrorReports" xml:space="preserve">
+    <value>Windows error reports</value>
+  </data>
+  <data name="Clean_CatCrashDumps" xml:space="preserve">
+    <value>Crash dumps</value>
+  </data>
+  <data name="Clean_CatWindowsUpdateCache" xml:space="preserve">
+    <value>Windows Update download cache</value>
+  </data>
+  <data name="Clean_CatShaderCache" xml:space="preserve">
+    <value>DirectX shader cache</value>
+  </data>
+  <data name="Clean_CatRecycleBin" xml:space="preserve">
+    <value>Recycle Bin</value>
+  </data>
+  <data name="Clean_CatMacLeftovers" xml:space="preserve">
+    <value>macOS leftovers</value>
+  </data>
+  <data name="Clean_CatWindowsLeftovers" xml:space="preserve">
+    <value>Windows leftovers</value>
+  </data>
+  <data name="Clean_CatEmptyFolders" xml:space="preserve">
+    <value>Empty folders</value>
+  </data>
+  <data name="Clean_CatDescUserTemp" xml:space="preserve">
+    <value>Files in your temp folder (%TEMP%) older than 24 hours.</value>
+  </data>
+  <data name="Clean_CatDescWindowsTemp" xml:space="preserve">
+    <value>Files in Windows\Temp older than 24 hours.</value>
+  </data>
+  <data name="Clean_CatDescBrowserCache" xml:space="preserve">
+    <value>Cached web data of Edge, Chrome, Brave, Vivaldi and Firefox. Never cookies, history, passwords or open tabs. Close the browsers first for a better result.</value>
+  </data>
+  <data name="Clean_CatDescThumbnailCache" xml:space="preserve">
+    <value>Explorer's picture previews (thumbcache_*.db). Rebuilt when needed; files in use are skipped.</value>
+  </data>
+  <data name="Clean_CatDescErrorReports" xml:space="preserve">
+    <value>Archived and queued Windows Error Reporting reports.</value>
+  </data>
+  <data name="Clean_CatDescCrashDumps" xml:space="preserve">
+    <value>Memory dumps that crashed apps left behind (%LOCALAPPDATA%\CrashDumps).</value>
+  </data>
+  <data name="Clean_CatDescWindowsUpdateCache" xml:space="preserve">
+    <value>Update files Windows already downloaded (SoftwareDistribution\Download). Windows downloads them again if it still needs them.</value>
+  </data>
+  <data name="Clean_CatDescShaderCache" xml:space="preserve">
+    <value>Compiled graphics shaders. Games and apps rebuild them, so their next start may be slower.</value>
+  </data>
+  <data name="Clean_CatDescRecycleBin" xml:space="preserve">
+    <value>Empties the Recycle Bin on all drives. What is in it is gone for good afterwards.</value>
+  </data>
+  <data name="Clean_CatDescMacLeftovers" xml:space="preserve">
+    <value>.Trashes, .Spotlight-V100, .fseventsd, .TemporaryItems, ._* (AppleDouble) and .DS_Store files a Mac leaves behind.</value>
+  </data>
+  <data name="Clean_CatDescWindowsLeftovers" xml:space="preserve">
+    <value>Thumbs.db and ehthumbs.db files, and the contents of the drive's own $RECYCLE.BIN folder.</value>
+  </data>
+  <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
+    <value>Folders with nothing in them at all. System Volume Information is never touched.</value>
+  </data>
 </root>

@@ -3,3 +3,4 @@
 *.png binary
 *.ico binary
 site/web/vendor/*.js -diff linguist-vendored
+src/Aiodk.Platform.Windows/NativeMethods.txt merge=union

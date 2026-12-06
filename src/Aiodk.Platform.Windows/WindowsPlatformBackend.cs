@@ -1,6 +1,11 @@
 using System.Runtime.InteropServices;
 using Aiodk.Core.Abstractions;
+using Aiodk.Core.Benchmark;
+using Aiodk.Core.Cleanup;
+using Aiodk.Platform.Windows.Benchmark;
+using Aiodk.Platform.Windows.Cleanup;
 using Aiodk.Platform.Windows.Elevation;
+using Aiodk.Platform.Windows.Helper;
 using Aiodk.Platform.Windows.Native;
 using Aiodk.Platform.Windows.Probes;
 
@@ -31,6 +36,9 @@ public sealed class WindowsPlatformBackend : IPlatformBackend
         Usb = new UsbProbe();
         NetPorts = new NetPortProbe(elevation);
         Live = new LiveMetricsProbe();
+        Helper = new WindowsHelperLauncher();
+        BenchmarkIo = new WindowsBenchmarkIo();
+        Cleanup = new WindowsCleanupPlatform();
     }
 
     public string OsName => "Windows";
@@ -48,4 +56,7 @@ public sealed class WindowsPlatformBackend : IPlatformBackend
     public INetPortProbe NetPorts { get; }
     public ILiveMetricsProbe Live { get; }
     public IElevation Elevation { get; }
+    public IHelperLauncher Helper { get; }
+    public IBenchmarkIo BenchmarkIo { get; }
+    public ICleanupPlatform Cleanup { get; }
 }

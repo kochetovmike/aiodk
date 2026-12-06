@@ -11,3 +11,8 @@ CM_Get_Device_ID
 EvtQuery
 EvtNext
 EvtClose
+GetNamedPipeClientProcessId
+GetNamedPipeServerProcessId
+GetDiskFreeSpace
+GetVolumePathName
+GetVolumeNameForVolumeMountPoint

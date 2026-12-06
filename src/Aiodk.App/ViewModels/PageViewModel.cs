@@ -22,7 +22,7 @@ public enum PageKind
     Storage,
     Ports,
 
-    // Storage tools: write to disks; placeholder pages until the safety layer ships.
+    // Storage tools: write to disks or delete files, behind Aiodk.Core/Safety and the elevated helper.
     Benchmark,
     Format,
     Flash,

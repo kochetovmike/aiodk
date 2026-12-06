@@ -28,6 +28,11 @@ public sealed class AppServices
     public static string AppVersion { get; } =
         typeof(AppServices).Assembly.GetName().Version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "0.0.0";
 
+    /// <summary>
+    /// <c>--dry-run</c>: destructive tools go through every check and log each step, but the helper writes and deletes nothing.
+    /// </summary>
+    public static bool DryRun { get; set; }
+
     /// <summary>Picks the platform backend for this OS (manual DI, no container).</summary>
     public static IPlatformBackend CreatePlatformBackend()
     {

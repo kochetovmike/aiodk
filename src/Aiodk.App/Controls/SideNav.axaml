@@ -5,11 +5,11 @@
              xmlns:l="using:Aiodk.App.Localization"
              x:Class="Aiodk.App.Controls.SideNav"
              x:DataType="vm:MainViewModel">
-  <!-- Vertical page navigation on the left. Width grows with the longest (DE/RU) label instead of clipping. -->
+  <!-- Vertical page navigation on the left. Fixed width, the same in every language: sized for the longest (Russian) labels. -->
   <Border Background="{DynamicResource SurfaceBrush}"
           BorderBrush="{DynamicResource BorderBrush}"
           BorderThickness="0,0,1,0"
-          MinWidth="210"
+          Width="230"
           Padding="8,12">
     <DockPanel>
       <!-- Brand: the app icon (same geometry as Assets/aiodk.ico and site/favicon.svg) + name -->

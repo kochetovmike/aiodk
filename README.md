@@ -9,16 +9,16 @@ Made by [Michael Kochetov](https://kochetovmike.github.io/) in Austria.
 
 **Website:** [kochetovmike.github.io/aiodk](https://kochetovmike.github.io/aiodk/)
 
-## Download (v0.2.8, Windows 10/11 x64)
+## Download (v0.3.0, Windows 10/11 x64)
 
 | Package | File | Notes |
 | --- | --- | --- |
-| **Installer** | [aiodk-0.2.8-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.8/aiodk-0.2.8-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\aiodk`. |
-| **Portable** | [aiodk-0.2.8-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.8/aiodk-0.2.8-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
+| **Installer** | [aiodk-0.3.0-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.0/aiodk-0.3.0-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\aiodk`. |
+| **Portable** | [aiodk-0.3.0-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.0/aiodk-0.3.0-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
 
-Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.8/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/aiodk`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/aiodk/releases](https://github.com/kochetovmike/aiodk/releases).
+Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.3.0/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/aiodk`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/aiodk/releases](https://github.com/kochetovmike/aiodk/releases).
 
-> **Status: v0.2 draft.** Windows only, read-only reports. macOS and Linux, and the tools that write to disks (benchmark, format, flash, cleanup), are planned for later milestones.
+> **Status: v0.3.** Windows only. Read-only reports, network tools and storage tools (benchmark, format, flash, cleanup). macOS and Linux are planned for later milestones.
 
 ## No telemetry
 
@@ -46,7 +46,17 @@ Network tools, no admin rights needed:
 | Port check | Whether a TCP port on a host accepts connections |
 | Adapters | Each network adapter's addresses, link speed, gateway and DNS servers |
 
-Storage tools (benchmark, format, flash, cleanup) are planned and ship after the safety layer; driver tools are to be decided. The app opens on a Home page with an overview of everything above.
+Storage tools:
+
+| Tool | What it does |
+| --- | --- |
+| Benchmark | Sequential and random 4K read/write speed of a volume, with the OS cache bypassed; writes only a temporary test file |
+| Format | Erases a removable drive and creates one FAT32, exFAT or NTFS partition (MBR or GPT); FAT32 also on drives over 32 GB |
+| Flash image | Writes `.img`, `.iso`, `.gz` or `.zip` images to a USB drive or SD card and verifies them by reading back (SHA-256) |
+| Clean up computer | Temp files, browser caches (never cookies or history), crash dumps, update caches and the Recycle Bin: scan, review, then delete |
+| Clean up drives | macOS and Windows leftovers on USB sticks and SD cards (`.Trashes`, `._*`, `Thumbs.db`, ...) |
+
+Format and Flash never list the system disk, show internal and >2 TB disks only behind an Advanced switch, check the drive's serial and size again right before writing, and ask you to type its size before a 3-second countdown. Writing to disks and cleaning system folders run in a separate administrator helper (one UAC prompt per operation) that repeats every check and keeps a local audit log. Start `aiodk.exe --dry-run` to go through every step without writing anything. Driver tools are to be decided. The app opens on a Home page with an overview of everything above.
 
 Every report can be exported as JSON (validated by the schemas in [`schemas/`](schemas/)) or as a self-contained HTML page.
 
@@ -74,7 +84,7 @@ Portable single-file Windows build, then the installer (needs [Inno Setup 6](htt
 
 ```sh
 dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64
-ISCC /DAppVersion=0.2.8 packaging/windows/aiodk.iss     # -> artifacts/installer/aiodk-0.2.8-win-x64-setup.exe
+ISCC /DAppVersion=0.3.0 packaging/windows/aiodk.iss     # -> artifacts/installer/aiodk-0.3.0-win-x64-setup.exe
 ```
 
 See [docs/architecture.md](docs/architecture.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

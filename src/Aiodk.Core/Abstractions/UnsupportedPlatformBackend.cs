@@ -1,4 +1,6 @@
 using System.Runtime.InteropServices;
+using Aiodk.Core.Benchmark;
+using Aiodk.Core.Cleanup;
 using Aiodk.Core.Models;
 
 namespace Aiodk.Core.Abstractions;
@@ -23,6 +25,9 @@ public sealed class UnsupportedPlatformBackend : IPlatformBackend,
     public INetPortProbe NetPorts => this;
     public ILiveMetricsProbe Live => this;
     public IElevation Elevation => this;
+    public IHelperLauncher Helper => UnsupportedHelperLauncher.Instance;
+    public IBenchmarkIo BenchmarkIo => UnsupportedBenchmarkIo.Instance;
+    public ICleanupPlatform Cleanup => UnsupportedCleanupPlatform.Instance;
 
     public bool IsElevated => false;
     public bool CanRestartElevated => false;

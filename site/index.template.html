@@ -108,7 +108,7 @@
     <section id="features" class="section" aria-labelledby="features-title">
       <div class="wrap">
         <h2 id="features-title">What's in <!-- if:release -->{{TAG}}<!-- else:release -->aiodk<!-- end:release --></h2>
-        <p class="section-lead">Diagnostics are read-only: nothing writes to your disks. Network tools send traffic only when you start them. Storage tools follow in a later version.</p>
+        <p class="section-lead">Diagnostics are read-only. Network tools send traffic only when you start them. Storage tools never show the system disk, ask you to type the drive size before erasing anything, and verify what they write.</p>
 
         <ul class="tree" aria-label="aiodk feature tree">
           <li class="root">
@@ -137,12 +137,12 @@
                   <li><span class="node">Adapters</span> <span class="leaf">addresses, link speed, gateway, DNS</span></li>
                 </ul>
               </li>
-              <li><span class="node">Storage tools</span><span class="tag">planned</span>
+              <li><span class="node">Storage tools</span>
                 <ul>
-                  <li><span class="node">Benchmark</span> <span class="leaf">real read/write speed, USB link check</span></li>
-                  <li><span class="node">Format</span> <span class="leaf">FAT32, exFAT, NTFS for removable drives</span></li>
-                  <li><span class="node">Flash image</span> <span class="leaf">.img and Linux ISOs to USB, verified</span></li>
-                  <li><span class="node">Cache cleanup</span> <span class="leaf">computer and portable drives, review first</span></li>
+                  <li><span class="node">Benchmark</span> <span class="leaf">sequential and 4K read/write speed</span></li>
+                  <li><span class="node">Format</span> <span class="leaf">FAT32 (also over 32 GB), exFAT, NTFS for removable drives</span></li>
+                  <li><span class="node">Flash image</span> <span class="leaf">.img, .iso, .gz, .zip to USB, verified by SHA-256 read-back</span></li>
+                  <li><span class="node">Clean up</span> <span class="leaf">computer and portable drives: scan, review, then delete</span></li>
                 </ul>
               </li>
               <li><span class="node">Driver tools</span><span class="tag">TBD</span>

@@ -1149,4 +1149,853 @@
   <data name="Adapters_DnsSuffix" xml:space="preserve">
     <value>DNS-Suffix</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Picker_Title" xml:space="preserve">
+    <value>Ziel-Datenträger</value>
+  </data>
+  <data name="Picker_Hint" xml:space="preserve">
+    <value>Der Systemdatenträger wird nie angezeigt. Prüfen Sie Modell, Größe und Seriennummer, bevor Sie fortfahren.</value>
+  </data>
+  <data name="Picker_Empty" xml:space="preserve">
+    <value>Kein Wechseldatenträger gefunden. Schließen Sie einen USB-Stick oder eine SD-Karte an und klicken Sie auf Aktualisieren.</value>
+  </data>
+  <data name="Picker_Advanced" xml:space="preserve">
+    <value>Erweitert: auch interne Datenträger und Datenträger über 2 TB anzeigen</value>
+  </data>
+  <data name="Picker_ReadFailed" xml:space="preserve">
+    <value>Die Datenträgerliste konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Picker_DiskNumber" xml:space="preserve">
+    <value>Datenträger {0}</value>
+  </data>
+  <data name="Picker_BusVirtual" xml:space="preserve">
+    <value>virtuell</value>
+  </data>
+  <data name="Picker_BusUnknown" xml:space="preserve">
+    <value>unbekannter Bus</value>
+  </data>
+  <data name="Picker_NoSerial" xml:space="preserve">
+    <value>keine Seriennummer</value>
+  </data>
+  <data name="Picker_Serial" xml:space="preserve">
+    <value>Seriennr. {0}</value>
+  </data>
+  <data name="Picker_NoVolumes" xml:space="preserve">
+    <value>Keine Volumes</value>
+  </data>
+  <data name="Picker_NoLabel" xml:space="preserve">
+    <value>ohne Bezeichnung</value>
+  </data>
+  <data name="Picker_Free" xml:space="preserve">
+    <value>{0} frei</value>
+  </data>
+  <data name="Picker_BlockSystemDisk" xml:space="preserve">
+    <value>Systemdatenträger.</value>
+  </data>
+  <data name="Picker_BlockOffline" xml:space="preserve">
+    <value>Offline: zuerst in der Datenträgerverwaltung online schalten.</value>
+  </data>
+  <data name="Picker_BlockReadOnly" xml:space="preserve">
+    <value>Schreibgeschützt.</value>
+  </data>
+  <data name="Picker_BlockUnknownSize" xml:space="preserve">
+    <value>Größe unbekannt, daher nicht prüfbar.</value>
+  </data>
+  <data name="Picker_BlockInternal" xml:space="preserve">
+    <value>Interner Datenträger: erfordert „Erweitert“.</value>
+  </data>
+  <data name="Picker_BlockLarge" xml:space="preserve">
+    <value>Größer als 2 TB: erfordert „Erweitert“.</value>
+  </data>
+  <data name="Confirm_Title" xml:space="preserve">
+    <value>Löschen bestätigen</value>
+  </data>
+  <data name="Confirm_TypePrompt" xml:space="preserve">
+    <value>Geben Sie {0} (oder die Volumebezeichnung) zur Bestätigung ein:</value>
+  </data>
+  <data name="Confirm_StartsIn" xml:space="preserve">
+    <value>Beginnt in {0} s. Zum Anhalten „Abbrechen“.</value>
+  </data>
+  <data name="Helper_Declined" xml:space="preserve">
+    <value>Administratorrechte wurden abgelehnt, daher wurde nichts geändert.</value>
+  </data>
+  <data name="Helper_NotSupported" xml:space="preserve">
+    <value>Dieser Vorgang ist auf diesem System nicht verfügbar.</value>
+  </data>
+  <data name="Helper_Failed" xml:space="preserve">
+    <value>Der Hilfsprozess mit Administratorrechten ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Abgebrochen.</value>
+  </data>
+  <data name="Storage_DryRunBanner" xml:space="preserve">
+    <value>Probelauf: Alle Prüfungen und Schritte laufen und werden protokolliert, aber nichts wird geschrieben oder gelöscht.</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Misst die Lese- und Schreibgeschwindigkeit mit einer temporären Testdatei unter Umgehung des Betriebssystem-Caches. Keine Administratorrechte nötig.</value>
+  </data>
+  <data name="Bench_NotSupported" xml:space="preserve">
+    <value>Der Datenträger-Benchmark ist auf diesem System noch nicht verfügbar.</value>
+  </data>
+  <data name="Bench_Volume" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="Bench_Size" xml:space="preserve">
+    <value>Testgröße</value>
+  </data>
+  <data name="Bench_Passes" xml:space="preserve">
+    <value>Durchläufe</value>
+  </data>
+  <data name="Bench_NoVolumes" xml:space="preserve">
+    <value>Kein Laufwerk mit Laufwerksbuchstaben gefunden. Schließen Sie ein Laufwerk an oder weisen Sie einen Buchstaben zu und aktualisieren Sie dann.</value>
+  </data>
+  <data name="Bench_NoLabel" xml:space="preserve">
+    <value>Ohne Bezeichnung</value>
+  </data>
+  <data name="Bench_Free" xml:space="preserve">
+    <value>{0} frei</value>
+  </data>
+  <data name="Bench_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="Bench_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Bench_Read" xml:space="preserve">
+    <value>Lesen</value>
+  </data>
+  <data name="Bench_Write" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="Bench_DescSeq" xml:space="preserve">
+    <value>Sequenziell, 1-MiB-Blöcke, Warteschlangentiefe {0}</value>
+  </data>
+  <data name="Bench_DescRnd" xml:space="preserve">
+    <value>Zufällig, 4-KiB-Blöcke, Warteschlangentiefe {0}</value>
+  </data>
+  <data name="Bench_MBps" xml:space="preserve">
+    <value>{0} MB/s</value>
+  </data>
+  <data name="Bench_Iops" xml:space="preserve">
+    <value>{0} IOPS</value>
+  </data>
+  <data name="Bench_StepReady" xml:space="preserve">
+    <value>Bereit. Wählen Sie ein Laufwerk und klicken Sie auf Starten.</value>
+  </data>
+  <data name="Bench_StepDone" xml:space="preserve">
+    <value>Fertig. Die Testdatei wurde gelöscht.</value>
+  </data>
+  <data name="Bench_StepCancelled" xml:space="preserve">
+    <value>Abgebrochen. Die Testdatei wurde gelöscht.</value>
+  </data>
+  <data name="Bench_StepFailed" xml:space="preserve">
+    <value>Der Benchmark ist fehlgeschlagen.</value>
+  </data>
+  <data name="Bench_StepFilling" xml:space="preserve">
+    <value>Testdatei ({0}) wird mit Zufallsdaten geschrieben…</value>
+  </data>
+  <data name="Bench_StepRead" xml:space="preserve">
+    <value>{0} Lesen, Durchlauf {1} von {2}</value>
+  </data>
+  <data name="Bench_StepWrite" xml:space="preserve">
+    <value>{0} Schreiben, Durchlauf {1} von {2}</value>
+  </data>
+  <data name="Bench_ScoreBest" xml:space="preserve">
+    <value>Jeder Wert ist der beste von {0} {0:plural:Durchlauf|Durchläufen}. 1 MB/s = 1.000.000 Byte pro Sekunde.</value>
+  </data>
+  <data name="Bench_NoSpace" xml:space="preserve">
+    <value>Nicht genug freier Speicher: Der Test braucht {0} (Testgröße plus 10 %), frei sind {1}. Wählen Sie eine kleinere Testgröße oder ein anderes Laufwerk.</value>
+  </data>
+  <data name="Bench_VolumesFailed" xml:space="preserve">
+    <value>Die Laufwerksliste konnte nicht gelesen werden. {0}</value>
+  </data>
+  <data name="Bench_VolumeUnavailable" xml:space="preserve">
+    <value>Das Laufwerk kann nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Bench_CannotCreate" xml:space="preserve">
+    <value>Die Testdatei konnte nicht erstellt werden (schreibgeschütztes Laufwerk oder keine Schreibrechte?): {0}</value>
+  </data>
+  <data name="Bench_SectorSize" xml:space="preserve">
+    <value>Dieses Laufwerk verwendet Sektoren größer als 4 KiB, die die 4K-Tests nicht nutzen können.</value>
+  </data>
+  <data name="Bench_Failed" xml:space="preserve">
+    <value>Der Benchmark ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Bench_TestFileDeleted" xml:space="preserve">
+    <value>Testdatei (gelöscht): {0}</value>
+  </data>
+  <data name="Bench_Note" xml:space="preserve">
+    <value>Die Ergebnisse hängen vom Laufwerk, seinem Cache, der Verbindung und dem Dateisystem ab. Mit einer schnellen SSD am anderen Ende können niedrige Werte auf eine langsame USB-Verbindung hinweisen; das Kabel selbst wird nicht getestet.</value>
+  </data>
+  <data name="Bench_NoteFile" xml:space="preserve">
+    <value>Die Testdatei liegt in einem versteckten Ordner aiodk-bench auf dem gewählten Laufwerk und wird danach gelöscht, auch wenn Sie abbrechen oder die Seite verlassen. Schreiben verursacht geringen Verschleiß bei Flash-Speicher.</value>
+  </data>
+  <data name="Flash_Subtitle" xml:space="preserve">
+    <value>Schreibt ein Abbild Byte für Byte auf ein USB-Laufwerk, liest es danach zurück und vergleicht SHA-256.</value>
+  </data>
+  <data name="Flash_ImageTitle" xml:space="preserve">
+    <value>Abbild</value>
+  </data>
+  <data name="Flash_Browse" xml:space="preserve">
+    <value>Abbild wählen…</value>
+  </data>
+  <data name="Flash_Formats" xml:space="preserve">
+    <value>Unterstützt: .img, .iso, .raw, .bin und .dd, auch komprimiert als .gz oder .zip (ein Abbild pro Archiv). .xz und .bz2 werden nicht unterstützt: zuerst entpacken.</value>
+  </data>
+  <data name="Flash_NoImage" xml:space="preserve">
+    <value>Kein Abbild gewählt.</value>
+  </data>
+  <data name="Flash_Inspecting" xml:space="preserve">
+    <value>Abbild wird gelesen…</value>
+  </data>
+  <data name="Flash_FileLabel" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="Flash_SizeLabel" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Flash_TypeLabel" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Flash_SizeUnknown" xml:space="preserve">
+    <value>Erst beim Schreiben bekannt (Datei {0}, gzip)</value>
+  </data>
+  <data name="Flash_SizeUnknownShort" xml:space="preserve">
+    <value>Größe unbekannt</value>
+  </data>
+  <data name="Flash_SizeCompressed" xml:space="preserve">
+    <value>{0} (Datei {1})</value>
+  </data>
+  <data name="Flash_TypeHybridIso" xml:space="preserve">
+    <value>Hybrid-ISO (ISO 9660 mit Partitionstabelle): startet vom USB-Laufwerk, wenn es unverändert geschrieben wird</value>
+  </data>
+  <data name="Flash_TypeIso" xml:space="preserve">
+    <value>ISO 9660 ohne Partitionstabelle</value>
+  </data>
+  <data name="Flash_TypeGpt" xml:space="preserve">
+    <value>Datenträgerabbild mit GPT-Partitionstabelle</value>
+  </data>
+  <data name="Flash_TypeMbr" xml:space="preserve">
+    <value>Datenträgerabbild mit MBR-Partitionstabelle</value>
+  </data>
+  <data name="Flash_TypeUnknown" xml:space="preserve">
+    <value>Rohdaten (keine Partitionstabelle gefunden)</value>
+  </data>
+  <data name="Flash_InGzip" xml:space="preserve">
+    <value>{0}, gzip-komprimiert</value>
+  </data>
+  <data name="Flash_InZip" xml:space="preserve">
+    <value>{0}, in einem ZIP-Archiv</value>
+  </data>
+  <data name="Flash_WarnPlainIso" xml:space="preserve">
+    <value>Dieses ISO ist kein Hybrid-Abbild. Byte für Byte geschrieben startet es meist nicht vom USB-Laufwerk. Die meisten Windows-Installations-ISOs sind so: Verwenden Sie ein Werkzeug, das daraus ein startfähiges USB-Laufwerk erstellt, etwa das Media Creation Tool von Microsoft. Schreiben ist trotzdem möglich.</value>
+  </data>
+  <data name="Flash_WarnNoPartitionTable" xml:space="preserve">
+    <value>Am Anfang des Abbilds gibt es weder eine Partitionstabelle noch einen ISO-9660-Header. Prüfen Sie, ob es wirklich ein Datenträgerabbild ist.</value>
+  </data>
+  <data name="Flash_WarnSizeUnknown" xml:space="preserve">
+    <value>Eine .gz-Datei speichert ihre entpackte Größe nicht zuverlässig, daher wird beim Schreiben geprüft, ob sie passt. Ist sie größer als das Laufwerk, bricht das Schreiben mit einem Fehler ab und das Laufwerk enthält ein unvollständiges Abbild.</value>
+  </data>
+  <data name="Flash_ErrUnsupportedType" xml:space="preserve">
+    <value>Dieser Dateityp wird nicht unterstützt. Wählen Sie eine .img-, .iso-, .raw-, .bin-, .dd-, .gz- oder .zip-Datei.</value>
+  </data>
+  <data name="Flash_ErrUnsupportedCompression" xml:space="preserve">
+    <value>aiodk kann dieses Format (.xz, .bz2, .7z, .zst und ähnliche) nicht entpacken. Entpacken Sie die Datei zuerst und wählen Sie dann das enthaltene Abbild.</value>
+  </data>
+  <data name="Flash_ErrNotGzip" xml:space="preserve">
+    <value>Die Datei endet auf .gz, enthält aber keine gzip-Daten.</value>
+  </data>
+  <data name="Flash_ErrNotZip" xml:space="preserve">
+    <value>Die Datei endet auf .zip, ist aber kein ZIP-Archiv.</value>
+  </data>
+  <data name="Flash_ErrZipNoImage" xml:space="preserve">
+    <value>Das ZIP-Archiv enthält kein Abbild (.img, .iso, .raw, .bin oder .dd).</value>
+  </data>
+  <data name="Flash_ErrZipSeveralImages" xml:space="preserve">
+    <value>Das ZIP-Archiv enthält {0} Abbilder. Entpacken Sie das gewünschte und wählen Sie es direkt.</value>
+  </data>
+  <data name="Flash_ErrCorrupt" xml:space="preserve">
+    <value>Das Abbild kann nicht gelesen werden: Das Archiv scheint beschädigt.</value>
+  </data>
+  <data name="Flash_ErrEmpty" xml:space="preserve">
+    <value>Das Abbild ist leer.</value>
+  </data>
+  <data name="Flash_ErrRead" xml:space="preserve">
+    <value>Abbild konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Flash_ErrNotLocal" xml:space="preserve">
+    <value>Es können nur Dateien auf Laufwerken dieses Computers verwendet werden.</value>
+  </data>
+  <data name="Flash_HashTitle" xml:space="preserve">
+    <value>Erwartete SHA-256 (optional)</value>
+  </data>
+  <data name="Flash_HashHint" xml:space="preserve">
+    <value>Fügen Sie die mit dem Download veröffentlichte Prüfsumme ein, um die Datei vor dem Schreiben zu prüfen.</value>
+  </data>
+  <data name="Flash_HashCheck" xml:space="preserve">
+    <value>Datei prüfen</value>
+  </data>
+  <data name="Flash_HashInvalid" xml:space="preserve">
+    <value>Das ist kein SHA-256-Wert (64 Hexadezimalziffern).</value>
+  </data>
+  <data name="Flash_HashRunning" xml:space="preserve">
+    <value>Datei wird geprüft… {0}</value>
+  </data>
+  <data name="Flash_HashMatch" xml:space="preserve">
+    <value>Stimmt überein: Die Datei ist die veröffentlichte.</value>
+  </data>
+  <data name="Flash_HashMismatch" xml:space="preserve">
+    <value>Stimmt nicht überein. Die Datei ist beschädigt oder nicht die veröffentlichte. Ihre SHA-256 ist {0}</value>
+  </data>
+  <data name="Flash_WriteTitle" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="Flash_ChooseBoth" xml:space="preserve">
+    <value>Wählen Sie ein Abbild und ein Ziellaufwerk.</value>
+  </data>
+  <data name="Flash_Summary" xml:space="preserve">
+    <value>Schreibt {0} ({1}) auf {2} ({3}). Alles auf diesem Laufwerk wird gelöscht.</value>
+  </data>
+  <data name="Flash_BlockTooLarge" xml:space="preserve">
+    <value>Das Abbild ({0}) ist größer als das Laufwerk ({1}).</value>
+  </data>
+  <data name="Flash_BlockOnTarget" xml:space="preserve">
+    <value>Die Abbilddatei liegt auf dem Laufwerk, das beschrieben werden soll. Kopieren Sie sie zuerst auf ein anderes Laufwerk.</value>
+  </data>
+  <data name="Flash_Start" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="Flash_SafetyNote" xml:space="preserve">
+    <value>Zuerst werden alle Volumes des Laufwerks gesperrt und getrennt. Danach werden die geschriebenen Daten zurückgelesen und per SHA-256 verglichen.</value>
+  </data>
+  <data name="Flash_ConfirmAction" xml:space="preserve">
+    <value>Löschen und schreiben</value>
+  </data>
+  <data name="Flash_ConfirmSummary" xml:space="preserve">
+    <value>{0} ({1}) wird vollständig mit {2} überschrieben. Alle Partitionen und Dateien darauf gehen verloren.</value>
+  </data>
+  <data name="Flash_DiskChanged" xml:space="preserve">
+    <value>Das gewählte Laufwerk hat sich geändert oder wurde getrennt. Die Liste wurde aktualisiert: Wählen Sie das Laufwerk erneut.</value>
+  </data>
+  <data name="Flash_ProgressTitle" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="Flash_Starting" xml:space="preserve">
+    <value>Warte auf Administratorrechte…</value>
+  </data>
+  <data name="Flash_PhaseWipe" xml:space="preserve">
+    <value>Ende des Laufwerks wird geleert…</value>
+  </data>
+  <data name="Flash_PhaseWrite" xml:space="preserve">
+    <value>Schreiben: {0} von {1} · {2}</value>
+  </data>
+  <data name="Flash_PhaseWriteNoTotal" xml:space="preserve">
+    <value>Schreiben: {0} · {1}</value>
+  </data>
+  <data name="Flash_PhaseVerify" xml:space="preserve">
+    <value>Überprüfen: {0} von {1} · {2}</value>
+  </data>
+  <data name="Flash_PhaseHash" xml:space="preserve">
+    <value>Abbild wird gelesen: {0} · {1}</value>
+  </data>
+  <data name="Flash_Speed" xml:space="preserve">
+    <value>{0} MB/s</value>
+  </data>
+  <data name="Flash_CancelledNote" xml:space="preserve">
+    <value>Abgebrochen. Falls das Schreiben schon begonnen hatte, enthält das Laufwerk ein unvollständiges Abbild: erneut schreiben oder formatieren.</value>
+  </data>
+  <data name="Flash_LogTitle" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Flash_Verified" xml:space="preserve">
+    <value>Überprüft: Das Laufwerk liefert beim Zurücklesen genau das Abbild.</value>
+  </data>
+  <data name="Flash_DryRunDone" xml:space="preserve">
+    <value>Probelauf beendet: Alle Prüfungen bestanden, das ganze Abbild wurde gelesen. Nichts wurde geschrieben.</value>
+  </data>
+  <data name="Flash_ResultBytes" xml:space="preserve">
+    <value>Abbildgröße</value>
+  </data>
+  <data name="Flash_ResultDuration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="Flash_ResultSource" xml:space="preserve">
+    <value>SHA-256 des Abbilds</value>
+  </data>
+  <data name="Flash_ResultReadBack" xml:space="preserve">
+    <value>SHA-256 zurückgelesen</value>
+  </data>
+  <data name="Flash_PickerTitle" xml:space="preserve">
+    <value>Datenträgerabbild wählen</value>
+  </data>
+  <data name="Flash_PickerFilter" xml:space="preserve">
+    <value>Datenträgerabbilder</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Version und Updates</value>
+  </data>
+  <data name="Update_VersionInstalled" xml:space="preserve">
+    <value>Version {0}, installiert</value>
+  </data>
+  <data name="Update_VersionPortable" xml:space="preserve">
+    <value>Version {0}, portabel</value>
+  </data>
+  <data name="Update_Hint" xml:space="preserve">
+    <value>Die Prüfung fragt api.github.com nach der neuesten Version, nur wenn Sie auf die Schaltfläche klicken. Über Sie oder diesen Computer wird nichts gesendet.</value>
+  </data>
+  <data name="Update_Check" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="Update_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>GitHub wird abgefragt…</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Prüfung abgebrochen.</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Sie haben die neueste Version ({0}).</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Version {0} ist verfügbar (veröffentlicht am {1}).</value>
+  </data>
+  <data name="Update_AvailableNoDate" xml:space="preserve">
+    <value>Version {0} ist verfügbar.</value>
+  </data>
+  <data name="Update_AvailableNoInstaller" xml:space="preserve">
+    <value>Version {0} ist verfügbar, aber diese Version hat keinen überprüfbaren Installer. Laden Sie sie von der Website herunter.</value>
+  </data>
+  <data name="Update_Newer" xml:space="preserve">
+    <value>Ihre Version ({0}) ist neuer als die neueste Veröffentlichung ({1}).</value>
+  </data>
+  <data name="Update_PortableSame" xml:space="preserve">
+    <value>Neueste Version ist v{0}. Sie sind auf dem aktuellen Stand.</value>
+  </data>
+  <data name="Update_PortableAvailable" xml:space="preserve">
+    <value>Neueste Version ist v{0}, neuer als Ihre ({1}). Sie finden sie auf der Website.</value>
+  </data>
+  <data name="Update_PortableDev" xml:space="preserve">
+    <value>Neueste Version ist v{0}. Ihre Version ({1}) ist neuer.</value>
+  </data>
+  <data name="Update_NoRelease" xml:space="preserve">
+    <value>Es wurde keine veröffentlichte Version gefunden.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>GitHub ist nicht erreichbar. Prüfen Sie Ihre Internetverbindung.</value>
+  </data>
+  <data name="Update_Timeout" xml:space="preserve">
+    <value>GitHub hat nicht rechtzeitig geantwortet. Versuchen Sie es später erneut.</value>
+  </data>
+  <data name="Update_RateLimited" xml:space="preserve">
+    <value>GitHub erlaubt nur 60 anonyme Abfragen pro Stunde; versuchen Sie es später erneut.</value>
+  </data>
+  <data name="Update_BadResponse" xml:space="preserve">
+    <value>GitHub hat eine unerwartete Antwort gesendet.</value>
+  </data>
+  <data name="Update_BadResponseCode" xml:space="preserve">
+    <value>GitHub hat eine unerwartete Antwort gesendet (HTTP {0}).</value>
+  </data>
+  <data name="Update_ReleaseNotes" xml:space="preserve">
+    <value>Versionshinweise</value>
+  </data>
+  <data name="Update_Website" xml:space="preserve">
+    <value>Website öffnen</value>
+  </data>
+  <data name="Update_Offer" xml:space="preserve">
+    <value>Aktualisieren…</value>
+  </data>
+  <data name="Update_ConfirmText" xml:space="preserve">
+    <value>Update auf {0}: aiodk lädt den Installer ({1}) von GitHub herunter und prüft seine SHA-256. Dann wird aiodk geschlossen und der Installer ausgeführt; danach startet aiodk wieder.</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Jetzt aktualisieren</value>
+  </data>
+  <data name="Update_NotNow" xml:space="preserve">
+    <value>Nicht jetzt</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Download: {0} von {1}</value>
+  </data>
+  <data name="Update_Starting" xml:space="preserve">
+    <value>Installer überprüft. Er wird gestartet und aiodk geschlossen…</value>
+  </data>
+  <data name="Update_DownloadCancelled" xml:space="preserve">
+    <value>Download abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>Der Installer konnte nicht gestartet werden. Es wurde nichts geändert.</value>
+  </data>
+  <data name="Update_DlOffline" xml:space="preserve">
+    <value>Download fehlgeschlagen: GitHub ist nicht erreichbar. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlTimeout" xml:space="preserve">
+    <value>Der Download kam nicht voran und wurde abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlHttp" xml:space="preserve">
+    <value>Download fehlgeschlagen ({0}). Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlDisallowed" xml:space="preserve">
+    <value>Der Download wurde auf eine unerwartete Adresse umgeleitet und abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlSize" xml:space="preserve">
+    <value>Die heruntergeladene Datei hat die falsche Größe und wurde gelöscht. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlNoChecksum" xml:space="preserve">
+    <value>SHA256SUMS enthält keinen Eintrag für den Installer, daher kann er nicht überprüft werden. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlMismatch" xml:space="preserve">
+    <value>Die SHA-256 des Installers stimmt nicht mit SHA256SUMS überein. Die Datei wurde gelöscht, es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlWrite" xml:space="preserve">
+    <value>Der Installer konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="Format_Subtitle" xml:space="preserve">
+    <value>Ein ganzes Laufwerk löschen und eine Partition mit neuem Dateisystem anlegen.</value>
+  </data>
+  <data name="Format_Options" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="Format_FileSystem" xml:space="preserve">
+    <value>Dateisystem</value>
+  </data>
+  <data name="Format_Scheme" xml:space="preserve">
+    <value>Partitionsschema</value>
+  </data>
+  <data name="Format_Label" xml:space="preserve">
+    <value>Volumebezeichnung</value>
+  </data>
+  <data name="Format_LabelHint" xml:space="preserve">
+    <value>Bis zu {0} Zeichen, oder leer lassen. FAT32-Bezeichnungen werden in Großbuchstaben gespeichert.</value>
+  </data>
+  <data name="Format_LabelTooLong" xml:space="preserve">
+    <value>{0}-Bezeichnungen dürfen höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Format_LabelInvalid" xml:space="preserve">
+    <value>Die Bezeichnung enthält ein Zeichen, das {0} nicht erlaubt. FAT32 erlaubt nur lateinische Buchstaben, Ziffern, Leerzeichen und wenige Symbole.</value>
+  </data>
+  <data name="Format_SchemeHint" xml:space="preserve">
+    <value>MBR funktioniert fast überall (Kameras, Fernseher, Autoradios, ältere PCs). GPT ist für Datenträger über 2 TB nötig und wird von UEFI bevorzugt.</value>
+  </data>
+  <data name="Format_QuickOnly" xml:space="preserve">
+    <value>Nur Schnellformatierung: Das Laufwerk erhält eine neue Partitionstabelle und ein neues Dateisystem, die alten Dateien sind nicht mehr erreichbar, ihre Daten werden aber nicht überschrieben.</value>
+  </data>
+  <data name="Format_CustomFat32Note" xml:space="preserve">
+    <value>Windows erstellt kein FAT32 über 32 GB, daher schreibt aiodk dieses FAT32-Volume selbst (32-KB-Cluster). Einzelne Dateien bleiben auf 4 GB begrenzt.</value>
+  </data>
+  <data name="Format_ProblemUnsupportedSectorSize" xml:space="preserve">
+    <value>Die Sektorgröße dieses Datenträgers wird nicht unterstützt.</value>
+  </data>
+  <data name="Format_ProblemDiskTooSmall" xml:space="preserve">
+    <value>Dieses Laufwerk ist zu klein zum Formatieren.</value>
+  </data>
+  <data name="Format_ProblemMbrTooLarge" xml:space="preserve">
+    <value>Dieser Datenträger ist zu groß für MBR. Wählen Sie GPT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooSmall" xml:space="preserve">
+    <value>Dieses Laufwerk ist zu klein für FAT32. Wählen Sie exFAT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooLarge" xml:space="preserve">
+    <value>Dieses Laufwerk ist zu groß für FAT32. Wählen Sie exFAT oder NTFS.</value>
+  </data>
+  <data name="Format_Summary" xml:space="preserve">
+    <value>Dadurch wird alles auf {0} ({1}) gelöscht: {2}.</value>
+  </data>
+  <data name="Format_NoVolumes" xml:space="preserve">
+    <value>keine Volumes</value>
+  </data>
+  <data name="Format_Button" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Format_ConfirmAction" xml:space="preserve">
+    <value>Löschen und formatieren</value>
+  </data>
+  <data name="Format_ProgressTitle" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="Format_Starting" xml:space="preserve">
+    <value>Administrator-Hilfsprogramm wird gestartet…</value>
+  </data>
+  <data name="Format_Running" xml:space="preserve">
+    <value>Formatieren… {0}</value>
+  </data>
+  <data name="Format_Done" xml:space="preserve">
+    <value>Fertig.</value>
+  </data>
+  <data name="Format_DoneDryRun" xml:space="preserve">
+    <value>Probelauf beendet. Es wurde nichts geschrieben.</value>
+  </data>
+  <data name="Format_DoneLetter" xml:space="preserve">
+    <value>Fertig: neues {0}-Volume auf {1}:</value>
+  </data>
+  <data name="Format_DoneNoLetter" xml:space="preserve">
+    <value>Fertig: neues {0}-Volume. Windows hat keinen Laufwerksbuchstaben vergeben; Sie können ihn in der Datenträgerverwaltung zuweisen.</value>
+  </data>
+  <data name="Format_DiskChanged" xml:space="preserve">
+    <value>Der ausgewählte Datenträger hat sich geändert oder wurde getrennt. Es wurde nichts geschrieben. Prüfen Sie die Liste und wählen Sie das Laufwerk erneut aus.</value>
+  </data>
+  <data name="Clean_SubtitleComputer" xml:space="preserve">
+    <value>Löscht temporäre Dateien und Caches, die Windows und Ihre Apps selbst wieder anlegen. Erst scannen, den Plan prüfen, dann bereinigen.</value>
+  </data>
+  <data name="Clean_SubtitleDrives" xml:space="preserve">
+    <value>Entfernt den versteckten Ballast, den macOS und Windows auf USB-Laufwerken und Speicherkarten hinterlassen. Erst scannen, den Plan prüfen, dann bereinigen.</value>
+  </data>
+  <data name="Clean_NotSupported" xml:space="preserve">
+    <value>Die Bereinigung ist auf diesem Betriebssystem noch nicht verfügbar.</value>
+  </data>
+  <data name="Clean_Drive" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="Clean_RefreshDrives" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Clean_NoDrives" xml:space="preserve">
+    <value>Keine Wechseldatenträger gefunden. Schließen Sie ein USB-Laufwerk oder eine Speicherkarte an und klicken Sie auf „Aktualisieren“. Das Systemlaufwerk wird nie angezeigt.</value>
+  </data>
+  <data name="Clean_DrivesReadFailed" xml:space="preserve">
+    <value>Die Laufwerksliste konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Clean_Scan" xml:space="preserve">
+    <value>Scannen</value>
+  </data>
+  <data name="Clean_Ready" xml:space="preserve">
+    <value>Klicken Sie auf „Scannen“, um zu sehen, was bereinigt werden kann. Nichts wird gelöscht, bevor Sie bestätigen.</value>
+  </data>
+  <data name="Clean_Scanning" xml:space="preserve">
+    <value>Scanne: {0}…</value>
+  </data>
+  <data name="Clean_ScanDone" xml:space="preserve">
+    <value>Scan abgeschlossen. Wählen Sie aus, was gelöscht werden soll; klappen Sie eine Kategorie auf, um ihre größten Einträge zu sehen.</value>
+  </data>
+  <data name="Clean_ScanCancelled" xml:space="preserve">
+    <value>Scan abgebrochen.</value>
+  </data>
+  <data name="Clean_ScanFailed" xml:space="preserve">
+    <value>Der Scan ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Clean_PermanentComputer" xml:space="preserve">
+    <value>Temporäre Dateien und Caches werden endgültig gelöscht, wie bei der Windows-Datenträgerbereinigung; sie landen nicht im Papierkorb. Der Papierkorb selbst wird nur geleert, wenn Sie ihn auswählen (standardmäßig nicht ausgewählt).</value>
+  </data>
+  <data name="Clean_PermanentDrives" xml:space="preserve">
+    <value>Wechseldatenträger haben keinen Papierkorb: Was hier gelöscht wird, ist endgültig weg. Aufgelistet wird nur bekannter Ballast, nie Ihre eigenen Dateien.</value>
+  </data>
+  <data name="Clean_Admin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Clean_SizeUnknown" xml:space="preserve">
+    <value>Größe unbekannt</value>
+  </data>
+  <data name="Clean_Files" xml:space="preserve">
+    <value>{1} {0:plural:Datei|Dateien}</value>
+  </data>
+  <data name="Clean_RecycleItems" xml:space="preserve">
+    <value>{1} {0:plural:Element|Elemente}</value>
+  </data>
+  <data name="Clean_Folders" xml:space="preserve">
+    <value>{1} {0:plural:leerer Ordner|leere Ordner}</value>
+  </data>
+  <data name="Clean_NothingFound" xml:space="preserve">
+    <value>Nichts zu bereinigen.</value>
+  </data>
+  <data name="Clean_NoteAdminUnreadable" xml:space="preserve">
+    <value>Einige Ordner kann nur ein Administrator lesen. Das Administrator-Hilfsprogramm findet und löscht dort, was die Regeln erlauben und älter als dieser Scan ist.</value>
+  </data>
+  <data name="Clean_NoteInaccessible" xml:space="preserve">
+    <value>{1} {0:plural:Ordner konnte|Ordner konnten} nicht gelesen werden und {0:plural:wurde|wurden} übersprungen.</value>
+  </data>
+  <data name="Clean_NoteTruncated" xml:space="preserve">
+    <value>Sehr viele Einträge: Dieser Plan enthält die ersten {0}. Scannen Sie nach der Bereinigung erneut, um den Rest zu erfassen.</value>
+  </data>
+  <data name="Clean_NoteNoHelper" xml:space="preserve">
+    <value>Benötigt Administratorrechte, die hier nicht verfügbar sind.</value>
+  </data>
+  <data name="Clean_ProblemNotSupported" xml:space="preserve">
+    <value>Auf diesem System noch nicht unterstützt.</value>
+  </data>
+  <data name="Clean_ProblemUnsafeLocation" xml:space="preserve">
+    <value>Aus Sicherheitsgründen übersprungen: Dieser Ordner ist eine Verknüpfung oder zeigt auf einen geschützten Ort.</value>
+  </data>
+  <data name="Clean_ProblemSystemDrive" xml:space="preserve">
+    <value>Aus Sicherheitsgründen übersprungen: Das ist das Systemlaufwerk oder es enthält Systemordner.</value>
+  </data>
+  <data name="Clean_ProblemDriveUnavailable" xml:space="preserve">
+    <value>Das Laufwerk ist nicht mehr verfügbar. Schließen Sie es erneut an und klicken Sie auf „Aktualisieren“.</value>
+  </data>
+  <data name="Clean_ProblemRecycleBinChanged" xml:space="preserve">
+    <value>Der Papierkorb hat sich seit dem Scan geändert und wurde deshalb nicht angetastet. Scannen Sie erneut.</value>
+  </data>
+  <data name="Clean_ProblemFailed" xml:space="preserve">
+    <value>Konnte nicht gelesen oder bereinigt werden.</value>
+  </data>
+  <data name="Clean_ShowItems" xml:space="preserve">
+    <value>Einträge anzeigen</value>
+  </data>
+  <data name="Clean_HideItems" xml:space="preserve">
+    <value>Einträge ausblenden</value>
+  </data>
+  <data name="Clean_MoreItems" xml:space="preserve">
+    <value>…und {1} {0:plural:weiterer Eintrag|weitere Einträge}</value>
+  </data>
+  <data name="Clean_Selected" xml:space="preserve">
+    <value>Ausgewählt: {0} in {1} {1:plural:Kategorie|Kategorien}</value>
+  </data>
+  <data name="Clean_Clean" xml:space="preserve">
+    <value>Bereinigen</value>
+  </data>
+  <data name="Clean_ConfirmTitle" xml:space="preserve">
+    <value>Diese Einträge löschen?</value>
+  </data>
+  <data name="Clean_ConfirmIntro" xml:space="preserve">
+    <value>Gelöscht werden nur die Einträge dieses Plans, und nur, wenn sie sich seit dem Scan nicht geändert haben. Geöffnete Dateien werden übersprungen.</value>
+  </data>
+  <data name="Clean_ConfirmPermanent" xml:space="preserve">
+    <value>Dateien werden endgültig gelöscht; sie landen nicht im Papierkorb.</value>
+  </data>
+  <data name="Clean_ConfirmPermanentDrive" xml:space="preserve">
+    <value>Dieses Laufwerk hat keinen Papierkorb: Die Dateien werden endgültig gelöscht.</value>
+  </data>
+  <data name="Clean_ConfirmLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="Clean_ConfirmLineRecycle" xml:space="preserve">
+    <value>{0}: leeren ({1}, {2})</value>
+  </data>
+  <data name="Clean_ConfirmLineRescan" xml:space="preserve">
+    <value>{0}: alle Einträge, die die Regeln erlauben und die älter als der Scan sind (die Summe steht nach der Bereinigung fest)</value>
+  </data>
+  <data name="Clean_ConfirmAdmin" xml:space="preserve">
+    <value>Windows fragt einmal nach Administratorrechten, für: {0}.</value>
+  </data>
+  <data name="Clean_ConfirmDrive" xml:space="preserve">
+    <value>Laufwerk: {0}</value>
+  </data>
+  <data name="Clean_ConfirmDryRun" xml:space="preserve">
+    <value>Testlauf: Alles wird geprüft, nichts wird gelöscht.</value>
+  </data>
+  <data name="Clean_DeleteNow" xml:space="preserve">
+    <value>Endgültig löschen</value>
+  </data>
+  <data name="Clean_Cleaning" xml:space="preserve">
+    <value>Bereinige: {0}…</value>
+  </data>
+  <data name="Clean_CleaningAdmin" xml:space="preserve">
+    <value>Bereinige die Administrator-Kategorien…</value>
+  </data>
+  <data name="Clean_WaitingForAdmin" xml:space="preserve">
+    <value>Warte auf Administratorrechte…</value>
+  </data>
+  <data name="Clean_Done" xml:space="preserve">
+    <value>Bereinigung abgeschlossen. Scannen Sie erneut, um zu sehen, was übrig ist.</value>
+  </data>
+  <data name="Clean_Cancelled" xml:space="preserve">
+    <value>Abgebrochen. Bereits gelöschte Einträge bleiben gelöscht.</value>
+  </data>
+  <data name="Clean_CleanFailed" xml:space="preserve">
+    <value>Die Bereinigung ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Clean_DriveChanged" xml:space="preserve">
+    <value>Das ausgewählte Laufwerk ist kein Wechseldatenträger in der Liste mehr. Klicken Sie auf „Aktualisieren“ und scannen Sie erneut.</value>
+  </data>
+  <data name="Clean_ResultTitle" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="Clean_ResultSummary" xml:space="preserve">
+    <value>{0} freigegeben; {2} {1:plural:Eintrag|Einträge} gelöscht.</value>
+  </data>
+  <data name="Clean_ResultSummaryDry" xml:space="preserve">
+    <value>Testlauf: Würde {0} freigeben und {2} {1:plural:Eintrag|Einträge} löschen.</value>
+  </data>
+  <data name="Clean_ResultLine" xml:space="preserve">
+    <value>{0}: {1} gelöscht, {2} freigegeben</value>
+  </data>
+  <data name="Clean_ResultSkipped" xml:space="preserve">
+    <value>übersprungen: {0} in Verwendung, {1} Zugriff verweigert, {2} seit dem Scan geändert</value>
+  </data>
+  <data name="Clean_ResultRejected" xml:space="preserve">
+    <value>{0} abgelehnt (außerhalb der erlaubten Ordner), {1} fehlgeschlagen</value>
+  </data>
+  <data name="Clean_ResultProblem" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Clean_AdminFailed" xml:space="preserve">
+    <value>Die Administrator-Kategorien wurden nicht bereinigt: {0}</value>
+  </data>
+  <data name="Clean_LogTitle" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Clean_CatUserTemp" xml:space="preserve">
+    <value>Temporäre Dateien (Ihr Konto)</value>
+  </data>
+  <data name="Clean_CatWindowsTemp" xml:space="preserve">
+    <value>Temporäre Windows-Dateien</value>
+  </data>
+  <data name="Clean_CatBrowserCache" xml:space="preserve">
+    <value>Browser-Caches</value>
+  </data>
+  <data name="Clean_CatThumbnailCache" xml:space="preserve">
+    <value>Miniaturansichten-Cache</value>
+  </data>
+  <data name="Clean_CatErrorReports" xml:space="preserve">
+    <value>Windows-Fehlerberichte</value>
+  </data>
+  <data name="Clean_CatCrashDumps" xml:space="preserve">
+    <value>Absturzabbilder</value>
+  </data>
+  <data name="Clean_CatWindowsUpdateCache" xml:space="preserve">
+    <value>Windows Update-Download-Cache</value>
+  </data>
+  <data name="Clean_CatShaderCache" xml:space="preserve">
+    <value>DirectX-Shader-Cache</value>
+  </data>
+  <data name="Clean_CatRecycleBin" xml:space="preserve">
+    <value>Papierkorb</value>
+  </data>
+  <data name="Clean_CatMacLeftovers" xml:space="preserve">
+    <value>macOS-Überreste</value>
+  </data>
+  <data name="Clean_CatWindowsLeftovers" xml:space="preserve">
+    <value>Windows-Überreste</value>
+  </data>
+  <data name="Clean_CatEmptyFolders" xml:space="preserve">
+    <value>Leere Ordner</value>
+  </data>
+  <data name="Clean_CatDescUserTemp" xml:space="preserve">
+    <value>Dateien in Ihrem Temp-Ordner (%TEMP%), die älter als 24 Stunden sind.</value>
+  </data>
+  <data name="Clean_CatDescWindowsTemp" xml:space="preserve">
+    <value>Dateien in Windows\Temp, die älter als 24 Stunden sind.</value>
+  </data>
+  <data name="Clean_CatDescBrowserCache" xml:space="preserve">
+    <value>Zwischengespeicherte Webdaten von Edge, Chrome, Brave, Vivaldi und Firefox. Nie Cookies, Verlauf, Passwörter oder offene Tabs. Schließen Sie die Browser vorher für ein besseres Ergebnis.</value>
+  </data>
+  <data name="Clean_CatDescThumbnailCache" xml:space="preserve">
+    <value>Bildvorschauen des Explorers (thumbcache_*.db). Werden bei Bedarf neu erstellt; geöffnete Dateien werden übersprungen.</value>
+  </data>
+  <data name="Clean_CatDescErrorReports" xml:space="preserve">
+    <value>Archivierte und wartende Berichte der Windows-Fehlerberichterstattung.</value>
+  </data>
+  <data name="Clean_CatDescCrashDumps" xml:space="preserve">
+    <value>Speicherabbilder, die abgestürzte Apps hinterlassen haben (%LOCALAPPDATA%\CrashDumps).</value>
+  </data>
+  <data name="Clean_CatDescWindowsUpdateCache" xml:space="preserve">
+    <value>Bereits heruntergeladene Update-Dateien (SoftwareDistribution\Download). Windows lädt sie erneut herunter, falls es sie noch braucht.</value>
+  </data>
+  <data name="Clean_CatDescShaderCache" xml:space="preserve">
+    <value>Kompilierte Grafik-Shader. Spiele und Apps erstellen sie neu, der nächste Start kann daher langsamer sein.</value>
+  </data>
+  <data name="Clean_CatDescRecycleBin" xml:space="preserve">
+    <value>Leert den Papierkorb auf allen Laufwerken. Sein Inhalt ist danach endgültig weg.</value>
+  </data>
+  <data name="Clean_CatDescMacLeftovers" xml:space="preserve">
+    <value>.Trashes, .Spotlight-V100, .fseventsd, .TemporaryItems, ._* (AppleDouble) und .DS_Store, die ein Mac hinterlässt.</value>
+  </data>
+  <data name="Clean_CatDescWindowsLeftovers" xml:space="preserve">
+    <value>Thumbs.db- und ehthumbs.db-Dateien sowie der Inhalt des laufwerkseigenen $RECYCLE.BIN-Ordners.</value>
+  </data>
+  <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
+    <value>Ordner, in denen gar nichts liegt. System Volume Information wird nie angetastet.</value>
+  </data>
 </root>
