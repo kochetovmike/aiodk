@@ -19,11 +19,12 @@ dotnet format Aiodk.sln --verify-no-changes              # CI format check (LF l
 dotnet run --project src/Aiodk.App                       # run the app
 dotnet build src/Aiodk.App -p:AiodkNoPlatform=true       # UI only, with UnsupportedPlatformBackend
 dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64   # single-file, self-contained, trimmed aiodk.exe
-ISCC /DAppVersion=0.2.3 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
+ISCC /DAppVersion=0.2.4 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
 ```
 
 - Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README and CHANGELOG link to the versioned download URLs, so update them on each release (the website updates itself).
 - `site/` is a template, not the finished page: `site/build.py` fills `index.template.html` from the latest published GitHub release (version, links, sizes, SHA-256) into `_site/`, and `pages.yml` deploys that to https://kochetovmike.github.io/aiodk/. The template comes from `main`; release events re-dispatch the workflow on `main`, so the `github-pages` environment never deploys from a tag. It always deploys (with a "no release yet" page if needed). CI checks the generator offline with `tests/fixtures/site/`.
+- App icon: `src/Aiodk.App/Assets/aiodk.ico` (exe, window and installer) is generated from the same geometry as `site/favicon.svg` by `packaging/icon/make_icon.py` (Pillow); change both together.
 - The installer drops `installed.txt` next to the exe, which makes the app keep settings in `%APPDATA%\aiodk` (see `SettingsStore`). Never change the installer's `AppId` GUID; Windows uses it for upgrades and uninstall.
 
 - The repo uses SHA-256 git object ids. SourceLink is disabled in `Directory.Build.props` because of it, and workflows must not use `actions/checkout` (it creates SHA-1 repos and fails with "couldn't find remote ref"); they use the plain-git "Checkout (SHA-256 repository)" step instead.

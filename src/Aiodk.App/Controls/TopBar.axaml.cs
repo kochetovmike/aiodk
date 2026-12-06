@@ -2,7 +2,7 @@ using Avalonia.Controls;
 
 namespace Aiodk.App.Controls;
 
-/// <summary>App name, tabs, and the language and theme switches (top right).</summary>
+/// <summary>Slim header above the page: tagline left, language and theme switches right. Pages are in <see cref="SideNav"/>.</summary>
 public sealed partial class TopBar : UserControl
 {
     public TopBar() => InitializeComponent();

@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.2.4] - 2026-12-06
+
+App icon and a calmer website.
+
+### Downloads
+
+- Installer: [aiodk-0.2.4-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.4/aiodk-0.2.4-win-x64-setup.exe)
+- Portable: [aiodk-0.2.4-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.4/aiodk-0.2.4-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.4/SHA256SUMS)
+
+### Features
+
+- **App icon:** the aiodk mark from the website is now the icon of the exe, the app window and taskbar, the installer, and the Programs list entry. `packaging/icon/make_icon.py` regenerates it.
+- **App navigation:** pages are now in a vertical sidebar on the left (with the app icon and name); the language and theme switches sit in a slim header above the page.
+- **Website:** a matching vertical side navigation (a top bar on phones). The page is simpler and less busy. No app mock-up or limits section; the download widget (installer and portable, refreshed from each release) is the centre of the page, and checksums sit behind "Verify your download".
+
 ## [0.2.3] - 2026-12-06
 
 Fixes the published app showing "Couldn't read this data" on almost every page.

@@ -7,14 +7,14 @@ One set of utilities to rule them all. Check your battery, CPU, GPU, memory, dis
 
 **Website:** [kochetovmike.github.io/aiodk](https://kochetovmike.github.io/aiodk/)
 
-## Download (v0.2.3, Windows 10/11 x64)
+## Download (v0.2.4, Windows 10/11 x64)
 
 | Package | File | Notes |
 | --- | --- | --- |
-| **Installer** | [aiodk-0.2.3-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.3/aiodk-0.2.3-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\aiodk`. |
-| **Portable** | [aiodk-0.2.3-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.3/aiodk-0.2.3-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
+| **Installer** | [aiodk-0.2.4-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.4/aiodk-0.2.4-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\aiodk`. |
+| **Portable** | [aiodk-0.2.4-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.4/aiodk-0.2.4-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
 
-Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.3/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/aiodk`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/aiodk/releases](https://github.com/kochetovmike/aiodk/releases).
+Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.4/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/aiodk`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/aiodk/releases](https://github.com/kochetovmike/aiodk/releases).
 
 > **Status: v0.2 draft.** Windows only, read-only reports. macOS and Linux, and the tools that write to disks (benchmark, format, flash, cleanup), are planned for later milestones.
 
@@ -60,7 +60,7 @@ Portable single-file Windows build, then the installer (needs [Inno Setup 6](htt
 
 ```sh
 dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64
-ISCC /DAppVersion=0.2.3 packaging/windows/aiodk.iss     # -> artifacts/installer/aiodk-0.2.3-win-x64-setup.exe
+ISCC /DAppVersion=0.2.4 packaging/windows/aiodk.iss     # -> artifacts/installer/aiodk-0.2.4-win-x64-setup.exe
 ```
 
 See [docs/architecture.md](docs/architecture.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

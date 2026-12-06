@@ -8,14 +8,11 @@
   <Border Background="{DynamicResource SurfaceBrush}"
           BorderBrush="{DynamicResource BorderBrush}"
           BorderThickness="0,0,0,1"
-          Padding="16,8,16,0">
-    <StackPanel Spacing="4">
-      <!-- Row 1: app name left, language + theme switches right -->
+          Padding="20,8">
+    <StackPanel>
+      <!-- Tagline left, language + theme switches right. Page navigation lives in the sidebar (SideNav). -->
       <Grid ColumnDefinitions="*,Auto">
-        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-          <TextBlock Text="aiodk" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
-          <TextBlock Classes="muted" Text="{l:Tr App_Tagline}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-        </StackPanel>
+        <TextBlock Classes="muted" Text="{l:Tr App_Tagline}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
 
         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
           <Button Name="LanguageButton"
@@ -97,27 +94,6 @@
           </Button>
         </StackPanel>
       </Grid>
-
-      <!-- Row 2: tabs. A wrap panel lets long DE/RU labels flow to a second line instead of clipping. -->
-      <TabStrip Name="Tabs"
-                ItemsSource="{Binding Tabs}"
-                SelectedItem="{Binding SelectedTab}"
-                ItemContainerTheme="{StaticResource NavTabItem}"
-                Margin="-12,0,0,0">
-        <TabStrip.ItemsPanel>
-          <ItemsPanelTemplate>
-            <WrapPanel />
-          </ItemsPanelTemplate>
-        </TabStrip.ItemsPanel>
-        <TabStrip.ItemTemplate>
-          <DataTemplate x:DataType="vm:NavItem">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <PathIcon Width="16" Height="16" Data="{Binding IconKey, Converter={x:Static c:IconConverter.Instance}}" />
-              <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
-            </StackPanel>
-          </DataTemplate>
-        </TabStrip.ItemTemplate>
-      </TabStrip>
     </StackPanel>
   </Border>
 </UserControl>

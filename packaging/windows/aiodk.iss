@@ -1,7 +1,7 @@
 ; Inno Setup 6 script for the aiodk Windows installer.
 ;
 ; Build (after `dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64`):
-;   ISCC.exe /DAppVersion=0.2.3 /DSourceDir=..\..\artifacts\win-x64 /DOutputDir=..\..\artifacts\installer packaging\windows\aiodk.iss
+;   ISCC.exe /DAppVersion=0.2.4 /DSourceDir=..\..\artifacts\win-x64 /DOutputDir=..\..\artifacts\installer packaging\windows\aiodk.iss
 ; Paths are relative to this script. Output: aiodk-<version>-win-x64-setup.exe
 
 #ifndef AppVersion
@@ -46,6 +46,7 @@ OutputDir={#OutputDir}
 OutputBaseFilename=aiodk-{#AppVersion}-win-x64-setup
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppFullName}
+SetupIconFile=..\..\src\Aiodk.App\Assets\aiodk.ico
 ; The app runs as a normal user, so install per-user by default (no UAC); "all users" is offered as an option.
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog

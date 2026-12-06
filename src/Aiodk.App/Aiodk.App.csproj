@@ -6,6 +6,8 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Same design as site/favicon.svg; regenerate with packaging/icon/make_icon.py. -->
+    <ApplicationIcon>Assets\aiodk.ico</ApplicationIcon>
     <!-- Ship only our three UI languages as satellite assemblies (de/ru; en is neutral). -->
     <SatelliteResourceLanguages>en;de;ru</SatelliteResourceLanguages>
     <NeutralLanguage>en</NeutralLanguage>
@@ -38,6 +40,8 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Aiodk.App.Tests" />
+    <!-- Window/taskbar icon (avares://aiodk/Assets/aiodk.ico). -->
+    <AvaloniaResource Include="Assets\aiodk.ico" />
   </ItemGroup>
 
   <!--
