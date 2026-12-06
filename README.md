@@ -56,7 +56,7 @@ Storage tools:
 | Tool | What it does |
 | --- | --- |
 | Benchmark | Sequential and random 4K read/write speed of a volume, with the OS cache bypassed; writes only a temporary test file; results export as JSON or HTML |
-| Format | Erases a removable drive and creates one FAT32, exFAT or NTFS partition (MBR or GPT); FAT32 also on drives over 32 GB |
+| Format | Erases a removable drive and creates one FAT32, exFAT or NTFS partition (MBR or GPT), quick or full (zero-fill); FAT32 also on drives over 32 GB |
 | Flash image | Writes `.img`, `.iso`, `.gz` or `.zip` images to a USB drive or SD card and verifies them by reading back (SHA-256) |
 | Clean up computer | Temp files, browser caches (never cookies or history), crash dumps, update caches and the Recycle Bin: scan, review, then delete |
 | Clean up drives | macOS and Windows leftovers on USB sticks and SD cards (`.Trashes`, `._*`, `Thumbs.db`, ...) |

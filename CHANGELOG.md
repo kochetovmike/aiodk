@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-New diagnostics pages (Temperatures, Displays, Startup & load, Crash history, Wi-Fi), battery capacity history, benchmark export and an audit log viewer.
+New diagnostics pages (Temperatures, Displays, Startup & load, Crash history, Wi-Fi), battery capacity history, full format, benchmark export and an audit log viewer. Fixes flashing on USB drives that failed with "Incorrect function".
 
 ### Added
 
@@ -14,6 +14,8 @@ New diagnostics pages (Temperatures, Displays, Startup & load, Crash history, Wi
 - **Crash history:** blue screens with plain-language explanations of common bug check codes, unexpected shutdowns, and app crashes and hangs from the last 30 days, grouped with counts and last occurrence. Events from the same restart are counted once.
 - **Wi-Fi:** current connection (SSID, BSSID, signal, channel, band, Wi-Fi standard, link rates, security), nearby networks from the adapter's cached list, and channel congestion with a recommendation. Scans only when you press Scan; nothing is sent to the internet.
 - **Battery:** capacity history (full-charge vs design capacity per period) and average drain on battery, from the Windows battery report; no admin needed.
+- **Full format:** Format offers Quick (default) or Full, which overwrites the whole drive with zeros first, with progress, speed, time left and an up-front estimate.
+- **Retries for flaky USB drives:** brief errors while erasing, writing or verifying are retried up to 4 times and logged; a lasting failure explains what happened and suggests another port or cable instead of showing a raw error.
 - **Benchmark export:** results save as JSON (schema `benchmark.schema.json`) or a self-contained HTML page.
 - **Audit log page** (Storage tools): every step the helper logged, with filters, Open folder and Clear.
 - `--self-test` also runs the new probes.
@@ -27,6 +29,8 @@ New diagnostics pages (Temperatures, Displays, Startup & load, Crash history, Wi
 
 ### Fixed
 
+- Flashing some USB drives failed with "IOException: Incorrect function". Raw writes now use the drive's real length, write the partition table last and tolerate drives that don't support cache flushing.
+- The read-back verify could not open the drive (wrong device path).
 - Clean up computer said caches go to the Recycle Bin; they are deleted permanently, and the Recycle Bin is only emptied when ticked.
 
 ## [0.3.0] - 2026-12-06

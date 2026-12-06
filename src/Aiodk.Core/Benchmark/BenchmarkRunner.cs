@@ -32,7 +32,7 @@ public sealed class BenchmarkRunner
 
         if (options.Passes is < BenchmarkOptions.MinPasses or > BenchmarkOptions.MaxPasses)
         {
-            return $"Passes must be {BenchmarkOptions.MinPasses}–{BenchmarkOptions.MaxPasses}.";
+            return $"Passes must be {BenchmarkOptions.MinPasses}-{BenchmarkOptions.MaxPasses}.";
         }
 
         if (options.PassDuration <= TimeSpan.Zero || options.PassDuration > TimeSpan.FromMinutes(1))
@@ -43,7 +43,7 @@ public sealed class BenchmarkRunner
         var tests = options.EffectiveTests;
         if (tests.Count == 0 || tests.Any(t => t.BlockSize <= 0 || t.QueueDepth is < 1 or > 64 || options.TestSizeBytes % t.BlockSize != 0))
         {
-            return "Every test needs a block size that divides the test size and a queue depth of 1–64.";
+            return "Every test needs a block size that divides the test size and a queue depth of 1-64.";
         }
 
         return null;
