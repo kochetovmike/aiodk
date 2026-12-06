@@ -16,3 +16,4 @@ GetNamedPipeServerProcessId
 GetDiskFreeSpace
 GetVolumePathName
 GetVolumeNameForVolumeMountPoint
+EvtRender

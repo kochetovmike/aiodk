@@ -13,6 +13,7 @@ public sealed class ViewLocator : IDataTemplate
     public Control? Build(object? param) => param switch
     {
         DashboardViewModel => new DashboardView(),
+        BatteryViewModel => new BatteryView(),
         CardsPageViewModel => new CardsPageView(),
         StorageViewModel => new StorageView(),
         PortsViewModel => new PortsView(),

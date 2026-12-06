@@ -2034,4 +2034,136 @@
   <data name="HomeDesc_AuditLog" xml:space="preserve">
     <value>Every format, flash and cleanup aiodk has run on this PC</value>
   </data>
+  <data name="BatHist_Title" xml:space="preserve">
+    <value>Battery history</value>
+  </data>
+  <data name="BatHist_DrainTitle" xml:space="preserve">
+    <value>Recent drain on battery</value>
+  </data>
+  <data name="BatHist_DrainRate" xml:space="preserve">
+    <value>{0} W average · {1} % per hour</value>
+  </data>
+  <data name="BatHist_DrainRateNoPercent" xml:space="preserve">
+    <value>{0} W average</value>
+  </data>
+  <data name="BatHist_DrainDetail" xml:space="preserve">
+    <value>{0} on battery since {1}, {2} used</value>
+  </data>
+  <data name="BatHist_DrainNote" xml:space="preserve">
+    <value>Average over the discharge periods Windows recorded in the last days; actual drain depends on what the PC is doing.</value>
+  </data>
+  <data name="BatHist_NoDrain" xml:space="preserve">
+    <value>No discharge periods were recorded in the last days.</value>
+  </data>
+  <data name="BatHist_CapacityTitle" xml:space="preserve">
+    <value>Full-charge capacity over time</value>
+  </data>
+  <data name="BatHist_CapacityNote" xml:space="preserve">
+    <value>Full-charge capacity per period as a share of the design capacity, newest first. Capacity drops slowly as a battery ages.</value>
+  </data>
+  <data name="BatHist_NoHistory" xml:space="preserve">
+    <value>Windows has no capacity history for this battery yet.</value>
+  </data>
+  <data name="Crash_Subtitle" xml:space="preserve">
+    <value>Blue screens, unexpected shutdowns and app crashes from the Windows event logs</value>
+  </data>
+  <data name="Crash_Summary" xml:space="preserve">
+    <value>{0} {0:plural:blue screen|blue screens}, {1} unexpected {1:plural:shutdown|shutdowns} and {2} app {2:plural:problem|problems} in the last {3} days</value>
+  </data>
+  <data name="Crash_BlueScreenCode" xml:space="preserve">
+    <value>Blue screen {0}</value>
+  </data>
+  <data name="Crash_UnexpectedShutdown" xml:space="preserve">
+    <value>Unexpected shutdown</value>
+  </data>
+  <data name="Crash_KindBlueScreen" xml:space="preserve">
+    <value>Blue screen</value>
+  </data>
+  <data name="Crash_KindShutdown" xml:space="preserve">
+    <value>System event</value>
+  </data>
+  <data name="Crash_KindAppCrash" xml:space="preserve">
+    <value>App crash</value>
+  </data>
+  <data name="Crash_KindAppHang" xml:space="preserve">
+    <value>App not responding</value>
+  </data>
+  <data name="Crash_Details" xml:space="preserve">
+    <value>{0} · {1} {1:plural:time|times} · last {2}</value>
+  </data>
+  <data name="Crash_Modules" xml:space="preserve">
+    <value>module: {0}</value>
+  </data>
+  <data name="Crash_ShutdownExplanation" xml:space="preserve">
+    <value>Windows restarted without shutting down cleanly: power loss, holding the power button, a freeze, or a blue screen that wrote no crash dump.</value>
+  </data>
+  <data name="Crash_UnknownBugCheck" xml:space="preserve">
+    <value>No explanation for this code here. Microsoft's bug check code reference describes it.</value>
+  </data>
+  <data name="Crash_None" xml:space="preserve">
+    <value>No blue screens, unexpected shutdowns or app crashes in this period.</value>
+  </data>
+  <data name="Crash_SystemHeader" xml:space="preserve">
+    <value>Blue screens and unexpected shutdowns</value>
+  </data>
+  <data name="Crash_AppHeader" xml:space="preserve">
+    <value>App crashes and hangs</value>
+  </data>
+  <data name="Crash_SourceNote" xml:space="preserve">
+    <value>Read from the System and Application event logs. Events logged for the same restart are counted once. Explanations are typical causes, not a diagnosis.</value>
+  </data>
+  <data name="Crash_Truncated" xml:space="preserve">
+    <value>Only the most recent 200 events per log were read.</value>
+  </data>
+  <data name="Crash_Bug_A" xml:space="preserve">
+    <value>A driver accessed memory it shouldn't have. Usually a faulty or outdated driver, sometimes bad RAM.</value>
+  </data>
+  <data name="Crash_Bug_19" xml:space="preserve">
+    <value>Kernel memory bookkeeping was corrupted, usually by a driver; sometimes faulty RAM.</value>
+  </data>
+  <data name="Crash_Bug_1A" xml:space="preserve">
+    <value>A memory management error. Often faulty RAM (run a memory test), sometimes a driver.</value>
+  </data>
+  <data name="Crash_Bug_1E" xml:space="preserve">
+    <value>A kernel-mode program (usually a driver) caused an error it didn't handle.</value>
+  </data>
+  <data name="Crash_Bug_3B" xml:space="preserve">
+    <value>An error while running system code, often caused by a graphics or antivirus driver.</value>
+  </data>
+  <data name="Crash_Bug_50" xml:space="preserve">
+    <value>Invalid memory was referenced. A driver, antivirus software or faulty RAM is the usual cause.</value>
+  </data>
+  <data name="Crash_Bug_7E" xml:space="preserve">
+    <value>A system thread hit an error it didn't handle, usually in a driver.</value>
+  </data>
+  <data name="Crash_Bug_7F" xml:space="preserve">
+    <value>The processor raised an error the kernel couldn't handle, often hardware or overclocking.</value>
+  </data>
+  <data name="Crash_Bug_9C" xml:space="preserve">
+    <value>The processor reported a fatal hardware error (CPU, power or overheating).</value>
+  </data>
+  <data name="Crash_Bug_9F" xml:space="preserve">
+    <value>A driver didn't handle sleep, wake or power changes correctly. Update chipset, graphics, Wi-Fi and USB drivers.</value>
+  </data>
+  <data name="Crash_Bug_C2" xml:space="preserve">
+    <value>A driver made an invalid kernel memory request.</value>
+  </data>
+  <data name="Crash_Bug_D1" xml:space="preserve">
+    <value>A driver accessed invalid memory. Often a network, storage or graphics driver.</value>
+  </data>
+  <data name="Crash_Bug_EF" xml:space="preserve">
+    <value>A critical Windows process stopped. Possible system file corruption or a failing disk.</value>
+  </data>
+  <data name="Crash_Bug_124" xml:space="preserve">
+    <value>The hardware reported a fatal error (WHEA): CPU, memory, power, overheating or overclocking.</value>
+  </data>
+  <data name="Crash_Bug_133" xml:space="preserve">
+    <value>A driver or device took too long to respond. Often a storage (SSD firmware) or graphics driver.</value>
+  </data>
+  <data name="Crash_Bug_139" xml:space="preserve">
+    <value>Windows detected corrupted kernel data, usually from an incompatible or faulty driver.</value>
+  </data>
+  <data name="Crash_Bug_154" xml:space="preserve">
+    <value>An error in the memory store (memory compression); often a failing disk or RAM.</value>
+  </data>
 </root>

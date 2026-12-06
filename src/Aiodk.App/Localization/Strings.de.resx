@@ -2034,4 +2034,136 @@
   <data name="HomeDesc_AuditLog" xml:space="preserve">
     <value>Alle Formatierungen, Flash-Vorgänge und Bereinigungen, die aiodk auf diesem PC ausgeführt hat</value>
   </data>
+  <data name="BatHist_Title" xml:space="preserve">
+    <value>Akkuverlauf</value>
+  </data>
+  <data name="BatHist_DrainTitle" xml:space="preserve">
+    <value>Entladung im Akkubetrieb (zuletzt)</value>
+  </data>
+  <data name="BatHist_DrainRate" xml:space="preserve">
+    <value>Durchschnittlich {0} W · {1} % pro Stunde</value>
+  </data>
+  <data name="BatHist_DrainRateNoPercent" xml:space="preserve">
+    <value>Durchschnittlich {0} W</value>
+  </data>
+  <data name="BatHist_DrainDetail" xml:space="preserve">
+    <value>{0} im Akkubetrieb seit {1}, {2} verbraucht</value>
+  </data>
+  <data name="BatHist_DrainNote" xml:space="preserve">
+    <value>Durchschnitt über die von Windows in den letzten Tagen aufgezeichneten Entladephasen; die tatsächliche Entladung hängt von der Nutzung ab.</value>
+  </data>
+  <data name="BatHist_NoDrain" xml:space="preserve">
+    <value>In den letzten Tagen wurden keine Entladephasen aufgezeichnet.</value>
+  </data>
+  <data name="BatHist_CapacityTitle" xml:space="preserve">
+    <value>Volle Ladekapazität im Zeitverlauf</value>
+  </data>
+  <data name="BatHist_CapacityNote" xml:space="preserve">
+    <value>Volle Ladekapazität pro Zeitraum im Verhältnis zur Nennkapazität, neueste zuerst. Mit dem Alter des Akkus sinkt sie langsam.</value>
+  </data>
+  <data name="BatHist_NoHistory" xml:space="preserve">
+    <value>Windows hat noch keinen Kapazitätsverlauf für diesen Akku.</value>
+  </data>
+  <data name="Crash_Subtitle" xml:space="preserve">
+    <value>Bluescreens, unerwartetes Herunterfahren und Programmabstürze aus den Windows-Ereignisprotokollen</value>
+  </data>
+  <data name="Crash_Summary" xml:space="preserve">
+    <value>{0} {0:plural:Bluescreen|Bluescreens}, {1}-mal unerwartet heruntergefahren und {2} {2:plural:Programmproblem|Programmprobleme} in den letzten {3} Tagen</value>
+  </data>
+  <data name="Crash_BlueScreenCode" xml:space="preserve">
+    <value>Bluescreen {0}</value>
+  </data>
+  <data name="Crash_UnexpectedShutdown" xml:space="preserve">
+    <value>Unerwartetes Herunterfahren</value>
+  </data>
+  <data name="Crash_KindBlueScreen" xml:space="preserve">
+    <value>Bluescreen</value>
+  </data>
+  <data name="Crash_KindShutdown" xml:space="preserve">
+    <value>Systemereignis</value>
+  </data>
+  <data name="Crash_KindAppCrash" xml:space="preserve">
+    <value>Programmabsturz</value>
+  </data>
+  <data name="Crash_KindAppHang" xml:space="preserve">
+    <value>Programm reagiert nicht</value>
+  </data>
+  <data name="Crash_Details" xml:space="preserve">
+    <value>{0} · {1}-mal · zuletzt {2}</value>
+  </data>
+  <data name="Crash_Modules" xml:space="preserve">
+    <value>Modul: {0}</value>
+  </data>
+  <data name="Crash_ShutdownExplanation" xml:space="preserve">
+    <value>Windows wurde ohne ordnungsgemäßes Herunterfahren neu gestartet: Stromausfall, gedrückter Ein-/Aus-Schalter, ein Einfrieren oder ein Bluescreen ohne Speicherabbild.</value>
+  </data>
+  <data name="Crash_UnknownBugCheck" xml:space="preserve">
+    <value>Für diesen Code gibt es hier keine Erklärung. Die Bugcheck-Referenz von Microsoft beschreibt ihn.</value>
+  </data>
+  <data name="Crash_None" xml:space="preserve">
+    <value>Keine Bluescreens, kein unerwartetes Herunterfahren und keine Programmabstürze in diesem Zeitraum.</value>
+  </data>
+  <data name="Crash_SystemHeader" xml:space="preserve">
+    <value>Bluescreens und unerwartetes Herunterfahren</value>
+  </data>
+  <data name="Crash_AppHeader" xml:space="preserve">
+    <value>Programmabstürze und hängende Programme</value>
+  </data>
+  <data name="Crash_SourceNote" xml:space="preserve">
+    <value>Gelesen aus den Ereignisprotokollen „System“ und „Anwendung“. Ereignisse desselben Neustarts werden einmal gezählt. Die Erklärungen nennen typische Ursachen, keine Diagnose.</value>
+  </data>
+  <data name="Crash_Truncated" xml:space="preserve">
+    <value>Es wurden nur die letzten 200 Ereignisse pro Protokoll gelesen.</value>
+  </data>
+  <data name="Crash_Bug_A" xml:space="preserve">
+    <value>Ein Treiber hat auf unzulässigen Speicher zugegriffen. Meist ein fehlerhafter oder veralteter Treiber, manchmal defekter RAM.</value>
+  </data>
+  <data name="Crash_Bug_19" xml:space="preserve">
+    <value>Die Speicherverwaltung des Kernels wurde beschädigt, meist durch einen Treiber, manchmal durch defekten RAM.</value>
+  </data>
+  <data name="Crash_Bug_1A" xml:space="preserve">
+    <value>Fehler in der Speicherverwaltung. Oft defekter RAM (Speichertest ausführen), manchmal ein Treiber.</value>
+  </data>
+  <data name="Crash_Bug_1E" xml:space="preserve">
+    <value>Ein Kernelmodus-Programm (meist ein Treiber) hat einen unbehandelten Fehler verursacht.</value>
+  </data>
+  <data name="Crash_Bug_3B" xml:space="preserve">
+    <value>Fehler beim Ausführen von Systemcode, oft verursacht durch einen Grafik- oder Antivirentreiber.</value>
+  </data>
+  <data name="Crash_Bug_50" xml:space="preserve">
+    <value>Es wurde auf ungültigen Speicher verwiesen. Übliche Ursachen sind ein Treiber, Antivirensoftware oder defekter RAM.</value>
+  </data>
+  <data name="Crash_Bug_7E" xml:space="preserve">
+    <value>Ein Systemthread hat einen unbehandelten Fehler ausgelöst, meist in einem Treiber.</value>
+  </data>
+  <data name="Crash_Bug_7F" xml:space="preserve">
+    <value>Der Prozessor hat einen Fehler ausgelöst, den der Kernel nicht behandeln konnte, oft Hardware oder Übertaktung.</value>
+  </data>
+  <data name="Crash_Bug_9C" xml:space="preserve">
+    <value>Der Prozessor hat einen schweren Hardwarefehler gemeldet (CPU, Stromversorgung oder Überhitzung).</value>
+  </data>
+  <data name="Crash_Bug_9F" xml:space="preserve">
+    <value>Ein Treiber hat Energiesparmodus, Aufwachen oder Energiewechsel nicht korrekt behandelt. Chipsatz-, Grafik-, Wi-Fi- und USB-Treiber aktualisieren.</value>
+  </data>
+  <data name="Crash_Bug_C2" xml:space="preserve">
+    <value>Ein Treiber hat eine ungültige Kernel-Speicheranforderung gestellt.</value>
+  </data>
+  <data name="Crash_Bug_D1" xml:space="preserve">
+    <value>Ein Treiber hat auf ungültigen Speicher zugegriffen. Oft ein Netzwerk-, Speicher- oder Grafiktreiber.</value>
+  </data>
+  <data name="Crash_Bug_EF" xml:space="preserve">
+    <value>Ein kritischer Windows-Prozess wurde beendet. Mögliche Ursachen: beschädigte Systemdateien oder ein defektes Laufwerk.</value>
+  </data>
+  <data name="Crash_Bug_124" xml:space="preserve">
+    <value>Die Hardware hat einen schweren Fehler gemeldet (WHEA): CPU, Arbeitsspeicher, Stromversorgung, Überhitzung oder Übertaktung.</value>
+  </data>
+  <data name="Crash_Bug_133" xml:space="preserve">
+    <value>Ein Treiber oder Gerät hat zu lange nicht reagiert. Oft ein Speichertreiber (SSD-Firmware) oder Grafiktreiber.</value>
+  </data>
+  <data name="Crash_Bug_139" xml:space="preserve">
+    <value>Windows hat beschädigte Kerneldaten erkannt, meist durch einen inkompatiblen oder fehlerhaften Treiber.</value>
+  </data>
+  <data name="Crash_Bug_154" xml:space="preserve">
+    <value>Fehler im Memory Store (Speicherkomprimierung); oft ein defektes Laufwerk oder defekter RAM.</value>
+  </data>
 </root>
