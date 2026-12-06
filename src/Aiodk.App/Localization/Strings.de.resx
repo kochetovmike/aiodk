@@ -1650,5 +1650,88 @@
   </data>
   <data name="Update_DlWrite" xml:space="preserve">
     <value>Der Installer konnte nicht gespeichert werden: {0}</value>
+  <data name="Format_Subtitle" xml:space="preserve">
+    <value>Ein ganzes Laufwerk löschen und eine Partition mit neuem Dateisystem anlegen.</value>
+  </data>
+  <data name="Format_Options" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="Format_FileSystem" xml:space="preserve">
+    <value>Dateisystem</value>
+  </data>
+  <data name="Format_Scheme" xml:space="preserve">
+    <value>Partitionsschema</value>
+  </data>
+  <data name="Format_Label" xml:space="preserve">
+    <value>Volumebezeichnung</value>
+  </data>
+  <data name="Format_LabelHint" xml:space="preserve">
+    <value>Bis zu {0} Zeichen, oder leer lassen. FAT32-Bezeichnungen werden in Großbuchstaben gespeichert.</value>
+  </data>
+  <data name="Format_LabelTooLong" xml:space="preserve">
+    <value>{0}-Bezeichnungen dürfen höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Format_LabelInvalid" xml:space="preserve">
+    <value>Die Bezeichnung enthält ein Zeichen, das {0} nicht erlaubt. FAT32 erlaubt nur lateinische Buchstaben, Ziffern, Leerzeichen und wenige Symbole.</value>
+  </data>
+  <data name="Format_SchemeHint" xml:space="preserve">
+    <value>MBR funktioniert fast überall (Kameras, Fernseher, Autoradios, ältere PCs). GPT ist für Datenträger über 2 TB nötig und wird von UEFI bevorzugt.</value>
+  </data>
+  <data name="Format_QuickOnly" xml:space="preserve">
+    <value>Nur Schnellformatierung: Das Laufwerk erhält eine neue Partitionstabelle und ein neues Dateisystem, die alten Dateien sind nicht mehr erreichbar, ihre Daten werden aber nicht überschrieben.</value>
+  </data>
+  <data name="Format_CustomFat32Note" xml:space="preserve">
+    <value>Windows erstellt kein FAT32 über 32 GB, daher schreibt aiodk dieses FAT32-Volume selbst (32-KB-Cluster). Einzelne Dateien bleiben auf 4 GB begrenzt.</value>
+  </data>
+  <data name="Format_ProblemUnsupportedSectorSize" xml:space="preserve">
+    <value>Die Sektorgröße dieses Datenträgers wird nicht unterstützt.</value>
+  </data>
+  <data name="Format_ProblemDiskTooSmall" xml:space="preserve">
+    <value>Dieses Laufwerk ist zu klein zum Formatieren.</value>
+  </data>
+  <data name="Format_ProblemMbrTooLarge" xml:space="preserve">
+    <value>Dieser Datenträger ist zu groß für MBR. Wählen Sie GPT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooSmall" xml:space="preserve">
+    <value>Dieses Laufwerk ist zu klein für FAT32. Wählen Sie exFAT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooLarge" xml:space="preserve">
+    <value>Dieses Laufwerk ist zu groß für FAT32. Wählen Sie exFAT oder NTFS.</value>
+  </data>
+  <data name="Format_Summary" xml:space="preserve">
+    <value>Dadurch wird alles auf {0} ({1}) gelöscht: {2}.</value>
+  </data>
+  <data name="Format_NoVolumes" xml:space="preserve">
+    <value>keine Volumes</value>
+  </data>
+  <data name="Format_Button" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Format_ConfirmAction" xml:space="preserve">
+    <value>Löschen und formatieren</value>
+  </data>
+  <data name="Format_ProgressTitle" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="Format_Starting" xml:space="preserve">
+    <value>Administrator-Hilfsprogramm wird gestartet…</value>
+  </data>
+  <data name="Format_Running" xml:space="preserve">
+    <value>Formatieren… {0}</value>
+  </data>
+  <data name="Format_Done" xml:space="preserve">
+    <value>Fertig.</value>
+  </data>
+  <data name="Format_DoneDryRun" xml:space="preserve">
+    <value>Probelauf beendet. Es wurde nichts geschrieben.</value>
+  </data>
+  <data name="Format_DoneLetter" xml:space="preserve">
+    <value>Fertig: neues {0}-Volume auf {1}:</value>
+  </data>
+  <data name="Format_DoneNoLetter" xml:space="preserve">
+    <value>Fertig: neues {0}-Volume. Windows hat keinen Laufwerksbuchstaben vergeben; Sie können ihn in der Datenträgerverwaltung zuweisen.</value>
+  </data>
+  <data name="Format_DiskChanged" xml:space="preserve">
+    <value>Der ausgewählte Datenträger hat sich geändert oder wurde getrennt. Es wurde nichts geschrieben. Prüfen Sie die Liste und wählen Sie das Laufwerk erneut aus.</value>
   </data>
 </root>

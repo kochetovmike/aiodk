@@ -1650,5 +1650,88 @@
   </data>
   <data name="Update_DlWrite" xml:space="preserve">
     <value>The installer couldn't be saved: {0}</value>
+  <data name="Format_Subtitle" xml:space="preserve">
+    <value>Erase a whole drive and create one partition with a new file system.</value>
+  </data>
+  <data name="Format_Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Format_FileSystem" xml:space="preserve">
+    <value>File system</value>
+  </data>
+  <data name="Format_Scheme" xml:space="preserve">
+    <value>Partition scheme</value>
+  </data>
+  <data name="Format_Label" xml:space="preserve">
+    <value>Volume label</value>
+  </data>
+  <data name="Format_LabelHint" xml:space="preserve">
+    <value>Up to {0} characters, or leave it empty. FAT32 labels are saved in capital letters.</value>
+  </data>
+  <data name="Format_LabelTooLong" xml:space="preserve">
+    <value>{0} labels can have at most {1} characters.</value>
+  </data>
+  <data name="Format_LabelInvalid" xml:space="preserve">
+    <value>The label contains a character {0} does not allow. FAT32 allows only Latin letters, digits, spaces and a few symbols.</value>
+  </data>
+  <data name="Format_SchemeHint" xml:space="preserve">
+    <value>MBR works almost everywhere (cameras, TVs, car radios, older PCs). GPT is needed for disks over 2 TB and preferred by UEFI.</value>
+  </data>
+  <data name="Format_QuickOnly" xml:space="preserve">
+    <value>Quick format only: the drive gets a new partition table and file system, and the old files become inaccessible, but their data is not overwritten.</value>
+  </data>
+  <data name="Format_CustomFat32Note" xml:space="preserve">
+    <value>Windows does not create FAT32 above 32 GB, so aiodk writes this FAT32 volume itself (32 KB clusters). Single files are still limited to 4 GB.</value>
+  </data>
+  <data name="Format_ProblemUnsupportedSectorSize" xml:space="preserve">
+    <value>This disk's sector size is not supported.</value>
+  </data>
+  <data name="Format_ProblemDiskTooSmall" xml:space="preserve">
+    <value>This drive is too small to format.</value>
+  </data>
+  <data name="Format_ProblemMbrTooLarge" xml:space="preserve">
+    <value>This disk is too big for MBR. Choose GPT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooSmall" xml:space="preserve">
+    <value>This drive is too small for FAT32. Choose exFAT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooLarge" xml:space="preserve">
+    <value>This drive is too big for FAT32. Choose exFAT or NTFS.</value>
+  </data>
+  <data name="Format_Summary" xml:space="preserve">
+    <value>This erases everything on {0} ({1}): {2}.</value>
+  </data>
+  <data name="Format_NoVolumes" xml:space="preserve">
+    <value>no volumes</value>
+  </data>
+  <data name="Format_Button" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Format_ConfirmAction" xml:space="preserve">
+    <value>Erase and format</value>
+  </data>
+  <data name="Format_ProgressTitle" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Format_Starting" xml:space="preserve">
+    <value>Starting the administrator helper…</value>
+  </data>
+  <data name="Format_Running" xml:space="preserve">
+    <value>Formatting… {0}</value>
+  </data>
+  <data name="Format_Done" xml:space="preserve">
+    <value>Done.</value>
+  </data>
+  <data name="Format_DoneDryRun" xml:space="preserve">
+    <value>Dry run finished. Nothing was written.</value>
+  </data>
+  <data name="Format_DoneLetter" xml:space="preserve">
+    <value>Done: new {0} volume on {1}:</value>
+  </data>
+  <data name="Format_DoneNoLetter" xml:space="preserve">
+    <value>Done: new {0} volume. Windows did not assign a drive letter; you can add one in Disk Management.</value>
+  </data>
+  <data name="Format_DiskChanged" xml:space="preserve">
+    <value>The selected disk changed or was unplugged. Nothing was written. Check the list and select the drive again.</value>
   </data>
 </root>

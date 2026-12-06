@@ -1650,5 +1650,88 @@
   </data>
   <data name="Update_DlWrite" xml:space="preserve">
     <value>Не удалось сохранить установщик: {0}</value>
+  <data name="Format_Subtitle" xml:space="preserve">
+    <value>Стереть весь накопитель и создать один раздел с новой файловой системой.</value>
+  </data>
+  <data name="Format_Options" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="Format_FileSystem" xml:space="preserve">
+    <value>Файловая система</value>
+  </data>
+  <data name="Format_Scheme" xml:space="preserve">
+    <value>Схема разделов</value>
+  </data>
+  <data name="Format_Label" xml:space="preserve">
+    <value>Метка тома</value>
+  </data>
+  <data name="Format_LabelHint" xml:space="preserve">
+    <value>До {0} символов, можно оставить пустой. Метки FAT32 сохраняются заглавными буквами.</value>
+  </data>
+  <data name="Format_LabelTooLong" xml:space="preserve">
+    <value>Метка {0} может содержать не более {1} символов.</value>
+  </data>
+  <data name="Format_LabelInvalid" xml:space="preserve">
+    <value>Метка содержит символ, который {0} не допускает. В FAT32 разрешены только латинские буквы, цифры, пробелы и несколько символов.</value>
+  </data>
+  <data name="Format_SchemeHint" xml:space="preserve">
+    <value>MBR работает почти везде (камеры, телевизоры, автомагнитолы, старые ПК). GPT нужна для дисков больше 2 ТБ и предпочтительна для UEFI.</value>
+  </data>
+  <data name="Format_QuickOnly" xml:space="preserve">
+    <value>Только быстрое форматирование: накопитель получает новую таблицу разделов и файловую систему, старые файлы становятся недоступны, но их данные не перезаписываются.</value>
+  </data>
+  <data name="Format_CustomFat32Note" xml:space="preserve">
+    <value>Windows не создаёт FAT32 больше 32 ГБ, поэтому aiodk записывает этот том FAT32 сам (кластеры 32 КБ). Размер одного файла по-прежнему ограничен 4 ГБ.</value>
+  </data>
+  <data name="Format_ProblemUnsupportedSectorSize" xml:space="preserve">
+    <value>Размер сектора этого диска не поддерживается.</value>
+  </data>
+  <data name="Format_ProblemDiskTooSmall" xml:space="preserve">
+    <value>Этот накопитель слишком мал для форматирования.</value>
+  </data>
+  <data name="Format_ProblemMbrTooLarge" xml:space="preserve">
+    <value>Этот диск слишком велик для MBR. Выберите GPT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooSmall" xml:space="preserve">
+    <value>Этот накопитель слишком мал для FAT32. Выберите exFAT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooLarge" xml:space="preserve">
+    <value>Этот накопитель слишком велик для FAT32. Выберите exFAT или NTFS.</value>
+  </data>
+  <data name="Format_Summary" xml:space="preserve">
+    <value>Всё на {0} ({1}) будет стёрто: {2}.</value>
+  </data>
+  <data name="Format_NoVolumes" xml:space="preserve">
+    <value>томов нет</value>
+  </data>
+  <data name="Format_Button" xml:space="preserve">
+    <value>Форматировать</value>
+  </data>
+  <data name="Format_ConfirmAction" xml:space="preserve">
+    <value>Стереть и форматировать</value>
+  </data>
+  <data name="Format_ProgressTitle" xml:space="preserve">
+    <value>Ход выполнения</value>
+  </data>
+  <data name="Format_Starting" xml:space="preserve">
+    <value>Запуск помощника с правами администратора…</value>
+  </data>
+  <data name="Format_Running" xml:space="preserve">
+    <value>Форматирование… {0}</value>
+  </data>
+  <data name="Format_Done" xml:space="preserve">
+    <value>Готово.</value>
+  </data>
+  <data name="Format_DoneDryRun" xml:space="preserve">
+    <value>Пробный запуск завершён. Ничего не записано.</value>
+  </data>
+  <data name="Format_DoneLetter" xml:space="preserve">
+    <value>Готово: новый том {0} на {1}:</value>
+  </data>
+  <data name="Format_DoneNoLetter" xml:space="preserve">
+    <value>Готово: новый том {0}. Windows не назначила букву диска; её можно задать в «Управлении дисками».</value>
+  </data>
+  <data name="Format_DiskChanged" xml:space="preserve">
+    <value>Выбранный диск изменился или был отключён. Ничего не записано. Проверьте список и выберите накопитель снова.</value>
   </data>
 </root>
