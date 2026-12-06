@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App_WindowTitle" xml:space="preserve">
-    <value>aiodk — All-in-One Device Kit</value>
+    <value>aiodk - All-in-One Device Kit</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
     <value>All-in-One Device Kit</value>
@@ -169,7 +169,7 @@
     <value>Не удалось экспортировать: {0}</value>
   </data>
   <data name="Export_NothingToExport" xml:space="preserve">
-    <value>Пока нечего экспортировать — в этом отчёте нет данных.</value>
+    <value>Пока нечего экспортировать - в этом отчёте нет данных.</value>
   </data>
   <data name="Unit_B" xml:space="preserve">
     <value>Б</value>
@@ -283,10 +283,10 @@
     <value>Проблем не обнаружено</value>
   </data>
   <data name="Dashboard_Elevated" xml:space="preserve">
-    <value>Запущено от имени администратора — доступны все данные.</value>
+    <value>Запущено от имени администратора - доступны все данные.</value>
   </data>
   <data name="Dashboard_NotElevated" xml:space="preserve">
-    <value>Запущено от обычного пользователя — для некоторых данных (SMART, порты других пользователей) нужны права администратора.</value>
+    <value>Запущено от обычного пользователя - для некоторых данных (SMART, порты других пользователей) нужны права администратора.</value>
   </data>
   <data name="Dashboard_ExportFull" xml:space="preserve">
     <value>Полный отчёт о системе ({0})</value>
@@ -331,7 +331,7 @@
     <value>Этот компьютер не сообщает о батарее.</value>
   </data>
   <data name="Battery_HealthNote" xml:space="preserve">
-    <value>Состояние — это отношение текущей ёмкости при полном заряде к паспортной. Ниже примерно 80 % время работы заметно сокращается.</value>
+    <value>Состояние - это отношение текущей ёмкости при полном заряде к паспортной. Ниже примерно 80 % время работы заметно сокращается.</value>
   </data>
   <data name="Cpu_Title" xml:space="preserve">
     <value>Отчёт о CPU</value>
@@ -400,7 +400,7 @@
     <value>Сбросы драйвера (30 дней)</value>
   </data>
   <data name="Gpu_ResetsNote" xml:space="preserve">
-    <value>Сбросы драйвера — это восстановления видеодрайвера (событие Windows 4101). Частые сбросы могут указывать на проблемы с драйвером, питанием или оборудованием.</value>
+    <value>Сбросы драйвера - это восстановления видеодрайвера (событие Windows 4101). Частые сбросы могут указывать на проблемы с драйвером, питанием или оборудованием.</value>
   </data>
   <data name="Memory_Title" xml:space="preserve">
     <value>Отчёт о памяти</value>
@@ -595,7 +595,7 @@
     <value>Сеть</value>
   </data>
   <data name="Ports_CableNote" xml:space="preserve">
-    <value>Показывает согласованную скорость подключения каждого устройства. Ни одна операционная система не может прочитать возможности самого кабеля; если быстрое устройство подключилось на меньшей скорости, вероятно, узкое место — кабель или порт.</value>
+    <value>Показывает согласованную скорость подключения каждого устройства. Ни одна операционная система не может прочитать возможности самого кабеля; если быстрое устройство подключилось на меньшей скорости, вероятно, узкое место - кабель или порт.</value>
   </data>
   <data name="Ports_ControllerCount" xml:space="preserve">
     <value>USB-контроллеры ({0})</value>
@@ -613,7 +613,7 @@
     <value>Макс. устройства:</value>
   </data>
   <data name="Ports_SlowLinkWarning" xml:space="preserve">
-    <value>Устройство поддерживает {0}, но подключено на {1} — узким местом может быть кабель или порт.</value>
+    <value>Устройство поддерживает {0}, но подключено на {1} - узким местом может быть кабель или порт.</value>
   </data>
   <data name="Ports_ColProtocol" xml:space="preserve">
     <value>Протокол</value>
@@ -667,7 +667,7 @@
     <value>Тест скорости диска и подключения</value>
   </data>
   <data name="Tools_BenchmarkText" xml:space="preserve">
-    <value>Измеряет реальную скорость чтения и записи в обход кэшей ОС. С быстрым SSD на другом конце показывает, работает ли USB-подключение на полной скорости, — сам кабель проверить нельзя.</value>
+    <value>Измеряет реальную скорость чтения и записи в обход кэшей ОС. С быстрым SSD на другом конце показывает, работает ли USB-подключение на полной скорости, - сам кабель проверить нельзя.</value>
   </data>
   <data name="Tools_FormatTitle" xml:space="preserve">
     <value>Форматирование</value>
@@ -718,7 +718,7 @@
     <value>Обходит кэши ОС, чтобы результат отражал диск, а не ОЗУ, и затем удаляет тестовый файл. Запись немного изнашивает флеш-память.</value>
   </data>
   <data name="Tools_FormatTarget" xml:space="preserve">
-    <value>Целым съёмным накопителем; внутренние диски — только в расширенном режиме</value>
+    <value>Целым съёмным накопителем; внутренние диски - только в расширенном режиме</value>
   </data>
   <data name="Tools_FormatSafety" xml:space="preserve">
     <value>Системный диск всегда скрыт. Цель проверяется по номеру, серийному номеру и размеру непосредственно перед записью; вы подтверждаете вводом размера или метки, затем идёт 3-секундный отсчёт, который можно отменить.</value>
@@ -739,7 +739,7 @@
     <value>Разрешёнными папками кэша на этом компьютере</value>
   </data>
   <data name="Tools_CleanupComputerSafety" xml:space="preserve">
-    <value>Сначала сканирование, затем вы проверяете план; удаляется только запланированное, по возможности в корзину. Только разрешённые папки, ссылки не отслеживаются, используемые файлы пропускаются, реестр не чистится.</value>
+    <value>Сначала сканирование, затем вы проверяете план; удаляется только запланированное. Кэш и временные файлы удаляются безвозвратно, как в «Очистке диска» Windows; корзина очищается, только если вы её отметили. Только разрешённые папки, ссылки не отслеживаются, используемые файлы пропускаются, реестр не чистится.</value>
   </data>
   <data name="Tools_CleanupDrivesTitle" xml:space="preserve">
     <value>Очистка кэша (переносные накопители)</value>
@@ -805,7 +805,7 @@
     <value>Добро пожаловать в aiodk</value>
   </data>
   <data name="Home_Subtitle" xml:space="preserve">
-    <value>All-in-One Device Kit — небольшое портативное приложение для Windows для проверки оборудования и сети.</value>
+    <value>All-in-One Device Kit - небольшое портативное приложение для Windows для проверки оборудования и сети.</value>
   </data>
   <data name="Home_WhatTitle" xml:space="preserve">
     <value>Что умеет</value>
@@ -1303,7 +1303,7 @@
     <value>{0}, запись, проход {1} из {2}</value>
   </data>
   <data name="Bench_ScoreBest" xml:space="preserve">
-    <value>Каждое значение — лучший результат из {0} {0:plural:прохода|проходов|проходов}. 1 МБ/с = 1 000 000 байт в секунду.</value>
+    <value>Каждое значение - лучший результат из {0} {0:plural:прохода|проходов|проходов}. 1 МБ/с = 1 000 000 байт в секунду.</value>
   </data>
   <data name="Bench_NoSpace" xml:space="preserve">
     <value>Недостаточно свободного места: тесту нужно {0} (размер теста плюс 10 %), свободно {1}. Выберите меньший размер теста или другой диск.</value>
@@ -1573,13 +1573,13 @@
     <value>Ваша версия ({0}) новее последнего выпуска ({1}).</value>
   </data>
   <data name="Update_PortableSame" xml:space="preserve">
-    <value>Последний выпуск — v{0}. У вас актуальная версия.</value>
+    <value>Последний выпуск - v{0}. У вас актуальная версия.</value>
   </data>
   <data name="Update_PortableAvailable" xml:space="preserve">
-    <value>Последний выпуск — v{0}, он новее вашей версии ({1}). Скачайте его с сайта.</value>
+    <value>Последний выпуск - v{0}, он новее вашей версии ({1}). Скачайте его с сайта.</value>
   </data>
   <data name="Update_PortableDev" xml:space="preserve">
-    <value>Последний выпуск — v{0}. Ваша версия ({1}) новее.</value>
+    <value>Последний выпуск - v{0}. Ваша версия ({1}) новее.</value>
   </data>
   <data name="Update_NoRelease" xml:space="preserve">
     <value>Опубликованный выпуск не найден.</value>
@@ -1816,7 +1816,7 @@
     <value>Пока не поддерживается в этой системе.</value>
   </data>
   <data name="Clean_ProblemUnsafeLocation" xml:space="preserve">
-    <value>Пропущено ради безопасности: эта папка — ссылка или указывает на защищённое расположение.</value>
+    <value>Пропущено ради безопасности: эта папка - ссылка или указывает на защищённое расположение.</value>
   </data>
   <data name="Clean_ProblemSystemDrive" xml:space="preserve">
     <value>Пропущено ради безопасности: это системный диск или на нём есть системные папки.</value>
@@ -1997,5 +1997,608 @@
   </data>
   <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
     <value>Папки, в которых совсем ничего нет. System Volume Information никогда не затрагивается.</value>
+  </data>
+  <data name="Nav_Temperatures" xml:space="preserve">
+    <value>Температуры</value>
+  </data>
+  <data name="Nav_Displays" xml:space="preserve">
+    <value>Дисплеи</value>
+  </data>
+  <data name="Nav_Startup" xml:space="preserve">
+    <value>Автозагрузка</value>
+  </data>
+  <data name="Nav_Crashes" xml:space="preserve">
+    <value>История сбоев</value>
+  </data>
+  <data name="Nav_WiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Nav_AuditLog" xml:space="preserve">
+    <value>Журнал аудита</value>
+  </data>
+  <data name="HomeDesc_Temperatures" xml:space="preserve">
+    <value>Температуры процессора, видеокарты и дисков и вентиляторы, если Windows их сообщает</value>
+  </data>
+  <data name="HomeDesc_Displays" xml:space="preserve">
+    <value>Мониторы: разрешение, частота, HDR и подключение</value>
+  </data>
+  <data name="HomeDesc_Startup" xml:space="preserve">
+    <value>Программы в автозагрузке и самые тяжёлые процессы</value>
+  </data>
+  <data name="HomeDesc_Crashes" xml:space="preserve">
+    <value>Недавние синие экраны и сбои программ, понятным языком</value>
+  </data>
+  <data name="HomeDesc_WiFi" xml:space="preserve">
+    <value>Сигнал, канал, диапазон и сети поблизости</value>
+  </data>
+  <data name="HomeDesc_AuditLog" xml:space="preserve">
+    <value>Все форматирования, записи образов и очистки, выполненные aiodk на этом ПК</value>
+  </data>
+  <data name="Audit_Subtitle" xml:space="preserve">
+    <value>Все шаги форматирования, записи образов и очистки, выполненные aiodk на этом ПК, сначала новые. Хранится только в этом локальном файле.</value>
+  </data>
+  <data name="Audit_Action" xml:space="preserve">
+    <value>Действие</value>
+  </data>
+  <data name="Audit_Result" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="Audit_All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Audit_OpenFolder" xml:space="preserve">
+    <value>Открыть папку</value>
+  </data>
+  <data name="Audit_Clear" xml:space="preserve">
+    <value>Очистить журнал</value>
+  </data>
+  <data name="Audit_ClearConfirm" xml:space="preserve">
+    <value>Удалить файл журнала? Записи нельзя будет восстановить. aiodk начнёт новый журнал при следующем форматировании, записи образа или очистке.</value>
+  </data>
+  <data name="Audit_ClearConfirmButton" xml:space="preserve">
+    <value>Удалить журнал</value>
+  </data>
+  <data name="Audit_Cleared" xml:space="preserve">
+    <value>Журнал удалён.</value>
+  </data>
+  <data name="Audit_ClearFailed" xml:space="preserve">
+    <value>Не удалось удалить журнал. Возможно, он используется; попробуйте ещё раз.</value>
+  </data>
+  <data name="Audit_NoFolder" xml:space="preserve">
+    <value>Папки журнала ещё нет. Она создаётся при первом форматировании, записи образа или очистке.</value>
+  </data>
+  <data name="Audit_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть {0}.</value>
+  </data>
+  <data name="Audit_ReadFailed" xml:space="preserve">
+    <value>Не удалось прочитать журнал: {0}</value>
+  </data>
+  <data name="Audit_Empty" xml:space="preserve">
+    <value>Записей пока нет. Форматирование, запись образов и очистка добавляют сюда строку на каждый шаг, включая пробные запуски и отклонённые запросы.</value>
+  </data>
+  <data name="Audit_Count" xml:space="preserve">
+    <value>{0} {0:plural:запись|записи|записей}</value>
+  </data>
+  <data name="Audit_CountFiltered" xml:space="preserve">
+    <value>{0} из {1} {1:plural:записи|записей|записей}</value>
+  </data>
+  <data name="Audit_Skipped" xml:space="preserve">
+    <value>Пропущено нечитаемых строк: {0}.</value>
+  </data>
+  <data name="Audit_Truncated" xml:space="preserve">
+    <value>Показаны последние записи ({0}); более старые остаются в файле.</value>
+  </data>
+  <data name="Audit_NoMatches" xml:space="preserve">
+    <value>Нет записей, подходящих под фильтры.</value>
+  </data>
+  <data name="Audit_Time" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="Audit_What" xml:space="preserve">
+    <value>Действие и цель</value>
+  </data>
+  <data name="Audit_DryRun" xml:space="preserve">
+    <value>Пробный запуск</value>
+  </data>
+  <data name="Audit_DiskLine" xml:space="preserve">
+    <value>Диск {0} · {1} · серийный номер {2} · {3}</value>
+  </data>
+  <data name="Audit_Action_format" xml:space="preserve">
+    <value>Форматирование</value>
+  </data>
+  <data name="Audit_Action_flash" xml:space="preserve">
+    <value>Запись образа</value>
+  </data>
+  <data name="Audit_Action_clean" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
+  <data name="Audit_Action_helper" xml:space="preserve">
+    <value>Вспомогательный процесс</value>
+  </data>
+  <data name="Audit_Result_started" xml:space="preserve">
+    <value>Запущено</value>
+  </data>
+  <data name="Audit_Result_ok" xml:space="preserve">
+    <value>Успешно</value>
+  </data>
+  <data name="Audit_Result_failed" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Audit_Result_cancelled" xml:space="preserve">
+    <value>Отменено</value>
+  </data>
+  <data name="Audit_Result_refused" xml:space="preserve">
+    <value>Отклонено</value>
+  </data>
+  <data name="BatHist_Title" xml:space="preserve">
+    <value>История батареи</value>
+  </data>
+  <data name="BatHist_DrainTitle" xml:space="preserve">
+    <value>Недавний расход на батарее</value>
+  </data>
+  <data name="BatHist_DrainRate" xml:space="preserve">
+    <value>В среднем {0} Вт · {1} % в час</value>
+  </data>
+  <data name="BatHist_DrainRateNoPercent" xml:space="preserve">
+    <value>В среднем {0} Вт</value>
+  </data>
+  <data name="BatHist_DrainDetail" xml:space="preserve">
+    <value>{0} на батарее с {1}, израсходовано {2}</value>
+  </data>
+  <data name="BatHist_DrainNote" xml:space="preserve">
+    <value>Среднее по периодам разряда, записанным Windows за последние дни; реальный расход зависит от нагрузки.</value>
+  </data>
+  <data name="BatHist_NoDrain" xml:space="preserve">
+    <value>За последние дни периоды разряда не записаны.</value>
+  </data>
+  <data name="BatHist_CapacityTitle" xml:space="preserve">
+    <value>Ёмкость полного заряда по времени</value>
+  </data>
+  <data name="BatHist_CapacityNote" xml:space="preserve">
+    <value>Ёмкость полного заряда за период в процентах от проектной, сначала новые. С возрастом батареи она постепенно снижается.</value>
+  </data>
+  <data name="BatHist_NoHistory" xml:space="preserve">
+    <value>У Windows пока нет истории ёмкости этой батареи.</value>
+  </data>
+  <data name="Crash_Subtitle" xml:space="preserve">
+    <value>Синие экраны, неожиданные выключения и сбои приложений из журналов событий Windows</value>
+  </data>
+  <data name="Crash_Summary" xml:space="preserve">
+    <value>{0} {0:plural:синий экран|синих экрана|синих экранов}, {1} {1:plural:неожиданное выключение|неожиданных выключения|неожиданных выключений} и {2} {2:plural:сбой|сбоя|сбоев} приложений за последние {3} {3:plural:день|дня|дней}</value>
+  </data>
+  <data name="Crash_BlueScreenCode" xml:space="preserve">
+    <value>Синий экран {0}</value>
+  </data>
+  <data name="Crash_UnexpectedShutdown" xml:space="preserve">
+    <value>Неожиданное выключение</value>
+  </data>
+  <data name="Crash_KindBlueScreen" xml:space="preserve">
+    <value>Синий экран</value>
+  </data>
+  <data name="Crash_KindShutdown" xml:space="preserve">
+    <value>Системное событие</value>
+  </data>
+  <data name="Crash_KindAppCrash" xml:space="preserve">
+    <value>Сбой приложения</value>
+  </data>
+  <data name="Crash_KindAppHang" xml:space="preserve">
+    <value>Приложение не отвечает</value>
+  </data>
+  <data name="Crash_Details" xml:space="preserve">
+    <value>{0} · {1} {1:plural:раз|раза|раз} · последний раз {2}</value>
+  </data>
+  <data name="Crash_Modules" xml:space="preserve">
+    <value>модуль: {0}</value>
+  </data>
+  <data name="Crash_ShutdownExplanation" xml:space="preserve">
+    <value>Windows перезапустилась без корректного завершения работы: пропало питание, удерживалась кнопка питания, система зависла или был синий экран без дампа памяти.</value>
+  </data>
+  <data name="Crash_UnknownBugCheck" xml:space="preserve">
+    <value>Для этого кода здесь нет пояснения. Он описан в справочнике кодов bug check от Microsoft.</value>
+  </data>
+  <data name="Crash_None" xml:space="preserve">
+    <value>За этот период не было синих экранов, неожиданных выключений и сбоев приложений.</value>
+  </data>
+  <data name="Crash_SystemHeader" xml:space="preserve">
+    <value>Синие экраны и неожиданные выключения</value>
+  </data>
+  <data name="Crash_AppHeader" xml:space="preserve">
+    <value>Сбои и зависания приложений</value>
+  </data>
+  <data name="Crash_SourceNote" xml:space="preserve">
+    <value>Прочитано из журналов событий «Система» и «Приложение». События одного перезапуска считаются один раз. Пояснения - типичные причины, а не диагноз.</value>
+  </data>
+  <data name="Crash_Truncated" xml:space="preserve">
+    <value>Прочитаны только последние 200 событий из каждого журнала.</value>
+  </data>
+  <data name="Crash_Bug_A" xml:space="preserve">
+    <value>Драйвер обратился к недопустимой памяти. Обычно неисправный или устаревший драйвер, иногда неисправная RAM.</value>
+  </data>
+  <data name="Crash_Bug_19" xml:space="preserve">
+    <value>Повреждены служебные данные памяти ядра, обычно драйвером, иногда из-за неисправной RAM.</value>
+  </data>
+  <data name="Crash_Bug_1A" xml:space="preserve">
+    <value>Ошибка управления памятью. Часто неисправная RAM (запустите проверку памяти), иногда драйвер.</value>
+  </data>
+  <data name="Crash_Bug_1E" xml:space="preserve">
+    <value>Программа режима ядра (обычно драйвер) вызвала необработанную ошибку.</value>
+  </data>
+  <data name="Crash_Bug_3B" xml:space="preserve">
+    <value>Ошибка при выполнении системного кода, часто из-за драйвера видеокарты или антивируса.</value>
+  </data>
+  <data name="Crash_Bug_50" xml:space="preserve">
+    <value>Обращение к недопустимой памяти. Обычные причины: драйвер, антивирус или неисправная RAM.</value>
+  </data>
+  <data name="Crash_Bug_7E" xml:space="preserve">
+    <value>Системный поток столкнулся с необработанной ошибкой, обычно в драйвере.</value>
+  </data>
+  <data name="Crash_Bug_7F" xml:space="preserve">
+    <value>Процессор сообщил об ошибке, которую ядро не смогло обработать; часто аппаратная проблема или разгон.</value>
+  </data>
+  <data name="Crash_Bug_9C" xml:space="preserve">
+    <value>Процессор сообщил о критической аппаратной ошибке (CPU, питание или перегрев).</value>
+  </data>
+  <data name="Crash_Bug_9F" xml:space="preserve">
+    <value>Драйвер неправильно обработал сон, пробуждение или смену режима питания. Обновите драйверы чипсета, видеокарты, Wi-Fi и USB.</value>
+  </data>
+  <data name="Crash_Bug_C2" xml:space="preserve">
+    <value>Драйвер выполнил недопустимый запрос памяти ядра.</value>
+  </data>
+  <data name="Crash_Bug_D1" xml:space="preserve">
+    <value>Драйвер обратился к недопустимой памяти. Часто сетевой драйвер, драйвер накопителя или видеокарты.</value>
+  </data>
+  <data name="Crash_Bug_EF" xml:space="preserve">
+    <value>Остановился критический процесс Windows. Возможны повреждённые системные файлы или неисправный диск.</value>
+  </data>
+  <data name="Crash_Bug_124" xml:space="preserve">
+    <value>Оборудование сообщило о критической ошибке (WHEA): CPU, память, питание, перегрев или разгон.</value>
+  </data>
+  <data name="Crash_Bug_133" xml:space="preserve">
+    <value>Драйвер или устройство слишком долго не отвечали. Часто драйвер накопителя (прошивка SSD) или видеокарты.</value>
+  </data>
+  <data name="Crash_Bug_139" xml:space="preserve">
+    <value>Windows обнаружила повреждённые данные ядра, обычно из-за несовместимого или неисправного драйвера.</value>
+  </data>
+  <data name="Crash_Bug_154" xml:space="preserve">
+    <value>Ошибка хранилища памяти (сжатие памяти); часто неисправный диск или RAM.</value>
+  </data>
+  <data name="Temp_Subtitle" xml:space="preserve">
+    <value>Датчики, которые Windows показывает без дополнительных драйверов. Обновляется каждые 2 секунды, пока страница открыта.</value>
+  </data>
+  <data name="Temp_GroupZones" xml:space="preserve">
+    <value>Тепловые зоны (ACPI)</value>
+  </data>
+  <data name="Temp_GroupDrives" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="Temp_GroupGpu" xml:space="preserve">
+    <value>Графика</value>
+  </data>
+  <data name="Temp_GroupCpu" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Temp_GroupFans" xml:space="preserve">
+    <value>Вентиляторы</value>
+  </data>
+  <data name="Temp_SourceZoneCounter" xml:space="preserve">
+    <value>Счётчик тепловых зон Windows</value>
+  </data>
+  <data name="Temp_SourceAcpi" xml:space="preserve">
+    <value>Тепловая зона ACPI (WMI)</value>
+  </data>
+  <data name="Temp_SourceSmart" xml:space="preserve">
+    <value>Данные о состоянии накопителя (SMART/NVMe)</value>
+  </data>
+  <data name="Temp_SourceGpu" xml:space="preserve">
+    <value>Графический драйвер</value>
+  </data>
+  <data name="Temp_ZoneName" xml:space="preserve">
+    <value>Тепловая зона {0}</value>
+  </data>
+  <data name="Temp_LevelNormal" xml:space="preserve">
+    <value>Норма</value>
+  </data>
+  <data name="Temp_LevelWarm" xml:space="preserve">
+    <value>Тепло</value>
+  </data>
+  <data name="Temp_LevelHot" xml:space="preserve">
+    <value>Горячо</value>
+  </data>
+  <data name="Temp_Thresholds" xml:space="preserve">
+    <value>Тепло от {0} °C, горячо от {1} °C</value>
+  </data>
+  <data name="Temp_FanTarget" xml:space="preserve">
+    <value>Цель {0} об/мин</value>
+  </data>
+  <data name="Temp_FanNoSpeed" xml:space="preserve">
+    <value>Скорость не сообщается</value>
+  </data>
+  <data name="Temp_GapCpu" xml:space="preserve">
+    <value>Температура процессора: недоступна через Windows. Для неё нужен драйвер ядра, а aiodk драйверы не устанавливает.</value>
+  </data>
+  <data name="Temp_GapGpu" xml:space="preserve">
+    <value>Температура GPU: графический драйвер этого ПК её не сообщает.</value>
+  </data>
+  <data name="Temp_GapFan" xml:space="preserve">
+    <value>Вентиляторы: этот ПК их не сообщает. Windows знает скорость вентиляторов, только если её передаёт прошивка.</value>
+  </data>
+  <data name="Temp_GapZone" xml:space="preserve">
+    <value>Тепловые зоны: прошивка этого ПК их не предоставляет.</value>
+  </data>
+  <data name="Temp_GapZoneElevated" xml:space="preserve">
+    <value>Тепловые зоны: на этом ПК Windows показывает их только администраторам.</value>
+  </data>
+  <data name="Temp_GapDrive" xml:space="preserve">
+    <value>Температура накопителей: накопители её не сообщают (или она недоступна через их адаптер).</value>
+  </data>
+  <data name="Temp_GapDriveElevated" xml:space="preserve">
+    <value>Температура накопителей: на этом ПК нужны права администратора.</value>
+  </data>
+  <data name="Temp_ZoneNote" xml:space="preserve">
+    <value>Тепловые зоны задаёт прошивка ПК. Их названия (например, CPUZ или TZ00) и места измерения зависят от производителя, и это не температура ядер процессора.</value>
+  </data>
+  <data name="Disp_Subtitle" xml:space="preserve">
+    <value>Мониторы, подключённые к рабочему столу, по данным Windows и EDID монитора.</value>
+  </data>
+  <data name="Disp_BuiltIn" xml:space="preserve">
+    <value>Встроенный дисплей</value>
+  </data>
+  <data name="Disp_Unnamed" xml:space="preserve">
+    <value>Дисплей {0}</value>
+  </data>
+  <data name="Disp_Primary" xml:space="preserve">
+    <value>Основной</value>
+  </data>
+  <data name="Disp_HdrOn" xml:space="preserve">
+    <value>HDR вкл.</value>
+  </data>
+  <data name="Disp_Manufacturer" xml:space="preserve">
+    <value>Производитель</value>
+  </data>
+  <data name="Disp_Resolution" xml:space="preserve">
+    <value>Разрешение</value>
+  </data>
+  <data name="Disp_Refresh" xml:space="preserve">
+    <value>Частота обновления</value>
+  </data>
+  <data name="Disp_Size" xml:space="preserve">
+    <value>Размер экрана</value>
+  </data>
+  <data name="Disp_SizeFormat" xml:space="preserve">
+    <value>{0}″ ({1} × {2} см)</value>
+  </data>
+  <data name="Disp_SizeUnknown" xml:space="preserve">
+    <value>Не сообщается</value>
+  </data>
+  <data name="Disp_Connection" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="Disp_HdrSupportedOn" xml:space="preserve">
+    <value>Поддерживается, включён</value>
+  </data>
+  <data name="Disp_HdrSupportedOff" xml:space="preserve">
+    <value>Поддерживается, выключен</value>
+  </data>
+  <data name="Disp_HdrNo" xml:space="preserve">
+    <value>Не поддерживается</value>
+  </data>
+  <data name="Disp_HdrUnknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Disp_Scaling" xml:space="preserve">
+    <value>Масштаб</value>
+  </data>
+  <data name="Disp_DeviceName" xml:space="preserve">
+    <value>Устройство Windows</value>
+  </data>
+  <data name="Disp_Year" xml:space="preserve">
+    <value>Год выпуска</value>
+  </data>
+  <data name="Disp_ProductCode" xml:space="preserve">
+    <value>Код продукта</value>
+  </data>
+  <data name="Disp_Conn_Composite" xml:space="preserve">
+    <value>Композитный</value>
+  </data>
+  <data name="Disp_Conn_Component" xml:space="preserve">
+    <value>Компонентный</value>
+  </data>
+  <data name="Disp_Conn_UsbC" xml:space="preserve">
+    <value>USB-C (DisplayPort)</value>
+  </data>
+  <data name="Disp_Conn_Internal" xml:space="preserve">
+    <value>Встроенный</value>
+  </data>
+  <data name="Disp_Conn_Wireless" xml:space="preserve">
+    <value>Беспроводной (Miracast)</value>
+  </data>
+  <data name="Disp_Conn_Indirect" xml:space="preserve">
+    <value>USB или док-станция (непрямой дисплей)</value>
+  </data>
+  <data name="Disp_Conn_Virtual" xml:space="preserve">
+    <value>Виртуальный</value>
+  </data>
+  <data name="Disp_Conn_Other" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="Disp_Conn_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Disp_Note" xml:space="preserve">
+    <value>Размер экрана берётся из EDID монитора в целых сантиметрах, поэтому диагональ приблизительная; телевизоры и проекторы часто его не сообщают. HDR показывает то, что Windows сообщает для текущего подключения.</value>
+  </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Программы, которые запускаются вместе с Windows, и что сейчас нагружает процессор и память. aiodk только показывает их и ничего не меняет.</value>
+  </data>
+  <data name="Startup_TaskManagerNote" xml:space="preserve">
+    <value>Чтобы отключить программу в автозагрузке, откройте Диспетчер задач → Автозагрузка приложений.</value>
+  </data>
+  <data name="Startup_OpenTaskManager" xml:space="preserve">
+    <value>Открыть Диспетчер задач</value>
+  </data>
+  <data name="Startup_TaskManagerFailed" xml:space="preserve">
+    <value>Не удалось открыть Диспетчер задач: {0}</value>
+  </data>
+  <data name="Startup_EntriesHeader" xml:space="preserve">
+    <value>{0} {0:plural:программа|программы|программ} в автозагрузке</value>
+  </data>
+  <data name="Startup_EntriesSummary" xml:space="preserve">
+    <value>Включено: {0} · отключено: {1}</value>
+  </data>
+  <data name="Startup_NoEntries" xml:space="preserve">
+    <value>Программы в автозагрузке не найдены.</value>
+  </data>
+  <data name="Startup_Enabled" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="Startup_Disabled" xml:space="preserve">
+    <value>Отключено</value>
+  </data>
+  <data name="Startup_LocRunUser" xml:space="preserve">
+    <value>Реестр · текущий пользователь</value>
+  </data>
+  <data name="Startup_LocRunOnceUser" xml:space="preserve">
+    <value>Реестр, однократно · текущий пользователь</value>
+  </data>
+  <data name="Startup_LocRunMachine" xml:space="preserve">
+    <value>Реестр · все пользователи</value>
+  </data>
+  <data name="Startup_LocRunOnceMachine" xml:space="preserve">
+    <value>Реестр, однократно · все пользователи</value>
+  </data>
+  <data name="Startup_LocRunMachine32" xml:space="preserve">
+    <value>Реестр (32-бит) · все пользователи</value>
+  </data>
+  <data name="Startup_LocFolderUser" xml:space="preserve">
+    <value>Папка автозагрузки · текущий пользователь</value>
+  </data>
+  <data name="Startup_LocFolderCommon" xml:space="preserve">
+    <value>Папка автозагрузки · все пользователи</value>
+  </data>
+  <data name="Startup_ProcessesHeader" xml:space="preserve">
+    <value>Самые тяжёлые процессы</value>
+  </data>
+  <data name="Startup_ProcessesNote" xml:space="preserve">
+    <value>Снимок {0} {0:plural:процесса|процессов|процессов}; загрузка CPU измерена за {1} с. Для нового снимка нажмите «Обновить».</value>
+  </data>
+  <data name="Startup_CpuUnreadable" xml:space="preserve">
+    <value>Не удалось прочитать время CPU {0} {0:plural:процесса|процессов|процессов}.</value>
+  </data>
+  <data name="Startup_ByCpu" xml:space="preserve">
+    <value>По CPU</value>
+  </data>
+  <data name="Startup_ByMemory" xml:space="preserve">
+    <value>По памяти</value>
+  </data>
+  <data name="Startup_ColProcess" xml:space="preserve">
+    <value>Процесс</value>
+  </data>
+  <data name="Startup_ColMemory" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Startup_MemoryNote" xml:space="preserve">
+    <value>CPU - доля от всех ядер процессора. Память - частный рабочий набор, как в столбце «Память» Диспетчера задач.</value>
+  </data>
+  <data name="Wifi_Subtitle" xml:space="preserve">
+    <value>Ваше подключение Wi-Fi и сети вокруг по данным самого адаптера. В интернет ничего не отправляется.</value>
+  </data>
+  <data name="Wifi_ConnectionHeader" xml:space="preserve">
+    <value>Текущее подключение</value>
+  </data>
+  <data name="Wifi_AdapterFormat" xml:space="preserve">
+    <value>Адаптер: {0}</value>
+  </data>
+  <data name="Wifi_NotConnected" xml:space="preserve">
+    <value>Нет подключения к сети Wi-Fi.</value>
+  </data>
+  <data name="Wifi_HiddenSsid" xml:space="preserve">
+    <value>(скрытая сеть)</value>
+  </data>
+  <data name="Wifi_Signal" xml:space="preserve">
+    <value>Сигнал</value>
+  </data>
+  <data name="Wifi_Channel" xml:space="preserve">
+    <value>Канал</value>
+  </data>
+  <data name="Wifi_Band" xml:space="preserve">
+    <value>Диапазон</value>
+  </data>
+  <data name="Wifi_Standard" xml:space="preserve">
+    <value>Стандарт</value>
+  </data>
+  <data name="Wifi_RxRate" xml:space="preserve">
+    <value>Скорость приёма</value>
+  </data>
+  <data name="Wifi_TxRate" xml:space="preserve">
+    <value>Скорость передачи</value>
+  </data>
+  <data name="Wifi_Security" xml:space="preserve">
+    <value>Безопасность</value>
+  </data>
+  <data name="Wifi_RateFormat" xml:space="preserve">
+    <value>{0} Мбит/с</value>
+  </data>
+  <data name="Wifi_NearbyHeader" xml:space="preserve">
+    <value>{0} {0:plural:точка доступа|точки доступа|точек доступа} рядом</value>
+  </data>
+  <data name="Wifi_Scan" xml:space="preserve">
+    <value>Сканировать</value>
+  </data>
+  <data name="Wifi_Scanning" xml:space="preserve">
+    <value>Сканирование…</value>
+  </data>
+  <data name="Wifi_ScanNote" xml:space="preserve">
+    <value>В списке то, что адаптер слышал в последний раз. «Сканировать» просит его послушать эфир снова: это локальная радиооперация, в интернет ничего не уходит.</value>
+  </data>
+  <data name="Wifi_ScanFailed" xml:space="preserve">
+    <value>Адаптер не принял запрос на сканирование.</value>
+  </data>
+  <data name="Wifi_LocationNote" xml:space="preserve">
+    <value>Windows скрывает сведения о сетях Wi-Fi от классических приложений. Включите службы определения местоположения и «Разрешить классическим приложениям доступ к вашему местоположению» в Параметры → Конфиденциальность и защита → Расположение, затем нажмите «Обновить».</value>
+  </data>
+  <data name="Wifi_OpenLocationSettings" xml:space="preserve">
+    <value>Открыть параметры расположения</value>
+  </data>
+  <data name="Wifi_SettingsFailed" xml:space="preserve">
+    <value>Не удалось открыть Параметры: {0}</value>
+  </data>
+  <data name="Wifi_CongestionHeader" xml:space="preserve">
+    <value>Загруженность каналов ({0})</value>
+  </data>
+  <data name="Wifi_CongestionNote" xml:space="preserve">
+    <value>Число сетей, которые адаптер услышал на каждом канале (все точки доступа, включая ваши). Ширина канала и загруженность каждой сети здесь не видны.</value>
+  </data>
+  <data name="Wifi_AdviceGood" xml:space="preserve">
+    <value>Ваш канал {0} - один из наименее загруженных: с ним {1:plural:пересекается|пересекаются|пересекаются} {1} {1:plural:другая сеть|другие сети|других сетей}.</value>
+  </data>
+  <data name="Wifi_AdviceBetter" xml:space="preserve">
+    <value>С вашим каналом {0} {1:plural:пересекается|пересекаются|пересекаются} {1} {1:plural:другая сеть|другие сети|других сетей}, а на канале {2} - {3}. Если переключить роутер на канал {2}, связь может стать стабильнее.</value>
+  </data>
+  <data name="Wifi_AdviceNoData" xml:space="preserve">
+    <value>Подключитесь к сети Wi-Fi, чтобы получить рекомендацию по каналу.</value>
+  </data>
+  <data name="Format_Mode" xml:space="preserve">
+    <value>Способ форматирования</value>
+  </data>
+  <data name="Format_Quick" xml:space="preserve">
+    <value>Быстрое форматирование</value>
+  </data>
+  <data name="Format_QuickHint" xml:space="preserve">
+    <value>За секунды записывает новую таблицу разделов и файловую систему. Старые файлы становятся недоступны, но их данные не перезаписываются.</value>
+  </data>
+  <data name="Format_Full" xml:space="preserve">
+    <value>Полное форматирование (перезаписать весь накопитель нулями - дольше, заодно проверяет, что каждый сектор записывается)</value>
+  </data>
+  <data name="Format_FullEstimate" xml:space="preserve">
+    <value>Оценка: около {0} при 30 МБ/с. Реальные накопители бывают заметно быстрее или медленнее.</value>
+  </data>
+  <data name="Format_SummaryFull" xml:space="preserve">
+    <value>Полное форматирование: каждый сектор {0} ({1}) будет перезаписан нулями: {2}. Восстановить данные потом будет невозможно. Примерное время: около {3}.</value>
+  </data>
+  <data name="Format_ConfirmActionFull" xml:space="preserve">
+    <value>Стереть и перезаписать нулями</value>
+  </data>
+  <data name="Format_Filling" xml:space="preserve">
+    <value>Перезапись нулями… {0} ({1} из {2}, {3}, осталось около {4})</value>
   </data>
 </root>

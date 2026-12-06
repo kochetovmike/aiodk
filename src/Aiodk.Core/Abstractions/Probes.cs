@@ -21,6 +21,15 @@ public interface ISmartProbe : IProbe<SmartReport>;
 public interface IUsbProbe : IProbe<UsbReport>;
 public interface INetPortProbe : IProbe<NetPortReport>;
 
+/// <summary>A probe with no implementation on this OS (yet): always returns Unsupported.</summary>
+public sealed class UnsupportedProbe<T> : IProbe<T> where T : class
+{
+    public static UnsupportedProbe<T> Instance { get; } = new();
+
+    public Task<ProbeResult<T>> GetAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult(ProbeResult<T>.Unsupported("Not available on this system in this version of aiodk."));
+}
+
 /// <summary>Cheap metrics for the dashboard. Called on a timer only while the dashboard is visible.</summary>
 public interface ILiveMetricsProbe
 {

@@ -13,6 +13,7 @@ public sealed class ViewLocator : IDataTemplate
     public Control? Build(object? param) => param switch
     {
         DashboardViewModel => new DashboardView(),
+        BatteryViewModel => new BatteryView(),
         CardsPageViewModel => new CardsPageView(),
         StorageViewModel => new StorageView(),
         PortsViewModel => new PortsView(),
@@ -20,6 +21,12 @@ public sealed class ViewLocator : IDataTemplate
         HomeViewModel => new HomeView(),
         SpeedTestViewModel => new SpeedTestView(),
         NetToolViewModel => new NetToolView(),
+        TemperaturesViewModel => new TemperaturesView(),
+        DisplaysViewModel => new DisplaysView(),
+        StartupViewModel => new StartupView(),
+        CrashesViewModel => new CrashesView(),
+        WiFiViewModel => new WiFiView(),
+        AuditLogViewModel => new AuditLogView(),
         BenchmarkViewModel => new BenchmarkView(),
         FormatViewModel => new FormatView(),
         FlashViewModel => new FlashView(),

@@ -25,6 +25,12 @@ public sealed class UnsupportedPlatformBackend : IPlatformBackend,
     public INetPortProbe NetPorts => this;
     public ILiveMetricsProbe Live => this;
     public IElevation Elevation => this;
+    public IProbe<SensorReport> Sensors => UnsupportedProbe<SensorReport>.Instance;
+    public IProbe<DisplayReport> Displays => UnsupportedProbe<DisplayReport>.Instance;
+    public IProbe<StartupReport> Startup => UnsupportedProbe<StartupReport>.Instance;
+    public IProbe<WifiReport> Wifi => UnsupportedProbe<WifiReport>.Instance;
+    public IProbe<CrashReport> Crashes => UnsupportedProbe<CrashReport>.Instance;
+    public IProbe<BatteryHistoryReport> BatteryHistory => UnsupportedProbe<BatteryHistoryReport>.Instance;
     public IHelperLauncher Helper => UnsupportedHelperLauncher.Instance;
     public IBenchmarkIo BenchmarkIo => UnsupportedBenchmarkIo.Instance;
     public ICleanupPlatform Cleanup => UnsupportedCleanupPlatform.Instance;

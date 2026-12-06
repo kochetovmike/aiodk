@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
+using Aiodk.Core.DiskIo;
 
 namespace Aiodk.Core.Flash;
 
@@ -87,37 +88,52 @@ public static class FlashEngine
     /// <summary>Rounds up to whole sectors.</summary>
     public static long AlignUp(long bytes, int sectorSize) => (bytes + sectorSize - 1) / sectorSize * sectorSize;
 
+    /// <summary>
+    /// The first MiB (partition table, boot code) is written last: until then Windows sees the old, locked layout and has no
+    /// new partition table to mount in the middle of the write.
+    /// </summary>
+    public const int HeadBytes = 1024 * 1024;
+
     /// <summary>Zeroes the last MiB of the disk unless a known image covers it. Returns the bytes zeroed.</summary>
-    public static long WipeTail(Stream disk, long diskLength, int sectorSize, long? imageLength, byte[] buffer, CancellationToken cancellationToken)
+    public static long WipeTail(Stream disk, long diskLength, int sectorSize, long? imageLength, byte[] buffer, CancellationToken cancellationToken) =>
+        WipeTail(new StreamDiskIo(disk), diskLength, sectorSize, imageLength, buffer, cancellationToken);
+
+    /// <inheritdoc cref="WipeTail(Stream, long, int, long?, byte[], CancellationToken)"/>
+    public static long WipeTail(IRawDiskIo disk, long diskLength, int sectorSize, long? imageLength, byte[] buffer, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(disk);
-        ArgumentNullException.ThrowIfNull(buffer);
+        CheckBuffer(buffer, sectorSize);
         if (TailWipeStart(diskLength, sectorSize, imageLength) is not { } start)
         {
             return 0;
         }
 
-        cancellationToken.ThrowIfCancellationRequested();
         var length = (int)(diskLength - start);
-        var zeros = buffer.AsSpan(0, Math.Min(length, buffer.Length));
+        var zeros = buffer.AsSpan(0, Math.Min(length, buffer.Length) / sectorSize * sectorSize);
         zeros.Clear();
-        disk.Position = start;
         for (var done = 0; done < length;)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var n = Math.Min(zeros.Length, length - done);
-            disk.Write(zeros[..n]);
+            disk.WriteAt(start + done, zeros[..n]);
             done += n;
         }
 
         return length;
     }
 
+    /// <inheritdoc cref="Write(ImageReader, IRawDiskIo, long, int, byte[], Action{FlashProgress}?, CancellationToken)"/>
+    public static FlashCopyResult Write(ImageReader image, Stream disk, long diskLength, int sectorSize, byte[] buffer,
+        Action<FlashProgress>? progress, CancellationToken cancellationToken) =>
+        Write(image, new StreamDiskIo(disk), diskLength, sectorSize, buffer, progress, cancellationToken);
+
     /// <summary>
-    /// Copies the image to the start of the disk, hashing the source bytes as they go.
+    /// Copies the image to the start of the disk, hashing the source bytes as they go. The first <see cref="HeadBytes"/>
+    /// are held back and written last.
     /// </summary>
     /// <param name="buffer">Reused for every chunk; length a multiple of <paramref name="sectorSize"/>.</param>
     /// <exception cref="FlashException">The image doesn't fit, or isn't as long as its header said.</exception>
-    public static FlashCopyResult Write(ImageReader image, Stream disk, long diskLength, int sectorSize, byte[] buffer,
+    public static FlashCopyResult Write(ImageReader image, IRawDiskIo disk, long diskLength, int sectorSize, byte[] buffer,
         Action<FlashProgress>? progress, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(image);
@@ -125,8 +141,10 @@ public static class FlashEngine
         CheckBuffer(buffer, sectorSize);
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         var sw = Stopwatch.StartNew();
+        var head = new byte[AlignUp(HeadBytes, sectorSize)];
+        var headUsed = 0;
         long written = 0;
-        disk.Position = 0;
+        long offset = 0;
         while (true)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -142,7 +160,7 @@ public static class FlashEngine
             }
 
             var padded = (int)AlignUp(n, sectorSize);
-            if (written + padded > diskLength)
+            if (offset + padded > diskLength)
             {
                 throw new FlashException($"The image is larger than the drive ({diskLength} bytes). The drive now holds a partial image.");
             }
@@ -153,8 +171,21 @@ public static class FlashEngine
                 buffer.AsSpan(n, padded - n).Clear();
             }
 
-            disk.Write(buffer, 0, padded);
+            // The part of this chunk inside the head is kept for later; the rest goes to the disk now.
+            var inHead = (int)Math.Clamp(head.Length - offset, 0, padded);
+            if (inHead > 0)
+            {
+                buffer.AsSpan(0, inHead).CopyTo(head.AsSpan((int)offset));
+                headUsed = (int)offset + inHead;
+            }
+
+            if (padded > inHead)
+            {
+                disk.WriteAt(offset + inHead, buffer.AsSpan(inHead, padded - inHead));
+            }
+
             written += n;
+            offset += padded;
             progress?.Invoke(new FlashProgress(FlashPhase.Write, written, image.Length, Rate(written, sw), image.Fraction));
             if (n < buffer.Length)
             {
@@ -172,25 +203,31 @@ public static class FlashEngine
             throw new FlashException("The image is empty.");
         }
 
+        cancellationToken.ThrowIfCancellationRequested();
+        disk.WriteAt(0, head.AsSpan(0, headUsed));
         return new FlashCopyResult(written, Convert.ToHexStringLower(hash.GetHashAndReset()));
     }
 
-    /// <summary>Reads exactly <paramref name="length"/> bytes back from the start of the disk and hashes them.</summary>
+    /// <inheritdoc cref="ReadBack(IRawDiskIo, long, int, byte[], Action{FlashProgress}?, CancellationToken)"/>
     public static string ReadBack(Stream disk, long length, int sectorSize, byte[] buffer, Action<FlashProgress>? progress,
+        CancellationToken cancellationToken) =>
+        ReadBack(new StreamDiskIo(disk), length, sectorSize, buffer, progress, cancellationToken);
+
+    /// <summary>Reads exactly <paramref name="length"/> bytes back from the start of the disk and hashes them.</summary>
+    public static string ReadBack(IRawDiskIo disk, long length, int sectorSize, byte[] buffer, Action<FlashProgress>? progress,
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(disk);
         CheckBuffer(buffer, sectorSize);
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         var sw = Stopwatch.StartNew();
-        disk.Position = 0;
         long done = 0;
         while (done < length)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var want = (int)Math.Min(buffer.Length, length - done);
             var chunk = (int)AlignUp(want, sectorSize);
-            var got = disk.ReadAtLeast(buffer.AsSpan(0, chunk), chunk, throwOnEndOfStream: false);
+            var got = disk.ReadAt(done, buffer.AsSpan(0, chunk));
             if (got < want)
             {
                 throw new FlashException($"The drive returned only {done + got} of {length} bytes when reading back.");

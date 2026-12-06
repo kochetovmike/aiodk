@@ -21,6 +21,10 @@ public enum PageKind
     Memory,
     Storage,
     Ports,
+    Temperatures,
+    Displays,
+    Startup,
+    Crashes,
 
     // Storage tools: write to disks or delete files, behind Aiodk.Core/Safety and the elevated helper.
     Benchmark,
@@ -28,6 +32,7 @@ public enum PageKind
     Flash,
     CleanupComputer,
     CleanupDrives,
+    AuditLog,
 
     // Network tools: no admin rights; network traffic only when the user starts a test.
     SpeedTest,
@@ -36,6 +41,7 @@ public enum PageKind
     DnsLookup,
     PortCheck,
     NetworkAdapters,
+    WiFi,
 
     // Driver tools (to be decided): placeholder page.
     DriverUpdates,

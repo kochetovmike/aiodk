@@ -39,6 +39,12 @@ public sealed class WindowsPlatformBackend : IPlatformBackend
         Helper = new WindowsHelperLauncher();
         BenchmarkIo = new WindowsBenchmarkIo();
         Cleanup = new WindowsCleanupPlatform();
+        Sensors = Aiodk.Platform.Windows.Sensors.SensorsProbeFactory.Create();
+        Displays = Aiodk.Platform.Windows.Displays.DisplaysProbeFactory.Create();
+        Startup = Aiodk.Platform.Windows.Startup.StartupProbeFactory.Create();
+        Wifi = Aiodk.Platform.Windows.Wifi.WifiProbeFactory.Create();
+        Crashes = Aiodk.Platform.Windows.Crashes.CrashesProbeFactory.Create();
+        BatteryHistory = Aiodk.Platform.Windows.BatteryHistory.BatteryHistoryProbeFactory.Create();
     }
 
     public string OsName => "Windows";
@@ -59,4 +65,10 @@ public sealed class WindowsPlatformBackend : IPlatformBackend
     public IHelperLauncher Helper { get; }
     public IBenchmarkIo BenchmarkIo { get; }
     public ICleanupPlatform Cleanup { get; }
+    public IProbe<Aiodk.Core.Models.SensorReport> Sensors { get; }
+    public IProbe<Aiodk.Core.Models.DisplayReport> Displays { get; }
+    public IProbe<Aiodk.Core.Models.StartupReport> Startup { get; }
+    public IProbe<Aiodk.Core.Models.WifiReport> Wifi { get; }
+    public IProbe<Aiodk.Core.Models.CrashReport> Crashes { get; }
+    public IProbe<Aiodk.Core.Models.BatteryHistoryReport> BatteryHistory { get; }
 }

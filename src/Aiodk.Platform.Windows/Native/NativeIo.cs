@@ -16,7 +16,10 @@ internal static unsafe class NativeIo
     public const uint GenericWrite = 0x40000000;
 
     /// <summary>Opens a device path. Returns null on failure (never throws).</summary>
-    public static SafeFileHandle? OpenDevice(string path, uint access)
+    public static SafeFileHandle? OpenDevice(string path, uint access) => OpenDevice(path, access, 0);
+
+    /// <summary>Opens a device path with extra CreateFile flags (e.g. FILE_FLAG_NO_BUFFERING). Returns null on failure.</summary>
+    public static SafeFileHandle? OpenDevice(string path, uint access, uint flags)
     {
         fixed (char* p = path)
         {
@@ -26,7 +29,7 @@ internal static unsafe class NativeIo
                 FILE_SHARE_MODE.FILE_SHARE_READ | FILE_SHARE_MODE.FILE_SHARE_WRITE,
                 null,
                 FILE_CREATION_DISPOSITION.OPEN_EXISTING,
-                0,
+                (FILE_FLAGS_AND_ATTRIBUTES)flags,
                 default);
             if ((nint)h.Value == -1 || h.IsNull)
             {

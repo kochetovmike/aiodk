@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App_WindowTitle" xml:space="preserve">
-    <value>aiodk — All-in-One Device Kit</value>
+    <value>aiodk - All-in-One Device Kit</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
     <value>All-in-One Device Kit</value>
@@ -169,7 +169,7 @@
     <value>Export failed: {0}</value>
   </data>
   <data name="Export_NothingToExport" xml:space="preserve">
-    <value>Nothing to export yet — this report has no data.</value>
+    <value>Nothing to export yet - this report has no data.</value>
   </data>
   <data name="Unit_B" xml:space="preserve">
     <value>B</value>
@@ -283,10 +283,10 @@
     <value>No problems reported</value>
   </data>
   <data name="Dashboard_Elevated" xml:space="preserve">
-    <value>Running as administrator — all data is available.</value>
+    <value>Running as administrator - all data is available.</value>
   </data>
   <data name="Dashboard_NotElevated" xml:space="preserve">
-    <value>Running as standard user — some data (SMART, other users' ports) needs admin.</value>
+    <value>Running as standard user - some data (SMART, other users' ports) needs admin.</value>
   </data>
   <data name="Dashboard_ExportFull" xml:space="preserve">
     <value>Full system report ({0})</value>
@@ -613,7 +613,7 @@
     <value>Device max:</value>
   </data>
   <data name="Ports_SlowLinkWarning" xml:space="preserve">
-    <value>Device supports {0}, linked at {1} — the cable or port may be the bottleneck.</value>
+    <value>Device supports {0}, linked at {1} - the cable or port may be the bottleneck.</value>
   </data>
   <data name="Ports_ColProtocol" xml:space="preserve">
     <value>Protocol</value>
@@ -667,7 +667,7 @@
     <value>Disk benchmark &amp; link speed test</value>
   </data>
   <data name="Tools_BenchmarkText" xml:space="preserve">
-    <value>Measures real read/write speed with OS caches bypassed. With a fast SSD on the other end it shows whether a USB link runs at full speed — it can't test the cable itself.</value>
+    <value>Measures real read/write speed with OS caches bypassed. With a fast SSD on the other end it shows whether a USB link runs at full speed - it can't test the cable itself.</value>
   </data>
   <data name="Tools_FormatTitle" xml:space="preserve">
     <value>Format</value>
@@ -739,7 +739,7 @@
     <value>Allow-listed cache folders on this computer</value>
   </data>
   <data name="Tools_CleanupComputerSafety" xml:space="preserve">
-    <value>Scan first, then you review a plan; only planned items are deleted, to the Recycle Bin where possible. Allow-listed folders only, never follows links, skips files in use, no registry cleaning.</value>
+    <value>Scan first, then you review a plan; only planned items are deleted. Caches and temp files are deleted permanently, like Windows Disk Cleanup; the Recycle Bin is only emptied when you tick it. Allow-listed folders only, never follows links, skips files in use, no registry cleaning.</value>
   </data>
   <data name="Tools_CleanupDrivesTitle" xml:space="preserve">
     <value>Cache cleanup (portable drives)</value>
@@ -1997,5 +1997,608 @@
   </data>
   <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
     <value>Folders with nothing in them at all. System Volume Information is never touched.</value>
+  </data>
+  <data name="Nav_Temperatures" xml:space="preserve">
+    <value>Temperatures</value>
+  </data>
+  <data name="Nav_Displays" xml:space="preserve">
+    <value>Displays</value>
+  </data>
+  <data name="Nav_Startup" xml:space="preserve">
+    <value>Startup &amp; load</value>
+  </data>
+  <data name="Nav_Crashes" xml:space="preserve">
+    <value>Crash history</value>
+  </data>
+  <data name="Nav_WiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Nav_AuditLog" xml:space="preserve">
+    <value>Audit log</value>
+  </data>
+  <data name="HomeDesc_Temperatures" xml:space="preserve">
+    <value>CPU, GPU and drive temperatures and fans, where Windows exposes them</value>
+  </data>
+  <data name="HomeDesc_Displays" xml:space="preserve">
+    <value>Monitors: resolution, refresh rate, HDR and connection</value>
+  </data>
+  <data name="HomeDesc_Startup" xml:space="preserve">
+    <value>Apps that start with Windows and the heaviest running processes</value>
+  </data>
+  <data name="HomeDesc_Crashes" xml:space="preserve">
+    <value>Recent blue screens and app crashes, in plain language</value>
+  </data>
+  <data name="HomeDesc_WiFi" xml:space="preserve">
+    <value>Signal, channel, band and nearby networks</value>
+  </data>
+  <data name="HomeDesc_AuditLog" xml:space="preserve">
+    <value>Every format, flash and cleanup aiodk has run on this PC</value>
+  </data>
+  <data name="Audit_Subtitle" xml:space="preserve">
+    <value>Every format, flash and cleanup step aiodk ran on this PC, newest first. Kept only in this local file.</value>
+  </data>
+  <data name="Audit_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Audit_Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Audit_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Audit_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Audit_Clear" xml:space="preserve">
+    <value>Clear log</value>
+  </data>
+  <data name="Audit_ClearConfirm" xml:space="preserve">
+    <value>Delete the audit log file? Its entries can't be restored. aiodk starts a new log at the next format, flash or cleanup.</value>
+  </data>
+  <data name="Audit_ClearConfirmButton" xml:space="preserve">
+    <value>Delete log</value>
+  </data>
+  <data name="Audit_Cleared" xml:space="preserve">
+    <value>The audit log was deleted.</value>
+  </data>
+  <data name="Audit_ClearFailed" xml:space="preserve">
+    <value>The audit log couldn't be deleted. It may be in use; try again.</value>
+  </data>
+  <data name="Audit_NoFolder" xml:space="preserve">
+    <value>The log folder doesn't exist yet. It is created at the first format, flash or cleanup.</value>
+  </data>
+  <data name="Audit_OpenFailed" xml:space="preserve">
+    <value>Couldn't open {0}.</value>
+  </data>
+  <data name="Audit_ReadFailed" xml:space="preserve">
+    <value>The audit log couldn't be read: {0}</value>
+  </data>
+  <data name="Audit_Empty" xml:space="preserve">
+    <value>No entries yet. Format, flash and cleanup write a line here for every step, including dry runs and refused requests.</value>
+  </data>
+  <data name="Audit_Count" xml:space="preserve">
+    <value>{0} {0:plural:entry|entries}</value>
+  </data>
+  <data name="Audit_CountFiltered" xml:space="preserve">
+    <value>{0} of {1} {1:plural:entry|entries}</value>
+  </data>
+  <data name="Audit_Skipped" xml:space="preserve">
+    <value>{0} {0:plural:line|lines} couldn't be read and {0:plural:was|were} skipped.</value>
+  </data>
+  <data name="Audit_Truncated" xml:space="preserve">
+    <value>Showing the newest {0} entries; older ones remain in the file.</value>
+  </data>
+  <data name="Audit_NoMatches" xml:space="preserve">
+    <value>No entries match the filters.</value>
+  </data>
+  <data name="Audit_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Audit_What" xml:space="preserve">
+    <value>Action and target</value>
+  </data>
+  <data name="Audit_DryRun" xml:space="preserve">
+    <value>Dry run</value>
+  </data>
+  <data name="Audit_DiskLine" xml:space="preserve">
+    <value>Disk {0} · {1} · serial {2} · {3}</value>
+  </data>
+  <data name="Audit_Action_format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Audit_Action_flash" xml:space="preserve">
+    <value>Flash image</value>
+  </data>
+  <data name="Audit_Action_clean" xml:space="preserve">
+    <value>Cleanup</value>
+  </data>
+  <data name="Audit_Action_helper" xml:space="preserve">
+    <value>Helper</value>
+  </data>
+  <data name="Audit_Result_started" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="Audit_Result_ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Audit_Result_failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Audit_Result_cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Audit_Result_refused" xml:space="preserve">
+    <value>Refused</value>
+  </data>
+  <data name="BatHist_Title" xml:space="preserve">
+    <value>Battery history</value>
+  </data>
+  <data name="BatHist_DrainTitle" xml:space="preserve">
+    <value>Recent drain on battery</value>
+  </data>
+  <data name="BatHist_DrainRate" xml:space="preserve">
+    <value>{0} W average · {1} % per hour</value>
+  </data>
+  <data name="BatHist_DrainRateNoPercent" xml:space="preserve">
+    <value>{0} W average</value>
+  </data>
+  <data name="BatHist_DrainDetail" xml:space="preserve">
+    <value>{0} on battery since {1}, {2} used</value>
+  </data>
+  <data name="BatHist_DrainNote" xml:space="preserve">
+    <value>Average over the discharge periods Windows recorded in the last days; actual drain depends on what the PC is doing.</value>
+  </data>
+  <data name="BatHist_NoDrain" xml:space="preserve">
+    <value>No discharge periods were recorded in the last days.</value>
+  </data>
+  <data name="BatHist_CapacityTitle" xml:space="preserve">
+    <value>Full-charge capacity over time</value>
+  </data>
+  <data name="BatHist_CapacityNote" xml:space="preserve">
+    <value>Full-charge capacity per period as a share of the design capacity, newest first. Capacity drops slowly as a battery ages.</value>
+  </data>
+  <data name="BatHist_NoHistory" xml:space="preserve">
+    <value>Windows has no capacity history for this battery yet.</value>
+  </data>
+  <data name="Crash_Subtitle" xml:space="preserve">
+    <value>Blue screens, unexpected shutdowns and app crashes from the Windows event logs</value>
+  </data>
+  <data name="Crash_Summary" xml:space="preserve">
+    <value>{0} {0:plural:blue screen|blue screens}, {1} unexpected {1:plural:shutdown|shutdowns} and {2} app {2:plural:problem|problems} in the last {3} days</value>
+  </data>
+  <data name="Crash_BlueScreenCode" xml:space="preserve">
+    <value>Blue screen {0}</value>
+  </data>
+  <data name="Crash_UnexpectedShutdown" xml:space="preserve">
+    <value>Unexpected shutdown</value>
+  </data>
+  <data name="Crash_KindBlueScreen" xml:space="preserve">
+    <value>Blue screen</value>
+  </data>
+  <data name="Crash_KindShutdown" xml:space="preserve">
+    <value>System event</value>
+  </data>
+  <data name="Crash_KindAppCrash" xml:space="preserve">
+    <value>App crash</value>
+  </data>
+  <data name="Crash_KindAppHang" xml:space="preserve">
+    <value>App not responding</value>
+  </data>
+  <data name="Crash_Details" xml:space="preserve">
+    <value>{0} · {1} {1:plural:time|times} · last {2}</value>
+  </data>
+  <data name="Crash_Modules" xml:space="preserve">
+    <value>module: {0}</value>
+  </data>
+  <data name="Crash_ShutdownExplanation" xml:space="preserve">
+    <value>Windows restarted without shutting down cleanly: power loss, holding the power button, a freeze, or a blue screen that wrote no crash dump.</value>
+  </data>
+  <data name="Crash_UnknownBugCheck" xml:space="preserve">
+    <value>No explanation for this code here. Microsoft's bug check code reference describes it.</value>
+  </data>
+  <data name="Crash_None" xml:space="preserve">
+    <value>No blue screens, unexpected shutdowns or app crashes in this period.</value>
+  </data>
+  <data name="Crash_SystemHeader" xml:space="preserve">
+    <value>Blue screens and unexpected shutdowns</value>
+  </data>
+  <data name="Crash_AppHeader" xml:space="preserve">
+    <value>App crashes and hangs</value>
+  </data>
+  <data name="Crash_SourceNote" xml:space="preserve">
+    <value>Read from the System and Application event logs. Events logged for the same restart are counted once. Explanations are typical causes, not a diagnosis.</value>
+  </data>
+  <data name="Crash_Truncated" xml:space="preserve">
+    <value>Only the most recent 200 events per log were read.</value>
+  </data>
+  <data name="Crash_Bug_A" xml:space="preserve">
+    <value>A driver accessed memory it shouldn't have. Usually a faulty or outdated driver, sometimes bad RAM.</value>
+  </data>
+  <data name="Crash_Bug_19" xml:space="preserve">
+    <value>Kernel memory bookkeeping was corrupted, usually by a driver; sometimes faulty RAM.</value>
+  </data>
+  <data name="Crash_Bug_1A" xml:space="preserve">
+    <value>A memory management error. Often faulty RAM (run a memory test), sometimes a driver.</value>
+  </data>
+  <data name="Crash_Bug_1E" xml:space="preserve">
+    <value>A kernel-mode program (usually a driver) caused an error it didn't handle.</value>
+  </data>
+  <data name="Crash_Bug_3B" xml:space="preserve">
+    <value>An error while running system code, often caused by a graphics or antivirus driver.</value>
+  </data>
+  <data name="Crash_Bug_50" xml:space="preserve">
+    <value>Invalid memory was referenced. A driver, antivirus software or faulty RAM is the usual cause.</value>
+  </data>
+  <data name="Crash_Bug_7E" xml:space="preserve">
+    <value>A system thread hit an error it didn't handle, usually in a driver.</value>
+  </data>
+  <data name="Crash_Bug_7F" xml:space="preserve">
+    <value>The processor raised an error the kernel couldn't handle, often hardware or overclocking.</value>
+  </data>
+  <data name="Crash_Bug_9C" xml:space="preserve">
+    <value>The processor reported a fatal hardware error (CPU, power or overheating).</value>
+  </data>
+  <data name="Crash_Bug_9F" xml:space="preserve">
+    <value>A driver didn't handle sleep, wake or power changes correctly. Update chipset, graphics, Wi-Fi and USB drivers.</value>
+  </data>
+  <data name="Crash_Bug_C2" xml:space="preserve">
+    <value>A driver made an invalid kernel memory request.</value>
+  </data>
+  <data name="Crash_Bug_D1" xml:space="preserve">
+    <value>A driver accessed invalid memory. Often a network, storage or graphics driver.</value>
+  </data>
+  <data name="Crash_Bug_EF" xml:space="preserve">
+    <value>A critical Windows process stopped. Possible system file corruption or a failing disk.</value>
+  </data>
+  <data name="Crash_Bug_124" xml:space="preserve">
+    <value>The hardware reported a fatal error (WHEA): CPU, memory, power, overheating or overclocking.</value>
+  </data>
+  <data name="Crash_Bug_133" xml:space="preserve">
+    <value>A driver or device took too long to respond. Often a storage (SSD firmware) or graphics driver.</value>
+  </data>
+  <data name="Crash_Bug_139" xml:space="preserve">
+    <value>Windows detected corrupted kernel data, usually from an incompatible or faulty driver.</value>
+  </data>
+  <data name="Crash_Bug_154" xml:space="preserve">
+    <value>An error in the memory store (memory compression); often a failing disk or RAM.</value>
+  </data>
+  <data name="Temp_Subtitle" xml:space="preserve">
+    <value>Sensors Windows exposes without extra drivers. Updates every 2 seconds while this page is open.</value>
+  </data>
+  <data name="Temp_GroupZones" xml:space="preserve">
+    <value>Thermal zones (ACPI)</value>
+  </data>
+  <data name="Temp_GroupDrives" xml:space="preserve">
+    <value>Drives</value>
+  </data>
+  <data name="Temp_GroupGpu" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="Temp_GroupCpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Temp_GroupFans" xml:space="preserve">
+    <value>Fans</value>
+  </data>
+  <data name="Temp_SourceZoneCounter" xml:space="preserve">
+    <value>Windows thermal zone counter</value>
+  </data>
+  <data name="Temp_SourceAcpi" xml:space="preserve">
+    <value>ACPI thermal zone (WMI)</value>
+  </data>
+  <data name="Temp_SourceSmart" xml:space="preserve">
+    <value>Drive health data (SMART/NVMe)</value>
+  </data>
+  <data name="Temp_SourceGpu" xml:space="preserve">
+    <value>Graphics driver</value>
+  </data>
+  <data name="Temp_ZoneName" xml:space="preserve">
+    <value>Thermal zone {0}</value>
+  </data>
+  <data name="Temp_LevelNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Temp_LevelWarm" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="Temp_LevelHot" xml:space="preserve">
+    <value>Hot</value>
+  </data>
+  <data name="Temp_Thresholds" xml:space="preserve">
+    <value>Warm from {0} °C, hot from {1} °C</value>
+  </data>
+  <data name="Temp_FanTarget" xml:space="preserve">
+    <value>Target {0} rpm</value>
+  </data>
+  <data name="Temp_FanNoSpeed" xml:space="preserve">
+    <value>Speed not reported</value>
+  </data>
+  <data name="Temp_GapCpu" xml:space="preserve">
+    <value>CPU package temperature: not available through Windows. Reading it needs a kernel driver, which aiodk does not install.</value>
+  </data>
+  <data name="Temp_GapGpu" xml:space="preserve">
+    <value>GPU temperature: not reported by the graphics driver on this PC.</value>
+  </data>
+  <data name="Temp_GapFan" xml:space="preserve">
+    <value>Fans: not reported by this PC. Windows only knows fan speeds when the firmware publishes them.</value>
+  </data>
+  <data name="Temp_GapZone" xml:space="preserve">
+    <value>Thermal zones: not exposed by this PC's firmware.</value>
+  </data>
+  <data name="Temp_GapZoneElevated" xml:space="preserve">
+    <value>Thermal zones: on this PC Windows shows them to administrators only.</value>
+  </data>
+  <data name="Temp_GapDrive" xml:space="preserve">
+    <value>Drive temperatures: not reported by the drives (or not readable through their adapter).</value>
+  </data>
+  <data name="Temp_GapDriveElevated" xml:space="preserve">
+    <value>Drive temperatures: need administrator rights on this PC.</value>
+  </data>
+  <data name="Temp_ZoneNote" xml:space="preserve">
+    <value>Thermal zones are defined by the PC's firmware. Their names (such as CPUZ or TZ00) and positions differ between manufacturers, and they are not the CPU core temperature.</value>
+  </data>
+  <data name="Disp_Subtitle" xml:space="preserve">
+    <value>Monitors connected to the desktop, as reported by Windows and the monitor's EDID.</value>
+  </data>
+  <data name="Disp_BuiltIn" xml:space="preserve">
+    <value>Built-in display</value>
+  </data>
+  <data name="Disp_Unnamed" xml:space="preserve">
+    <value>Display {0}</value>
+  </data>
+  <data name="Disp_Primary" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="Disp_HdrOn" xml:space="preserve">
+    <value>HDR on</value>
+  </data>
+  <data name="Disp_Manufacturer" xml:space="preserve">
+    <value>Manufacturer</value>
+  </data>
+  <data name="Disp_Resolution" xml:space="preserve">
+    <value>Resolution</value>
+  </data>
+  <data name="Disp_Refresh" xml:space="preserve">
+    <value>Refresh rate</value>
+  </data>
+  <data name="Disp_Size" xml:space="preserve">
+    <value>Screen size</value>
+  </data>
+  <data name="Disp_SizeFormat" xml:space="preserve">
+    <value>{0}″ ({1} × {2} cm)</value>
+  </data>
+  <data name="Disp_SizeUnknown" xml:space="preserve">
+    <value>Not reported</value>
+  </data>
+  <data name="Disp_Connection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="Disp_HdrSupportedOn" xml:space="preserve">
+    <value>Supported, on</value>
+  </data>
+  <data name="Disp_HdrSupportedOff" xml:space="preserve">
+    <value>Supported, off</value>
+  </data>
+  <data name="Disp_HdrNo" xml:space="preserve">
+    <value>Not supported</value>
+  </data>
+  <data name="Disp_HdrUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Disp_Scaling" xml:space="preserve">
+    <value>Scaling</value>
+  </data>
+  <data name="Disp_DeviceName" xml:space="preserve">
+    <value>Windows device</value>
+  </data>
+  <data name="Disp_Year" xml:space="preserve">
+    <value>Year of manufacture</value>
+  </data>
+  <data name="Disp_ProductCode" xml:space="preserve">
+    <value>Product code</value>
+  </data>
+  <data name="Disp_Conn_Composite" xml:space="preserve">
+    <value>Composite</value>
+  </data>
+  <data name="Disp_Conn_Component" xml:space="preserve">
+    <value>Component</value>
+  </data>
+  <data name="Disp_Conn_UsbC" xml:space="preserve">
+    <value>USB-C (DisplayPort)</value>
+  </data>
+  <data name="Disp_Conn_Internal" xml:space="preserve">
+    <value>Built-in</value>
+  </data>
+  <data name="Disp_Conn_Wireless" xml:space="preserve">
+    <value>Wireless (Miracast)</value>
+  </data>
+  <data name="Disp_Conn_Indirect" xml:space="preserve">
+    <value>USB or dock (indirect display)</value>
+  </data>
+  <data name="Disp_Conn_Virtual" xml:space="preserve">
+    <value>Virtual</value>
+  </data>
+  <data name="Disp_Conn_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Disp_Conn_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Disp_Note" xml:space="preserve">
+    <value>Screen size comes from the monitor's EDID in whole centimetres, so the diagonal is approximate; TVs and projectors often report none. HDR shows what Windows reports for the current connection.</value>
+  </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Programs that start with Windows, and what is using the CPU and memory right now. aiodk only shows them; it changes nothing.</value>
+  </data>
+  <data name="Startup_TaskManagerNote" xml:space="preserve">
+    <value>To turn a startup program off, use Task Manager → Startup apps.</value>
+  </data>
+  <data name="Startup_OpenTaskManager" xml:space="preserve">
+    <value>Open Task Manager</value>
+  </data>
+  <data name="Startup_TaskManagerFailed" xml:space="preserve">
+    <value>Could not open Task Manager: {0}</value>
+  </data>
+  <data name="Startup_EntriesHeader" xml:space="preserve">
+    <value>{0} {0:plural:startup program|startup programs}</value>
+  </data>
+  <data name="Startup_EntriesSummary" xml:space="preserve">
+    <value>{0} enabled · {1} disabled</value>
+  </data>
+  <data name="Startup_NoEntries" xml:space="preserve">
+    <value>No startup programs found.</value>
+  </data>
+  <data name="Startup_Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Startup_Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Startup_LocRunUser" xml:space="preserve">
+    <value>Registry · current user</value>
+  </data>
+  <data name="Startup_LocRunOnceUser" xml:space="preserve">
+    <value>Registry, runs once · current user</value>
+  </data>
+  <data name="Startup_LocRunMachine" xml:space="preserve">
+    <value>Registry · all users</value>
+  </data>
+  <data name="Startup_LocRunOnceMachine" xml:space="preserve">
+    <value>Registry, runs once · all users</value>
+  </data>
+  <data name="Startup_LocRunMachine32" xml:space="preserve">
+    <value>Registry (32-bit) · all users</value>
+  </data>
+  <data name="Startup_LocFolderUser" xml:space="preserve">
+    <value>Startup folder · current user</value>
+  </data>
+  <data name="Startup_LocFolderCommon" xml:space="preserve">
+    <value>Startup folder · all users</value>
+  </data>
+  <data name="Startup_ProcessesHeader" xml:space="preserve">
+    <value>Heaviest processes</value>
+  </data>
+  <data name="Startup_ProcessesNote" xml:space="preserve">
+    <value>Snapshot of {0} {0:plural:process|processes}; CPU measured over {1} s. Press Refresh for a new snapshot.</value>
+  </data>
+  <data name="Startup_CpuUnreadable" xml:space="preserve">
+    <value>CPU time of {0} {0:plural:process|processes} could not be read.</value>
+  </data>
+  <data name="Startup_ByCpu" xml:space="preserve">
+    <value>By CPU</value>
+  </data>
+  <data name="Startup_ByMemory" xml:space="preserve">
+    <value>By memory</value>
+  </data>
+  <data name="Startup_ColProcess" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="Startup_ColMemory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Startup_MemoryNote" xml:space="preserve">
+    <value>CPU is the share of all processor cores. Memory is the private working set, as in Task Manager's Memory column.</value>
+  </data>
+  <data name="Wifi_Subtitle" xml:space="preserve">
+    <value>Your Wi-Fi connection and the networks around you, from the adapter's own data. Nothing is sent to the internet.</value>
+  </data>
+  <data name="Wifi_ConnectionHeader" xml:space="preserve">
+    <value>Current connection</value>
+  </data>
+  <data name="Wifi_AdapterFormat" xml:space="preserve">
+    <value>Adapter: {0}</value>
+  </data>
+  <data name="Wifi_NotConnected" xml:space="preserve">
+    <value>Not connected to a Wi-Fi network.</value>
+  </data>
+  <data name="Wifi_HiddenSsid" xml:space="preserve">
+    <value>(hidden network)</value>
+  </data>
+  <data name="Wifi_Signal" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Wifi_Channel" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="Wifi_Band" xml:space="preserve">
+    <value>Band</value>
+  </data>
+  <data name="Wifi_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Wifi_RxRate" xml:space="preserve">
+    <value>Receive rate</value>
+  </data>
+  <data name="Wifi_TxRate" xml:space="preserve">
+    <value>Transmit rate</value>
+  </data>
+  <data name="Wifi_Security" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Wifi_RateFormat" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="Wifi_NearbyHeader" xml:space="preserve">
+    <value>{0} {0:plural:access point|access points} nearby</value>
+  </data>
+  <data name="Wifi_Scan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Wifi_Scanning" xml:space="preserve">
+    <value>Scanning…</value>
+  </data>
+  <data name="Wifi_ScanNote" xml:space="preserve">
+    <value>The list is what the adapter last heard. Scan asks it to listen again: a local radio operation, nothing goes to the internet.</value>
+  </data>
+  <data name="Wifi_ScanFailed" xml:space="preserve">
+    <value>The adapter did not accept the scan request.</value>
+  </data>
+  <data name="Wifi_LocationNote" xml:space="preserve">
+    <value>Windows is hiding Wi-Fi network details from desktop apps. Turn on Location services and "Let desktop apps access your location" in Settings → Privacy &amp; security → Location, then press Refresh.</value>
+  </data>
+  <data name="Wifi_OpenLocationSettings" xml:space="preserve">
+    <value>Open location settings</value>
+  </data>
+  <data name="Wifi_SettingsFailed" xml:space="preserve">
+    <value>Could not open Settings: {0}</value>
+  </data>
+  <data name="Wifi_CongestionHeader" xml:space="preserve">
+    <value>Channel congestion ({0})</value>
+  </data>
+  <data name="Wifi_CongestionNote" xml:space="preserve">
+    <value>Counts the networks the adapter heard on each channel (all access points, including yours). Channel width and how busy each network is are not visible here.</value>
+  </data>
+  <data name="Wifi_AdviceGood" xml:space="preserve">
+    <value>Your channel {0} is among the least crowded here: {1} other {1:plural:network overlaps|networks overlap} with it.</value>
+  </data>
+  <data name="Wifi_AdviceBetter" xml:space="preserve">
+    <value>{1} other {1:plural:network overlaps|networks overlap} with your channel {0}; channel {2} has {3}. Setting your router to channel {2} may give a steadier connection.</value>
+  </data>
+  <data name="Wifi_AdviceNoData" xml:space="preserve">
+    <value>Connect to a Wi-Fi network to get a channel recommendation.</value>
+  </data>
+  <data name="Format_Mode" xml:space="preserve">
+    <value>Format type</value>
+  </data>
+  <data name="Format_Quick" xml:space="preserve">
+    <value>Quick format</value>
+  </data>
+  <data name="Format_QuickHint" xml:space="preserve">
+    <value>Writes a new partition table and file system in seconds. The old files become inaccessible, but their data is not overwritten.</value>
+  </data>
+  <data name="Format_Full" xml:space="preserve">
+    <value>Full format (overwrite the whole drive with zeros - slower, also checks every sector can be written)</value>
+  </data>
+  <data name="Format_FullEstimate" xml:space="preserve">
+    <value>Estimate: about {0} at 30 MB/s. Real drives can be much faster or slower.</value>
+  </data>
+  <data name="Format_SummaryFull" xml:space="preserve">
+    <value>Full format: every sector of {0} ({1}) is overwritten with zeros: {2}. Nothing can be recovered afterwards. Estimated time: about {3}.</value>
+  </data>
+  <data name="Format_ConfirmActionFull" xml:space="preserve">
+    <value>Erase and overwrite with zeros</value>
+  </data>
+  <data name="Format_Filling" xml:space="preserve">
+    <value>Overwriting with zeros… {0} ({1} of {2}, {3}, about {4} left)</value>
   </data>
 </root>

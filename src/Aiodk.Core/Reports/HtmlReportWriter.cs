@@ -13,7 +13,7 @@ internal static class HtmlReportWriter
 {
     internal const string FooterText = "Generated locally by aiodk. This file was not uploaded anywhere.";
 
-    private const string Dash = "—";
+    private const string Dash = "-";
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
     // ---------------------------------------------------------------- entry points
@@ -112,6 +112,7 @@ internal static class HtmlReportWriter
         SmartReport => "Drive health (SMART)",
         UsbReport => "USB port",
         NetPortReport => "Network port",
+        BenchmarkReport => "Disk benchmark",
         _ => throw new NotSupportedException($"No HTML renderer for {data.GetType().Name}."),
     };
 
@@ -127,6 +128,7 @@ internal static class HtmlReportWriter
             case SmartReport s: Smart(sb, s); break;
             case UsbReport u: Usb(sb, u); break;
             case NetPortReport n: NetPorts(sb, n); break;
+            case BenchmarkReport b: Benchmark(sb, b); break;
             default: throw new NotSupportedException($"No HTML renderer for {data.GetType().Name}.");
         }
     }
@@ -408,6 +410,40 @@ internal static class HtmlReportWriter
 
     // ---------------------------------------------------------------- building blocks
 
+    private static void Benchmark(StringBuilder sb, BenchmarkReport report)
+    {
+        var v = report.Volume;
+        var o = report.Options;
+        Card(sb, "Volume " + v.DriveLetter + ":", null,
+        [
+            ("Label", E(v.Label)),
+            ("File system", E(v.FileSystem)),
+            ("Size", E(Bytes(v.SizeBytes))),
+            ("Disk", E(v.DiskNumber?.ToString(Inv))),
+            ("Disk model", E(v.DiskModel)),
+            ("Bus", E(v.DiskBusType is { } bus ? BusLabel(bus) : null)),
+            ("Test file size", E(Bytes(o.TestSizeBytes))),
+            ("Passes", E(o.Passes.ToString(Inv))),
+            ("Pass duration", E(o.PassDurationSeconds.ToString("0.###", Inv) + " s")),
+            ("Score", E(o.Score == Aiodk.Core.Benchmark.BenchmarkScore.Best ? "Best pass" : "Median pass")),
+        ], note: "Speeds in decimal MB/s (1 MB = 1,000,000 bytes). Written to a temporary file that was deleted afterwards.");
+
+        if (report.Tests.Count == 0)
+        {
+            Empty(sb, "No test results.");
+            return;
+        }
+
+        Table(sb,
+            ["Test", "Read MB/s", "Write MB/s", "Read IOPS", "Write IOPS"],
+            report.Tests.Select(t => new[]
+            {
+                Mono(t.Name), E(Rate(t.ReadMBps, "N2")), E(Rate(t.WriteMBps, "N2")), E(Rate(t.ReadIops, "N0")), E(Rate(t.WriteIops, "N0")),
+            }), numericColumns: [1, 2, 3, 4]);
+
+        static string? Rate(double? value, string format) => value?.ToString(format, Inv);
+    }
+
     private static void Card(StringBuilder sb, string title, string? titleBadgeHtml, (string Label, string ValueHtml)[] rows,
         string? note = null, Action<StringBuilder>? after = null)
     {
@@ -520,7 +556,7 @@ internal static class HtmlReportWriter
           .Append("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n")
           .Append("<meta name=\"color-scheme\" content=\"dark light\">\n")
           .Append("<meta name=\"generator\" content=\"aiodk\">\n")
-          .Append("<title>aiodk — ").Append(E(title)).Append("</title>\n<style>").Append(Css).Append("</style>\n</head>\n<body>\n<main>\n");
+          .Append("<title>aiodk - ").Append(E(title)).Append("</title>\n<style>").Append(Css).Append("</style>\n</head>\n<body>\n<main>\n");
     }
 
     private static void Header(StringBuilder sb, string title, string appVersion, string machine, string os, string osVersion, DateTimeOffset capturedAt)

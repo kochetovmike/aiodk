@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App_WindowTitle" xml:space="preserve">
-    <value>aiodk — All-in-One Device Kit</value>
+    <value>aiodk - All-in-One Device Kit</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
     <value>All-in-One Device Kit</value>
@@ -169,7 +169,7 @@
     <value>Export fehlgeschlagen: {0}</value>
   </data>
   <data name="Export_NothingToExport" xml:space="preserve">
-    <value>Noch nichts zu exportieren – dieser Bericht enthält keine Daten.</value>
+    <value>Noch nichts zu exportieren - dieser Bericht enthält keine Daten.</value>
   </data>
   <data name="Unit_B" xml:space="preserve">
     <value>B</value>
@@ -283,10 +283,10 @@
     <value>Keine Probleme gemeldet</value>
   </data>
   <data name="Dashboard_Elevated" xml:space="preserve">
-    <value>Läuft als Administrator – alle Daten sind verfügbar.</value>
+    <value>Läuft als Administrator - alle Daten sind verfügbar.</value>
   </data>
   <data name="Dashboard_NotElevated" xml:space="preserve">
-    <value>Läuft als Standardbenutzer – manche Daten (SMART, Ports anderer Benutzer) erfordern Administratorrechte.</value>
+    <value>Läuft als Standardbenutzer - manche Daten (SMART, Ports anderer Benutzer) erfordern Administratorrechte.</value>
   </data>
   <data name="Dashboard_ExportFull" xml:space="preserve">
     <value>Vollständiger Systembericht ({0})</value>
@@ -376,7 +376,7 @@
     <value>GPU-Bericht</value>
   </data>
   <data name="Gpu_Subtitle" xml:space="preserve">
-    <value>Modell, Speicher, Treiber und Stabilitätsverlauf. Einen herstellerübergreifenden „GPU-Zustand“ gibt es nicht – dies ist ein Bericht, kein Gesundheitscheck.</value>
+    <value>Modell, Speicher, Treiber und Stabilitätsverlauf. Einen herstellerübergreifenden „GPU-Zustand“ gibt es nicht - dies ist ein Bericht, kein Gesundheitscheck.</value>
   </data>
   <data name="Gpu_Vendor" xml:space="preserve">
     <value>Hersteller</value>
@@ -613,7 +613,7 @@
     <value>Gerät max.:</value>
   </data>
   <data name="Ports_SlowLinkWarning" xml:space="preserve">
-    <value>Gerät unterstützt {0}, verbunden mit {1} – Kabel oder Anschluss könnten der Engpass sein.</value>
+    <value>Gerät unterstützt {0}, verbunden mit {1} - Kabel oder Anschluss könnten der Engpass sein.</value>
   </data>
   <data name="Ports_ColProtocol" xml:space="preserve">
     <value>Protokoll</value>
@@ -667,7 +667,7 @@
     <value>Datenträger-Benchmark &amp; Verbindungstest</value>
   </data>
   <data name="Tools_BenchmarkText" xml:space="preserve">
-    <value>Misst die echte Lese-/Schreibgeschwindigkeit unter Umgehung der Betriebssystem-Caches. Mit einer schnellen SSD am anderen Ende zeigt er, ob eine USB-Verbindung mit voller Geschwindigkeit läuft – das Kabel selbst kann er nicht prüfen.</value>
+    <value>Misst die echte Lese-/Schreibgeschwindigkeit unter Umgehung der Betriebssystem-Caches. Mit einer schnellen SSD am anderen Ende zeigt er, ob eine USB-Verbindung mit voller Geschwindigkeit läuft - das Kabel selbst kann er nicht prüfen.</value>
   </data>
   <data name="Tools_FormatTitle" xml:space="preserve">
     <value>Formatieren</value>
@@ -739,7 +739,7 @@
     <value>Freigegebenen Cache-Ordnern auf diesem Computer</value>
   </data>
   <data name="Tools_CleanupComputerSafety" xml:space="preserve">
-    <value>Erst wird gescannt, dann prüfen Sie einen Plan; gelöscht werden nur geplante Einträge, wenn möglich in den Papierkorb. Nur freigegebene Ordner, folgt nie Verknüpfungen, überspringt geöffnete Dateien, keine Registry-Bereinigung.</value>
+    <value>Erst wird gescannt, dann prüfen Sie einen Plan; gelöscht werden nur geplante Einträge. Caches und temporäre Dateien werden endgültig gelöscht, wie bei der Windows-Datenträgerbereinigung; der Papierkorb wird nur geleert, wenn Sie ihn auswählen. Nur freigegebene Ordner, folgt nie Verknüpfungen, überspringt geöffnete Dateien, keine Registry-Bereinigung.</value>
   </data>
   <data name="Tools_CleanupDrivesTitle" xml:space="preserve">
     <value>Cache-Bereinigung (mobile Laufwerke)</value>
@@ -1997,5 +1997,608 @@
   </data>
   <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
     <value>Ordner, in denen gar nichts liegt. System Volume Information wird nie angetastet.</value>
+  </data>
+  <data name="Nav_Temperatures" xml:space="preserve">
+    <value>Temperaturen</value>
+  </data>
+  <data name="Nav_Displays" xml:space="preserve">
+    <value>Bildschirme</value>
+  </data>
+  <data name="Nav_Startup" xml:space="preserve">
+    <value>Autostart &amp; Last</value>
+  </data>
+  <data name="Nav_Crashes" xml:space="preserve">
+    <value>Absturzverlauf</value>
+  </data>
+  <data name="Nav_WiFi" xml:space="preserve">
+    <value>WLAN</value>
+  </data>
+  <data name="Nav_AuditLog" xml:space="preserve">
+    <value>Prüfprotokoll</value>
+  </data>
+  <data name="HomeDesc_Temperatures" xml:space="preserve">
+    <value>CPU-, GPU- und Laufwerkstemperaturen sowie Lüfter, sofern Windows sie bereitstellt</value>
+  </data>
+  <data name="HomeDesc_Displays" xml:space="preserve">
+    <value>Monitore: Auflösung, Bildwiederholrate, HDR und Anschluss</value>
+  </data>
+  <data name="HomeDesc_Startup" xml:space="preserve">
+    <value>Apps, die mit Windows starten, und die aufwendigsten laufenden Prozesse</value>
+  </data>
+  <data name="HomeDesc_Crashes" xml:space="preserve">
+    <value>Letzte Bluescreens und App-Abstürze, verständlich erklärt</value>
+  </data>
+  <data name="HomeDesc_WiFi" xml:space="preserve">
+    <value>Signal, Kanal, Frequenzband und Netzwerke in der Nähe</value>
+  </data>
+  <data name="HomeDesc_AuditLog" xml:space="preserve">
+    <value>Alle Formatierungen, Flash-Vorgänge und Bereinigungen, die aiodk auf diesem PC ausgeführt hat</value>
+  </data>
+  <data name="Audit_Subtitle" xml:space="preserve">
+    <value>Jeder Formatier-, Flash- und Bereinigungsschritt, den aiodk auf diesem PC ausgeführt hat, neueste zuerst. Nur in dieser lokalen Datei gespeichert.</value>
+  </data>
+  <data name="Audit_Action" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="Audit_Result" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="Audit_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Audit_OpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="Audit_Clear" xml:space="preserve">
+    <value>Protokoll löschen</value>
+  </data>
+  <data name="Audit_ClearConfirm" xml:space="preserve">
+    <value>Die Protokolldatei löschen? Die Einträge lassen sich nicht wiederherstellen. aiodk beginnt beim nächsten Formatieren, Flashen oder Bereinigen ein neues Protokoll.</value>
+  </data>
+  <data name="Audit_ClearConfirmButton" xml:space="preserve">
+    <value>Protokoll löschen</value>
+  </data>
+  <data name="Audit_Cleared" xml:space="preserve">
+    <value>Das Protokoll wurde gelöscht.</value>
+  </data>
+  <data name="Audit_ClearFailed" xml:space="preserve">
+    <value>Das Protokoll konnte nicht gelöscht werden. Es wird eventuell gerade verwendet; bitte erneut versuchen.</value>
+  </data>
+  <data name="Audit_NoFolder" xml:space="preserve">
+    <value>Der Protokollordner existiert noch nicht. Er wird beim ersten Formatieren, Flashen oder Bereinigen angelegt.</value>
+  </data>
+  <data name="Audit_OpenFailed" xml:space="preserve">
+    <value>{0} konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="Audit_ReadFailed" xml:space="preserve">
+    <value>Das Protokoll konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Audit_Empty" xml:space="preserve">
+    <value>Noch keine Einträge. Formatieren, Flashen und Bereinigen schreiben hier für jeden Schritt eine Zeile, auch für Probeläufe und abgelehnte Anfragen.</value>
+  </data>
+  <data name="Audit_Count" xml:space="preserve">
+    <value>{0} {0:plural:Eintrag|Einträge}</value>
+  </data>
+  <data name="Audit_CountFiltered" xml:space="preserve">
+    <value>{0} von {1} {1:plural:Eintrag|Einträgen}</value>
+  </data>
+  <data name="Audit_Skipped" xml:space="preserve">
+    <value>{0} {0:plural:Zeile konnte|Zeilen konnten} nicht gelesen werden und {0:plural:wurde|wurden} übersprungen.</value>
+  </data>
+  <data name="Audit_Truncated" xml:space="preserve">
+    <value>Die neuesten {0} Einträge werden angezeigt; ältere bleiben in der Datei.</value>
+  </data>
+  <data name="Audit_NoMatches" xml:space="preserve">
+    <value>Keine Einträge passen zu den Filtern.</value>
+  </data>
+  <data name="Audit_Time" xml:space="preserve">
+    <value>Zeit</value>
+  </data>
+  <data name="Audit_What" xml:space="preserve">
+    <value>Aktion und Ziel</value>
+  </data>
+  <data name="Audit_DryRun" xml:space="preserve">
+    <value>Probelauf</value>
+  </data>
+  <data name="Audit_DiskLine" xml:space="preserve">
+    <value>Datenträger {0} · {1} · Seriennummer {2} · {3}</value>
+  </data>
+  <data name="Audit_Action_format" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Audit_Action_flash" xml:space="preserve">
+    <value>Image flashen</value>
+  </data>
+  <data name="Audit_Action_clean" xml:space="preserve">
+    <value>Bereinigung</value>
+  </data>
+  <data name="Audit_Action_helper" xml:space="preserve">
+    <value>Hilfsprozess</value>
+  </data>
+  <data name="Audit_Result_started" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="Audit_Result_ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Audit_Result_failed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="Audit_Result_cancelled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="Audit_Result_refused" xml:space="preserve">
+    <value>Abgelehnt</value>
+  </data>
+  <data name="BatHist_Title" xml:space="preserve">
+    <value>Akkuverlauf</value>
+  </data>
+  <data name="BatHist_DrainTitle" xml:space="preserve">
+    <value>Entladung im Akkubetrieb (zuletzt)</value>
+  </data>
+  <data name="BatHist_DrainRate" xml:space="preserve">
+    <value>Durchschnittlich {0} W · {1} % pro Stunde</value>
+  </data>
+  <data name="BatHist_DrainRateNoPercent" xml:space="preserve">
+    <value>Durchschnittlich {0} W</value>
+  </data>
+  <data name="BatHist_DrainDetail" xml:space="preserve">
+    <value>{0} im Akkubetrieb seit {1}, {2} verbraucht</value>
+  </data>
+  <data name="BatHist_DrainNote" xml:space="preserve">
+    <value>Durchschnitt über die von Windows in den letzten Tagen aufgezeichneten Entladephasen; die tatsächliche Entladung hängt von der Nutzung ab.</value>
+  </data>
+  <data name="BatHist_NoDrain" xml:space="preserve">
+    <value>In den letzten Tagen wurden keine Entladephasen aufgezeichnet.</value>
+  </data>
+  <data name="BatHist_CapacityTitle" xml:space="preserve">
+    <value>Volle Ladekapazität im Zeitverlauf</value>
+  </data>
+  <data name="BatHist_CapacityNote" xml:space="preserve">
+    <value>Volle Ladekapazität pro Zeitraum im Verhältnis zur Nennkapazität, neueste zuerst. Mit dem Alter des Akkus sinkt sie langsam.</value>
+  </data>
+  <data name="BatHist_NoHistory" xml:space="preserve">
+    <value>Windows hat noch keinen Kapazitätsverlauf für diesen Akku.</value>
+  </data>
+  <data name="Crash_Subtitle" xml:space="preserve">
+    <value>Bluescreens, unerwartetes Herunterfahren und Programmabstürze aus den Windows-Ereignisprotokollen</value>
+  </data>
+  <data name="Crash_Summary" xml:space="preserve">
+    <value>{0} {0:plural:Bluescreen|Bluescreens}, {1}-mal unerwartet heruntergefahren und {2} {2:plural:Programmproblem|Programmprobleme} in den letzten {3} Tagen</value>
+  </data>
+  <data name="Crash_BlueScreenCode" xml:space="preserve">
+    <value>Bluescreen {0}</value>
+  </data>
+  <data name="Crash_UnexpectedShutdown" xml:space="preserve">
+    <value>Unerwartetes Herunterfahren</value>
+  </data>
+  <data name="Crash_KindBlueScreen" xml:space="preserve">
+    <value>Bluescreen</value>
+  </data>
+  <data name="Crash_KindShutdown" xml:space="preserve">
+    <value>Systemereignis</value>
+  </data>
+  <data name="Crash_KindAppCrash" xml:space="preserve">
+    <value>Programmabsturz</value>
+  </data>
+  <data name="Crash_KindAppHang" xml:space="preserve">
+    <value>Programm reagiert nicht</value>
+  </data>
+  <data name="Crash_Details" xml:space="preserve">
+    <value>{0} · {1}-mal · zuletzt {2}</value>
+  </data>
+  <data name="Crash_Modules" xml:space="preserve">
+    <value>Modul: {0}</value>
+  </data>
+  <data name="Crash_ShutdownExplanation" xml:space="preserve">
+    <value>Windows wurde ohne ordnungsgemäßes Herunterfahren neu gestartet: Stromausfall, gedrückter Ein-/Aus-Schalter, ein Einfrieren oder ein Bluescreen ohne Speicherabbild.</value>
+  </data>
+  <data name="Crash_UnknownBugCheck" xml:space="preserve">
+    <value>Für diesen Code gibt es hier keine Erklärung. Die Bugcheck-Referenz von Microsoft beschreibt ihn.</value>
+  </data>
+  <data name="Crash_None" xml:space="preserve">
+    <value>Keine Bluescreens, kein unerwartetes Herunterfahren und keine Programmabstürze in diesem Zeitraum.</value>
+  </data>
+  <data name="Crash_SystemHeader" xml:space="preserve">
+    <value>Bluescreens und unerwartetes Herunterfahren</value>
+  </data>
+  <data name="Crash_AppHeader" xml:space="preserve">
+    <value>Programmabstürze und hängende Programme</value>
+  </data>
+  <data name="Crash_SourceNote" xml:space="preserve">
+    <value>Gelesen aus den Ereignisprotokollen „System“ und „Anwendung“. Ereignisse desselben Neustarts werden einmal gezählt. Die Erklärungen nennen typische Ursachen, keine Diagnose.</value>
+  </data>
+  <data name="Crash_Truncated" xml:space="preserve">
+    <value>Es wurden nur die letzten 200 Ereignisse pro Protokoll gelesen.</value>
+  </data>
+  <data name="Crash_Bug_A" xml:space="preserve">
+    <value>Ein Treiber hat auf unzulässigen Speicher zugegriffen. Meist ein fehlerhafter oder veralteter Treiber, manchmal defekter RAM.</value>
+  </data>
+  <data name="Crash_Bug_19" xml:space="preserve">
+    <value>Die Speicherverwaltung des Kernels wurde beschädigt, meist durch einen Treiber, manchmal durch defekten RAM.</value>
+  </data>
+  <data name="Crash_Bug_1A" xml:space="preserve">
+    <value>Fehler in der Speicherverwaltung. Oft defekter RAM (Speichertest ausführen), manchmal ein Treiber.</value>
+  </data>
+  <data name="Crash_Bug_1E" xml:space="preserve">
+    <value>Ein Kernelmodus-Programm (meist ein Treiber) hat einen unbehandelten Fehler verursacht.</value>
+  </data>
+  <data name="Crash_Bug_3B" xml:space="preserve">
+    <value>Fehler beim Ausführen von Systemcode, oft verursacht durch einen Grafik- oder Antivirentreiber.</value>
+  </data>
+  <data name="Crash_Bug_50" xml:space="preserve">
+    <value>Es wurde auf ungültigen Speicher verwiesen. Übliche Ursachen sind ein Treiber, Antivirensoftware oder defekter RAM.</value>
+  </data>
+  <data name="Crash_Bug_7E" xml:space="preserve">
+    <value>Ein Systemthread hat einen unbehandelten Fehler ausgelöst, meist in einem Treiber.</value>
+  </data>
+  <data name="Crash_Bug_7F" xml:space="preserve">
+    <value>Der Prozessor hat einen Fehler ausgelöst, den der Kernel nicht behandeln konnte, oft Hardware oder Übertaktung.</value>
+  </data>
+  <data name="Crash_Bug_9C" xml:space="preserve">
+    <value>Der Prozessor hat einen schweren Hardwarefehler gemeldet (CPU, Stromversorgung oder Überhitzung).</value>
+  </data>
+  <data name="Crash_Bug_9F" xml:space="preserve">
+    <value>Ein Treiber hat Energiesparmodus, Aufwachen oder Energiewechsel nicht korrekt behandelt. Chipsatz-, Grafik-, Wi-Fi- und USB-Treiber aktualisieren.</value>
+  </data>
+  <data name="Crash_Bug_C2" xml:space="preserve">
+    <value>Ein Treiber hat eine ungültige Kernel-Speicheranforderung gestellt.</value>
+  </data>
+  <data name="Crash_Bug_D1" xml:space="preserve">
+    <value>Ein Treiber hat auf ungültigen Speicher zugegriffen. Oft ein Netzwerk-, Speicher- oder Grafiktreiber.</value>
+  </data>
+  <data name="Crash_Bug_EF" xml:space="preserve">
+    <value>Ein kritischer Windows-Prozess wurde beendet. Mögliche Ursachen: beschädigte Systemdateien oder ein defektes Laufwerk.</value>
+  </data>
+  <data name="Crash_Bug_124" xml:space="preserve">
+    <value>Die Hardware hat einen schweren Fehler gemeldet (WHEA): CPU, Arbeitsspeicher, Stromversorgung, Überhitzung oder Übertaktung.</value>
+  </data>
+  <data name="Crash_Bug_133" xml:space="preserve">
+    <value>Ein Treiber oder Gerät hat zu lange nicht reagiert. Oft ein Speichertreiber (SSD-Firmware) oder Grafiktreiber.</value>
+  </data>
+  <data name="Crash_Bug_139" xml:space="preserve">
+    <value>Windows hat beschädigte Kerneldaten erkannt, meist durch einen inkompatiblen oder fehlerhaften Treiber.</value>
+  </data>
+  <data name="Crash_Bug_154" xml:space="preserve">
+    <value>Fehler im Memory Store (Speicherkomprimierung); oft ein defektes Laufwerk oder defekter RAM.</value>
+  </data>
+  <data name="Temp_Subtitle" xml:space="preserve">
+    <value>Sensoren, die Windows ohne zusätzliche Treiber bereitstellt. Aktualisiert sich alle 2 Sekunden, solange diese Seite geöffnet ist.</value>
+  </data>
+  <data name="Temp_GroupZones" xml:space="preserve">
+    <value>Thermische Zonen (ACPI)</value>
+  </data>
+  <data name="Temp_GroupDrives" xml:space="preserve">
+    <value>Laufwerke</value>
+  </data>
+  <data name="Temp_GroupGpu" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Temp_GroupCpu" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Temp_GroupFans" xml:space="preserve">
+    <value>Lüfter</value>
+  </data>
+  <data name="Temp_SourceZoneCounter" xml:space="preserve">
+    <value>Windows-Leistungsindikator für thermische Zonen</value>
+  </data>
+  <data name="Temp_SourceAcpi" xml:space="preserve">
+    <value>ACPI-Thermalzone (WMI)</value>
+  </data>
+  <data name="Temp_SourceSmart" xml:space="preserve">
+    <value>Laufwerksdaten (SMART/NVMe)</value>
+  </data>
+  <data name="Temp_SourceGpu" xml:space="preserve">
+    <value>Grafiktreiber</value>
+  </data>
+  <data name="Temp_ZoneName" xml:space="preserve">
+    <value>Thermische Zone {0}</value>
+  </data>
+  <data name="Temp_LevelNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Temp_LevelWarm" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="Temp_LevelHot" xml:space="preserve">
+    <value>Heiß</value>
+  </data>
+  <data name="Temp_Thresholds" xml:space="preserve">
+    <value>Warm ab {0} °C, heiß ab {1} °C</value>
+  </data>
+  <data name="Temp_FanTarget" xml:space="preserve">
+    <value>Soll {0} U/min</value>
+  </data>
+  <data name="Temp_FanNoSpeed" xml:space="preserve">
+    <value>Drehzahl nicht gemeldet</value>
+  </data>
+  <data name="Temp_GapCpu" xml:space="preserve">
+    <value>CPU-Temperatur: über Windows nicht verfügbar. Dafür wäre ein Kernel-Treiber nötig, den aiodk nicht installiert.</value>
+  </data>
+  <data name="Temp_GapGpu" xml:space="preserve">
+    <value>GPU-Temperatur: wird vom Grafiktreiber dieses PCs nicht gemeldet.</value>
+  </data>
+  <data name="Temp_GapFan" xml:space="preserve">
+    <value>Lüfter: werden von diesem PC nicht gemeldet. Windows kennt Lüfterdrehzahlen nur, wenn die Firmware sie bereitstellt.</value>
+  </data>
+  <data name="Temp_GapZone" xml:space="preserve">
+    <value>Thermische Zonen: werden von der Firmware dieses PCs nicht bereitgestellt.</value>
+  </data>
+  <data name="Temp_GapZoneElevated" xml:space="preserve">
+    <value>Thermische Zonen: Windows zeigt sie auf diesem PC nur Administratoren.</value>
+  </data>
+  <data name="Temp_GapDrive" xml:space="preserve">
+    <value>Laufwerkstemperaturen: werden von den Laufwerken nicht gemeldet (oder sind über deren Adapter nicht lesbar).</value>
+  </data>
+  <data name="Temp_GapDriveElevated" xml:space="preserve">
+    <value>Laufwerkstemperaturen: benötigen auf diesem PC Administratorrechte.</value>
+  </data>
+  <data name="Temp_ZoneNote" xml:space="preserve">
+    <value>Thermische Zonen werden von der Firmware des PCs festgelegt. Ihre Namen (etwa CPUZ oder TZ00) und Messpunkte unterscheiden sich je nach Hersteller, und sie entsprechen nicht der CPU-Kerntemperatur.</value>
+  </data>
+  <data name="Disp_Subtitle" xml:space="preserve">
+    <value>Mit dem Desktop verbundene Monitore, wie Windows und die EDID des Monitors sie melden.</value>
+  </data>
+  <data name="Disp_BuiltIn" xml:space="preserve">
+    <value>Integrierter Bildschirm</value>
+  </data>
+  <data name="Disp_Unnamed" xml:space="preserve">
+    <value>Bildschirm {0}</value>
+  </data>
+  <data name="Disp_Primary" xml:space="preserve">
+    <value>Hauptbildschirm</value>
+  </data>
+  <data name="Disp_HdrOn" xml:space="preserve">
+    <value>HDR an</value>
+  </data>
+  <data name="Disp_Manufacturer" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Disp_Resolution" xml:space="preserve">
+    <value>Auflösung</value>
+  </data>
+  <data name="Disp_Refresh" xml:space="preserve">
+    <value>Bildwiederholrate</value>
+  </data>
+  <data name="Disp_Size" xml:space="preserve">
+    <value>Bildschirmgröße</value>
+  </data>
+  <data name="Disp_SizeFormat" xml:space="preserve">
+    <value>{0}″ ({1} × {2} cm)</value>
+  </data>
+  <data name="Disp_SizeUnknown" xml:space="preserve">
+    <value>Nicht gemeldet</value>
+  </data>
+  <data name="Disp_Connection" xml:space="preserve">
+    <value>Anschluss</value>
+  </data>
+  <data name="Disp_HdrSupportedOn" xml:space="preserve">
+    <value>Unterstützt, an</value>
+  </data>
+  <data name="Disp_HdrSupportedOff" xml:space="preserve">
+    <value>Unterstützt, aus</value>
+  </data>
+  <data name="Disp_HdrNo" xml:space="preserve">
+    <value>Nicht unterstützt</value>
+  </data>
+  <data name="Disp_HdrUnknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Disp_Scaling" xml:space="preserve">
+    <value>Skalierung</value>
+  </data>
+  <data name="Disp_DeviceName" xml:space="preserve">
+    <value>Windows-Gerät</value>
+  </data>
+  <data name="Disp_Year" xml:space="preserve">
+    <value>Baujahr</value>
+  </data>
+  <data name="Disp_ProductCode" xml:space="preserve">
+    <value>Produktcode</value>
+  </data>
+  <data name="Disp_Conn_Composite" xml:space="preserve">
+    <value>Composite</value>
+  </data>
+  <data name="Disp_Conn_Component" xml:space="preserve">
+    <value>Komponente</value>
+  </data>
+  <data name="Disp_Conn_UsbC" xml:space="preserve">
+    <value>USB-C (DisplayPort)</value>
+  </data>
+  <data name="Disp_Conn_Internal" xml:space="preserve">
+    <value>Integriert</value>
+  </data>
+  <data name="Disp_Conn_Wireless" xml:space="preserve">
+    <value>Drahtlos (Miracast)</value>
+  </data>
+  <data name="Disp_Conn_Indirect" xml:space="preserve">
+    <value>USB oder Dock (indirekte Anzeige)</value>
+  </data>
+  <data name="Disp_Conn_Virtual" xml:space="preserve">
+    <value>Virtuell</value>
+  </data>
+  <data name="Disp_Conn_Other" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="Disp_Conn_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Disp_Note" xml:space="preserve">
+    <value>Die Bildschirmgröße stammt aus der EDID des Monitors in ganzen Zentimetern, die Diagonale ist daher ungefähr; Fernseher und Projektoren melden oft keine. HDR zeigt, was Windows für die aktuelle Verbindung meldet.</value>
+  </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Programme, die mit Windows starten, und was gerade CPU und Arbeitsspeicher belegt. aiodk zeigt sie nur an und ändert nichts.</value>
+  </data>
+  <data name="Startup_TaskManagerNote" xml:space="preserve">
+    <value>Um ein Autostart-Programm auszuschalten, verwende Task-Manager → Autostart-Apps.</value>
+  </data>
+  <data name="Startup_OpenTaskManager" xml:space="preserve">
+    <value>Task-Manager öffnen</value>
+  </data>
+  <data name="Startup_TaskManagerFailed" xml:space="preserve">
+    <value>Task-Manager konnte nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="Startup_EntriesHeader" xml:space="preserve">
+    <value>{0} {0:plural:Autostart-Programm|Autostart-Programme}</value>
+  </data>
+  <data name="Startup_EntriesSummary" xml:space="preserve">
+    <value>{0} aktiviert · {1} deaktiviert</value>
+  </data>
+  <data name="Startup_NoEntries" xml:space="preserve">
+    <value>Keine Autostart-Programme gefunden.</value>
+  </data>
+  <data name="Startup_Enabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Startup_Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="Startup_LocRunUser" xml:space="preserve">
+    <value>Registrierung · aktueller Benutzer</value>
+  </data>
+  <data name="Startup_LocRunOnceUser" xml:space="preserve">
+    <value>Registrierung, einmalig · aktueller Benutzer</value>
+  </data>
+  <data name="Startup_LocRunMachine" xml:space="preserve">
+    <value>Registrierung · alle Benutzer</value>
+  </data>
+  <data name="Startup_LocRunOnceMachine" xml:space="preserve">
+    <value>Registrierung, einmalig · alle Benutzer</value>
+  </data>
+  <data name="Startup_LocRunMachine32" xml:space="preserve">
+    <value>Registrierung (32-Bit) · alle Benutzer</value>
+  </data>
+  <data name="Startup_LocFolderUser" xml:space="preserve">
+    <value>Autostart-Ordner · aktueller Benutzer</value>
+  </data>
+  <data name="Startup_LocFolderCommon" xml:space="preserve">
+    <value>Autostart-Ordner · alle Benutzer</value>
+  </data>
+  <data name="Startup_ProcessesHeader" xml:space="preserve">
+    <value>Aufwendigste Prozesse</value>
+  </data>
+  <data name="Startup_ProcessesNote" xml:space="preserve">
+    <value>Momentaufnahme von {0} {0:plural:Prozess|Prozessen}; CPU über {1} s gemessen. Für eine neue Aufnahme auf Aktualisieren klicken.</value>
+  </data>
+  <data name="Startup_CpuUnreadable" xml:space="preserve">
+    <value>Die CPU-Zeit von {0} {0:plural:Prozess|Prozessen} konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Startup_ByCpu" xml:space="preserve">
+    <value>Nach CPU</value>
+  </data>
+  <data name="Startup_ByMemory" xml:space="preserve">
+    <value>Nach Arbeitsspeicher</value>
+  </data>
+  <data name="Startup_ColProcess" xml:space="preserve">
+    <value>Prozess</value>
+  </data>
+  <data name="Startup_ColMemory" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Startup_MemoryNote" xml:space="preserve">
+    <value>CPU ist der Anteil an allen Prozessorkernen. Speicher ist der private Arbeitssatz, wie in der Spalte „Arbeitsspeicher“ im Task-Manager.</value>
+  </data>
+  <data name="Wifi_Subtitle" xml:space="preserve">
+    <value>Deine Wi-Fi-Verbindung und die Netzwerke in der Umgebung, aus den Daten des Adapters. Es wird nichts ins Internet gesendet.</value>
+  </data>
+  <data name="Wifi_ConnectionHeader" xml:space="preserve">
+    <value>Aktuelle Verbindung</value>
+  </data>
+  <data name="Wifi_AdapterFormat" xml:space="preserve">
+    <value>Adapter: {0}</value>
+  </data>
+  <data name="Wifi_NotConnected" xml:space="preserve">
+    <value>Mit keinem Wi-Fi-Netzwerk verbunden.</value>
+  </data>
+  <data name="Wifi_HiddenSsid" xml:space="preserve">
+    <value>(verborgenes Netzwerk)</value>
+  </data>
+  <data name="Wifi_Signal" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Wifi_Channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+  <data name="Wifi_Band" xml:space="preserve">
+    <value>Band</value>
+  </data>
+  <data name="Wifi_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Wifi_RxRate" xml:space="preserve">
+    <value>Empfangsrate</value>
+  </data>
+  <data name="Wifi_TxRate" xml:space="preserve">
+    <value>Senderate</value>
+  </data>
+  <data name="Wifi_Security" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Wifi_RateFormat" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="Wifi_NearbyHeader" xml:space="preserve">
+    <value>{0} {0:plural:Zugangspunkt|Zugangspunkte} in der Nähe</value>
+  </data>
+  <data name="Wifi_Scan" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="Wifi_Scanning" xml:space="preserve">
+    <value>Suche läuft…</value>
+  </data>
+  <data name="Wifi_ScanNote" xml:space="preserve">
+    <value>Die Liste zeigt, was der Adapter zuletzt empfangen hat. „Suchen“ lässt ihn erneut lauschen: ein lokaler Funkvorgang, nichts geht ins Internet.</value>
+  </data>
+  <data name="Wifi_ScanFailed" xml:space="preserve">
+    <value>Der Adapter hat die Suchanfrage nicht angenommen.</value>
+  </data>
+  <data name="Wifi_LocationNote" xml:space="preserve">
+    <value>Windows verbirgt Wi-Fi-Netzwerkdetails vor Desktop-Apps. Aktiviere die Ortungsdienste und „Desktop-Apps den Zugriff auf deinen Standort erlauben“ unter Einstellungen → Datenschutz und Sicherheit → Standort und klicke dann auf Aktualisieren.</value>
+  </data>
+  <data name="Wifi_OpenLocationSettings" xml:space="preserve">
+    <value>Standorteinstellungen öffnen</value>
+  </data>
+  <data name="Wifi_SettingsFailed" xml:space="preserve">
+    <value>Einstellungen konnten nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="Wifi_CongestionHeader" xml:space="preserve">
+    <value>Kanalauslastung ({0})</value>
+  </data>
+  <data name="Wifi_CongestionNote" xml:space="preserve">
+    <value>Zählt die Netzwerke, die der Adapter auf jedem Kanal empfangen hat (alle Zugangspunkte, auch deine). Kanalbreite und wie stark jedes Netzwerk genutzt wird, sind hier nicht sichtbar.</value>
+  </data>
+  <data name="Wifi_AdviceGood" xml:space="preserve">
+    <value>Dein Kanal {0} gehört hier zu den am wenigsten belegten: {1} {1:plural:anderes Netzwerk überschneidet|andere Netzwerke überschneiden} sich damit.</value>
+  </data>
+  <data name="Wifi_AdviceBetter" xml:space="preserve">
+    <value>Mit deinem Kanal {0} {1:plural:überschneidet|überschneiden} sich {1} {1:plural:anderes Netzwerk|andere Netzwerke}; auf Kanal {2} sind es {3}. Kanal {2} am Router könnte eine stabilere Verbindung bringen.</value>
+  </data>
+  <data name="Wifi_AdviceNoData" xml:space="preserve">
+    <value>Verbinde dich mit einem Wi-Fi-Netzwerk, um eine Kanalempfehlung zu erhalten.</value>
+  </data>
+  <data name="Format_Mode" xml:space="preserve">
+    <value>Formatierungsart</value>
+  </data>
+  <data name="Format_Quick" xml:space="preserve">
+    <value>Schnellformatierung</value>
+  </data>
+  <data name="Format_QuickHint" xml:space="preserve">
+    <value>Schreibt in Sekunden eine neue Partitionstabelle und ein neues Dateisystem. Die alten Dateien sind nicht mehr erreichbar, ihre Daten werden aber nicht überschrieben.</value>
+  </data>
+  <data name="Format_Full" xml:space="preserve">
+    <value>Vollständige Formatierung (das ganze Laufwerk mit Nullen überschreiben - langsamer, prüft dabei auch, ob jeder Sektor beschreibbar ist)</value>
+  </data>
+  <data name="Format_FullEstimate" xml:space="preserve">
+    <value>Schätzung: etwa {0} bei 30 MB/s. Echte Laufwerke können deutlich schneller oder langsamer sein.</value>
+  </data>
+  <data name="Format_SummaryFull" xml:space="preserve">
+    <value>Vollständige Formatierung: Jeder Sektor von {0} ({1}) wird mit Nullen überschrieben: {2}. Danach lässt sich nichts wiederherstellen. Geschätzte Dauer: etwa {3}.</value>
+  </data>
+  <data name="Format_ConfirmActionFull" xml:space="preserve">
+    <value>Löschen und mit Nullen überschreiben</value>
+  </data>
+  <data name="Format_Filling" xml:space="preserve">
+    <value>Überschreiben mit Nullen… {0} ({1} von {2}, {3}, noch etwa {4})</value>
   </data>
 </root>

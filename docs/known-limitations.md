@@ -9,7 +9,7 @@
 ## Windows
 
 - **SMART needs admin.** Without it, the Storage page offers to restart as administrator. With `smartctl` installed (or in a `smartmontools/` folder next to `aiodk.exe`), aiodk reads full SMART data; otherwise it falls back to Windows' own reliability counters, which are often empty for wear and temperature.
-- **No CPU/GPU temperatures.** Windows has no reliable built-in API (`MSAcpi_ThermalZoneTemperature` is missing or frozen on most machines). Opt-in temperatures via LibreHardwareMonitorLib + PawnIO are planned.
+- **No CPU package temperature or fan speed.** Windows has no built-in API for them without a kernel driver. The Temperatures page shows ACPI thermal zones (from the no-admin performance counter), drive temperatures from SMART/NVMe, and GPU temperature only when the graphics driver reports it; `Win32_Fan` gives at most a target speed. Opt-in sensors via LibreHardwareMonitorLib + PawnIO are planned.
 - **Battery details** come from `root\wmi` classes that some laptops don't implement; missing fields show as "not reported".
 - **Network ports** owned by other users' processes may not show their process name unless aiodk runs as administrator.
 - **Unsigned builds** trigger SmartScreen warnings until code signing is set up.

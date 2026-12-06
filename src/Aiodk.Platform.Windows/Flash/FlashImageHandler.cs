@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.Versioning;
 using System.Text.Json;
+using Aiodk.Core.DiskIo;
 using Aiodk.Core.Flash;
 using Aiodk.Core.Helper;
 using Aiodk.Core.Models;
@@ -110,17 +111,30 @@ internal sealed class FlashImageHandler(AuditLog audit) : IHelperCommandHandler
             TargetGuard.Verify(target, p.Advanced, ct);
             writing = true;
 
-            var wiped = FlashEngine.WipeTail(raw.Stream, raw.Length, raw.SectorSize, image.Length, buffer, ct);
+            // Positional writes with retry; the first MiB (partition table) is written last, see FlashEngine.Write.
+            var io = raw.WithRetry(reporter, ct);
+            var wiped = FlashEngine.WipeTail(io, raw.Length, raw.SectorSize, image.Length, buffer, ct);
             if (wiped > 0)
             {
                 reporter.Log(Inv($"Zeroed the last {wiped} bytes of the disk (old GPT backup)."));
             }
 
-            var written = FlashEngine.Write(image, raw.Stream, raw.Length, raw.SectorSize, buffer, Report, ct);
-            raw.Flush();
+            var written = FlashEngine.Write(image, io, raw.Length, raw.SectorSize, buffer, Report, ct);
+            raw.Flush(reporter);
             reporter.Log(Inv($"Wrote {written.Bytes} bytes in {sw.Elapsed.TotalSeconds:0.0} s. Image SHA-256 {written.Sha256}."));
+            if (io.Retries > 0)
+            {
+                reporter.Log(Inv($"{io.Retries} chunk(s) needed a retry while writing. The read-back below decides whether the data is right."));
+            }
 
-            var readBack = FlashEngine.ReadBack(raw.Stream, written.Bytes, raw.SectorSize, buffer, Report, ct);
+            // Verify with a separate unbuffered handle: reads come from the drive, not from anything Windows still caches.
+            string readBack;
+            using (var verify = UnbufferedDiskReader.Open(raw.Number, raw.Length, raw.SectorSize))
+            {
+                var verifyIo = new RetryingDiskIo(verify, IoRetryPolicy.Default, reporter.Log, null, ct);
+                readBack = FlashEngine.ReadBack(verifyIo, written.Bytes, raw.SectorSize, buffer, Report, ct);
+            }
+
             if (!string.Equals(readBack, written.Sha256, StringComparison.Ordinal))
             {
                 throw new HelperCommandException(
@@ -141,6 +155,15 @@ internal sealed class FlashImageHandler(AuditLog audit) : IHelperCommandHandler
         {
             Audit(writing ? "failed" : "refused", ex.Message);
             throw;
+        }
+        catch (DiskIoException ex)
+        {
+            // The drive failed for good (after any retries). Friendly text for the user, the technical one for the log.
+            reporter.Log("Technical detail: " + ex.Message);
+            Audit(writing ? "failed" : "refused", ex.Message);
+            throw new HelperCommandException(ex.UserMessage + (writing
+                ? " The drive holds a partial image; nothing was verified."
+                : " Nothing was written."));
         }
         catch (Exception ex) when (ex is ImageException or FlashException or IOException or UnauthorizedAccessException or InvalidDataException)
         {

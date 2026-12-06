@@ -150,12 +150,77 @@ public sealed class FormatPageTests
                 Assert.Equal(2_000_365_289_472, request.Target.SizeBytes);
                 Assert.Equal(FormatFileSystem.ExFat, request.FileSystem);
                 Assert.Equal("New Disk", request.Label);
+                Assert.False(request.Full); // quick by default
                 Assert.Contains("F:", page.ResultText, StringComparison.Ordinal);
                 Assert.Contains("fake step", page.Log);
                 Assert.Equal(100, page.Progress);
             }
             finally
             {
+                backend.Helper = previous;
+            }
+        });
+    }
+
+    [Fact]
+    public void Quick_is_the_default_and_full_format_sends_the_flag_with_a_stronger_confirmation()
+    {
+        Ui.Run(() =>
+        {
+            TestAppBuilder.Services.SetLanguage("en");
+            var backend = TestAppBuilder.Backend;
+            var previous = backend.Helper;
+            var handler = new FakeFormatHandler();
+            backend.Helper = new PipeHelperLauncher(handler);
+            var vm = new MainViewModel(TestAppBuilder.Services);
+            var window = new MainWindow { DataContext = vm, Width = 1200, Height = 900 };
+            window.Show();
+            try
+            {
+                vm.Navigate(PageKind.Format);
+                Pump();
+                var page = Assert.IsType<FormatViewModel>(vm.CurrentPage);
+                Pump();
+                page.Picker.Selected = page.Picker.Choices[0];
+                Pump();
+
+                var radios = window.GetVisualDescendants().OfType<RadioButton>().ToList();
+                var quick = radios.Single(r => r.Name == "QuickRadio");
+                var full = radios.Single(r => r.Name == "FullRadio");
+                Assert.True(quick.IsChecked);
+                Assert.False(full.IsChecked);
+                Assert.True(page.IsQuick);
+                Assert.False(page.ShowFullEstimate);
+
+                full.IsChecked = true;
+                Pump();
+                Assert.True(page.IsFull);
+                Assert.False(page.IsQuick);
+                Assert.True(page.ShowFullEstimate);
+                Assert.Contains("30 MB/s", page.FullEstimate, StringComparison.Ordinal);
+                var texts = window.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text ?? "").ToList();
+                Assert.Contains(texts, t => t.StartsWith("Full format (overwrite the whole drive with zeros", StringComparison.Ordinal));
+                Assert.Contains(page.FullEstimate, texts);
+
+                // Run it on a page with an instant countdown: the helper gets Full = true after the stronger confirmation.
+                using var instant = new FormatViewModel(TestAppBuilder.Services, new DestructiveConfirmViewModel((_, _) => Task.CompletedTask));
+                instant.SetActive(true);
+                Pump();
+                instant.Picker.Selected = instant.Picker.Choices[0];
+                instant.IsFull = true;
+                var run = instant.FormatCommand.ExecuteAsync(null);
+                PumpUntil(() => instant.Confirm.IsOpen);
+                Assert.Contains("every sector", instant.Confirm.Summary, StringComparison.Ordinal);
+                instant.Confirm.Typed = "2 TB";
+                instant.Confirm.ConfirmCommand.Execute(null);
+                PumpUntil(() => run.IsCompleted);
+
+                Assert.Null(instant.Error);
+                Assert.True(Assert.IsType<FormatRequest>(handler.Request).Full);
+            }
+            finally
+            {
+                window.Close();
                 backend.Helper = previous;
             }
         });

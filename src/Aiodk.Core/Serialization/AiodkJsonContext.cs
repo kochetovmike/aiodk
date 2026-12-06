@@ -22,6 +22,7 @@ namespace Aiodk.Core.Serialization;
 [JsonSerializable(typeof(ReportEnvelope<SmartReport>))]
 [JsonSerializable(typeof(ReportEnvelope<UsbReport>))]
 [JsonSerializable(typeof(ReportEnvelope<NetPortReport>))]
+[JsonSerializable(typeof(ReportEnvelope<BenchmarkReport>))]
 [JsonSerializable(typeof(ProbeResult<BatteryReport>))]
 [JsonSerializable(typeof(ProbeResult<CpuReport>))]
 [JsonSerializable(typeof(ProbeResult<GpuReport>))]

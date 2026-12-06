@@ -2,6 +2,43 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.3.1] - 2026-12-07
+
+New diagnostics pages (Temperatures, Displays, Startup & load, Crash history, Wi-Fi), battery capacity history, full format, benchmark export and an audit log viewer. Fixes flashing on USB drives that failed with "Incorrect function".
+
+### Downloads
+
+- Installer: [aiodk-0.3.1-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.1/aiodk-0.3.1-win-x64-setup.exe)
+- Portable: [aiodk-0.3.1-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.1/aiodk-0.3.1-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.3.1/SHA256SUMS)
+
+### Added
+
+- **Temperatures:** thermal zones, drive (SMART/NVMe) and GPU temperatures where Windows exposes them without a driver, with normal/warm/hot badges. Says plainly when a sensor isn't available, including CPU package temperature and fans. Refreshes every 2 s only while the page is open.
+- **Displays:** each monitor's name and maker, resolution, refresh rate, screen size, connection type (HDMI, DisplayPort, USB-C, built-in), HDR state, primary flag and scaling.
+- **Startup & load:** programs that start with Windows (registry Run/RunOnce keys and Startup folders) with their enabled state and publisher, read-only, with a shortcut to Task Manager's Startup apps; a snapshot of the heaviest processes by CPU and memory, without admin rights.
+- **Crash history:** blue screens with plain-language explanations of common bug check codes, unexpected shutdowns, and app crashes and hangs from the last 30 days, grouped with counts and last occurrence. Events from the same restart are counted once.
+- **Wi-Fi:** current connection (SSID, BSSID, signal, channel, band, Wi-Fi standard, link rates, security), nearby networks from the adapter's cached list, and channel congestion with a recommendation. Scans only when you press Scan; nothing is sent to the internet.
+- **Battery:** capacity history (full-charge vs design capacity per period) and average drain on battery, from the Windows battery report; no admin needed.
+- **Full format:** Format offers Quick (default) or Full, which overwrites the whole drive with zeros first, with progress, speed, time left and an up-front estimate.
+- **Retries for flaky USB drives:** brief errors while erasing, writing or verifying are retried up to 4 times and logged; a lasting failure explains what happened and suggests another port or cable instead of showing a raw error.
+- **Benchmark export:** results save as JSON (schema `benchmark.schema.json`) or a self-contained HTML page.
+- **Audit log page** (Storage tools): every step the helper logged, with filters, Open folder and Clear.
+- `--self-test` also runs the new probes.
+- Release builds can be code-signed (Azure Trusted Signing) once signing is configured; see `packaging/windows/SIGNING.md`.
+
+### Changed
+
+- Flash image verifies by reading the drive back with the Windows cache bypassed, so the check sees what is really on the drive.
+- Leftover update downloads in the temp folder are deleted on the next start.
+- UI text uses short spaced hyphens instead of long dashes.
+
+### Fixed
+
+- Flashing some USB drives failed with "IOException: Incorrect function". Raw writes now use the drive's real length, write the partition table last and tolerate drives that don't support cache flushing.
+- The read-back verify could not open the drive (wrong device path).
+- Clean up computer said caches go to the Recycle Bin; they are deleted permanently, and the Recycle Bin is only emptied when ticked.
+
 ## [0.3.0] - 2026-12-06
 
 Storage tools: Benchmark, Format, Flash image and Clean up, behind a safety layer and an elevated helper. Check for updates on the Home page.
@@ -14,7 +51,7 @@ Storage tools: Benchmark, Format, Flash image and Clean up, behind a safety laye
 
 ### Added
 
-- **Benchmark:** sequential and random 4K read/write speed (SEQ1M Q8T1/Q1T1, RND4K Q32T1/Q1T1) in MB/s, with IOPS for the 4K tests, on any lettered volume. Bypasses the Windows cache and uses incompressible data. Test size 64 MiB–4 GiB, 1–5 passes, best pass reported. The test file sits in a hidden `aiodk-bench` folder and is always deleted. No administrator rights needed.
+- **Benchmark:** sequential and random 4K read/write speed (SEQ1M Q8T1/Q1T1, RND4K Q32T1/Q1T1) in MB/s, with IOPS for the 4K tests, on any lettered volume. Bypasses the Windows cache and uses incompressible data. Test size 64 MiB-4 GiB, 1-5 passes, best pass reported. The test file sits in a hidden `aiodk-bench` folder and is always deleted. No administrator rights needed.
 - **Format:** erases a removable drive and creates one FAT32, exFAT or NTFS partition with MBR or GPT (quick format). FAT32 on drives over 32 GB, which Windows refuses, is written by aiodk itself and checked against Microsoft's FAT specification.
 - **Flash image:** writes `.img`, `.iso`, `.raw`, `.bin` and `.dd` images, also inside `.gz` or single-image `.zip` files, byte for byte to a USB drive or SD card, then reads the drive back and compares SHA-256. Warns about ISOs that won't boot from USB when written raw. Refuses images larger than the drive or stored on it. Optional check against a published SHA-256.
 - **Clean up computer:** temp files, browser caches (never cookies, history or passwords), thumbnail cache, error reports, crash dumps, Windows Update download cache, DirectX shader cache and, optionally, the Recycle Bin. Scan, review the plan, then confirm. Cache files are deleted permanently, like Windows Disk Cleanup.
@@ -106,7 +143,7 @@ Diagnostics and Tools sections in the sidebar, and a plainer look.
 ### Features
 
 - **Sidebar sections:** the sidebar now has two collapsible sections. **Diagnostics** holds the read-only pages (Dashboard, Battery, CPU, GPU, Memory, Storage, Ports). **Tools** has one page per planned tool: Benchmark, Format, Flash image, Clean up computer and Clean up drives. Every tool page uses the same layout (what it does, status, risk, admin rights, what it works on, safety rules). The tools are not available yet; they ship after the safety layer passes its tests.
-- **Plainer look:** neutral dark greys with white text (white with black text in light mode); violet stays the only accent. Corners are 2 px instead of 6–10 px, and spacing is tighter.
+- **Plainer look:** neutral dark greys with white text (white with black text in light mode); violet stays the only accent. Corners are 2 px instead of 6-10 px, and spacing is tighter.
 
 ### Fixes
 

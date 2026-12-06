@@ -24,9 +24,9 @@ public sealed class FormatSandboxTests : IDisposable
     private static DiskInfo DiskOf(VirtualDisk vhd) => Assert.Single(DiskProbe.Read(Ct), d => d.Number == vhd.Number);
 
     private async Task<(FormatResult Result, FakeReporter Reporter)> FormatAsync(VirtualDisk vhd, FormatFileSystem fs, PartitionScheme scheme,
-        string label, bool dryRun = false, bool advanced = true)
+        string label, bool dryRun = false, bool advanced = true, bool full = false)
     {
-        var request = new FormatRequest(DiskIdentity.From(DiskOf(vhd)), advanced, fs, scheme, label);
+        var request = new FormatRequest(DiskIdentity.From(DiskOf(vhd)), advanced, fs, scheme, label, full);
         var handler = new FormatDiskHandler(new AuditLog(_auditPath));
         var reporter = new FakeReporter();
         var payload = JsonSerializer.SerializeToElement(request, FormatJsonContext.Default.FormatRequest);
@@ -121,6 +121,30 @@ public sealed class FormatSandboxTests : IDisposable
         var volume = WaitForVolume(vhd, "FAT32");
         Assert.Equal("BIG FAT", volume.Label);
         Assert.InRange(volume.SizeBytes ?? 0, 39L * 1024 * Mib, 40L * 1024 * Mib);
+    }
+
+    [Fact]
+    public async Task Full_format_zero_fills_the_disk_and_a_full_dry_run_writes_nothing()
+    {
+        VirtualDisk.RequireSandbox();
+        using var vhd = VirtualDisk.Create(256); // raw: the pattern below is written without a mounted volume in the way
+        const long sample = 200 * Mib; // far past the exFAT structures at the start of the partition
+        var pattern = new byte[Mib];
+        Array.Fill(pattern, (byte)0xA5);
+        vhd.WriteAt(sample, pattern);
+
+        var (dry, dryReporter) = await FormatAsync(vhd, FormatFileSystem.ExFat, PartitionScheme.Mbr, "FULL", dryRun: true, full: true);
+        Assert.True(dry.DryRun);
+        Assert.Contains(dryReporter.Logs, l => l.Contains("Full format: would overwrite all", StringComparison.Ordinal));
+        Assert.Equal(pattern, vhd.ReadAt(sample, (int)Mib));
+
+        var (result, reporter) = await FormatAsync(vhd, FormatFileSystem.ExFat, PartitionScheme.Mbr, "FULL", full: true);
+
+        Assert.False(result.DryRun);
+        Assert.Contains(reporter.Logs, l => l.StartsWith("Zero-filled ", StringComparison.Ordinal));
+        Assert.All(vhd.ReadAt(sample, (int)Mib), b => Assert.Equal(0, b));
+        Assert.Equal("FULL", WaitForVolume(vhd, "exFAT").Label);
+        Assert.Contains(File.ReadAllLines(_auditPath), l => l.Contains("full format, exFAT", StringComparison.Ordinal) && l.Contains("\"result\":\"ok\"", StringComparison.Ordinal));
     }
 
     [Fact]

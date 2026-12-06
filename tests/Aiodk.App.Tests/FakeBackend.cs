@@ -26,6 +26,12 @@ internal sealed class FakeBackend : IPlatformBackend,
     public IHelperLauncher Helper { get; set; } = UnsupportedHelperLauncher.Instance;
     public Aiodk.Core.Benchmark.IBenchmarkIo BenchmarkIo { get; set; } = Aiodk.Core.Benchmark.UnsupportedBenchmarkIo.Instance;
     public Aiodk.Core.Cleanup.ICleanupPlatform Cleanup { get; set; } = Aiodk.Core.Cleanup.UnsupportedCleanupPlatform.Instance;
+    public IProbe<Aiodk.Core.Models.SensorReport> Sensors { get; set; } = UnsupportedProbe<Aiodk.Core.Models.SensorReport>.Instance;
+    public IProbe<Aiodk.Core.Models.DisplayReport> Displays { get; set; } = UnsupportedProbe<Aiodk.Core.Models.DisplayReport>.Instance;
+    public IProbe<Aiodk.Core.Models.StartupReport> Startup { get; set; } = UnsupportedProbe<Aiodk.Core.Models.StartupReport>.Instance;
+    public IProbe<Aiodk.Core.Models.WifiReport> Wifi { get; set; } = UnsupportedProbe<Aiodk.Core.Models.WifiReport>.Instance;
+    public IProbe<Aiodk.Core.Models.CrashReport> Crashes { get; set; } = UnsupportedProbe<Aiodk.Core.Models.CrashReport>.Instance;
+    public IProbe<Aiodk.Core.Models.BatteryHistoryReport> BatteryHistory { get; set; } = UnsupportedProbe<Aiodk.Core.Models.BatteryHistoryReport>.Instance;
 
     public bool IsElevated { get; set; }
     public bool CanRestartElevated => true;

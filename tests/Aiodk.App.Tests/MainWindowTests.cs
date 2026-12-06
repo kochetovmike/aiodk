@@ -165,7 +165,7 @@ public sealed class MainWindowTests
                 Assert.False(homeGroup.HasHeader);
                 Assert.Equal([PageKind.Home], homeGroup.Items.Select(i => i.Kind));
                 Assert.Equal(
-                    [PageKind.SpeedTest, PageKind.Ping, PageKind.Traceroute, PageKind.DnsLookup, PageKind.PortCheck, PageKind.NetworkAdapters],
+                    [PageKind.SpeedTest, PageKind.Ping, PageKind.Traceroute, PageKind.DnsLookup, PageKind.PortCheck, PageKind.NetworkAdapters, PageKind.WiFi],
                     network.Items.Select(i => i.Kind));
                 Assert.Equal([PageKind.DriverUpdates], vm.NavGroups[4].Items.Select(i => i.Kind));
                 Assert.False(diagnostics.HasNote);
@@ -173,10 +173,11 @@ public sealed class MainWindowTests
                 Assert.False(tools.HasNote);
                 Assert.True(vm.NavGroups[4].HasNote);
                 Assert.Equal(
-                    [PageKind.Dashboard, PageKind.Battery, PageKind.Cpu, PageKind.Gpu, PageKind.Memory, PageKind.Storage, PageKind.Ports],
+                    [PageKind.Dashboard, PageKind.Battery, PageKind.Cpu, PageKind.Gpu, PageKind.Memory, PageKind.Storage, PageKind.Ports,
+                     PageKind.Temperatures, PageKind.Displays, PageKind.Startup, PageKind.Crashes],
                     diagnostics.Items.Select(i => i.Kind));
                 Assert.Equal(
-                    [PageKind.Benchmark, PageKind.Format, PageKind.Flash, PageKind.CleanupComputer, PageKind.CleanupDrives],
+                    [PageKind.Benchmark, PageKind.Format, PageKind.Flash, PageKind.CleanupComputer, PageKind.CleanupDrives, PageKind.AuditLog],
                     tools.Items.Select(i => i.Kind));
                 Assert.Equal(PageKind.Home, homeGroup.Selected?.Kind);
                 Assert.All(vm.NavGroups.Skip(1), g => Assert.Null(g.Selected));

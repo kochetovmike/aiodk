@@ -55,6 +55,12 @@ internal static class SelfTest
         Check("smart", backend.Smart);
         Check("usb", backend.Usb);
         Check("netports", backend.NetPorts);
+        Check("sensors", backend.Sensors);
+        Check("displays", backend.Displays);
+        Check("startup", backend.Startup);
+        Check("wifi", backend.Wifi);
+        Check("crashes", backend.Crashes);
+        Check("bathist", backend.BatteryHistory);
 
         try
         {
