@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_WindowTitle" xml:space="preserve">
+    <value>aiodk — All-in-One Device Kit</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>All-in-One Device Kit</value>
+  </data>
+  <data name="Language_ButtonTip" xml:space="preserve">
+    <value>Change language</value>
+  </data>
+  <data name="Theme_SwitchToLight" xml:space="preserve">
+    <value>Switch to light theme</value>
+  </data>
+  <data name="Theme_SwitchToDark" xml:space="preserve">
+    <value>Switch to dark theme</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav_Battery" xml:space="preserve">
+    <value>Battery</value>
+  </data>
+  <data name="Nav_Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Nav_Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Nav_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Nav_Storage" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Nav_Ports" xml:space="preserve">
+    <value>Ports</value>
+  </data>
+  <data name="Nav_Tools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="Common_LoadingData" xml:space="preserve">
+    <value>Reading data…</value>
+  </data>
+  <data name="Common_Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="Common_RestartAsAdmin" xml:space="preserve">
+    <value>Restart as administrator</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Common_Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Common_Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Common_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Common_Manufacturer" xml:space="preserve">
+    <value>Manufacturer</value>
+  </data>
+  <data name="Common_SerialNumber" xml:space="preserve">
+    <value>Serial number</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Common_NoTemperatures" xml:space="preserve">
+    <value>Temperatures aren't shown in this version: Windows has no reliable built-in sensor API, and reading them needs a kernel driver. Opt-in temperature support is planned.</value>
+  </data>
+  <data name="Status_UnavailableTitle" xml:space="preserve">
+    <value>Not available on this computer</value>
+  </data>
+  <data name="Status_UnavailableText" xml:space="preserve">
+    <value>The hardware or data source for this report isn't present (for example, no battery in a desktop PC).</value>
+  </data>
+  <data name="Status_UnsupportedTitle" xml:space="preserve">
+    <value>Not supported yet</value>
+  </data>
+  <data name="Status_UnsupportedText" xml:space="preserve">
+    <value>This version of aiodk can't read this data on your operating system yet.</value>
+  </data>
+  <data name="Status_NeedsElevationTitle" xml:space="preserve">
+    <value>Administrator rights needed</value>
+  </data>
+  <data name="Status_NeedsElevationText" xml:space="preserve">
+    <value>Reading this data needs admin rights. Restart aiodk as administrator to see it; everything else keeps working as a standard user.</value>
+  </data>
+  <data name="Status_ErrorTitle" xml:space="preserve">
+    <value>Couldn't read this data</value>
+  </data>
+  <data name="Status_ErrorText" xml:space="preserve">
+    <value>Something went wrong while reading this report. Try Refresh; if it keeps failing, the details below help with a bug report.</value>
+  </data>
+  <data name="Export_AsFormat" xml:space="preserve">
+    <value>Export as {0}</value>
+  </data>
+  <data name="Export_Saved" xml:space="preserve">
+    <value>Saved to {0}</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Export failed: {0}</value>
+  </data>
+  <data name="Export_NothingToExport" xml:space="preserve">
+    <value>Nothing to export yet — this report has no data.</value>
+  </data>
+  <data name="Unit_B" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Unit_KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Unit_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Unit_GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Unit_TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="Unit_PB" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="Unit_MHzFormat" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="Unit_HzFormat" xml:space="preserve">
+    <value>{0} Hz</value>
+  </data>
+  <data name="Unit_MTsFormat" xml:space="preserve">
+    <value>{0} MT/s</value>
+  </data>
+  <data name="Unit_MWhFormat" xml:space="preserve">
+    <value>{0} mWh</value>
+  </data>
+  <data name="Unit_MbpsFormat" xml:space="preserve">
+    <value>{0} Mb/s</value>
+  </data>
+  <data name="Unit_GbpsFormat" xml:space="preserve">
+    <value>{0} Gb/s</value>
+  </data>
+  <data name="Unit_HoursFormat" xml:space="preserve">
+    <value>{1} {0:plural:hour|hours}</value>
+  </data>
+  <data name="Duration_DaysHoursMinutes" xml:space="preserve">
+    <value>{0} d {1} h {2} min</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="Duration_LessThanMinute" xml:space="preserve">
+    <value>&lt; 1 min</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard_Summary" xml:space="preserve">
+    <value>System summary</value>
+  </data>
+  <data name="Dashboard_CpuLoad" xml:space="preserve">
+    <value>CPU load</value>
+  </data>
+  <data name="Dashboard_Memory" xml:space="preserve">
+    <value>Memory in use</value>
+  </data>
+  <data name="Dashboard_MemoryCaption" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Dashboard_Battery" xml:space="preserve">
+    <value>Battery</value>
+  </data>
+  <data name="Dashboard_NoBattery" xml:space="preserve">
+    <value>No battery</value>
+  </data>
+  <data name="Dashboard_NoBatteryAc" xml:space="preserve">
+    <value>No battery · on AC power</value>
+  </data>
+  <data name="Dashboard_Uptime" xml:space="preserve">
+    <value>Uptime</value>
+  </data>
+  <data name="Dashboard_UptimeCaption" xml:space="preserve">
+    <value>Since the last system start</value>
+  </data>
+  <data name="Dashboard_CpuCard" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Dashboard_GpuCard" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="Dashboard_MemoryCard" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Dashboard_StorageCard" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Dashboard_BatteryCard" xml:space="preserve">
+    <value>Battery</value>
+  </data>
+  <data name="Dashboard_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Dashboard_NotAvailable" xml:space="preserve">
+    <value>Not available</value>
+  </data>
+  <data name="Dashboard_Disks" xml:space="preserve">
+    <value>Disks</value>
+  </data>
+  <data name="Dashboard_TotalCapacity" xml:space="preserve">
+    <value>Total capacity</value>
+  </data>
+  <data name="Dashboard_DiskHealth" xml:space="preserve">
+    <value>Disk health (OS)</value>
+  </data>
+  <data name="Dashboard_AllDisksOk" xml:space="preserve">
+    <value>No problems reported</value>
+  </data>
+  <data name="Dashboard_Elevated" xml:space="preserve">
+    <value>Running as administrator — all data is available.</value>
+  </data>
+  <data name="Dashboard_NotElevated" xml:space="preserve">
+    <value>Running as standard user — some data (SMART, other users' ports) needs admin.</value>
+  </data>
+  <data name="Dashboard_ExportFull" xml:space="preserve">
+    <value>Full system report ({0})</value>
+  </data>
+  <data name="Battery_Title" xml:space="preserve">
+    <value>Battery report</value>
+  </data>
+  <data name="Battery_Charge" xml:space="preserve">
+    <value>Charge</value>
+  </data>
+  <data name="Battery_Health" xml:space="preserve">
+    <value>Health (capacity vs. design)</value>
+  </data>
+  <data name="Battery_DesignCapacity" xml:space="preserve">
+    <value>Design capacity</value>
+  </data>
+  <data name="Battery_FullChargeCapacity" xml:space="preserve">
+    <value>Full charge capacity</value>
+  </data>
+  <data name="Battery_CycleCount" xml:space="preserve">
+    <value>Charge cycles</value>
+  </data>
+  <data name="Battery_Chemistry" xml:space="preserve">
+    <value>Chemistry</value>
+  </data>
+  <data name="Battery_PowerSource" xml:space="preserve">
+    <value>Power source</value>
+  </data>
+  <data name="Battery_OnAc" xml:space="preserve">
+    <value>On AC power</value>
+  </data>
+  <data name="Battery_OnBattery" xml:space="preserve">
+    <value>On battery</value>
+  </data>
+  <data name="Battery_Charging" xml:space="preserve">
+    <value>Charging</value>
+  </data>
+  <data name="Battery_NoneTitle" xml:space="preserve">
+    <value>No battery found</value>
+  </data>
+  <data name="Battery_NoneText" xml:space="preserve">
+    <value>This computer reports no battery.</value>
+  </data>
+  <data name="Battery_HealthNote" xml:space="preserve">
+    <value>Health compares the current full-charge capacity with the design capacity. Below about 80% you may notice a shorter runtime.</value>
+  </data>
+  <data name="Cpu_Title" xml:space="preserve">
+    <value>CPU report</value>
+  </data>
+  <data name="Cpu_Architecture" xml:space="preserve">
+    <value>Architecture</value>
+  </data>
+  <data name="Cpu_Cores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="Cpu_LogicalProcessors" xml:space="preserve">
+    <value>Logical processors</value>
+  </data>
+  <data name="Cpu_BaseClock" xml:space="preserve">
+    <value>Base clock</value>
+  </data>
+  <data name="Cpu_CurrentClock" xml:space="preserve">
+    <value>Current clock</value>
+  </data>
+  <data name="Cpu_Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Cpu_Performance" xml:space="preserve">
+    <value>Performance vs. base clock</value>
+  </data>
+  <data name="Cpu_L2Cache" xml:space="preserve">
+    <value>L2 cache</value>
+  </data>
+  <data name="Cpu_L3Cache" xml:space="preserve">
+    <value>L3 cache</value>
+  </data>
+  <data name="Cpu_Socket" xml:space="preserve">
+    <value>Socket</value>
+  </data>
+  <data name="Cpu_Virtualization" xml:space="preserve">
+    <value>Virtualization</value>
+  </data>
+  <data name="Cpu_PerformanceNote" xml:space="preserve">
+    <value>Performance above 100% means boost; well below 100% under load can mean thermal or power throttling.</value>
+  </data>
+  <data name="Gpu_Title" xml:space="preserve">
+    <value>GPU report</value>
+  </data>
+  <data name="Gpu_Subtitle" xml:space="preserve">
+    <value>Model, memory, driver and stability history. There is no reliable cross-vendor "GPU health" measure, so this is a report, not a health check.</value>
+  </data>
+  <data name="Gpu_Vendor" xml:space="preserve">
+    <value>Vendor</value>
+  </data>
+  <data name="Gpu_Vram" xml:space="preserve">
+    <value>Video memory</value>
+  </data>
+  <data name="Gpu_DriverVersion" xml:space="preserve">
+    <value>Driver version</value>
+  </data>
+  <data name="Gpu_DriverDate" xml:space="preserve">
+    <value>Driver date</value>
+  </data>
+  <data name="Gpu_Resolution" xml:space="preserve">
+    <value>Display mode</value>
+  </data>
+  <data name="Gpu_Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Gpu_DriverResets" xml:space="preserve">
+    <value>Driver resets (30 days)</value>
+  </data>
+  <data name="Gpu_ResetsNote" xml:space="preserve">
+    <value>Driver resets are display driver recoveries (Windows Event 4101). Repeated resets can point to driver, power or hardware problems.</value>
+  </data>
+  <data name="Memory_Title" xml:space="preserve">
+    <value>Memory report</value>
+  </data>
+  <data name="Memory_Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Memory_Total" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="Memory_Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Memory_InUse" xml:space="preserve">
+    <value>In use</value>
+  </data>
+  <data name="Memory_Slots" xml:space="preserve">
+    <value>Slots</value>
+  </data>
+  <data name="Memory_SlotsUsedFormat" xml:space="preserve">
+    <value>{0} of {1} {1:plural:slot|slots} used</value>
+  </data>
+  <data name="Memory_ModulesFormat" xml:space="preserve">
+    <value>{0} {0:plural:module|modules}</value>
+  </data>
+  <data name="Memory_PartNumber" xml:space="preserve">
+    <value>Part number</value>
+  </data>
+  <data name="Memory_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Memory_FormFactor" xml:space="preserve">
+    <value>Form factor</value>
+  </data>
+  <data name="Memory_RatedSpeed" xml:space="preserve">
+    <value>Rated speed</value>
+  </data>
+  <data name="Memory_ConfiguredSpeed" xml:space="preserve">
+    <value>Running at</value>
+  </data>
+  <data name="Memory_Bank" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="Memory_SlowerNote" xml:space="preserve">
+    <value>This module runs slower than its rated speed. Check the XMP/EXPO profile in the BIOS/UEFI; mixing modules can also lower the speed.</value>
+  </data>
+  <data name="Storage_Title" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Storage_DisksHeading" xml:space="preserve">
+    <value>Disks</value>
+  </data>
+  <data name="Storage_DiskCount" xml:space="preserve">
+    <value>{0} {0:plural:disk|disks}</value>
+  </data>
+  <data name="Storage_DiskN" xml:space="preserve">
+    <value>Disk {0}</value>
+  </data>
+  <data name="Storage_DiskNumber" xml:space="preserve">
+    <value>Disk number</value>
+  </data>
+  <data name="Storage_Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Storage_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Storage_PartitionStyle" xml:space="preserve">
+    <value>Partition style</value>
+  </data>
+  <data name="Storage_OsHealthStatus" xml:space="preserve">
+    <value>Health (reported by OS)</value>
+  </data>
+  <data name="Storage_BadgeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Storage_BadgeBoot" xml:space="preserve">
+    <value>Boot</value>
+  </data>
+  <data name="Storage_BadgeRemovable" xml:space="preserve">
+    <value>Removable</value>
+  </data>
+  <data name="Storage_BadgeOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Storage_BadgeReadOnly" xml:space="preserve">
+    <value>Read-only</value>
+  </data>
+  <data name="Storage_Volumes" xml:space="preserve">
+    <value>Volumes</value>
+  </data>
+  <data name="Storage_NoLetter" xml:space="preserve">
+    <value>(no drive letter)</value>
+  </data>
+  <data name="Storage_VolumeUsage" xml:space="preserve">
+    <value>{0} free of {1}</value>
+  </data>
+  <data name="Storage_HealthHeading" xml:space="preserve">
+    <value>Health (SMART)</value>
+  </data>
+  <data name="Storage_HealthIntro" xml:space="preserve">
+    <value>Read from the drive's own SMART / NVMe health data. Drives behind most USB adapters can't report it.</value>
+  </data>
+  <data name="Storage_ExportDisks" xml:space="preserve">
+    <value>Disk inventory ({0})</value>
+  </data>
+  <data name="Storage_ExportSmart" xml:space="preserve">
+    <value>SMART health ({0})</value>
+  </data>
+  <data name="Disk_BusVirtual" xml:space="preserve">
+    <value>Virtual</value>
+  </data>
+  <data name="Health_Healthy" xml:space="preserve">
+    <value>Healthy</value>
+  </data>
+  <data name="Health_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Health_Failing" xml:space="preserve">
+    <value>Failing</value>
+  </data>
+  <data name="Health_Unhealthy" xml:space="preserve">
+    <value>Unhealthy</value>
+  </data>
+  <data name="Health_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Health_NotThroughAdapter" xml:space="preserve">
+    <value>Health not available through this adapter</value>
+  </data>
+  <data name="Health_NotThroughAdapterText" xml:space="preserve">
+    <value>This drive sits behind a USB bridge that blocks SMART commands, so its health can't be read. This is not a sign that the drive is OK or failing.</value>
+  </data>
+  <data name="Health_Temperature" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="Health_PowerOnHours" xml:space="preserve">
+    <value>Power-on time</value>
+  </data>
+  <data name="Health_PowerCycles" xml:space="preserve">
+    <value>Power cycles</value>
+  </data>
+  <data name="Health_PercentageUsed" xml:space="preserve">
+    <value>Wear (percentage used)</value>
+  </data>
+  <data name="Health_MediaErrors" xml:space="preserve">
+    <value>Media errors</value>
+  </data>
+  <data name="Health_Reallocated" xml:space="preserve">
+    <value>Reallocated sectors</value>
+  </data>
+  <data name="Health_Pending" xml:space="preserve">
+    <value>Pending sectors</value>
+  </data>
+  <data name="Health_ReadErrors" xml:space="preserve">
+    <value>Read errors (total)</value>
+  </data>
+  <data name="Health_WriteErrors" xml:space="preserve">
+    <value>Write errors (total)</value>
+  </data>
+  <data name="Health_Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Health_SourceReliability" xml:space="preserve">
+    <value>Windows reliability counters</value>
+  </data>
+  <data name="Health_SourceNvmeLog" xml:space="preserve">
+    <value>NVMe health log</value>
+  </data>
+  <data name="Health_AttributesHeader" xml:space="preserve">
+    <value>SMART attributes ({0})</value>
+  </data>
+  <data name="Health_AttrName" xml:space="preserve">
+    <value>Attribute</value>
+  </data>
+  <data name="Health_AttrValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Health_AttrWorst" xml:space="preserve">
+    <value>Worst</value>
+  </data>
+  <data name="Health_AttrThreshold" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
+  <data name="Health_AttrRaw" xml:space="preserve">
+    <value>Raw</value>
+  </data>
+  <data name="Ports_Title" xml:space="preserve">
+    <value>Ports</value>
+  </data>
+  <data name="Ports_Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Ports_CableNote" xml:space="preserve">
+    <value>Shows each device's negotiated link speed. No operating system can read a cable's own capability; if a fast device links at a lower speed, the cable or port is the likely bottleneck.</value>
+  </data>
+  <data name="Ports_ControllerCount" xml:space="preserve">
+    <value>USB controllers ({0})</value>
+  </data>
+  <data name="Ports_DeviceCount" xml:space="preserve">
+    <value>Connected devices ({0})</value>
+  </data>
+  <data name="Ports_HubPort" xml:space="preserve">
+    <value>{0}, port {1}</value>
+  </data>
+  <data name="Ports_LinkSpeed" xml:space="preserve">
+    <value>Link speed</value>
+  </data>
+  <data name="Ports_DeviceMax" xml:space="preserve">
+    <value>Device max:</value>
+  </data>
+  <data name="Ports_SlowLinkWarning" xml:space="preserve">
+    <value>Device supports {0}, linked at {1} — the cable or port may be the bottleneck.</value>
+  </data>
+  <data name="Ports_ColProtocol" xml:space="preserve">
+    <value>Protocol</value>
+  </data>
+  <data name="Ports_ColLocal" xml:space="preserve">
+    <value>Local address</value>
+  </data>
+  <data name="Ports_ColRemote" xml:space="preserve">
+    <value>Remote address</value>
+  </data>
+  <data name="Ports_ColState" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Ports_ColProcess" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="Ports_FilterPlaceholder" xml:space="preserve">
+    <value>Filter by address, port, process or PID</value>
+  </data>
+  <data name="Ports_ListeningOnly" xml:space="preserve">
+    <value>Listening only</value>
+  </data>
+  <data name="Ports_EndpointSummary" xml:space="preserve">
+    <value>Showing {0} of {1} {1:plural:endpoint|endpoints}</value>
+  </data>
+  <data name="Ports_NotElevatedNote" xml:space="preserve">
+    <value>Running as a standard user: processes of other users and services may be hidden. Restart as administrator to see all owners.</value>
+  </data>
+  <data name="Ports_ExportUsb" xml:space="preserve">
+    <value>USB devices ({0})</value>
+  </data>
+  <data name="Ports_ExportNet" xml:space="preserve">
+    <value>Network ports ({0})</value>
+  </data>
+  <data name="Tools_Title" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="Tools_Subtitle" xml:space="preserve">
+    <value>Tools that write to disks arrive in a later version.</value>
+  </data>
+  <data name="Tools_SafetyNote" xml:space="preserve">
+    <value>These tools write to or erase disks. They ship only after aiodk's safety layer passes its tests: the system disk is always hidden, targets are checked by number, serial and size right before writing, and you confirm by typing the size or label.</value>
+  </data>
+  <data name="Tools_ComingLater" xml:space="preserve">
+    <value>Coming in a later version</value>
+  </data>
+  <data name="Tools_RiskLow" xml:space="preserve">
+    <value>Writes a temporary file</value>
+  </data>
+  <data name="Tools_RiskMedium" xml:space="preserve">
+    <value>Deletes files</value>
+  </data>
+  <data name="Tools_RiskHigh" xml:space="preserve">
+    <value>Erases a disk</value>
+  </data>
+  <data name="Tools_RiskHighest" xml:space="preserve">
+    <value>Overwrites a whole drive</value>
+  </data>
+  <data name="Tools_BenchmarkTitle" xml:space="preserve">
+    <value>Disk benchmark &amp; link speed test</value>
+  </data>
+  <data name="Tools_BenchmarkText" xml:space="preserve">
+    <value>Measures real read/write speed with OS caches bypassed. With a fast SSD on the other end it shows whether a USB link runs at full speed — it can't test the cable itself.</value>
+  </data>
+  <data name="Tools_FormatTitle" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Tools_FormatText" xml:space="preserve">
+    <value>Format removable drives as FAT32, exFAT or NTFS, including FAT32 above 32 GB.</value>
+  </data>
+  <data name="Tools_FlashTitle" xml:space="preserve">
+    <value>Flash image to USB</value>
+  </data>
+  <data name="Tools_FlashText" xml:space="preserve">
+    <value>Write .img files and Linux hybrid ISOs to a USB drive and verify the result by reading it back (SHA-256).</value>
+  </data>
+  <data name="Tools_CleanupTitle" xml:space="preserve">
+    <value>Cache cleanup</value>
+  </data>
+  <data name="Tools_CleanupText" xml:space="preserve">
+    <value>Scan temp folders, browser caches and portable-drive clutter, review the plan, then delete only what you approved.</value>
+  </data>
+</root>

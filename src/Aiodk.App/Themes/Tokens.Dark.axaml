@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- aiodk palette, Dark variant. The only place where colour values live; views use {DynamicResource *Brush}. -->
+  <!-- Window -->
+  <Color x:Key="BackgroundColor">#0E0B14</Color>
+  <SolidColorBrush x:Key="BackgroundBrush" Color="#0E0B14" />
+  <!-- Cards, panels -->
+  <Color x:Key="SurfaceColor">#17121F</Color>
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#17121F" />
+  <!-- Hover, menus -->
+  <Color x:Key="SurfaceRaisedColor">#211A2C</Color>
+  <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#211A2C" />
+  <!-- Dividers, card edges -->
+  <Color x:Key="BorderColor">#2E2540</Color>
+  <SolidColorBrush x:Key="BorderBrush" Color="#2E2540" />
+  <!-- Body text -->
+  <Color x:Key="TextColor">#ECE8F3</Color>
+  <SolidColorBrush x:Key="TextBrush" Color="#ECE8F3" />
+  <!-- Labels, captions -->
+  <Color x:Key="TextMutedColor">#A69DB5</Color>
+  <SolidColorBrush x:Key="TextMutedBrush" Color="#A69DB5" />
+  <!-- Primary buttons, focus ring, active tab -->
+  <Color x:Key="AccentColor">#B14EFF</Color>
+  <SolidColorBrush x:Key="AccentBrush" Color="#B14EFF" />
+  <!-- Hover state -->
+  <Color x:Key="AccentHoverColor">#C77DFF</Color>
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="#C77DFF" />
+  <!-- Label on a violet button -->
+  <Color x:Key="TextOnAccentColor">#0E0B14</Color>
+  <SolidColorBrush x:Key="TextOnAccentBrush" Color="#0E0B14" />
+  <!-- Destructive actions, failing health -->
+  <Color x:Key="DangerColor">#FF5C70</Color>
+  <SolidColorBrush x:Key="DangerBrush" Color="#FF5C70" />
+  <!-- Degraded health -->
+  <Color x:Key="WarningColor">#FFB020</Color>
+  <SolidColorBrush x:Key="WarningBrush" Color="#FFB020" />
+  <!-- Healthy -->
+  <Color x:Key="SuccessColor">#3DDC97</Color>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#3DDC97" />
+
+  <!-- Fluent accent ramp, so built-in controls (selection, toggles, sliders) are violet too. -->
+  <Color x:Key="SystemAccentColor">#B14EFF</Color>
+  <Color x:Key="SystemAccentColorLight1">#C77DFF</Color>
+  <Color x:Key="SystemAccentColorLight2">#D69FFF</Color>
+  <Color x:Key="SystemAccentColorLight3">#E4C1FF</Color>
+  <Color x:Key="SystemAccentColorDark1">#9A3BE6</Color>
+  <Color x:Key="SystemAccentColorDark2">#7F2BC4</Color>
+  <Color x:Key="SystemAccentColorDark3">#651FA0</Color>
+
+  <!-- Fluent integration: violet focus ring (2 px, see Styles.axaml) and selection. -->
+  <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#B14EFF" />
+  <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="#0E0B14" />
+  <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#B14EFF" />
+
+  <!-- Primary (accent) buttons: label colour on violet. -->
+  <SolidColorBrush x:Key="AccentButtonForeground" Color="#0E0B14" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#0E0B14" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#0E0B14" />
+  <SolidColorBrush x:Key="AccentButtonBackground" Color="#B14EFF" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#C77DFF" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#C77DFF" />
+
+  <!-- Flyouts and menus use the raised surface, with a solid (non-transparent) border. -->
+  <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#211A2C" />
+  <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#2E2540" />
+  <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="#211A2C" />
+  <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="#2E2540" />
+  <SolidColorBrush x:Key="ToolTipBackground" Color="#211A2C" />
+  <SolidColorBrush x:Key="ToolTipForeground" Color="#ECE8F3" />
+  <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#2E2540" />
+</ResourceDictionary>

@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write       # create the draft release
+  id-token: write       # build provenance
+  attestations: write
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Check tag matches Directory.Build.props
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          [xml]$props = Get-Content Directory.Build.props
+          $version = ($props.Project.PropertyGroup | Where-Object Version).Version
+          if (-not $tag.StartsWith($version)) { throw "Tag $tag does not match <Version>$version</Version>" }
+          "VERSION=$tag" | Out-File -Append $env:GITHUB_ENV
+
+      - name: Test
+        run: dotnet test --solution Aiodk.sln -c Release
+
+      - name: Publish portable exe
+        run: dotnet publish src/Aiodk.App/Aiodk.App.csproj -c Release -r win-x64 -o publish/win-x64
+
+      # TODO before v1.0: sign aiodk.exe (SignPath Foundation or Azure Trusted Signing).
+      # Unsigned builds trigger SmartScreen warnings.
+
+      - name: Stage assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item publish/win-x64/aiodk.exe "dist/aiodk-$env:VERSION-win-x64-portable.exe"
+          Push-Location dist
+          Get-ChildItem -File | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name
+          } | Out-File -Encoding ascii SHA256SUMS
+          Pop-Location
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*.exe
+
+      - name: Release notes from CHANGELOG.md
+        shell: pwsh
+        run: |
+          $lines = Get-Content CHANGELOG.md
+          $start = ($lines | Select-String -Pattern "^## \[$([regex]::Escape($env:VERSION))\]").LineNumber
+          if (-not $start) { "See CHANGELOG.md." | Out-File notes.md; exit 0 }
+          $rest = $lines[$start..($lines.Length - 1)]
+          $end = ($rest | Select-String -Pattern '^## \[' | Select-Object -First 1).LineNumber
+          $section = if ($end) { $rest[0..($end - 2)] } else { $rest }
+          $section | Out-File -Encoding utf8 notes.md
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $extra = @()
+          if ($env:VERSION -match '-') { $extra += '--prerelease' }
+          $files = Get-ChildItem dist -File | ForEach-Object FullName
+          gh release create "${{ github.ref_name }}" @files --draft --verify-tag --title "aiodk $env:VERSION" --notes-file notes.md @extra

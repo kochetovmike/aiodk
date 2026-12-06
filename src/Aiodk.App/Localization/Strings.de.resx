@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_WindowTitle" xml:space="preserve">
+    <value>aiodk — All-in-One Device Kit</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>All-in-One Device Kit</value>
+  </data>
+  <data name="Language_ButtonTip" xml:space="preserve">
+    <value>Sprache ändern</value>
+  </data>
+  <data name="Theme_SwitchToLight" xml:space="preserve">
+    <value>Zum hellen Design wechseln</value>
+  </data>
+  <data name="Theme_SwitchToDark" xml:space="preserve">
+    <value>Zum dunklen Design wechseln</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Nav_Battery" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Nav_Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Nav_Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Nav_Memory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Nav_Storage" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Nav_Ports" xml:space="preserve">
+    <value>Anschlüsse</value>
+  </data>
+  <data name="Nav_Tools" xml:space="preserve">
+    <value>Werkzeuge</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Wird geladen…</value>
+  </data>
+  <data name="Common_LoadingData" xml:space="preserve">
+    <value>Daten werden gelesen…</value>
+  </data>
+  <data name="Common_Dismiss" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Common_RestartAsAdmin" xml:space="preserve">
+    <value>Als Administrator neu starten</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="Common_Enabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Common_Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Common_Other" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="Common_Manufacturer" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Common_SerialNumber" xml:space="preserve">
+    <value>Seriennummer</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Common_NoTemperatures" xml:space="preserve">
+    <value>Temperaturen werden in dieser Version nicht angezeigt: Windows hat keine zuverlässige integrierte Sensorschnittstelle, und zum Auslesen ist ein Kerneltreiber nötig. Eine optionale Temperaturanzeige ist geplant.</value>
+  </data>
+  <data name="Status_UnavailableTitle" xml:space="preserve">
+    <value>Auf diesem Computer nicht verfügbar</value>
+  </data>
+  <data name="Status_UnavailableText" xml:space="preserve">
+    <value>Die Hardware oder Datenquelle für diesen Bericht ist nicht vorhanden (zum Beispiel kein Akku in einem Desktop-PC).</value>
+  </data>
+  <data name="Status_UnsupportedTitle" xml:space="preserve">
+    <value>Noch nicht unterstützt</value>
+  </data>
+  <data name="Status_UnsupportedText" xml:space="preserve">
+    <value>Diese Version von aiodk kann diese Daten auf Ihrem Betriebssystem noch nicht lesen.</value>
+  </data>
+  <data name="Status_NeedsElevationTitle" xml:space="preserve">
+    <value>Administratorrechte erforderlich</value>
+  </data>
+  <data name="Status_NeedsElevationText" xml:space="preserve">
+    <value>Zum Lesen dieser Daten sind Administratorrechte nötig. Starten Sie aiodk als Administrator neu, um sie zu sehen; alles andere funktioniert auch als Standardbenutzer.</value>
+  </data>
+  <data name="Status_ErrorTitle" xml:space="preserve">
+    <value>Daten konnten nicht gelesen werden</value>
+  </data>
+  <data name="Status_ErrorText" xml:space="preserve">
+    <value>Beim Lesen dieses Berichts ist ein Fehler aufgetreten. Versuchen Sie „Aktualisieren“; wenn es weiterhin fehlschlägt, helfen die Details unten bei einer Fehlermeldung.</value>
+  </data>
+  <data name="Export_AsFormat" xml:space="preserve">
+    <value>Als {0} exportieren</value>
+  </data>
+  <data name="Export_Saved" xml:space="preserve">
+    <value>Gespeichert unter {0}</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Export fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Export_NothingToExport" xml:space="preserve">
+    <value>Noch nichts zu exportieren – dieser Bericht enthält keine Daten.</value>
+  </data>
+  <data name="Unit_B" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Unit_KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Unit_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Unit_GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Unit_TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="Unit_PB" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="Unit_MHzFormat" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="Unit_HzFormat" xml:space="preserve">
+    <value>{0} Hz</value>
+  </data>
+  <data name="Unit_MTsFormat" xml:space="preserve">
+    <value>{0} MT/s</value>
+  </data>
+  <data name="Unit_MWhFormat" xml:space="preserve">
+    <value>{0} mWh</value>
+  </data>
+  <data name="Unit_MbpsFormat" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="Unit_GbpsFormat" xml:space="preserve">
+    <value>{0} Gbit/s</value>
+  </data>
+  <data name="Unit_HoursFormat" xml:space="preserve">
+    <value>{1} {0:plural:Stunde|Stunden}</value>
+  </data>
+  <data name="Duration_DaysHoursMinutes" xml:space="preserve">
+    <value>{0} T. {1} Std. {2} Min.</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+  </data>
+  <data name="Duration_LessThanMinute" xml:space="preserve">
+    <value>&lt; 1 Min.</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Dashboard_Summary" xml:space="preserve">
+    <value>Systemübersicht</value>
+  </data>
+  <data name="Dashboard_CpuLoad" xml:space="preserve">
+    <value>CPU-Auslastung</value>
+  </data>
+  <data name="Dashboard_Memory" xml:space="preserve">
+    <value>Belegter Arbeitsspeicher</value>
+  </data>
+  <data name="Dashboard_MemoryCaption" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="Dashboard_Battery" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Dashboard_NoBattery" xml:space="preserve">
+    <value>Kein Akku</value>
+  </data>
+  <data name="Dashboard_NoBatteryAc" xml:space="preserve">
+    <value>Kein Akku · Netzbetrieb</value>
+  </data>
+  <data name="Dashboard_Uptime" xml:space="preserve">
+    <value>Laufzeit</value>
+  </data>
+  <data name="Dashboard_UptimeCaption" xml:space="preserve">
+    <value>Seit dem letzten Systemstart</value>
+  </data>
+  <data name="Dashboard_CpuCard" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Dashboard_GpuCard" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Dashboard_MemoryCard" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Dashboard_StorageCard" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Dashboard_BatteryCard" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Dashboard_Model" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Dashboard_NotAvailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Dashboard_Disks" xml:space="preserve">
+    <value>Datenträger</value>
+  </data>
+  <data name="Dashboard_TotalCapacity" xml:space="preserve">
+    <value>Gesamtkapazität</value>
+  </data>
+  <data name="Dashboard_DiskHealth" xml:space="preserve">
+    <value>Datenträgerzustand (BS)</value>
+  </data>
+  <data name="Dashboard_AllDisksOk" xml:space="preserve">
+    <value>Keine Probleme gemeldet</value>
+  </data>
+  <data name="Dashboard_Elevated" xml:space="preserve">
+    <value>Läuft als Administrator – alle Daten sind verfügbar.</value>
+  </data>
+  <data name="Dashboard_NotElevated" xml:space="preserve">
+    <value>Läuft als Standardbenutzer – manche Daten (SMART, Ports anderer Benutzer) erfordern Administratorrechte.</value>
+  </data>
+  <data name="Dashboard_ExportFull" xml:space="preserve">
+    <value>Vollständiger Systembericht ({0})</value>
+  </data>
+  <data name="Battery_Title" xml:space="preserve">
+    <value>Akkubericht</value>
+  </data>
+  <data name="Battery_Charge" xml:space="preserve">
+    <value>Ladestand</value>
+  </data>
+  <data name="Battery_Health" xml:space="preserve">
+    <value>Zustand (Kapazität vs. Nennwert)</value>
+  </data>
+  <data name="Battery_DesignCapacity" xml:space="preserve">
+    <value>Nennkapazität</value>
+  </data>
+  <data name="Battery_FullChargeCapacity" xml:space="preserve">
+    <value>Kapazität bei voller Ladung</value>
+  </data>
+  <data name="Battery_CycleCount" xml:space="preserve">
+    <value>Ladezyklen</value>
+  </data>
+  <data name="Battery_Chemistry" xml:space="preserve">
+    <value>Zellchemie</value>
+  </data>
+  <data name="Battery_PowerSource" xml:space="preserve">
+    <value>Stromquelle</value>
+  </data>
+  <data name="Battery_OnAc" xml:space="preserve">
+    <value>Am Netzteil</value>
+  </data>
+  <data name="Battery_OnBattery" xml:space="preserve">
+    <value>Akkubetrieb</value>
+  </data>
+  <data name="Battery_Charging" xml:space="preserve">
+    <value>Wird geladen</value>
+  </data>
+  <data name="Battery_NoneTitle" xml:space="preserve">
+    <value>Kein Akku gefunden</value>
+  </data>
+  <data name="Battery_NoneText" xml:space="preserve">
+    <value>Dieser Computer meldet keinen Akku.</value>
+  </data>
+  <data name="Battery_HealthNote" xml:space="preserve">
+    <value>Der Zustand vergleicht die aktuelle Kapazität bei voller Ladung mit der Nennkapazität. Unter etwa 80 % fällt die Laufzeit spürbar kürzer aus.</value>
+  </data>
+  <data name="Cpu_Title" xml:space="preserve">
+    <value>CPU-Bericht</value>
+  </data>
+  <data name="Cpu_Architecture" xml:space="preserve">
+    <value>Architektur</value>
+  </data>
+  <data name="Cpu_Cores" xml:space="preserve">
+    <value>Kerne</value>
+  </data>
+  <data name="Cpu_LogicalProcessors" xml:space="preserve">
+    <value>Logische Prozessoren</value>
+  </data>
+  <data name="Cpu_BaseClock" xml:space="preserve">
+    <value>Basistakt</value>
+  </data>
+  <data name="Cpu_CurrentClock" xml:space="preserve">
+    <value>Aktueller Takt</value>
+  </data>
+  <data name="Cpu_Load" xml:space="preserve">
+    <value>Auslastung</value>
+  </data>
+  <data name="Cpu_Performance" xml:space="preserve">
+    <value>Leistung vs. Basistakt</value>
+  </data>
+  <data name="Cpu_L2Cache" xml:space="preserve">
+    <value>L2-Cache</value>
+  </data>
+  <data name="Cpu_L3Cache" xml:space="preserve">
+    <value>L3-Cache</value>
+  </data>
+  <data name="Cpu_Socket" xml:space="preserve">
+    <value>Sockel</value>
+  </data>
+  <data name="Cpu_Virtualization" xml:space="preserve">
+    <value>Virtualisierung</value>
+  </data>
+  <data name="Cpu_PerformanceNote" xml:space="preserve">
+    <value>Leistung über 100 % bedeutet Boost; deutlich unter 100 % unter Last kann auf thermische Drosselung oder Leistungsdrosselung hindeuten.</value>
+  </data>
+  <data name="Gpu_Title" xml:space="preserve">
+    <value>GPU-Bericht</value>
+  </data>
+  <data name="Gpu_Subtitle" xml:space="preserve">
+    <value>Modell, Speicher, Treiber und Stabilitätsverlauf. Einen herstellerübergreifenden „GPU-Zustand“ gibt es nicht – dies ist ein Bericht, kein Gesundheitscheck.</value>
+  </data>
+  <data name="Gpu_Vendor" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Gpu_Vram" xml:space="preserve">
+    <value>Grafikspeicher</value>
+  </data>
+  <data name="Gpu_DriverVersion" xml:space="preserve">
+    <value>Treiberversion</value>
+  </data>
+  <data name="Gpu_DriverDate" xml:space="preserve">
+    <value>Treiberdatum</value>
+  </data>
+  <data name="Gpu_Resolution" xml:space="preserve">
+    <value>Anzeigemodus</value>
+  </data>
+  <data name="Gpu_Load" xml:space="preserve">
+    <value>Auslastung</value>
+  </data>
+  <data name="Gpu_DriverResets" xml:space="preserve">
+    <value>Treiber-Resets (30 Tage)</value>
+  </data>
+  <data name="Gpu_ResetsNote" xml:space="preserve">
+    <value>Treiber-Resets sind Wiederherstellungen des Anzeigetreibers (Windows-Ereignis 4101). Häufige Resets können auf Treiber-, Strom- oder Hardwareprobleme hindeuten.</value>
+  </data>
+  <data name="Memory_Title" xml:space="preserve">
+    <value>Arbeitsspeicherbericht</value>
+  </data>
+  <data name="Memory_Summary" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Memory_Total" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="Memory_Available" xml:space="preserve">
+    <value>Verfügbar</value>
+  </data>
+  <data name="Memory_InUse" xml:space="preserve">
+    <value>Belegt</value>
+  </data>
+  <data name="Memory_Slots" xml:space="preserve">
+    <value>Steckplätze</value>
+  </data>
+  <data name="Memory_SlotsUsedFormat" xml:space="preserve">
+    <value>{0} von {1} {1:plural:Steckplatz|Steckplätzen} belegt</value>
+  </data>
+  <data name="Memory_ModulesFormat" xml:space="preserve">
+    <value>{0} {0:plural:Modul|Module}</value>
+  </data>
+  <data name="Memory_PartNumber" xml:space="preserve">
+    <value>Teilenummer</value>
+  </data>
+  <data name="Memory_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Memory_FormFactor" xml:space="preserve">
+    <value>Bauform</value>
+  </data>
+  <data name="Memory_RatedSpeed" xml:space="preserve">
+    <value>Nenngeschwindigkeit</value>
+  </data>
+  <data name="Memory_ConfiguredSpeed" xml:space="preserve">
+    <value>Läuft mit</value>
+  </data>
+  <data name="Memory_Bank" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="Memory_SlowerNote" xml:space="preserve">
+    <value>Dieses Modul läuft langsamer als seine Nenngeschwindigkeit. Prüfen Sie das XMP/EXPO-Profil im BIOS/UEFI; gemischte Module können die Geschwindigkeit ebenfalls senken.</value>
+  </data>
+  <data name="Storage_Title" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Storage_DisksHeading" xml:space="preserve">
+    <value>Datenträger</value>
+  </data>
+  <data name="Storage_DiskCount" xml:space="preserve">
+    <value>{0} {0:plural:Datenträger|Datenträger}</value>
+  </data>
+  <data name="Storage_DiskN" xml:space="preserve">
+    <value>Datenträger {0}</value>
+  </data>
+  <data name="Storage_DiskNumber" xml:space="preserve">
+    <value>Datenträgernummer</value>
+  </data>
+  <data name="Storage_Size" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Storage_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Storage_PartitionStyle" xml:space="preserve">
+    <value>Partitionsstil</value>
+  </data>
+  <data name="Storage_OsHealthStatus" xml:space="preserve">
+    <value>Zustand (laut Betriebssystem)</value>
+  </data>
+  <data name="Storage_BadgeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Storage_BadgeBoot" xml:space="preserve">
+    <value>Boot</value>
+  </data>
+  <data name="Storage_BadgeRemovable" xml:space="preserve">
+    <value>Wechseldatenträger</value>
+  </data>
+  <data name="Storage_BadgeOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Storage_BadgeReadOnly" xml:space="preserve">
+    <value>Schreibgeschützt</value>
+  </data>
+  <data name="Storage_Volumes" xml:space="preserve">
+    <value>Volumes</value>
+  </data>
+  <data name="Storage_NoLetter" xml:space="preserve">
+    <value>(kein Laufwerksbuchstabe)</value>
+  </data>
+  <data name="Storage_VolumeUsage" xml:space="preserve">
+    <value>{0} frei von {1}</value>
+  </data>
+  <data name="Storage_HealthHeading" xml:space="preserve">
+    <value>Zustand (SMART)</value>
+  </data>
+  <data name="Storage_HealthIntro" xml:space="preserve">
+    <value>Aus den eigenen SMART-/NVMe-Zustandsdaten des Laufwerks gelesen. Laufwerke hinter den meisten USB-Adaptern können sie nicht melden.</value>
+  </data>
+  <data name="Storage_ExportDisks" xml:space="preserve">
+    <value>Datenträgerübersicht ({0})</value>
+  </data>
+  <data name="Storage_ExportSmart" xml:space="preserve">
+    <value>SMART-Zustand ({0})</value>
+  </data>
+  <data name="Disk_BusVirtual" xml:space="preserve">
+    <value>Virtuell</value>
+  </data>
+  <data name="Health_Healthy" xml:space="preserve">
+    <value>In Ordnung</value>
+  </data>
+  <data name="Health_Warning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="Health_Failing" xml:space="preserve">
+    <value>Fällt aus</value>
+  </data>
+  <data name="Health_Unhealthy" xml:space="preserve">
+    <value>Fehlerhaft</value>
+  </data>
+  <data name="Health_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Health_NotThroughAdapter" xml:space="preserve">
+    <value>Zustand über diesen Adapter nicht verfügbar</value>
+  </data>
+  <data name="Health_NotThroughAdapterText" xml:space="preserve">
+    <value>Dieses Laufwerk hängt an einer USB-Brücke, die SMART-Befehle blockiert, daher kann sein Zustand nicht gelesen werden. Das bedeutet weder, dass es in Ordnung ist, noch dass es ausfällt.</value>
+  </data>
+  <data name="Health_Temperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="Health_PowerOnHours" xml:space="preserve">
+    <value>Betriebszeit</value>
+  </data>
+  <data name="Health_PowerCycles" xml:space="preserve">
+    <value>Einschaltvorgänge</value>
+  </data>
+  <data name="Health_PercentageUsed" xml:space="preserve">
+    <value>Verschleiß (verbraucht)</value>
+  </data>
+  <data name="Health_MediaErrors" xml:space="preserve">
+    <value>Medienfehler</value>
+  </data>
+  <data name="Health_Reallocated" xml:space="preserve">
+    <value>Neu zugewiesene Sektoren</value>
+  </data>
+  <data name="Health_Pending" xml:space="preserve">
+    <value>Ausstehende Sektoren</value>
+  </data>
+  <data name="Health_ReadErrors" xml:space="preserve">
+    <value>Lesefehler (gesamt)</value>
+  </data>
+  <data name="Health_WriteErrors" xml:space="preserve">
+    <value>Schreibfehler (gesamt)</value>
+  </data>
+  <data name="Health_Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Health_SourceReliability" xml:space="preserve">
+    <value>Windows-Zuverlässigkeitszähler</value>
+  </data>
+  <data name="Health_SourceNvmeLog" xml:space="preserve">
+    <value>NVMe-Zustandsprotokoll</value>
+  </data>
+  <data name="Health_AttributesHeader" xml:space="preserve">
+    <value>SMART-Attribute ({0})</value>
+  </data>
+  <data name="Health_AttrName" xml:space="preserve">
+    <value>Attribut</value>
+  </data>
+  <data name="Health_AttrValue" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="Health_AttrWorst" xml:space="preserve">
+    <value>Schlechtester</value>
+  </data>
+  <data name="Health_AttrThreshold" xml:space="preserve">
+    <value>Schwelle</value>
+  </data>
+  <data name="Health_AttrRaw" xml:space="preserve">
+    <value>Rohwert</value>
+  </data>
+  <data name="Ports_Title" xml:space="preserve">
+    <value>Anschlüsse</value>
+  </data>
+  <data name="Ports_Network" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="Ports_CableNote" xml:space="preserve">
+    <value>Zeigt die ausgehandelte Verbindungsgeschwindigkeit jedes Geräts. Kein Betriebssystem kann die Fähigkeiten eines Kabels selbst auslesen; verbindet sich ein schnelles Gerät langsamer, sind wahrscheinlich Kabel oder Anschluss der Engpass.</value>
+  </data>
+  <data name="Ports_ControllerCount" xml:space="preserve">
+    <value>USB-Controller ({0})</value>
+  </data>
+  <data name="Ports_DeviceCount" xml:space="preserve">
+    <value>Angeschlossene Geräte ({0})</value>
+  </data>
+  <data name="Ports_HubPort" xml:space="preserve">
+    <value>{0}, Anschluss {1}</value>
+  </data>
+  <data name="Ports_LinkSpeed" xml:space="preserve">
+    <value>Verbindung</value>
+  </data>
+  <data name="Ports_DeviceMax" xml:space="preserve">
+    <value>Gerät max.:</value>
+  </data>
+  <data name="Ports_SlowLinkWarning" xml:space="preserve">
+    <value>Gerät unterstützt {0}, verbunden mit {1} – Kabel oder Anschluss könnten der Engpass sein.</value>
+  </data>
+  <data name="Ports_ColProtocol" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Ports_ColLocal" xml:space="preserve">
+    <value>Lokale Adresse</value>
+  </data>
+  <data name="Ports_ColRemote" xml:space="preserve">
+    <value>Remoteadresse</value>
+  </data>
+  <data name="Ports_ColState" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Ports_ColProcess" xml:space="preserve">
+    <value>Prozess</value>
+  </data>
+  <data name="Ports_FilterPlaceholder" xml:space="preserve">
+    <value>Nach Adresse, Port, Prozess oder PID filtern</value>
+  </data>
+  <data name="Ports_ListeningOnly" xml:space="preserve">
+    <value>Nur lauschende</value>
+  </data>
+  <data name="Ports_EndpointSummary" xml:space="preserve">
+    <value>{0} von {1} {1:plural:Endpunkt|Endpunkten} angezeigt</value>
+  </data>
+  <data name="Ports_NotElevatedNote" xml:space="preserve">
+    <value>Ausführung als Standardbenutzer: Prozesse anderer Benutzer und Dienste werden möglicherweise nicht angezeigt. Starten Sie als Administrator neu, um alle Besitzer zu sehen.</value>
+  </data>
+  <data name="Ports_ExportUsb" xml:space="preserve">
+    <value>USB-Geräte ({0})</value>
+  </data>
+  <data name="Ports_ExportNet" xml:space="preserve">
+    <value>Netzwerkports ({0})</value>
+  </data>
+  <data name="Tools_Title" xml:space="preserve">
+    <value>Werkzeuge</value>
+  </data>
+  <data name="Tools_Subtitle" xml:space="preserve">
+    <value>Werkzeuge, die auf Datenträger schreiben, kommen in einer späteren Version.</value>
+  </data>
+  <data name="Tools_SafetyNote" xml:space="preserve">
+    <value>Diese Werkzeuge schreiben auf Datenträger oder löschen sie. Sie werden erst ausgeliefert, wenn die Sicherheitsschicht von aiodk ihre Tests besteht: Der Systemdatenträger ist immer ausgeblendet, Ziele werden direkt vor dem Schreiben anhand von Nummer, Seriennummer und Größe geprüft, und Sie bestätigen durch Eingabe der Größe oder Bezeichnung.</value>
+  </data>
+  <data name="Tools_ComingLater" xml:space="preserve">
+    <value>Kommt in einer späteren Version</value>
+  </data>
+  <data name="Tools_RiskLow" xml:space="preserve">
+    <value>Schreibt eine temporäre Datei</value>
+  </data>
+  <data name="Tools_RiskMedium" xml:space="preserve">
+    <value>Löscht Dateien</value>
+  </data>
+  <data name="Tools_RiskHigh" xml:space="preserve">
+    <value>Löscht einen Datenträger</value>
+  </data>
+  <data name="Tools_RiskHighest" xml:space="preserve">
+    <value>Überschreibt ein ganzes Laufwerk</value>
+  </data>
+  <data name="Tools_BenchmarkTitle" xml:space="preserve">
+    <value>Datenträger-Benchmark &amp; Verbindungstest</value>
+  </data>
+  <data name="Tools_BenchmarkText" xml:space="preserve">
+    <value>Misst die echte Lese-/Schreibgeschwindigkeit unter Umgehung der Betriebssystem-Caches. Mit einer schnellen SSD am anderen Ende zeigt er, ob eine USB-Verbindung mit voller Geschwindigkeit läuft – das Kabel selbst kann er nicht prüfen.</value>
+  </data>
+  <data name="Tools_FormatTitle" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Tools_FormatText" xml:space="preserve">
+    <value>Formatiert Wechseldatenträger als FAT32, exFAT oder NTFS, auch FAT32 über 32 GB.</value>
+  </data>
+  <data name="Tools_FlashTitle" xml:space="preserve">
+    <value>Image auf USB schreiben</value>
+  </data>
+  <data name="Tools_FlashText" xml:space="preserve">
+    <value>Schreibt .img-Dateien und Linux-Hybrid-ISOs auf ein USB-Laufwerk und prüft das Ergebnis durch Zurücklesen (SHA-256).</value>
+  </data>
+  <data name="Tools_CleanupTitle" xml:space="preserve">
+    <value>Cache-Bereinigung</value>
+  </data>
+  <data name="Tools_CleanupText" xml:space="preserve">
+    <value>Durchsucht temporäre Ordner, Browser-Caches und Datenmüll auf mobilen Laufwerken; Sie prüfen den Plan, danach wird nur das Genehmigte gelöscht.</value>
+  </data>
+</root>

@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Aiodk.App.ViewModels"
+        xmlns:c="using:Aiodk.App.Controls"
+        x:Class="Aiodk.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{Binding WindowTitle}"
+        Width="1200" Height="780"
+        MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <c:TopBar DockPanel.Dock="Top" />
+    <!-- The current page; its view comes from ViewLocator. Pages are created on open and released on leave. -->
+    <ContentControl Name="PageHost" Content="{Binding CurrentPage}" />
+  </DockPanel>
+</Window>

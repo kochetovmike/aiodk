@@ -1,0 +1,363 @@
+using Aiodk.App.Localization;
+using Aiodk.App.ViewModels;
+using Aiodk.App.Views;
+using Aiodk.Core.Models;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Xunit;
+
+namespace Aiodk.App.Tests;
+
+public sealed class MainWindowTests
+{
+    private static string ScreenshotDir
+    {
+        get
+        {
+            var dir = Environment.GetEnvironmentVariable("AIODK_SCREENSHOTS")
+                ?? Path.Combine(AppContext.BaseDirectory, "screenshots");
+            Directory.CreateDirectory(dir);
+            return dir;
+        }
+    }
+
+    private static (MainWindow Window, MainViewModel Vm) Open(double width = 1200, double height = 780)
+    {
+        var services = TestAppBuilder.Services;
+        var vm = new MainViewModel(services);
+        var window = new MainWindow { DataContext = vm, Width = width, Height = height };
+        window.Show();
+        Pump();
+        return (window, vm);
+    }
+
+    private static void Pump()
+    {
+        for (var i = 0; i < 3; i++)
+        {
+            Dispatcher.UIThread.RunJobs();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        }
+    }
+
+    private static void Snap(Window window, string name)
+    {
+        Pump();
+        var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("No frame rendered.");
+        frame.Save(Path.Combine(ScreenshotDir, name + ".png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+    }
+
+    private static IEnumerable<string> AllText(Visual root) =>
+        root.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text ?? string.Empty);
+
+    [Fact]
+    public void Dashboard_renders_live_tiles_and_summary()
+    {
+        Ui.Run(() =>
+        {
+            TestAppBuilder.Services.SetLanguage("en");
+            var (window, vm) = Open();
+            try
+            {
+                var dash = Assert.IsType<DashboardViewModel>(vm.CurrentPage);
+                Assert.True(dash.IsPolling);
+                Assert.Equal("23%", dash.CpuTile.Value);
+                Assert.Contains(dash.SummaryCards, c => c.Title == "Processor");
+
+                var texts = AllText(window).ToList();
+                Assert.Contains("Dashboard", texts);
+                Assert.Contains("CPU load", texts);
+                Assert.Contains(texts, t => t.Contains("Running as standard user", StringComparison.Ordinal));
+            }
+            finally
+            {
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
+    public void Leaving_a_page_disposes_it_and_minimizing_stops_polling()
+    {
+        Ui.Run(() =>
+        {
+            var (window, vm) = Open();
+            try
+            {
+                var dash = Assert.IsType<DashboardViewModel>(vm.CurrentPage);
+                Assert.True(dash.IsPolling);
+
+                window.WindowState = WindowState.Minimized;
+                Pump();
+                Assert.False(dash.IsPolling);
+
+                window.WindowState = WindowState.Normal;
+                Pump();
+                Assert.True(dash.IsPolling);
+
+                vm.Navigate(PageKind.Battery);
+                Pump();
+                Assert.False(dash.IsPolling);
+                Assert.IsType<BatteryViewModel>(vm.CurrentPage);
+                Assert.Equal(PageKind.Battery, vm.SelectedTab?.Kind);
+            }
+            finally
+            {
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
+    public void Language_switch_updates_tabs_and_page_without_restart()
+    {
+        Ui.Run(() =>
+        {
+            var (window, vm) = Open();
+            try
+            {
+                vm.Navigate(PageKind.Storage);
+                Pump();
+                vm.SetLanguageCommand.Execute("de");
+                Pump();
+                var texts = AllText(window).ToList();
+                Assert.Contains("Übersicht", texts);
+                Assert.Contains("Speicher", texts);
+                Assert.Contains("DE", texts);
+                Assert.Contains(texts, t => t == "2 Datenträger");
+
+                vm.SetLanguageCommand.Execute("ru");
+                Pump();
+                texts = AllText(window).ToList();
+                Assert.Contains("Обзор", texts);
+                Assert.Contains("Состояние недоступно через этот адаптер", texts);
+            }
+            finally
+            {
+                vm.SetLanguageCommand.Execute("en");
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
+    public void Theme_toggle_flips_variant_and_tooltip()
+    {
+        Ui.Run(() =>
+        {
+            var (window, vm) = Open();
+            try
+            {
+                Assert.True(vm.IsDarkTheme);
+                Assert.Equal(ThemeVariant.Dark, Application.Current!.ActualThemeVariant);
+                Assert.Equal("Switch to light theme", vm.ThemeToggleTip);
+
+                vm.ToggleThemeCommand.Execute(null);
+                Pump();
+                Assert.Equal(ThemeVariant.Light, Application.Current.ActualThemeVariant);
+                Assert.Equal("Switch to dark theme", vm.ThemeToggleTip);
+            }
+            finally
+            {
+                if (!vm.IsDarkTheme)
+                {
+                    vm.ToggleThemeCommand.Execute(null);
+                }
+
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
+    public void Needs_elevation_shows_restart_button()
+    {
+        Ui.Run(() =>
+        {
+            TestAppBuilder.Backend.SmartStatus = ProbeStatus.NeedsElevation;
+            var (window, vm) = Open();
+            try
+            {
+                vm.Navigate(PageKind.Storage);
+                Pump();
+                var storage = Assert.IsType<StorageViewModel>(vm.CurrentPage);
+                Assert.True(storage.HealthSection.NeedsElevation);
+                Assert.True(storage.HealthSection.CanRestartElevated);
+                Assert.Contains("Administrator rights needed", AllText(window));
+                Snap(window, "storage-needs-elevation-en-dark");
+
+                storage.HealthSection.RestartElevatedCommand.Execute(null);
+                Assert.True(TestAppBuilder.Backend.RestartRequests > 0);
+            }
+            finally
+            {
+                TestAppBuilder.Backend.SmartStatus = ProbeStatus.Ok;
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
+    public void Export_failure_is_shown_as_notice()
+    {
+        Ui.Run(() =>
+        {
+            var (window, vm) = Open();
+            try
+            {
+                vm.Navigate(PageKind.Cpu);
+                Pump();
+                var page = vm.CurrentPage!;
+                // The headless test has no file saver, and the exporter may still be a stub: either way, a notice, no crash.
+                page.ExportOptions[0].Execute().GetAwaiter().GetResult();
+                Pump();
+                Assert.True(page.HasNotice);
+                Assert.True(page.NoticeIsError);
+            }
+            finally
+            {
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    public static TheoryData<string, string, PageKind> ScreenshotCases()
+    {
+        var data = new TheoryData<string, string, PageKind>();
+        foreach (var lang in new[] { "en", "de", "ru" })
+        {
+            foreach (var page in Enum.GetValues<PageKind>())
+            {
+                data.Add(lang, "dark", page);
+            }
+        }
+
+        data.Add("en", "light", PageKind.Dashboard);
+        data.Add("de", "light", PageKind.Storage);
+        data.Add("ru", "light", PageKind.Ports);
+        return data;
+    }
+
+    /// <summary>Renders every page in every language (and some in light mode) to PNGs for visual review.</summary>
+    [Theory]
+    [MemberData(nameof(ScreenshotCases))]
+    public void Render_page(string language, string theme, PageKind page)
+    {
+        Ui.Run(() =>
+        {
+            var services = TestAppBuilder.Services;
+            services.SetLanguage(language);
+            services.SetTheme(theme == "dark");
+            var (window, vm) = Open(960, 640);
+            try
+            {
+                vm.Navigate(page);
+                Pump();
+                if (vm.CurrentPage is PortsViewModel ports && language == "ru")
+                {
+                    ports.SelectedSubTab = 1;
+                    Pump();
+                }
+
+                Snap(window, $"{page.ToString().ToLowerInvariant()}-{language}-{theme}");
+                Assert.DoesNotContain(AllText(window), t => t.StartsWith('[') && t.EndsWith(']'));
+            }
+            finally
+            {
+                services.SetLanguage("en");
+                services.SetTheme(true);
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Theory]
+    [InlineData(PageKind.Storage, "en")]
+    [InlineData(PageKind.Storage, "ru")]
+    [InlineData(PageKind.Memory, "de")]
+    [InlineData(PageKind.Dashboard, "de")]
+    public void Render_full_height(PageKind page, string language)
+    {
+        Ui.Run(() =>
+        {
+            TestAppBuilder.Services.SetLanguage(language);
+            var (window, vm) = Open(1200, 1500);
+            try
+            {
+                vm.Navigate(page);
+                Pump();
+                Snap(window, $"{page.ToString().ToLowerInvariant()}-full-{language}");
+            }
+            finally
+            {
+                TestAppBuilder.Services.SetLanguage("en");
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
+    public void Language_menu_and_flags_render()
+    {
+        Ui.Run(() =>
+        {
+            TestAppBuilder.Services.SetLanguage("en");
+            var (window, vm) = Open(960, 640);
+            try
+            {
+                var button = window.GetVisualDescendants().OfType<Button>().First(b => b.Name == "LanguageButton");
+                button.Flyout!.ShowAt(button);
+                Pump();
+                Snap(window, "language-menu-en-dark");
+                var menu = (MenuFlyout)button.Flyout;
+                var items = menu.Items.OfType<MenuItem>().ToList();
+                Assert.Equal(3, items.Count);
+                Assert.All(items, i => Assert.Same(vm, i.DataContext));
+                Assert.All(items, i => Assert.NotNull(i.Command));
+
+                // Clicking DE switches the language.
+                items[1].Command!.Execute(items[1].CommandParameter);
+                Pump();
+                Assert.Equal("DE", vm.LanguageCode);
+                button.Flyout.Hide();
+                vm.SetLanguageCommand.Execute("en");
+            }
+            finally
+            {
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
+    public void Fmt_duration_is_localized()
+    {
+        Ui.Run(() =>
+        {
+            try
+            {
+                Localizer.Instance.SetLanguage("ru");
+                Assert.Equal("3 д 4 ч 12 мин", Fmt.Duration(new TimeSpan(3, 4, 12, 0)));
+                Localizer.Instance.SetLanguage("de");
+                Assert.Equal("5.312 Stunden", Fmt.Hours(5312));
+            }
+            finally
+            {
+                Localizer.Instance.SetLanguage("en");
+            }
+        });
+    }
+}

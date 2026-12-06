@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Aiodk.App.ViewModels"
+             xmlns:c="using:Aiodk.App.Controls"
+             xmlns:l="using:Aiodk.App.Localization"
+             x:Class="Aiodk.App.Views.ToolsView"
+             x:DataType="vm:ToolsViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="24,20,24,24" Spacing="16">
+      <c:PageHeader />
+
+      <Border Classes="banner">
+        <Grid ColumnDefinitions="Auto,*">
+          <PathIcon Classes="muted" Data="{StaticResource Icon.Lock}" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Top" />
+          <TextBlock Grid.Column="1" Text="{l:Tr Tools_SafetyNote}" TextWrapping="Wrap" />
+        </Grid>
+      </Border>
+
+      <ItemsControl ItemsSource="{Binding Tools}" ItemsPanel="{StaticResource WrapItemsPanel}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:ToolItem">
+            <Border Classes="card" Width="360">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="{Binding Title}" />
+                <WrapPanel ItemSpacing="6" LineSpacing="6">
+                  <Border Classes="badge">
+                    <TextBlock Text="{l:Tr Tools_ComingLater}" />
+                  </Border>
+                  <Border Classes="badge" Classes.danger="{Binding IsDestructive}">
+                    <TextBlock Text="{Binding Risk}" />
+                  </Border>
+                </WrapPanel>
+                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

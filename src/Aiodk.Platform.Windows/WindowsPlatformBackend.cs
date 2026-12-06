@@ -1,0 +1,51 @@
+using System.Runtime.InteropServices;
+using Aiodk.Core.Abstractions;
+using Aiodk.Platform.Windows.Elevation;
+using Aiodk.Platform.Windows.Native;
+using Aiodk.Platform.Windows.Probes;
+
+namespace Aiodk.Platform.Windows;
+
+/// <summary>
+/// Windows implementation of every Core probe: CIM through Microsoft.Management.Infrastructure (in-process, no PowerShell),
+/// plus a few CsWin32 P/Invokes for USB link speed, battery IOCTLs, the NVMe health log and the dashboard metrics.
+/// Construct only on Windows 10 or later; elsewhere the constructor throws <see cref="PlatformNotSupportedException"/>.
+/// </summary>
+public sealed class WindowsPlatformBackend : IPlatformBackend
+{
+    public WindowsPlatformBackend()
+    {
+        if (!OperatingSystem.IsWindowsVersionAtLeast(10))
+        {
+            throw new PlatformNotSupportedException("WindowsPlatformBackend requires Windows 10 or later.");
+        }
+
+        var elevation = new WindowsElevation();
+        Elevation = elevation;
+        Battery = new BatteryProbe();
+        Cpu = new CpuProbe();
+        Gpu = new GpuProbe();
+        Memory = new MemoryProbe();
+        Disks = new DiskProbe();
+        Smart = new SmartProbe(elevation);
+        Usb = new UsbProbe();
+        NetPorts = new NetPortProbe(elevation);
+        Live = new LiveMetricsProbe();
+    }
+
+    public string OsName => "Windows";
+
+    /// <summary>e.g. "10.0.26100" (build number; Windows 11 is 10.0.22000+).</summary>
+    public string OsVersion => Environment.OSVersion.Version.ToString(3) is var v && !string.IsNullOrEmpty(v) ? v : RuntimeInformation.OSDescription;
+
+    public IBatteryProbe Battery { get; }
+    public ICpuProbe Cpu { get; }
+    public IGpuProbe Gpu { get; }
+    public IMemoryProbe Memory { get; }
+    public IDiskProbe Disks { get; }
+    public ISmartProbe Smart { get; }
+    public IUsbProbe Usb { get; }
+    public INetPortProbe NetPorts { get; }
+    public ILiveMetricsProbe Live { get; }
+    public IElevation Elevation { get; }
+}

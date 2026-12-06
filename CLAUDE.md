@@ -1,0 +1,67 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project status
+
+aiodk (All-in-One Device Kit) is a portable device-utility app. **v0.1 is a read-only Windows app**: battery/CPU/GPU/memory reports, disk inventory, SMART health, USB and network ports, and JSON/HTML report export. Destructive tools (benchmark, format, flash, cleanup), the elevated helper, and the macOS/Linux backends are later milestones. The design source of truth is `Portable Utilities App Architecture & Plan (1).md`.
+
+## Commands
+
+Requires the .NET 10 SDK. `global.json` selects the **Microsoft.Testing.Platform** test runner (xunit v3), so `dotnet test` uses `--solution`/`--project` syntax; classic VSTest-style `dotnet test Aiodk.sln` fails.
+
+```sh
+dotnet build Aiodk.sln                                   # TreatWarningsAsErrors is on: keep 0 warnings
+dotnet test --solution Aiodk.sln                         # all tests
+dotnet test --project tests/Aiodk.Core.Tests/Aiodk.Core.Tests.csproj
+dotnet test --project tests/Aiodk.Core.Tests/Aiodk.Core.Tests.csproj --filter-method "*SmartctlJsonParserTests*"   # single test/class
+dotnet format Aiodk.sln --verify-no-changes              # CI format check (LF line endings per .editorconfig)
+dotnet run --project src/Aiodk.App                       # run the app
+dotnet build src/Aiodk.App -p:AiodkNoPlatform=true       # UI only, with UnsupportedPlatformBackend
+dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64   # single-file, self-contained, trimmed aiodk.exe
+```
+
+- The repo uses SHA-256 git object ids, so SourceLink is disabled in `Directory.Build.props`.
+- Package versions are central in `Directory.Packages.props`; `nuget.config` pins nuget.org as the only source.
+- `Directory.Build.props` holds `<Version>` (bumped at release), .NET 10, nullable, warnings as errors, and workstation non-concurrent GC. Don't enable `InvariantGlobalization`: it breaks DE/RU number formatting.
+- The app uses software rendering (`Win32RenderingMode.Software` in `Program.cs`). The GPU renderer pushed the working set to ~180 MB vs ~100 MB, over the 120 MB budget.
+
+## Architecture
+
+One solution, a shared core and UI, and a thin backend per OS behind common interfaces.
+
+- **`src/Aiodk.Core`**: all shared logic, **no OS calls**, trim/AOT-compatible. `Abstractions/`: every read-only tool is an `IProbe<TReport>` returning `ProbeResult<T>`. Probes don't throw for expected conditions; they return `Unavailable` / `NeedsElevation` / `Unsupported` / `Error`, and the UI renders a card per status. `IPlatformBackend` bundles the probes; `UnsupportedPlatformBackend` covers OSes without an implementation. `Models/`: records that must stay in sync with `schemas/*.schema.json` (a test validates exporter output against the schemas). `Smart/`: smartctl runner and `--json` parser. `Reports/`: JSON via the source-generated `Serialization/AiodkJsonContext` (register new envelope types there) and self-contained HTML. Planned, not yet present: `Safety/`, `Cleanup/`, `Benchmark/`, `Flash/`, `IDiskWriter`, `ICleanupTargets`.
+- **Tests:** xunit v3. Core tests use fixtures in `tests/fixtures/`. Windows tests cover the pure `internal static` CIM→model mappers in `Platform.Windows/Cim/` and run smoke tests on the real machine. `tests/Aiodk.App.Tests` drives the UI through `HeadlessUnitTestSession` via the `Ui.Run(...)` helper, because `[AvaloniaFact]` fails discovery with xunit.v3 4.x.
+- **`src/Aiodk.App`**: Avalonia UI. Talks only to Core interfaces; `Program.cs` wires in the platform backend.
+- **`src/Aiodk.Platform.{Windows,MacOS,Linux}`**: one implementation of the Core interfaces per OS. Each release references only its own platform project.
+- **`src/Aiodk.Helper`**: elevated helper with a **fixed command list** that validates every argument itself. The app always runs unelevated; anything needing admin/root goes through the helper (Windows: same exe relaunched with `--helper` via UAC, named pipe; Linux: pkexec + polkit; macOS: SMAppService).
+- **`schemas/`**: JSON Schema per report; these are the export format. `tests/fixtures/` holds recorded outputs from real machines.
+- Adding a tool = one interface in Core + one implementation per OS + one view.
+
+Windows is first (Linux next, then macOS). Windows data comes from CIM/WMI classes queried **in-process via `Microsoft.Management.Infrastructure`**, and low-level calls use **CsWin32** P/Invoke. Do not host PowerShell in-process (`Microsoft.PowerShell.SDK`). The few cmdlet-only tasks run out-of-process via `powershell.exe -NoProfile -Command -` with the script piped on stdin; never use `-EncodedCommand`.
+
+## Hard rules
+
+- **No network calls**, except an opt-in update check against GitHub Releases (off by default). No telemetry.
+- **Safety layer** (`Aiodk.Core/Safety/`) must not be bypassable by any UI page or script. Destructive tools (benchmark, format, flash, cleanup) don't ship until it passes tests. Key rules:
+  - System/boot disk is always hidden, no override. Only removable media by default; internal disks and targets >2 TB only behind an "advanced" toggle.
+  - Identify disks by number **+ serial + size**, re-checked immediately before the first write.
+  - Typed confirmation (size or label) plus a 3-second cancellable countdown. Lock and dismount all volumes first; abort if locking fails.
+  - Flash verifies by read-back SHA-256. Destructive steps run in the helper, which repeats the checks and writes a local audit log line.
+  - Cleanup is scan → user-reviewed plan → executor deletes only planned items. Allow-listed paths only, never follow symlinks/junctions, skip in-use files, prefer Recycle Bin/Trash, no registry cleaning.
+- Destructive code is tested only against **virtual disks** (`tests/disk-sandbox/`: VHDX on Windows, hdiutil on macOS, loop devices on Linux), never real hardware. A `--dry-run` mode logs steps without writing.
+- Report hardware limits honestly: "GPU report" not "GPU health", "link speed test" not cable test, and show "health not available through this adapter" rather than a fake OK for SMART behind USB bridges.
+
+## UI conventions
+
+- Dark theme by default. Colours are named tokens in `Themes/Tokens.Dark.axaml` / `Tokens.Light.axaml`; views never use raw hex. Violet accent is for focus and primary actions only; destructive buttons are red. No glow, blur, acrylic or transparency.
+- Icons and flags are vector `StreamGeometry` paths in `Assets/Icons.axaml` (no emoji flags, no image files or icon fonts, no WebView).
+- Strings in `Localization/Strings{,.de,.ru}.resx` via the `{l:Tr Key}` markup extension (live switching). Use a plural-aware formatter (Russian has three plural forms). Layouts must tolerate DE/RU text 20–35% longer. Technical terms (SMART, NVMe, USB, CIM) stay untranslated.
+- Performance budget: under 120 MB RAM and near-0% idle CPU on the dashboard (CI-enforced). Pages are created on first open and released on leave; only the visible page polls, and polling stops when minimized.
+
+## Git workflow
+
+- Agents may be credited with a `Co-authored-by:` trailer, but **a human authors, commits, signs and reviews every change. Agents never push or merge.**
+- Branches: `type/short-description` (`feat/`, `fix/`, `docs/`, `refactor/`, `perf/`, `test/`, `ci/`, `chore/`), optionally with an issue number (`fix/42-usb-speed-crash`).
+- Commits and PR titles use Conventional Commits (`feat(battery): show cycle count`). PRs are squash-merged into protected `main`.
+- Releases: SemVer (`0.x` until Windows v1.0); changelog via git-cliff locally; version in `Directory.Build.props`; CI builds from a signed tag and never commits.

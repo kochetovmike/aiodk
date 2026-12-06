@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_WindowTitle" xml:space="preserve">
+    <value>aiodk — All-in-One Device Kit</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>All-in-One Device Kit</value>
+  </data>
+  <data name="Language_ButtonTip" xml:space="preserve">
+    <value>Сменить язык</value>
+  </data>
+  <data name="Theme_SwitchToLight" xml:space="preserve">
+    <value>Включить светлую тему</value>
+  </data>
+  <data name="Theme_SwitchToDark" xml:space="preserve">
+    <value>Включить тёмную тему</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="Nav_Battery" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="Nav_Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Nav_Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Nav_Memory" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Nav_Storage" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="Nav_Ports" xml:space="preserve">
+    <value>Порты</value>
+  </data>
+  <data name="Nav_Tools" xml:space="preserve">
+    <value>Инструменты</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>Экспорт</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="Common_LoadingData" xml:space="preserve">
+    <value>Чтение данных…</value>
+  </data>
+  <data name="Common_Dismiss" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Common_RestartAsAdmin" xml:space="preserve">
+    <value>Перезапустить от имени администратора</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Common_Enabled" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="Common_Disabled" xml:space="preserve">
+    <value>Выключено</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Common_Other" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="Common_Manufacturer" xml:space="preserve">
+    <value>Производитель</value>
+  </data>
+  <data name="Common_SerialNumber" xml:space="preserve">
+    <value>Серийный номер</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="Common_NoTemperatures" xml:space="preserve">
+    <value>Температуры в этой версии не показываются: в Windows нет надёжного встроенного API датчиков, а для их чтения нужен драйвер ядра. Опциональная поддержка температур запланирована.</value>
+  </data>
+  <data name="Status_UnavailableTitle" xml:space="preserve">
+    <value>Недоступно на этом компьютере</value>
+  </data>
+  <data name="Status_UnavailableText" xml:space="preserve">
+    <value>Оборудование или источник данных для этого отчёта отсутствует (например, у настольного ПК нет батареи).</value>
+  </data>
+  <data name="Status_UnsupportedTitle" xml:space="preserve">
+    <value>Пока не поддерживается</value>
+  </data>
+  <data name="Status_UnsupportedText" xml:space="preserve">
+    <value>Эта версия aiodk пока не умеет читать эти данные в вашей операционной системе.</value>
+  </data>
+  <data name="Status_NeedsElevationTitle" xml:space="preserve">
+    <value>Требуются права администратора</value>
+  </data>
+  <data name="Status_NeedsElevationText" xml:space="preserve">
+    <value>Для чтения этих данных нужны права администратора. Перезапустите aiodk от имени администратора, чтобы их увидеть; всё остальное работает и от обычного пользователя.</value>
+  </data>
+  <data name="Status_ErrorTitle" xml:space="preserve">
+    <value>Не удалось прочитать данные</value>
+  </data>
+  <data name="Status_ErrorText" xml:space="preserve">
+    <value>При чтении отчёта произошла ошибка. Нажмите «Обновить»; если ошибка повторяется, подробности ниже помогут при отправке отчёта об ошибке.</value>
+  </data>
+  <data name="Export_AsFormat" xml:space="preserve">
+    <value>Экспорт в {0}</value>
+  </data>
+  <data name="Export_Saved" xml:space="preserve">
+    <value>Сохранено: {0}</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Не удалось экспортировать: {0}</value>
+  </data>
+  <data name="Export_NothingToExport" xml:space="preserve">
+    <value>Пока нечего экспортировать — в этом отчёте нет данных.</value>
+  </data>
+  <data name="Unit_B" xml:space="preserve">
+    <value>Б</value>
+  </data>
+  <data name="Unit_KB" xml:space="preserve">
+    <value>КБ</value>
+  </data>
+  <data name="Unit_MB" xml:space="preserve">
+    <value>МБ</value>
+  </data>
+  <data name="Unit_GB" xml:space="preserve">
+    <value>ГБ</value>
+  </data>
+  <data name="Unit_TB" xml:space="preserve">
+    <value>ТБ</value>
+  </data>
+  <data name="Unit_PB" xml:space="preserve">
+    <value>ПБ</value>
+  </data>
+  <data name="Unit_MHzFormat" xml:space="preserve">
+    <value>{0} МГц</value>
+  </data>
+  <data name="Unit_HzFormat" xml:space="preserve">
+    <value>{0} Гц</value>
+  </data>
+  <data name="Unit_MTsFormat" xml:space="preserve">
+    <value>{0} МТ/с</value>
+  </data>
+  <data name="Unit_MWhFormat" xml:space="preserve">
+    <value>{0} мВт·ч</value>
+  </data>
+  <data name="Unit_MbpsFormat" xml:space="preserve">
+    <value>{0} Мбит/с</value>
+  </data>
+  <data name="Unit_GbpsFormat" xml:space="preserve">
+    <value>{0} Гбит/с</value>
+  </data>
+  <data name="Unit_HoursFormat" xml:space="preserve">
+    <value>{1} {0:plural:час|часа|часов}</value>
+  </data>
+  <data name="Duration_DaysHoursMinutes" xml:space="preserve">
+    <value>{0} д {1} ч {2} мин</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} ч {1} мин</value>
+  </data>
+  <data name="Duration_LessThanMinute" xml:space="preserve">
+    <value>&lt; 1 мин</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="Dashboard_Summary" xml:space="preserve">
+    <value>Сводка о системе</value>
+  </data>
+  <data name="Dashboard_CpuLoad" xml:space="preserve">
+    <value>Загрузка CPU</value>
+  </data>
+  <data name="Dashboard_Memory" xml:space="preserve">
+    <value>Используемая память</value>
+  </data>
+  <data name="Dashboard_MemoryCaption" xml:space="preserve">
+    <value>{0} из {1}</value>
+  </data>
+  <data name="Dashboard_Battery" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="Dashboard_NoBattery" xml:space="preserve">
+    <value>Нет батареи</value>
+  </data>
+  <data name="Dashboard_NoBatteryAc" xml:space="preserve">
+    <value>Нет батареи · от сети</value>
+  </data>
+  <data name="Dashboard_Uptime" xml:space="preserve">
+    <value>Время работы</value>
+  </data>
+  <data name="Dashboard_UptimeCaption" xml:space="preserve">
+    <value>С момента запуска системы</value>
+  </data>
+  <data name="Dashboard_CpuCard" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Dashboard_GpuCard" xml:space="preserve">
+    <value>Графика</value>
+  </data>
+  <data name="Dashboard_MemoryCard" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Dashboard_StorageCard" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="Dashboard_BatteryCard" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="Dashboard_Model" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="Dashboard_NotAvailable" xml:space="preserve">
+    <value>Недоступно</value>
+  </data>
+  <data name="Dashboard_Disks" xml:space="preserve">
+    <value>Диски</value>
+  </data>
+  <data name="Dashboard_TotalCapacity" xml:space="preserve">
+    <value>Общий объём</value>
+  </data>
+  <data name="Dashboard_DiskHealth" xml:space="preserve">
+    <value>Состояние дисков (ОС)</value>
+  </data>
+  <data name="Dashboard_AllDisksOk" xml:space="preserve">
+    <value>Проблем не обнаружено</value>
+  </data>
+  <data name="Dashboard_Elevated" xml:space="preserve">
+    <value>Запущено от имени администратора — доступны все данные.</value>
+  </data>
+  <data name="Dashboard_NotElevated" xml:space="preserve">
+    <value>Запущено от обычного пользователя — для некоторых данных (SMART, порты других пользователей) нужны права администратора.</value>
+  </data>
+  <data name="Dashboard_ExportFull" xml:space="preserve">
+    <value>Полный отчёт о системе ({0})</value>
+  </data>
+  <data name="Battery_Title" xml:space="preserve">
+    <value>Отчёт о батарее</value>
+  </data>
+  <data name="Battery_Charge" xml:space="preserve">
+    <value>Заряд</value>
+  </data>
+  <data name="Battery_Health" xml:space="preserve">
+    <value>Состояние (ёмкость от паспортной)</value>
+  </data>
+  <data name="Battery_DesignCapacity" xml:space="preserve">
+    <value>Паспортная ёмкость</value>
+  </data>
+  <data name="Battery_FullChargeCapacity" xml:space="preserve">
+    <value>Ёмкость при полном заряде</value>
+  </data>
+  <data name="Battery_CycleCount" xml:space="preserve">
+    <value>Циклы заряда</value>
+  </data>
+  <data name="Battery_Chemistry" xml:space="preserve">
+    <value>Тип элементов</value>
+  </data>
+  <data name="Battery_PowerSource" xml:space="preserve">
+    <value>Источник питания</value>
+  </data>
+  <data name="Battery_OnAc" xml:space="preserve">
+    <value>От сети</value>
+  </data>
+  <data name="Battery_OnBattery" xml:space="preserve">
+    <value>От батареи</value>
+  </data>
+  <data name="Battery_Charging" xml:space="preserve">
+    <value>Заряжается</value>
+  </data>
+  <data name="Battery_NoneTitle" xml:space="preserve">
+    <value>Батарея не найдена</value>
+  </data>
+  <data name="Battery_NoneText" xml:space="preserve">
+    <value>Этот компьютер не сообщает о батарее.</value>
+  </data>
+  <data name="Battery_HealthNote" xml:space="preserve">
+    <value>Состояние — это отношение текущей ёмкости при полном заряде к паспортной. Ниже примерно 80 % время работы заметно сокращается.</value>
+  </data>
+  <data name="Cpu_Title" xml:space="preserve">
+    <value>Отчёт о CPU</value>
+  </data>
+  <data name="Cpu_Architecture" xml:space="preserve">
+    <value>Архитектура</value>
+  </data>
+  <data name="Cpu_Cores" xml:space="preserve">
+    <value>Ядра</value>
+  </data>
+  <data name="Cpu_LogicalProcessors" xml:space="preserve">
+    <value>Логические процессоры</value>
+  </data>
+  <data name="Cpu_BaseClock" xml:space="preserve">
+    <value>Базовая частота</value>
+  </data>
+  <data name="Cpu_CurrentClock" xml:space="preserve">
+    <value>Текущая частота</value>
+  </data>
+  <data name="Cpu_Load" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="Cpu_Performance" xml:space="preserve">
+    <value>Производительность от базовой частоты</value>
+  </data>
+  <data name="Cpu_L2Cache" xml:space="preserve">
+    <value>Кэш L2</value>
+  </data>
+  <data name="Cpu_L3Cache" xml:space="preserve">
+    <value>Кэш L3</value>
+  </data>
+  <data name="Cpu_Socket" xml:space="preserve">
+    <value>Сокет</value>
+  </data>
+  <data name="Cpu_Virtualization" xml:space="preserve">
+    <value>Виртуализация</value>
+  </data>
+  <data name="Cpu_PerformanceNote" xml:space="preserve">
+    <value>Значение выше 100 % означает турбо-режим; заметно ниже 100 % под нагрузкой может указывать на троттлинг из-за перегрева или ограничения питания.</value>
+  </data>
+  <data name="Gpu_Title" xml:space="preserve">
+    <value>Отчёт о GPU</value>
+  </data>
+  <data name="Gpu_Subtitle" xml:space="preserve">
+    <value>Модель, память, драйвер и история стабильности. Надёжной оценки «здоровья GPU» для всех производителей не существует, поэтому это отчёт, а не проверка состояния.</value>
+  </data>
+  <data name="Gpu_Vendor" xml:space="preserve">
+    <value>Производитель</value>
+  </data>
+  <data name="Gpu_Vram" xml:space="preserve">
+    <value>Видеопамять</value>
+  </data>
+  <data name="Gpu_DriverVersion" xml:space="preserve">
+    <value>Версия драйвера</value>
+  </data>
+  <data name="Gpu_DriverDate" xml:space="preserve">
+    <value>Дата драйвера</value>
+  </data>
+  <data name="Gpu_Resolution" xml:space="preserve">
+    <value>Режим экрана</value>
+  </data>
+  <data name="Gpu_Load" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="Gpu_DriverResets" xml:space="preserve">
+    <value>Сбросы драйвера (30 дней)</value>
+  </data>
+  <data name="Gpu_ResetsNote" xml:space="preserve">
+    <value>Сбросы драйвера — это восстановления видеодрайвера (событие Windows 4101). Частые сбросы могут указывать на проблемы с драйвером, питанием или оборудованием.</value>
+  </data>
+  <data name="Memory_Title" xml:space="preserve">
+    <value>Отчёт о памяти</value>
+  </data>
+  <data name="Memory_Summary" xml:space="preserve">
+    <value>Сводка</value>
+  </data>
+  <data name="Memory_Total" xml:space="preserve">
+    <value>Установлено</value>
+  </data>
+  <data name="Memory_Available" xml:space="preserve">
+    <value>Доступно</value>
+  </data>
+  <data name="Memory_InUse" xml:space="preserve">
+    <value>Используется</value>
+  </data>
+  <data name="Memory_Slots" xml:space="preserve">
+    <value>Слоты</value>
+  </data>
+  <data name="Memory_SlotsUsedFormat" xml:space="preserve">
+    <value>Занято слотов: {0} из {1}</value>
+  </data>
+  <data name="Memory_ModulesFormat" xml:space="preserve">
+    <value>{0} {0:plural:модуль|модуля|модулей}</value>
+  </data>
+  <data name="Memory_PartNumber" xml:space="preserve">
+    <value>Артикул</value>
+  </data>
+  <data name="Memory_Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Memory_FormFactor" xml:space="preserve">
+    <value>Форм-фактор</value>
+  </data>
+  <data name="Memory_RatedSpeed" xml:space="preserve">
+    <value>Номинальная скорость</value>
+  </data>
+  <data name="Memory_ConfiguredSpeed" xml:space="preserve">
+    <value>Текущая скорость</value>
+  </data>
+  <data name="Memory_Bank" xml:space="preserve">
+    <value>Банк</value>
+  </data>
+  <data name="Memory_SlowerNote" xml:space="preserve">
+    <value>Модуль работает медленнее номинальной скорости. Проверьте профиль XMP/EXPO в BIOS/UEFI; смешанные модули тоже могут снижать скорость.</value>
+  </data>
+  <data name="Storage_Title" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="Storage_DisksHeading" xml:space="preserve">
+    <value>Диски</value>
+  </data>
+  <data name="Storage_DiskCount" xml:space="preserve">
+    <value>{0} {0:plural:диск|диска|дисков}</value>
+  </data>
+  <data name="Storage_DiskN" xml:space="preserve">
+    <value>Диск {0}</value>
+  </data>
+  <data name="Storage_DiskNumber" xml:space="preserve">
+    <value>Номер диска</value>
+  </data>
+  <data name="Storage_Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="Storage_Firmware" xml:space="preserve">
+    <value>Прошивка</value>
+  </data>
+  <data name="Storage_PartitionStyle" xml:space="preserve">
+    <value>Стиль разделов</value>
+  </data>
+  <data name="Storage_OsHealthStatus" xml:space="preserve">
+    <value>Состояние (по данным ОС)</value>
+  </data>
+  <data name="Storage_BadgeSystem" xml:space="preserve">
+    <value>Системный</value>
+  </data>
+  <data name="Storage_BadgeBoot" xml:space="preserve">
+    <value>Загрузочный</value>
+  </data>
+  <data name="Storage_BadgeRemovable" xml:space="preserve">
+    <value>Съёмный</value>
+  </data>
+  <data name="Storage_BadgeOffline" xml:space="preserve">
+    <value>Отключён</value>
+  </data>
+  <data name="Storage_BadgeReadOnly" xml:space="preserve">
+    <value>Только чтение</value>
+  </data>
+  <data name="Storage_Volumes" xml:space="preserve">
+    <value>Тома</value>
+  </data>
+  <data name="Storage_NoLetter" xml:space="preserve">
+    <value>(без буквы)</value>
+  </data>
+  <data name="Storage_VolumeUsage" xml:space="preserve">
+    <value>свободно {0} из {1}</value>
+  </data>
+  <data name="Storage_HealthHeading" xml:space="preserve">
+    <value>Состояние (SMART)</value>
+  </data>
+  <data name="Storage_HealthIntro" xml:space="preserve">
+    <value>Считывается из собственных данных SMART / NVMe накопителя. Диски за большинством USB-адаптеров не могут их передать.</value>
+  </data>
+  <data name="Storage_ExportDisks" xml:space="preserve">
+    <value>Список дисков ({0})</value>
+  </data>
+  <data name="Storage_ExportSmart" xml:space="preserve">
+    <value>Состояние SMART ({0})</value>
+  </data>
+  <data name="Disk_BusVirtual" xml:space="preserve">
+    <value>Виртуальный</value>
+  </data>
+  <data name="Health_Healthy" xml:space="preserve">
+    <value>Исправен</value>
+  </data>
+  <data name="Health_Warning" xml:space="preserve">
+    <value>Внимание</value>
+  </data>
+  <data name="Health_Failing" xml:space="preserve">
+    <value>Неисправен</value>
+  </data>
+  <data name="Health_Unhealthy" xml:space="preserve">
+    <value>Неисправен</value>
+  </data>
+  <data name="Health_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Health_NotThroughAdapter" xml:space="preserve">
+    <value>Состояние недоступно через этот адаптер</value>
+  </data>
+  <data name="Health_NotThroughAdapterText" xml:space="preserve">
+    <value>Этот диск подключён через USB-мост, который блокирует команды SMART, поэтому его состояние прочитать нельзя. Это не означает, что диск исправен или неисправен.</value>
+  </data>
+  <data name="Health_Temperature" xml:space="preserve">
+    <value>Температура</value>
+  </data>
+  <data name="Health_PowerOnHours" xml:space="preserve">
+    <value>Время работы</value>
+  </data>
+  <data name="Health_PowerCycles" xml:space="preserve">
+    <value>Циклы включения</value>
+  </data>
+  <data name="Health_PercentageUsed" xml:space="preserve">
+    <value>Износ (использовано)</value>
+  </data>
+  <data name="Health_MediaErrors" xml:space="preserve">
+    <value>Ошибки носителя</value>
+  </data>
+  <data name="Health_Reallocated" xml:space="preserve">
+    <value>Переназначенные секторы</value>
+  </data>
+  <data name="Health_Pending" xml:space="preserve">
+    <value>Нестабильные секторы</value>
+  </data>
+  <data name="Health_ReadErrors" xml:space="preserve">
+    <value>Ошибки чтения (всего)</value>
+  </data>
+  <data name="Health_WriteErrors" xml:space="preserve">
+    <value>Ошибки записи (всего)</value>
+  </data>
+  <data name="Health_Source" xml:space="preserve">
+    <value>Источник</value>
+  </data>
+  <data name="Health_SourceReliability" xml:space="preserve">
+    <value>Счётчики надёжности Windows</value>
+  </data>
+  <data name="Health_SourceNvmeLog" xml:space="preserve">
+    <value>Журнал состояния NVMe</value>
+  </data>
+  <data name="Health_AttributesHeader" xml:space="preserve">
+    <value>Атрибуты SMART ({0})</value>
+  </data>
+  <data name="Health_AttrName" xml:space="preserve">
+    <value>Атрибут</value>
+  </data>
+  <data name="Health_AttrValue" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="Health_AttrWorst" xml:space="preserve">
+    <value>Худшее</value>
+  </data>
+  <data name="Health_AttrThreshold" xml:space="preserve">
+    <value>Порог</value>
+  </data>
+  <data name="Health_AttrRaw" xml:space="preserve">
+    <value>Сырое</value>
+  </data>
+  <data name="Ports_Title" xml:space="preserve">
+    <value>Порты</value>
+  </data>
+  <data name="Ports_Network" xml:space="preserve">
+    <value>Сеть</value>
+  </data>
+  <data name="Ports_CableNote" xml:space="preserve">
+    <value>Показывает согласованную скорость подключения каждого устройства. Ни одна операционная система не может прочитать возможности самого кабеля; если быстрое устройство подключилось на меньшей скорости, вероятно, узкое место — кабель или порт.</value>
+  </data>
+  <data name="Ports_ControllerCount" xml:space="preserve">
+    <value>USB-контроллеры ({0})</value>
+  </data>
+  <data name="Ports_DeviceCount" xml:space="preserve">
+    <value>Подключённые устройства ({0})</value>
+  </data>
+  <data name="Ports_HubPort" xml:space="preserve">
+    <value>{0}, порт {1}</value>
+  </data>
+  <data name="Ports_LinkSpeed" xml:space="preserve">
+    <value>Скорость связи</value>
+  </data>
+  <data name="Ports_DeviceMax" xml:space="preserve">
+    <value>Макс. устройства:</value>
+  </data>
+  <data name="Ports_SlowLinkWarning" xml:space="preserve">
+    <value>Устройство поддерживает {0}, но подключено на {1} — узким местом может быть кабель или порт.</value>
+  </data>
+  <data name="Ports_ColProtocol" xml:space="preserve">
+    <value>Протокол</value>
+  </data>
+  <data name="Ports_ColLocal" xml:space="preserve">
+    <value>Локальный адрес</value>
+  </data>
+  <data name="Ports_ColRemote" xml:space="preserve">
+    <value>Удалённый адрес</value>
+  </data>
+  <data name="Ports_ColState" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="Ports_ColProcess" xml:space="preserve">
+    <value>Процесс</value>
+  </data>
+  <data name="Ports_FilterPlaceholder" xml:space="preserve">
+    <value>Фильтр по адресу, порту, процессу или PID</value>
+  </data>
+  <data name="Ports_ListeningOnly" xml:space="preserve">
+    <value>Только прослушиваемые</value>
+  </data>
+  <data name="Ports_EndpointSummary" xml:space="preserve">
+    <value>Показано {0} из {1} {1:plural:записи|записей|записей}</value>
+  </data>
+  <data name="Ports_NotElevatedNote" xml:space="preserve">
+    <value>Запущено от обычного пользователя: процессы других пользователей и служб могут быть скрыты. Перезапустите от имени администратора, чтобы увидеть всех владельцев.</value>
+  </data>
+  <data name="Ports_ExportUsb" xml:space="preserve">
+    <value>USB-устройства ({0})</value>
+  </data>
+  <data name="Ports_ExportNet" xml:space="preserve">
+    <value>Сетевые порты ({0})</value>
+  </data>
+  <data name="Tools_Title" xml:space="preserve">
+    <value>Инструменты</value>
+  </data>
+  <data name="Tools_Subtitle" xml:space="preserve">
+    <value>Инструменты, записывающие на диски, появятся в следующей версии.</value>
+  </data>
+  <data name="Tools_SafetyNote" xml:space="preserve">
+    <value>Эти инструменты записывают данные на диски или стирают их. Они появятся только после того, как слой безопасности aiodk пройдёт свои тесты: системный диск всегда скрыт, цель проверяется по номеру, серийному номеру и размеру непосредственно перед записью, а подтверждение требует ввести размер или метку.</value>
+  </data>
+  <data name="Tools_ComingLater" xml:space="preserve">
+    <value>В следующей версии</value>
+  </data>
+  <data name="Tools_RiskLow" xml:space="preserve">
+    <value>Записывает временный файл</value>
+  </data>
+  <data name="Tools_RiskMedium" xml:space="preserve">
+    <value>Удаляет файлы</value>
+  </data>
+  <data name="Tools_RiskHigh" xml:space="preserve">
+    <value>Стирает диск</value>
+  </data>
+  <data name="Tools_RiskHighest" xml:space="preserve">
+    <value>Перезаписывает весь накопитель</value>
+  </data>
+  <data name="Tools_BenchmarkTitle" xml:space="preserve">
+    <value>Тест скорости диска и подключения</value>
+  </data>
+  <data name="Tools_BenchmarkText" xml:space="preserve">
+    <value>Измеряет реальную скорость чтения и записи в обход кэшей ОС. С быстрым SSD на другом конце показывает, работает ли USB-подключение на полной скорости, — сам кабель проверить нельзя.</value>
+  </data>
+  <data name="Tools_FormatTitle" xml:space="preserve">
+    <value>Форматирование</value>
+  </data>
+  <data name="Tools_FormatText" xml:space="preserve">
+    <value>Форматирование съёмных накопителей в FAT32, exFAT или NTFS, в том числе FAT32 больше 32 ГБ.</value>
+  </data>
+  <data name="Tools_FlashTitle" xml:space="preserve">
+    <value>Запись образа на USB</value>
+  </data>
+  <data name="Tools_FlashText" xml:space="preserve">
+    <value>Запись файлов .img и гибридных ISO Linux на USB-накопитель с проверкой результата обратным чтением (SHA-256).</value>
+  </data>
+  <data name="Tools_CleanupTitle" xml:space="preserve">
+    <value>Очистка кэша</value>
+  </data>
+  <data name="Tools_CleanupText" xml:space="preserve">
+    <value>Сканирует временные папки, кэши браузеров и мусор на переносных накопителях; вы проверяете план, и удаляется только то, что вы одобрили.</value>
+  </data>
+</root>

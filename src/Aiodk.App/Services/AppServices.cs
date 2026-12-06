@@ -1,0 +1,90 @@
+using Aiodk.App.Localization;
+using Aiodk.App.Settings;
+using Aiodk.Core.Abstractions;
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Styling;
+
+namespace Aiodk.App.Services;
+
+/// <summary>Manual composition root: everything a view model may need, created once at startup.</summary>
+public sealed class AppServices
+{
+    public AppServices(IPlatformBackend backend, SettingsStore settingsStore, AppSettings settings)
+    {
+        Backend = backend;
+        SettingsStore = settingsStore;
+        Settings = settings;
+    }
+
+    public IPlatformBackend Backend { get; }
+    public SettingsStore SettingsStore { get; }
+    public AppSettings Settings { get; }
+    public Localizer L => Localizer.Instance;
+
+    /// <summary>Set by the main window once it has a TopLevel (save dialogs need one).</summary>
+    public IFileSaver? FileSaver { get; set; }
+
+    public static string AppVersion { get; } =
+        typeof(AppServices).Assembly.GetName().Version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "0.0.0";
+
+    /// <summary>Picks the platform backend for this OS (manual DI, no container).</summary>
+    public static IPlatformBackend CreatePlatformBackend()
+    {
+#if AIODK_WINDOWS
+        if (OperatingSystem.IsWindows())
+        {
+            return new Aiodk.Platform.Windows.WindowsPlatformBackend();
+        }
+#endif
+        return new UnsupportedPlatformBackend();
+    }
+
+    public bool IsDarkTheme => Settings.Theme == AppSettings.DarkTheme;
+
+    /// <summary>Applies the stored theme and language to the running application.</summary>
+    public void ApplySettings()
+    {
+        ApplyTheme();
+        L.SetLanguage(Settings.Language);
+    }
+
+    public void SetTheme(bool dark)
+    {
+        Settings.Theme = dark ? AppSettings.DarkTheme : AppSettings.LightTheme;
+        ApplyTheme();
+        SettingsStore.Save(Settings);
+    }
+
+    public void SetLanguage(string language)
+    {
+        Settings.Language = language;
+        Settings.Normalize();
+        L.SetLanguage(Settings.Language);
+        SettingsStore.Save(Settings);
+    }
+
+    private void ApplyTheme()
+    {
+        if (Application.Current is { } app)
+        {
+            app.RequestedThemeVariant = IsDarkTheme ? ThemeVariant.Dark : ThemeVariant.Light;
+        }
+    }
+
+    /// <summary>Starts an elevated instance (UAC) and shuts this one down if that worked.</summary>
+    public bool RestartElevated()
+    {
+        if (!Backend.Elevation.CanRestartElevated || !Backend.Elevation.TryRestartElevated())
+        {
+            return false;
+        }
+
+        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            desktop.Shutdown();
+        }
+
+        return true;
+    }
+}

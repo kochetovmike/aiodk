@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>aiodk: All-in-One Device Kit</title>
+  <meta name="description" content="aiodk is a light, portable Windows app that reports on your battery, CPU, GPU, memory, disks, drive health, USB and network ports. No telemetry, no network calls.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="aiodk home">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>aiodk</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav-list">
+          <li><a href="#download">Download</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#limits">Limits</a></li>
+          <li><a href="https://github.com/kochetovmike/aiodk">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="badge"><span class="dot" aria-hidden="true"></span>v0.1 draft · Windows · read-only</p>
+        <h1 id="hero-title">aiodk <span class="dash">—</span> <span class="subtitle">All-in-One Device Kit</span></h1>
+        <p class="lead">One set of utilities to rule them all. Check your battery, CPU, GPU, memory, disks, drive health, USB and network ports in one light, portable app.</p>
+        <p class="privacy-note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>No telemetry, no network calls.</strong> The app never uploads anything; reports go only to files you choose.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">Download for Windows</a>
+          <a class="btn btn-ghost" href="https://github.com/kochetovmike/aiodk">View source on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Mock of the app window, built in HTML/CSS. Values are illustrative. -->
+      <figure class="mock" aria-label="Illustration of the aiodk dashboard window (sample values)">
+        <div class="mock-window" aria-hidden="true">
+          <div class="mock-titlebar">
+            <span class="mock-title">aiodk</span>
+            <span class="mock-switches">
+              <span class="mock-chip">
+                <svg viewBox="0 0 20 14" class="flag"><rect width="20" height="14" fill="#B22234"/><g fill="#fff"><rect y="2" width="20" height="1.1"/><rect y="4.2" width="20" height="1.1"/><rect y="6.4" width="20" height="1.1"/><rect y="8.6" width="20" height="1.1"/><rect y="10.8" width="20" height="1.1"/></g><rect width="8.5" height="7.5" fill="#3C3B6E"/></svg>
+                EN
+              </span>
+              <span class="mock-icon-btn">
+                <svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+              </span>
+            </span>
+          </div>
+          <div class="mock-tabs">
+            <span class="active">Dashboard</span><span>Battery</span><span>CPU</span><span>GPU</span><span>Memory</span><span>Storage</span><span>Ports</span><span>Tools</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-card">
+              <span class="mock-label">CPU load</span>
+              <span class="mock-value">23%</span>
+              <span class="mock-bar"><span style="width:23%"></span></span>
+            </div>
+            <div class="mock-card">
+              <span class="mock-label">Memory</span>
+              <span class="mock-value">9.4 / 16 GB</span>
+              <span class="mock-bar"><span style="width:59%"></span></span>
+            </div>
+            <div class="mock-card">
+              <span class="mock-label">Battery</span>
+              <span class="mock-value">87% · wear 6%</span>
+              <span class="mock-status ok">Healthy</span>
+            </div>
+            <div class="mock-card">
+              <span class="mock-label">Drive health</span>
+              <span class="mock-value">2 drives</span>
+              <span class="mock-status warn">1 needs admin</span>
+            </div>
+            <div class="mock-export">Export system report</div>
+          </div>
+        </div>
+        <figcaption>Illustration with sample values, not a real machine.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="section" aria-labelledby="download-title">
+      <div class="wrap">
+        <h2 id="download-title">Download</h2>
+        <p class="section-lead">Requires <strong>Windows 10 or 11, x64</strong>. <span id="release-status" aria-live="polite">Latest release on GitHub.</span></p>
+
+        <div class="download-grid">
+          <article class="dl-card" aria-labelledby="dl-portable-title">
+            <h3 id="dl-portable-title">Portable</h3>
+            <p>A single <code>.exe</code>. No install, nothing left behind. Settings are saved next to the file.</p>
+            <p class="asset-name"><code id="portable-name">aiodk-X.Y.Z-win-x64-portable.exe</code></p>
+            <a id="dl-portable" class="btn btn-primary btn-block" href="https://github.com/kochetovmike/aiodk/releases/latest">
+              Download portable <span class="btn-meta" id="portable-meta"></span>
+            </a>
+          </article>
+
+          <article class="dl-card" aria-labelledby="dl-setup-title">
+            <h3 id="dl-setup-title">Full version <span class="muted">(installer)</span></h3>
+            <p>A standard Windows installer for everyday use. Settings are kept in <code>%APPDATA%\aiodk</code>.</p>
+            <p class="asset-name"><code id="setup-name">aiodk-X.Y.Z-win-x64-setup.exe</code></p>
+            <a id="dl-setup" class="btn btn-secondary btn-block" href="https://github.com/kochetovmike/aiodk/releases/latest">
+              Download installer <span class="btn-meta" id="setup-meta"></span>
+            </a>
+            <div id="dl-setup-missing" class="setup-missing" hidden>
+              <span class="btn btn-disabled btn-block" aria-disabled="true" role="link">Coming in a later version</span>
+              <p class="small">The installer isn't built yet. <a href="https://github.com/kochetovmike/aiodk/releases">See all releases</a>.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="verify">
+          <h3>Verify your download</h3>
+          <p>Each release includes <a id="sums-link" href="https://github.com/kochetovmike/aiodk/releases/latest"><code>SHA256SUMS</code></a> and a signed build-provenance attestation. With the GitHub CLI:</p>
+          <pre><code>gh attestation verify &lt;file&gt; --repo kochetovmike/aiodk</code></pre>
+          <p class="small muted">Builds are not code-signed yet, so Windows SmartScreen may warn on first run. Choose <em>More info → Run anyway</em> once you've checked the hash.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature tree -->
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">What's in v0.1</h2>
+        <p class="section-lead">Every page is read-only. Nothing writes to your disks.</p>
+
+        <div class="tree-wrap">
+          <ul class="tree" aria-label="aiodk v0.1 feature tree">
+            <li class="root">
+              <span class="node node-root">aiodk v0.1</span>
+              <ul>
+                <li>
+                  <span class="node">Dashboard</span>
+                  <ul>
+                    <li><span class="leaf">Live CPU, memory, battery, uptime</span></li>
+                    <li><span class="leaf">Summary cards for every report</span></li>
+                    <li><span class="leaf">Full system report export</span></li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="node">Battery</span>
+                  <ul><li><span class="leaf">Design vs full-charge capacity (wear), cycles, chemistry, charge state</span></li></ul>
+                </li>
+                <li>
+                  <span class="node">CPU</span>
+                  <ul><li><span class="leaf">Model, cores/threads, clocks, cache, load vs base clock</span></li></ul>
+                </li>
+                <li>
+                  <span class="node">GPU report</span>
+                  <ul><li><span class="leaf">Adapters, VRAM, driver version/date, load, recent driver resets</span></li></ul>
+                </li>
+                <li>
+                  <span class="node">Memory</span>
+                  <ul><li><span class="leaf">Total/available; each module's size, speed, type, part number</span></li></ul>
+                </li>
+                <li>
+                  <span class="node">Storage</span>
+                  <ul>
+                    <li><span class="leaf">Disks, partitions, volumes</span></li>
+                    <li><span class="leaf">Drive health (SMART)</span></li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="node">Ports</span>
+                  <ul>
+                    <li><span class="leaf">USB devices with negotiated link speed</span></li>
+                    <li><span class="leaf">Network TCP/UDP ports with owning process</span></li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="node">Export</span>
+                  <ul>
+                    <li><span class="leaf">JSON, validated by published schemas</span></li>
+                    <li><span class="leaf">Self-contained HTML page</span></li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="node">Interface</span>
+                  <ul>
+                    <li><span class="leaf">Dark (default) and light theme</span></li>
+                    <li><span class="leaf">English, Deutsch, Русский, switched live</span></li>
+                    <li><span class="leaf">Portable settings next to the exe</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <ul class="tree tree-planned" aria-label="Planned features, not available yet">
+            <li class="root">
+              <span class="node node-root">Planned <span class="tag">not available yet</span></span>
+              <ul>
+                <li><span class="leaf">macOS and Linux versions</span></li>
+                <li><span class="leaf">Disk benchmark and USB link speed test</span></li>
+                <li><span class="leaf">Format a drive</span></li>
+                <li><span class="leaf">Flash an image to USB</span></li>
+                <li><span class="leaf">Cache cleanup (computer and portable drives)</span></li>
+                <li><span class="leaf">Installer (full version)</span></li>
+                <li><span class="leaf">Update check, off by default (opt-in)</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Limits -->
+    <section id="limits" class="section" aria-labelledby="limits-title">
+      <div class="wrap">
+        <h2 id="limits-title">Honest limits</h2>
+        <ul class="limits">
+          <li>
+            <h3>SMART needs admin</h3>
+            <p>Drive health needs the app to run as administrator. Most USB-to-SATA/NVMe adapters block SMART; aiodk then says "not available through this adapter" instead of a fake "OK".</p>
+          </li>
+          <li>
+            <h3>Cable speed can't be read</h3>
+            <p>No OS exposes a USB-C cable's capabilities. aiodk shows each device's negotiated link speed and flags devices that linked slower than they support.</p>
+          </li>
+          <li>
+            <h3>No CPU/GPU temperatures yet</h3>
+            <p>Windows has no reliable built-in API for them. Opt-in temperature readings are planned.</p>
+          </li>
+        </ul>
+        <p class="small"><a href="https://github.com/kochetovmike/aiodk/blob/main/docs/known-limitations.md">All known limitations</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>aiodk is open source under the <a href="https://github.com/kochetovmike/aiodk/blob/main/LICENSE">MIT license</a>.</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/kochetovmike/aiodk">GitHub repository</a></li>
+        <li><a href="https://github.com/kochetovmike/aiodk/blob/main/PRIVACY.md">Privacy</a></li>
+        <li><a href="https://github.com/kochetovmike/aiodk/blob/main/SECURITY.md">Security</a></li>
+        <li><a href="https://github.com/kochetovmike/aiodk/releases">All releases</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Resolve versioned asset links from the latest GitHub release.
+    // This runs on the website only; the aiodk app itself makes no network calls.
+    // Without JS or on any error, both buttons keep their fallback link to /releases/latest.
+    (function () {
+      var REPO = 'kochetovmike/aiodk';
+      var status = document.getElementById('release-status');
+
+      function fmtSize(bytes) {
+        if (!bytes) return '';
+        return (bytes / 1048576).toFixed(1) + ' MB';
+      }
+      function find(assets, suffix) {
+        for (var i = 0; i < assets.length; i++) {
+          if (assets[i].name && assets[i].name.slice(-suffix.length) === suffix) return assets[i];
+        }
+        return null;
+      }
+      function apply(asset, ids) {
+        document.getElementById(ids.link).href = asset.browser_download_url;
+        document.getElementById(ids.name).textContent = asset.name;
+        document.getElementById(ids.meta).textContent = fmtSize(asset.size);
+      }
+
+      if (!window.fetch) return;
+      fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      })
+        .then(function (r) {
+          if (r.status === 404) { status.textContent = 'No release has been published yet; check back soon.'; return null; }
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (rel) {
+          if (!rel || !rel.assets) return;
+          var version = rel.tag_name || rel.name || '';
+          var released = rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '';
+          status.textContent = 'Latest release: ' + version + (released ? ' (' + released + ')' : '') + '.';
+
+          var portable = find(rel.assets, '-win-x64-portable.exe');
+          if (portable) apply(portable, { link: 'dl-portable', name: 'portable-name', meta: 'portable-meta' });
+
+          var setup = find(rel.assets, '-win-x64-setup.exe');
+          if (setup) {
+            apply(setup, { link: 'dl-setup', name: 'setup-name', meta: 'setup-meta' });
+          } else {
+            document.getElementById('dl-setup').hidden = true;
+            document.getElementById('dl-setup-missing').hidden = false;
+            document.getElementById('setup-name').textContent = 'not in ' + version;
+          }
+
+          var sums = find(rel.assets, 'SHA256SUMS');
+          if (sums) document.getElementById('sums-link').href = sums.browser_download_url;
+        })
+        .catch(function () {
+          // Network error or API rate limit: keep fallback links.
+          status.textContent = 'Downloads open the latest release page on GitHub.';
+        });
+    })();
+  </script>
+</body>
+</html>
