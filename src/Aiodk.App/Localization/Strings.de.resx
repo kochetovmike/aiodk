@@ -1331,6 +1331,7 @@
   </data>
   <data name="Bench_NoteFile" xml:space="preserve">
     <value>Die Testdatei liegt in einem versteckten Ordner aiodk-bench auf dem gewählten Laufwerk und wird danach gelöscht, auch wenn Sie abbrechen oder die Seite verlassen. Schreiben verursacht geringen Verschleiß bei Flash-Speicher.</value>
+  </data>
   <data name="Flash_Subtitle" xml:space="preserve">
     <value>Schreibt ein Abbild Byte für Byte auf ein USB-Laufwerk, liest es danach zurück und vergleicht SHA-256.</value>
   </data>
@@ -1531,6 +1532,7 @@
   </data>
   <data name="Flash_PickerFilter" xml:space="preserve">
     <value>Datenträgerabbilder</value>
+  </data>
   <data name="Update_Title" xml:space="preserve">
     <value>Version und Updates</value>
   </data>
@@ -1650,6 +1652,7 @@
   </data>
   <data name="Update_DlWrite" xml:space="preserve">
     <value>Der Installer konnte nicht gespeichert werden: {0}</value>
+  </data>
   <data name="Format_Subtitle" xml:space="preserve">
     <value>Ein ganzes Laufwerk löschen und eine Partition mit neuem Dateisystem anlegen.</value>
   </data>

@@ -1331,6 +1331,7 @@
   </data>
   <data name="Bench_NoteFile" xml:space="preserve">
     <value>Тестовый файл создаётся в скрытой папке aiodk-bench на выбранном диске и удаляется после теста, в том числе при остановке или уходе со страницы. Запись немного изнашивает флеш-память.</value>
+  </data>
   <data name="Flash_Subtitle" xml:space="preserve">
     <value>Записывает образ диска побайтно на USB-накопитель, затем считывает его обратно и сравнивает SHA-256.</value>
   </data>
@@ -1531,6 +1532,7 @@
   </data>
   <data name="Flash_PickerFilter" xml:space="preserve">
     <value>Образы дисков</value>
+  </data>
   <data name="Update_Title" xml:space="preserve">
     <value>Версия и обновления</value>
   </data>
@@ -1650,6 +1652,7 @@
   </data>
   <data name="Update_DlWrite" xml:space="preserve">
     <value>Не удалось сохранить установщик: {0}</value>
+  </data>
   <data name="Format_Subtitle" xml:space="preserve">
     <value>Стереть весь накопитель и создать один раздел с новой файловой системой.</value>
   </data>

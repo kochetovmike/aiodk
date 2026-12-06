@@ -1331,6 +1331,7 @@
   </data>
   <data name="Bench_NoteFile" xml:space="preserve">
     <value>The test file goes into a hidden aiodk-bench folder on the chosen drive and is deleted afterwards, also when you stop or leave this page. Writing causes slight wear on flash memory.</value>
+  </data>
   <data name="Flash_Subtitle" xml:space="preserve">
     <value>Writes a disk image byte for byte to a USB drive, then reads it back and compares SHA-256.</value>
   </data>
@@ -1531,6 +1532,7 @@
   </data>
   <data name="Flash_PickerFilter" xml:space="preserve">
     <value>Disk images</value>
+  </data>
   <data name="Update_Title" xml:space="preserve">
     <value>Version and updates</value>
   </data>
@@ -1650,6 +1652,7 @@
   </data>
   <data name="Update_DlWrite" xml:space="preserve">
     <value>The installer couldn't be saved: {0}</value>
+  </data>
   <data name="Format_Subtitle" xml:space="preserve">
     <value>Erase a whole drive and create one partition with a new file system.</value>
   </data>
