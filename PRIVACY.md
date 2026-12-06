@@ -35,6 +35,15 @@ The storage tools (Benchmark, Format, Flash image, Clean up) work only on this c
 - Every format, flash and cleanup run adds one line per step to a local **audit log**, `%LOCALAPPDATA%\aiodk\audit.log`: time, action, disk model/serial/size or cleanup category, result, and counts or bytes. It never leaves your computer; delete it whenever you like.
 - **Clean up** deletes only what you reviewed in the scan. It never touches cookies, browsing history, saved passwords or the registry.
 
+## Diagnostics pages
+
+These pages read only from this computer and make no network calls.
+
+- **Battery history** runs Windows' own `powercfg /batteryreport` into a temporary file, reads it and deletes it.
+- **Crash history** reads the Windows System and Application event logs.
+- **Wi-Fi** reads the adapter's cached list of nearby networks. Pressing **Scan** asks the Wi-Fi adapter to listen for networks again; it connects to nothing and sends nothing to the internet. Windows may require the Location permission to show network names.
+- **Startup & load** reads the startup registry keys and folders and the process list; it changes nothing.
+
 ## Website web tools
 
 The aiodk website has two browser tools, [Speed test & diagnostics](https://kochetovmike.github.io/aiodk/web/speedtest/) and [PDF & formatting](https://kochetovmike.github.io/aiodk/web/pdf-tools/). They follow the same rule as the app:

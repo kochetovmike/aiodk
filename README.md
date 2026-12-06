@@ -29,12 +29,16 @@ aiodk makes **no network calls on its own** and never uploads anything. Network 
 | Page | What it shows |
 | --- | --- |
 | Dashboard | Live CPU load, memory, battery, uptime; summary of every report; export a full system report |
-| Battery | Design vs full-charge capacity (wear), cycle count, chemistry, charge state |
+| Battery | Design vs full-charge capacity (wear), cycle count, chemistry, charge state; capacity history and average drain from the Windows battery report |
 | CPU | Model, cores/threads, clocks, cache, load and performance vs base clock |
 | GPU report | Adapters, VRAM, driver version and date, load, recent driver resets |
 | Memory | Total/available, each module's size, speed, type and part number |
 | Storage | Disks, partitions and volumes; drive health (SMART) |
 | Ports | USB devices with negotiated link speed; open TCP/UDP ports with owning process |
+| Temperatures | Thermal zones, drive (SMART/NVMe) and GPU temperatures where Windows exposes them, with normal/warm/hot badges; says plainly what isn't available |
+| Displays | Each monitor's name and maker, resolution, refresh rate, size, connection (HDMI, DisplayPort, USB-C, built-in), HDR, scaling |
+| Startup & load | Programs that start with Windows and whether they're enabled; heaviest processes by CPU and memory |
+| Crash history | Blue screens with plain-language bug check explanations, unexpected shutdowns, app crashes and hangs from the last 30 days |
 
 Network tools, no admin rights needed:
 
@@ -45,16 +49,18 @@ Network tools, no admin rights needed:
 | DNS lookup | Addresses of a name, or the name of an address |
 | Port check | Whether a TCP port on a host accepts connections |
 | Adapters | Each network adapter's addresses, link speed, gateway and DNS servers |
+| Wi-Fi | Current connection (signal, channel, band, standard, link rate, security), nearby networks and channel congestion; scans only when you press Scan |
 
 Storage tools:
 
 | Tool | What it does |
 | --- | --- |
-| Benchmark | Sequential and random 4K read/write speed of a volume, with the OS cache bypassed; writes only a temporary test file |
+| Benchmark | Sequential and random 4K read/write speed of a volume, with the OS cache bypassed; writes only a temporary test file; results export as JSON or HTML |
 | Format | Erases a removable drive and creates one FAT32, exFAT or NTFS partition (MBR or GPT); FAT32 also on drives over 32 GB |
 | Flash image | Writes `.img`, `.iso`, `.gz` or `.zip` images to a USB drive or SD card and verifies them by reading back (SHA-256) |
 | Clean up computer | Temp files, browser caches (never cookies or history), crash dumps, update caches and the Recycle Bin: scan, review, then delete |
 | Clean up drives | macOS and Windows leftovers on USB sticks and SD cards (`.Trashes`, `._*`, `Thumbs.db`, ...) |
+| Audit log | Every format, flash and cleanup step the helper logged, with filters |
 
 Format and Flash never list the system disk, show internal and >2 TB disks only behind an Advanced switch, check the drive's serial and size again right before writing, and ask you to type its size before a 3-second countdown. Writing to disks and cleaning system folders run in a separate administrator helper (one UAC prompt per operation) that repeats every check and keeps a local audit log. Start `aiodk.exe --dry-run` to go through every step without writing anything. Driver tools are to be decided. The app opens on a Home page with an overview of everything above.
 
@@ -66,7 +72,7 @@ The UI comes in English, German and Russian. It starts in English with a dark th
 
 - **SMART** needs the app to run as administrator. Drives behind USB adapters often block SMART; aiodk then says so instead of showing a fake "OK". If `smartctl` ([smartmontools](https://www.smartmontools.org/)) is installed, aiodk uses it for richer data.
 - **Cable speed can't be read by any OS.** aiodk shows each USB device's negotiated link speed and flags devices that linked slower than they support.
-- **No CPU/GPU temperatures on Windows yet.** Windows has no reliable built-in API for them.
+- **No CPU package temperature or fan speed on Windows.** Windows has no built-in API for them without a kernel driver; GPU temperature appears only when the graphics driver reports it.
 
 More in [docs/known-limitations.md](docs/known-limitations.md).
 

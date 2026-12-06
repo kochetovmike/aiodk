@@ -4,6 +4,31 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+New diagnostics pages (Temperatures, Displays, Startup & load, Crash history, Wi-Fi), battery capacity history, benchmark export and an audit log viewer.
+
+### Added
+
+- **Temperatures:** thermal zones, drive (SMART/NVMe) and GPU temperatures where Windows exposes them without a driver, with normal/warm/hot badges. Says plainly when a sensor isn't available, including CPU package temperature and fans. Refreshes every 2 s only while the page is open.
+- **Displays:** each monitor's name and maker, resolution, refresh rate, screen size, connection type (HDMI, DisplayPort, USB-C, built-in), HDR state, primary flag and scaling.
+- **Startup & load:** programs that start with Windows (registry Run/RunOnce keys and Startup folders) with their enabled state and publisher, read-only, with a shortcut to Task Manager's Startup apps; a snapshot of the heaviest processes by CPU and memory, without admin rights.
+- **Crash history:** blue screens with plain-language explanations of common bug check codes, unexpected shutdowns, and app crashes and hangs from the last 30 days, grouped with counts and last occurrence. Events from the same restart are counted once.
+- **Wi-Fi:** current connection (SSID, BSSID, signal, channel, band, Wi-Fi standard, link rates, security), nearby networks from the adapter's cached list, and channel congestion with a recommendation. Scans only when you press Scan; nothing is sent to the internet.
+- **Battery:** capacity history (full-charge vs design capacity per period) and average drain on battery, from the Windows battery report; no admin needed.
+- **Benchmark export:** results save as JSON (schema `benchmark.schema.json`) or a self-contained HTML page.
+- **Audit log page** (Storage tools): every step the helper logged, with filters, Open folder and Clear.
+- `--self-test` also runs the new probes.
+- Release builds can be code-signed (Azure Trusted Signing) once signing is configured; see `packaging/windows/SIGNING.md`.
+
+### Changed
+
+- Flash image verifies by reading the drive back with the Windows cache bypassed, so the check sees what is really on the drive.
+- Leftover update downloads in the temp folder are deleted on the next start.
+- UI text uses short spaced hyphens instead of long dashes.
+
+### Fixed
+
+- Clean up computer said caches go to the Recycle Bin; they are deleted permanently, and the Recycle Bin is only emptied when ticked.
+
 ## [0.3.0] - 2026-12-06
 
 Storage tools: Benchmark, Format, Flash image and Clean up, behind a safety layer and an elevated helper. Check for updates on the Home page.
