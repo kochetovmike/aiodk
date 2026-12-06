@@ -31,7 +31,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)
+          if ! tag=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null); then
+            echo "::error title=No published release::There is no published (non-draft, non-pre-release) release yet. Publish the draft release first; that also triggers this workflow."
+            exit 1
+          fi
           echo "Latest release: $tag"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 

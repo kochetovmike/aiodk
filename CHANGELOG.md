@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.2.1] - 2026-12-06
+
+Release pipeline fixes. The app itself is unchanged from 0.2.0.
+
+### Downloads
+
+- Installer: [aiodk-0.2.1-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.1/aiodk-0.2.1-win-x64-setup.exe)
+- Portable: [aiodk-0.2.1-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.1/aiodk-0.2.1-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.1/SHA256SUMS)
+
+### Bug fixes
+
+- **CI and release:** check out the repository with plain git, because `actions/checkout` can't fetch SHA-256 repositories.
+- **Release:** `SHA256SUMS` no longer tries to hash itself while being written.
+- **Release:** the run summary now links the draft release and reminds you to publish it. Download links stay 404 until then. This is why the v0.2.0 files weren't public.
+
+### Features
+
+- **Website:** `site/` is deployed to GitHub Pages (https://kochetovmike.github.io/aiodk/) from the latest published release, automatically when a release is published.
+
 ## [0.2.0] - 2026-12-06
 
 Windows packages: an installer and a portable exe.

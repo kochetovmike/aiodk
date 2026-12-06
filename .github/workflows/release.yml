@@ -103,3 +103,14 @@ jobs:
           if ($env:VERSION -match '-') { $extra += '--prerelease' }
           $files = Get-ChildItem dist -File | ForEach-Object FullName
           gh release create "${{ github.ref_name }}" @files --draft --verify-tag --title "aiodk $env:VERSION" --notes-file notes.md @extra
+          $draft = gh release view "${{ github.ref_name }}" --json url --jq .url
+          @(
+            "## Draft release created: publish it to go live"
+            ""
+            "Release files stay private (download links return 404) until a maintainer publishes the draft."
+            "Publishing also deploys the website (pages.yml)."
+            ""
+            "1. Open the draft: $draft"
+            "2. Check the notes and assets, then press **Publish release**."
+          ) | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          Write-Host "::notice title=Draft release created::Publish $draft to make the downloads public."
