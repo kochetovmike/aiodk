@@ -2427,4 +2427,154 @@
   <data name="Disp_Note" xml:space="preserve">
     <value>Screen size comes from the monitor's EDID in whole centimetres, so the diagonal is approximate; TVs and projectors often report none. HDR shows what Windows reports for the current connection.</value>
   </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Programs that start with Windows, and what is using the CPU and memory right now. aiodk only shows them; it changes nothing.</value>
+  </data>
+  <data name="Startup_TaskManagerNote" xml:space="preserve">
+    <value>To turn a startup program off, use Task Manager → Startup apps.</value>
+  </data>
+  <data name="Startup_OpenTaskManager" xml:space="preserve">
+    <value>Open Task Manager</value>
+  </data>
+  <data name="Startup_TaskManagerFailed" xml:space="preserve">
+    <value>Could not open Task Manager: {0}</value>
+  </data>
+  <data name="Startup_EntriesHeader" xml:space="preserve">
+    <value>{0} {0:plural:startup program|startup programs}</value>
+  </data>
+  <data name="Startup_EntriesSummary" xml:space="preserve">
+    <value>{0} enabled · {1} disabled</value>
+  </data>
+  <data name="Startup_NoEntries" xml:space="preserve">
+    <value>No startup programs found.</value>
+  </data>
+  <data name="Startup_Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Startup_Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Startup_LocRunUser" xml:space="preserve">
+    <value>Registry · current user</value>
+  </data>
+  <data name="Startup_LocRunOnceUser" xml:space="preserve">
+    <value>Registry, runs once · current user</value>
+  </data>
+  <data name="Startup_LocRunMachine" xml:space="preserve">
+    <value>Registry · all users</value>
+  </data>
+  <data name="Startup_LocRunOnceMachine" xml:space="preserve">
+    <value>Registry, runs once · all users</value>
+  </data>
+  <data name="Startup_LocRunMachine32" xml:space="preserve">
+    <value>Registry (32-bit) · all users</value>
+  </data>
+  <data name="Startup_LocFolderUser" xml:space="preserve">
+    <value>Startup folder · current user</value>
+  </data>
+  <data name="Startup_LocFolderCommon" xml:space="preserve">
+    <value>Startup folder · all users</value>
+  </data>
+  <data name="Startup_ProcessesHeader" xml:space="preserve">
+    <value>Heaviest processes</value>
+  </data>
+  <data name="Startup_ProcessesNote" xml:space="preserve">
+    <value>Snapshot of {0} {0:plural:process|processes}; CPU measured over {1} s. Press Refresh for a new snapshot.</value>
+  </data>
+  <data name="Startup_CpuUnreadable" xml:space="preserve">
+    <value>CPU time of {0} {0:plural:process|processes} could not be read.</value>
+  </data>
+  <data name="Startup_ByCpu" xml:space="preserve">
+    <value>By CPU</value>
+  </data>
+  <data name="Startup_ByMemory" xml:space="preserve">
+    <value>By memory</value>
+  </data>
+  <data name="Startup_ColProcess" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="Startup_ColMemory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Startup_MemoryNote" xml:space="preserve">
+    <value>CPU is the share of all processor cores. Memory is the private working set, as in Task Manager's Memory column.</value>
+  </data>
+  <data name="Wifi_Subtitle" xml:space="preserve">
+    <value>Your Wi-Fi connection and the networks around you, from the adapter's own data. Nothing is sent to the internet.</value>
+  </data>
+  <data name="Wifi_ConnectionHeader" xml:space="preserve">
+    <value>Current connection</value>
+  </data>
+  <data name="Wifi_AdapterFormat" xml:space="preserve">
+    <value>Adapter: {0}</value>
+  </data>
+  <data name="Wifi_NotConnected" xml:space="preserve">
+    <value>Not connected to a Wi-Fi network.</value>
+  </data>
+  <data name="Wifi_HiddenSsid" xml:space="preserve">
+    <value>(hidden network)</value>
+  </data>
+  <data name="Wifi_Signal" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Wifi_Channel" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="Wifi_Band" xml:space="preserve">
+    <value>Band</value>
+  </data>
+  <data name="Wifi_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Wifi_RxRate" xml:space="preserve">
+    <value>Receive rate</value>
+  </data>
+  <data name="Wifi_TxRate" xml:space="preserve">
+    <value>Transmit rate</value>
+  </data>
+  <data name="Wifi_Security" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Wifi_RateFormat" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="Wifi_NearbyHeader" xml:space="preserve">
+    <value>{0} {0:plural:access point|access points} nearby</value>
+  </data>
+  <data name="Wifi_Scan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Wifi_Scanning" xml:space="preserve">
+    <value>Scanning…</value>
+  </data>
+  <data name="Wifi_ScanNote" xml:space="preserve">
+    <value>The list is what the adapter last heard. Scan asks it to listen again: a local radio operation, nothing goes to the internet.</value>
+  </data>
+  <data name="Wifi_ScanFailed" xml:space="preserve">
+    <value>The adapter did not accept the scan request.</value>
+  </data>
+  <data name="Wifi_LocationNote" xml:space="preserve">
+    <value>Windows is hiding Wi-Fi network details from desktop apps. Turn on Location services and "Let desktop apps access your location" in Settings → Privacy &amp; security → Location, then press Refresh.</value>
+  </data>
+  <data name="Wifi_OpenLocationSettings" xml:space="preserve">
+    <value>Open location settings</value>
+  </data>
+  <data name="Wifi_SettingsFailed" xml:space="preserve">
+    <value>Could not open Settings: {0}</value>
+  </data>
+  <data name="Wifi_CongestionHeader" xml:space="preserve">
+    <value>Channel congestion ({0})</value>
+  </data>
+  <data name="Wifi_CongestionNote" xml:space="preserve">
+    <value>Counts the networks the adapter heard on each channel (all access points, including yours). Channel width and how busy each network is are not visible here.</value>
+  </data>
+  <data name="Wifi_AdviceGood" xml:space="preserve">
+    <value>Your channel {0} is among the least crowded here: {1} other {1:plural:network overlaps|networks overlap} with it.</value>
+  </data>
+  <data name="Wifi_AdviceBetter" xml:space="preserve">
+    <value>{1} other {1:plural:network overlaps|networks overlap} with your channel {0}; channel {2} has {3}. Setting your router to channel {2} may give a steadier connection.</value>
+  </data>
+  <data name="Wifi_AdviceNoData" xml:space="preserve">
+    <value>Connect to a Wi-Fi network to get a channel recommendation.</value>
+  </data>
 </root>

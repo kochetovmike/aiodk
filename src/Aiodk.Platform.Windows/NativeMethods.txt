@@ -33,3 +33,15 @@ D3DKMTQueryAdapterInfo
 D3DKMTCloseAdapter
 D3DKMT_ADAPTER_PERFDATA
 D3DKMT_ADAPTERREGISTRYINFO
+WlanOpenHandle
+WlanCloseHandle
+WlanEnumInterfaces
+WlanQueryInterface
+WlanGetNetworkBssList
+WlanScan
+WlanFreeMemory
+WLAN_CONNECTION_ATTRIBUTES
+WLAN_BSS_LIST
+WLAN_INTERFACE_INFO_LIST
+WLAN_INTF_OPCODE
+NtQuerySystemInformation
