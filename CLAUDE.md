@@ -49,7 +49,7 @@ Windows is first (Linux next, then macOS). Windows data comes from CIM/WMI class
 
 ## Hard rules
 
-- **No network calls on its own.** Network traffic only from a Network tool the user starts (speed test against speed.cloudflare.com, ping, traceroute, DNS lookup, port check), and later an opt-in update check (off by default). Nothing in the background, no telemetry, no IP/geolocation services. Every call is listed in `PRIVACY.md`.
+- **No network calls on its own.** Network traffic only from a Network tool the user starts (speed test against speed.cloudflare.com, ping, traceroute, DNS lookup, port check) and the Home page's **Check for updates** button (one GET to api.github.com releases/latest, only on click; never automatic). Nothing in the background, no telemetry, no IP/geolocation services. Every call is listed in `PRIVACY.md`.
 - **Safety layer** (`Aiodk.Core/Safety/`) must not be bypassable by any UI page or script. Every destructive change must keep its tests passing. Key rules:
   - System/boot disk is always hidden, no override. Only removable media by default; internal disks and targets >2 TB only behind an "advanced" toggle.
   - Identify disks by number **+ serial + size**, re-checked immediately before the first write.

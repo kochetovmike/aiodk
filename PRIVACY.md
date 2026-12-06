@@ -4,7 +4,7 @@ aiodk reads information about your own device and shows it to you. That's all it
 
 ## Network calls
 
-aiodk sends nothing on its own: no background requests, no update check, no telemetry. The only network traffic comes from the **Network tools**, and only when you press Start on one of them.
+aiodk sends nothing on its own: no background requests, no automatic update check, no telemetry. The only network traffic comes from the **Network tools** and the **Check for updates** button, and only when you press them.
 
 | Tool | Contacts | What is sent | When |
 | --- | --- | --- | --- |
@@ -17,7 +17,13 @@ The speed test shows your public IP and Cloudflare location from Cloudflare's ow
 
 The **Adapters** page and everything outside Network tools read local information only. The links on the Home page open in your browser; aiodk itself doesn't fetch them.
 
-Planned for a later version: an **update check** against GitHub Releases (`api.github.com/repos/kochetovmike/aiodk/releases/latest`). It will be **off by default**. This file will be updated when it ships.
+**Check for updates** (Home page) contacts GitHub only when you press the button:
+
+| Feature | Contacts | What is sent | When |
+| --- | --- | --- | --- |
+| Check for updates | `api.github.com` (`/repos/kochetovmike/aiodk/releases/latest`) | One HTTPS GET with a generic `aiodk/<version>` user agent. GitHub sees your IP address, as with any website. | Only when you press **Check for updates**; never automatically |
+
+If a newer version exists, the release page or download opens in your browser; aiodk doesn't download or install anything itself.
 
 ## Storage tools and local files
 
