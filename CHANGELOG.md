@@ -2,9 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
-## [Unreleased]
+## [0.2.7] - 2026-12-06
 
 Home page, network tools and a network speed test.
+
+### Downloads
+
+- Installer: [aiodk-0.2.7-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.7/aiodk-0.2.7-win-x64-setup.exe)
+- Portable: [aiodk-0.2.7-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.7/aiodk-0.2.7-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.7/SHA256SUMS)
 
 ### Features
 

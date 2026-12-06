@@ -19,7 +19,7 @@ dotnet format Aiodk.sln --verify-no-changes              # CI format check (LF l
 dotnet run --project src/Aiodk.App                       # run the app
 dotnet build src/Aiodk.App -p:AiodkNoPlatform=true       # UI only, with UnsupportedPlatformBackend
 dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64   # single-file, self-contained, trimmed aiodk.exe
-ISCC /DAppVersion=0.2.6 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
+ISCC /DAppVersion=0.2.7 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
 ```
 
 - Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README and CHANGELOG link to the versioned download URLs, so update them on each release (the website updates itself). Release flow: see Git workflow.
