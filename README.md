@@ -46,7 +46,17 @@ Network tools, no admin rights needed:
 | Port check | Whether a TCP port on a host accepts connections |
 | Adapters | Each network adapter's addresses, link speed, gateway and DNS servers |
 
-Storage tools (benchmark, format, flash, cleanup) are planned and ship after the safety layer; driver tools are to be decided. The app opens on a Home page with an overview of everything above.
+Storage tools:
+
+| Tool | What it does |
+| --- | --- |
+| Benchmark | Sequential and random 4K read/write speed of a volume, with the OS cache bypassed; writes only a temporary test file |
+| Format | Erases a removable drive and creates one FAT32, exFAT or NTFS partition (MBR or GPT); FAT32 also on drives over 32 GB |
+| Flash image | Writes `.img`, `.iso`, `.gz` or `.zip` images to a USB drive or SD card and verifies them by reading back (SHA-256) |
+| Clean up computer | Temp files, browser caches (never cookies or history), crash dumps, update caches and the Recycle Bin: scan, review, then delete |
+| Clean up drives | macOS and Windows leftovers on USB sticks and SD cards (`.Trashes`, `._*`, `Thumbs.db`, ...) |
+
+Format and Flash never list the system disk, show internal and >2 TB disks only behind an Advanced switch, check the drive's serial and size again right before writing, and ask you to type its size before a 3-second countdown. Writing to disks and cleaning system folders run in a separate administrator helper (one UAC prompt per operation) that repeats every check and keeps a local audit log. Start `aiodk.exe --dry-run` to go through every step without writing anything. Driver tools are to be decided. The app opens on a Home page with an overview of everything above.
 
 Every report can be exported as JSON (validated by the schemas in [`schemas/`](schemas/)) or as a self-contained HTML page.
 

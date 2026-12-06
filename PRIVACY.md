@@ -19,6 +19,15 @@ The **Adapters** page and everything outside Network tools read local informatio
 
 Planned for a later version: an **update check** against GitHub Releases (`api.github.com/repos/kochetovmike/aiodk/releases/latest`). It will be **off by default**. This file will be updated when it ships.
 
+## Storage tools and local files
+
+The storage tools (Benchmark, Format, Flash image, Clean up) work only on this computer and make no network calls.
+
+- **Benchmark** writes one temporary test file (`aiodk-benchiodk-bench-*.tmp` on the volume you test) and deletes it when the test ends.
+- **Format, Flash image and system-folder cleanup** run in an administrator helper (`aiodk.exe --helper`) that aiodk starts through the Windows UAC prompt. It talks only to the aiodk window that started it, over a local named pipe that only your user account can open.
+- Every format, flash and cleanup run adds one line per step to a local **audit log**, `%LOCALAPPDATA%iodkudit.log`: time, action, disk model/serial/size or cleanup category, result, and counts or bytes. It never leaves your computer; delete it whenever you like.
+- **Clean up** deletes only what you reviewed in the scan. It never touches cookies, browsing history, saved passwords or the registry.
+
 ## Website web tools
 
 The aiodk website has two browser tools, [Speed test & diagnostics](https://kochetovmike.github.io/aiodk/web/speedtest/) and [PDF & formatting](https://kochetovmike.github.io/aiodk/web/pdf-tools/). They follow the same rule as the app:
