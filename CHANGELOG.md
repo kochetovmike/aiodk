@@ -2,6 +2,8 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [Unreleased]
+
 ## [0.3.0] - 2026-12-06
 
 Storage tools: Benchmark, Format, Flash image and Clean up, behind a safety layer and an elevated helper. Check for updates on the Home page.

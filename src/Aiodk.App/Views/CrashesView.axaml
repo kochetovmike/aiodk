@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Aiodk.App.ViewModels"
+             xmlns:c="using:Aiodk.App.Controls"
+             x:Class="Aiodk.App.Views.CrashesView"
+             x:DataType="vm:CrashesViewModel">
+  <!-- OWNED BY THE BATTERY-HISTORY/CRASHES FEATURE (v0.3.1). Stub page from the foundation; replace freely. -->
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+      <c:PageHeader />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

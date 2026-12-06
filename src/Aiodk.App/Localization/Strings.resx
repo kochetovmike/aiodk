@@ -1998,4 +1998,40 @@
   <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
     <value>Folders with nothing in them at all. System Volume Information is never touched.</value>
   </data>
+  <data name="Nav_Temperatures" xml:space="preserve">
+    <value>Temperatures</value>
+  </data>
+  <data name="Nav_Displays" xml:space="preserve">
+    <value>Displays</value>
+  </data>
+  <data name="Nav_Startup" xml:space="preserve">
+    <value>Startup &amp; load</value>
+  </data>
+  <data name="Nav_Crashes" xml:space="preserve">
+    <value>Crash history</value>
+  </data>
+  <data name="Nav_WiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Nav_AuditLog" xml:space="preserve">
+    <value>Audit log</value>
+  </data>
+  <data name="HomeDesc_Temperatures" xml:space="preserve">
+    <value>CPU, GPU and drive temperatures and fans, where Windows exposes them</value>
+  </data>
+  <data name="HomeDesc_Displays" xml:space="preserve">
+    <value>Monitors: resolution, refresh rate, HDR and connection</value>
+  </data>
+  <data name="HomeDesc_Startup" xml:space="preserve">
+    <value>Apps that start with Windows and the heaviest running processes</value>
+  </data>
+  <data name="HomeDesc_Crashes" xml:space="preserve">
+    <value>Recent blue screens and app crashes, in plain language</value>
+  </data>
+  <data name="HomeDesc_WiFi" xml:space="preserve">
+    <value>Signal, channel, band and nearby networks</value>
+  </data>
+  <data name="HomeDesc_AuditLog" xml:space="preserve">
+    <value>Every format, flash and cleanup aiodk has run on this PC</value>
+  </data>
 </root>

@@ -1,5 +1,6 @@
 using Aiodk.Core.Benchmark;
 using Aiodk.Core.Cleanup;
+using Aiodk.Core.Models;
 
 namespace Aiodk.Core.Abstractions;
 
@@ -20,6 +21,14 @@ public interface IPlatformBackend
     INetPortProbe NetPorts { get; }
     ILiveMetricsProbe Live { get; }
     IElevation Elevation { get; }
+
+    // v0.3.1 diagnostics (read-only, no admin rights needed).
+    IProbe<SensorReport> Sensors { get; }
+    IProbe<DisplayReport> Displays { get; }
+    IProbe<StartupReport> Startup { get; }
+    IProbe<WifiReport> Wifi { get; }
+    IProbe<CrashReport> Crashes { get; }
+    IProbe<BatteryHistoryReport> BatteryHistory { get; }
 
     /// <summary>Starts the elevated helper for Format, Flash and system-folder cleanup.</summary>
     IHelperLauncher Helper { get; }
