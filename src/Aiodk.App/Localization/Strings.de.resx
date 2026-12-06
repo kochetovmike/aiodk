@@ -1233,4 +1233,265 @@
   <data name="Storage_DryRunBanner" xml:space="preserve">
     <value>Probelauf: Alle Prüfungen und Schritte laufen und werden protokolliert, aber nichts wird geschrieben oder gelöscht.</value>
   </data>
+  <data name="Clean_SubtitleComputer" xml:space="preserve">
+    <value>Löscht temporäre Dateien und Caches, die Windows und Ihre Apps selbst wieder anlegen. Erst scannen, den Plan prüfen, dann bereinigen.</value>
+  </data>
+  <data name="Clean_SubtitleDrives" xml:space="preserve">
+    <value>Entfernt den versteckten Ballast, den macOS und Windows auf USB-Laufwerken und Speicherkarten hinterlassen. Erst scannen, den Plan prüfen, dann bereinigen.</value>
+  </data>
+  <data name="Clean_NotSupported" xml:space="preserve">
+    <value>Die Bereinigung ist auf diesem Betriebssystem noch nicht verfügbar.</value>
+  </data>
+  <data name="Clean_Drive" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="Clean_RefreshDrives" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Clean_NoDrives" xml:space="preserve">
+    <value>Keine Wechseldatenträger gefunden. Schließen Sie ein USB-Laufwerk oder eine Speicherkarte an und klicken Sie auf „Aktualisieren“. Das Systemlaufwerk wird nie angezeigt.</value>
+  </data>
+  <data name="Clean_DrivesReadFailed" xml:space="preserve">
+    <value>Die Laufwerksliste konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Clean_Scan" xml:space="preserve">
+    <value>Scannen</value>
+  </data>
+  <data name="Clean_Ready" xml:space="preserve">
+    <value>Klicken Sie auf „Scannen“, um zu sehen, was bereinigt werden kann. Nichts wird gelöscht, bevor Sie bestätigen.</value>
+  </data>
+  <data name="Clean_Scanning" xml:space="preserve">
+    <value>Scanne: {0}…</value>
+  </data>
+  <data name="Clean_ScanDone" xml:space="preserve">
+    <value>Scan abgeschlossen. Wählen Sie aus, was gelöscht werden soll; klappen Sie eine Kategorie auf, um ihre größten Einträge zu sehen.</value>
+  </data>
+  <data name="Clean_ScanCancelled" xml:space="preserve">
+    <value>Scan abgebrochen.</value>
+  </data>
+  <data name="Clean_ScanFailed" xml:space="preserve">
+    <value>Der Scan ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Clean_PermanentComputer" xml:space="preserve">
+    <value>Temporäre Dateien und Caches werden endgültig gelöscht, wie bei der Windows-Datenträgerbereinigung; sie landen nicht im Papierkorb. Der Papierkorb selbst wird nur geleert, wenn Sie ihn auswählen (standardmäßig nicht ausgewählt).</value>
+  </data>
+  <data name="Clean_PermanentDrives" xml:space="preserve">
+    <value>Wechseldatenträger haben keinen Papierkorb: Was hier gelöscht wird, ist endgültig weg. Aufgelistet wird nur bekannter Ballast, nie Ihre eigenen Dateien.</value>
+  </data>
+  <data name="Clean_Admin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Clean_SizeUnknown" xml:space="preserve">
+    <value>Größe unbekannt</value>
+  </data>
+  <data name="Clean_Files" xml:space="preserve">
+    <value>{1} {0:plural:Datei|Dateien}</value>
+  </data>
+  <data name="Clean_RecycleItems" xml:space="preserve">
+    <value>{1} {0:plural:Element|Elemente}</value>
+  </data>
+  <data name="Clean_Folders" xml:space="preserve">
+    <value>{1} {0:plural:leerer Ordner|leere Ordner}</value>
+  </data>
+  <data name="Clean_NothingFound" xml:space="preserve">
+    <value>Nichts zu bereinigen.</value>
+  </data>
+  <data name="Clean_NoteAdminUnreadable" xml:space="preserve">
+    <value>Einige Ordner kann nur ein Administrator lesen. Das Administrator-Hilfsprogramm findet und löscht dort, was die Regeln erlauben und älter als dieser Scan ist.</value>
+  </data>
+  <data name="Clean_NoteInaccessible" xml:space="preserve">
+    <value>{1} {0:plural:Ordner konnte|Ordner konnten} nicht gelesen werden und {0:plural:wurde|wurden} übersprungen.</value>
+  </data>
+  <data name="Clean_NoteTruncated" xml:space="preserve">
+    <value>Sehr viele Einträge: Dieser Plan enthält die ersten {0}. Scannen Sie nach der Bereinigung erneut, um den Rest zu erfassen.</value>
+  </data>
+  <data name="Clean_NoteNoHelper" xml:space="preserve">
+    <value>Benötigt Administratorrechte, die hier nicht verfügbar sind.</value>
+  </data>
+  <data name="Clean_ProblemNotSupported" xml:space="preserve">
+    <value>Auf diesem System noch nicht unterstützt.</value>
+  </data>
+  <data name="Clean_ProblemUnsafeLocation" xml:space="preserve">
+    <value>Aus Sicherheitsgründen übersprungen: Dieser Ordner ist eine Verknüpfung oder zeigt auf einen geschützten Ort.</value>
+  </data>
+  <data name="Clean_ProblemSystemDrive" xml:space="preserve">
+    <value>Aus Sicherheitsgründen übersprungen: Das ist das Systemlaufwerk oder es enthält Systemordner.</value>
+  </data>
+  <data name="Clean_ProblemDriveUnavailable" xml:space="preserve">
+    <value>Das Laufwerk ist nicht mehr verfügbar. Schließen Sie es erneut an und klicken Sie auf „Aktualisieren“.</value>
+  </data>
+  <data name="Clean_ProblemRecycleBinChanged" xml:space="preserve">
+    <value>Der Papierkorb hat sich seit dem Scan geändert und wurde deshalb nicht angetastet. Scannen Sie erneut.</value>
+  </data>
+  <data name="Clean_ProblemFailed" xml:space="preserve">
+    <value>Konnte nicht gelesen oder bereinigt werden.</value>
+  </data>
+  <data name="Clean_ShowItems" xml:space="preserve">
+    <value>Einträge anzeigen</value>
+  </data>
+  <data name="Clean_HideItems" xml:space="preserve">
+    <value>Einträge ausblenden</value>
+  </data>
+  <data name="Clean_MoreItems" xml:space="preserve">
+    <value>…und {1} {0:plural:weiterer Eintrag|weitere Einträge}</value>
+  </data>
+  <data name="Clean_Selected" xml:space="preserve">
+    <value>Ausgewählt: {0} in {1} {1:plural:Kategorie|Kategorien}</value>
+  </data>
+  <data name="Clean_Clean" xml:space="preserve">
+    <value>Bereinigen</value>
+  </data>
+  <data name="Clean_ConfirmTitle" xml:space="preserve">
+    <value>Diese Einträge löschen?</value>
+  </data>
+  <data name="Clean_ConfirmIntro" xml:space="preserve">
+    <value>Gelöscht werden nur die Einträge dieses Plans, und nur, wenn sie sich seit dem Scan nicht geändert haben. Geöffnete Dateien werden übersprungen.</value>
+  </data>
+  <data name="Clean_ConfirmPermanent" xml:space="preserve">
+    <value>Dateien werden endgültig gelöscht; sie landen nicht im Papierkorb.</value>
+  </data>
+  <data name="Clean_ConfirmPermanentDrive" xml:space="preserve">
+    <value>Dieses Laufwerk hat keinen Papierkorb: Die Dateien werden endgültig gelöscht.</value>
+  </data>
+  <data name="Clean_ConfirmLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="Clean_ConfirmLineRecycle" xml:space="preserve">
+    <value>{0}: leeren ({1}, {2})</value>
+  </data>
+  <data name="Clean_ConfirmLineRescan" xml:space="preserve">
+    <value>{0}: alle Einträge, die die Regeln erlauben und die älter als der Scan sind (die Summe steht nach der Bereinigung fest)</value>
+  </data>
+  <data name="Clean_ConfirmAdmin" xml:space="preserve">
+    <value>Windows fragt einmal nach Administratorrechten, für: {0}.</value>
+  </data>
+  <data name="Clean_ConfirmDrive" xml:space="preserve">
+    <value>Laufwerk: {0}</value>
+  </data>
+  <data name="Clean_ConfirmDryRun" xml:space="preserve">
+    <value>Testlauf: Alles wird geprüft, nichts wird gelöscht.</value>
+  </data>
+  <data name="Clean_DeleteNow" xml:space="preserve">
+    <value>Endgültig löschen</value>
+  </data>
+  <data name="Clean_Cleaning" xml:space="preserve">
+    <value>Bereinige: {0}…</value>
+  </data>
+  <data name="Clean_CleaningAdmin" xml:space="preserve">
+    <value>Bereinige die Administrator-Kategorien…</value>
+  </data>
+  <data name="Clean_WaitingForAdmin" xml:space="preserve">
+    <value>Warte auf Administratorrechte…</value>
+  </data>
+  <data name="Clean_Done" xml:space="preserve">
+    <value>Bereinigung abgeschlossen. Scannen Sie erneut, um zu sehen, was übrig ist.</value>
+  </data>
+  <data name="Clean_Cancelled" xml:space="preserve">
+    <value>Abgebrochen. Bereits gelöschte Einträge bleiben gelöscht.</value>
+  </data>
+  <data name="Clean_CleanFailed" xml:space="preserve">
+    <value>Die Bereinigung ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Clean_DriveChanged" xml:space="preserve">
+    <value>Das ausgewählte Laufwerk ist kein Wechseldatenträger in der Liste mehr. Klicken Sie auf „Aktualisieren“ und scannen Sie erneut.</value>
+  </data>
+  <data name="Clean_ResultTitle" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="Clean_ResultSummary" xml:space="preserve">
+    <value>{0} freigegeben; {2} {1:plural:Eintrag|Einträge} gelöscht.</value>
+  </data>
+  <data name="Clean_ResultSummaryDry" xml:space="preserve">
+    <value>Testlauf: Würde {0} freigeben und {2} {1:plural:Eintrag|Einträge} löschen.</value>
+  </data>
+  <data name="Clean_ResultLine" xml:space="preserve">
+    <value>{0}: {1} gelöscht, {2} freigegeben</value>
+  </data>
+  <data name="Clean_ResultSkipped" xml:space="preserve">
+    <value>übersprungen: {0} in Verwendung, {1} Zugriff verweigert, {2} seit dem Scan geändert</value>
+  </data>
+  <data name="Clean_ResultRejected" xml:space="preserve">
+    <value>{0} abgelehnt (außerhalb der erlaubten Ordner), {1} fehlgeschlagen</value>
+  </data>
+  <data name="Clean_ResultProblem" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Clean_AdminFailed" xml:space="preserve">
+    <value>Die Administrator-Kategorien wurden nicht bereinigt: {0}</value>
+  </data>
+  <data name="Clean_LogTitle" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Clean_CatUserTemp" xml:space="preserve">
+    <value>Temporäre Dateien (Ihr Konto)</value>
+  </data>
+  <data name="Clean_CatWindowsTemp" xml:space="preserve">
+    <value>Temporäre Windows-Dateien</value>
+  </data>
+  <data name="Clean_CatBrowserCache" xml:space="preserve">
+    <value>Browser-Caches</value>
+  </data>
+  <data name="Clean_CatThumbnailCache" xml:space="preserve">
+    <value>Miniaturansichten-Cache</value>
+  </data>
+  <data name="Clean_CatErrorReports" xml:space="preserve">
+    <value>Windows-Fehlerberichte</value>
+  </data>
+  <data name="Clean_CatCrashDumps" xml:space="preserve">
+    <value>Absturzabbilder</value>
+  </data>
+  <data name="Clean_CatWindowsUpdateCache" xml:space="preserve">
+    <value>Windows Update-Download-Cache</value>
+  </data>
+  <data name="Clean_CatShaderCache" xml:space="preserve">
+    <value>DirectX-Shader-Cache</value>
+  </data>
+  <data name="Clean_CatRecycleBin" xml:space="preserve">
+    <value>Papierkorb</value>
+  </data>
+  <data name="Clean_CatMacLeftovers" xml:space="preserve">
+    <value>macOS-Überreste</value>
+  </data>
+  <data name="Clean_CatWindowsLeftovers" xml:space="preserve">
+    <value>Windows-Überreste</value>
+  </data>
+  <data name="Clean_CatEmptyFolders" xml:space="preserve">
+    <value>Leere Ordner</value>
+  </data>
+  <data name="Clean_CatDescUserTemp" xml:space="preserve">
+    <value>Dateien in Ihrem Temp-Ordner (%TEMP%), die älter als 24 Stunden sind.</value>
+  </data>
+  <data name="Clean_CatDescWindowsTemp" xml:space="preserve">
+    <value>Dateien in Windows\Temp, die älter als 24 Stunden sind.</value>
+  </data>
+  <data name="Clean_CatDescBrowserCache" xml:space="preserve">
+    <value>Zwischengespeicherte Webdaten von Edge, Chrome, Brave, Vivaldi und Firefox. Nie Cookies, Verlauf, Passwörter oder offene Tabs. Schließen Sie die Browser vorher für ein besseres Ergebnis.</value>
+  </data>
+  <data name="Clean_CatDescThumbnailCache" xml:space="preserve">
+    <value>Bildvorschauen des Explorers (thumbcache_*.db). Werden bei Bedarf neu erstellt; geöffnete Dateien werden übersprungen.</value>
+  </data>
+  <data name="Clean_CatDescErrorReports" xml:space="preserve">
+    <value>Archivierte und wartende Berichte der Windows-Fehlerberichterstattung.</value>
+  </data>
+  <data name="Clean_CatDescCrashDumps" xml:space="preserve">
+    <value>Speicherabbilder, die abgestürzte Apps hinterlassen haben (%LOCALAPPDATA%\CrashDumps).</value>
+  </data>
+  <data name="Clean_CatDescWindowsUpdateCache" xml:space="preserve">
+    <value>Bereits heruntergeladene Update-Dateien (SoftwareDistribution\Download). Windows lädt sie erneut herunter, falls es sie noch braucht.</value>
+  </data>
+  <data name="Clean_CatDescShaderCache" xml:space="preserve">
+    <value>Kompilierte Grafik-Shader. Spiele und Apps erstellen sie neu, der nächste Start kann daher langsamer sein.</value>
+  </data>
+  <data name="Clean_CatDescRecycleBin" xml:space="preserve">
+    <value>Leert den Papierkorb auf allen Laufwerken. Sein Inhalt ist danach endgültig weg.</value>
+  </data>
+  <data name="Clean_CatDescMacLeftovers" xml:space="preserve">
+    <value>.Trashes, .Spotlight-V100, .fseventsd, .TemporaryItems, ._* (AppleDouble) und .DS_Store, die ein Mac hinterlässt.</value>
+  </data>
+  <data name="Clean_CatDescWindowsLeftovers" xml:space="preserve">
+    <value>Thumbs.db- und ehthumbs.db-Dateien sowie der Inhalt des laufwerkseigenen $RECYCLE.BIN-Ordners.</value>
+  </data>
+  <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
+    <value>Ordner, in denen gar nichts liegt. System Volume Information wird nie angetastet.</value>
+  </data>
 </root>

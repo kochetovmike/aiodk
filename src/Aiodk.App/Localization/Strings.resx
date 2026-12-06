@@ -1233,4 +1233,265 @@
   <data name="Storage_DryRunBanner" xml:space="preserve">
     <value>Dry run: every check and step runs and is logged, but nothing is written or deleted.</value>
   </data>
+  <data name="Clean_SubtitleComputer" xml:space="preserve">
+    <value>Deletes temp files and caches that Windows and your apps rebuild on their own. Scan first, review the plan, then clean up.</value>
+  </data>
+  <data name="Clean_SubtitleDrives" xml:space="preserve">
+    <value>Removes the hidden clutter macOS and Windows leave on USB drives and memory cards. Scan first, review the plan, then clean up.</value>
+  </data>
+  <data name="Clean_NotSupported" xml:space="preserve">
+    <value>Cleanup isn't available on this operating system yet.</value>
+  </data>
+  <data name="Clean_Drive" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+  <data name="Clean_RefreshDrives" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Clean_NoDrives" xml:space="preserve">
+    <value>No removable drives found. Plug in a USB drive or memory card and press Refresh. The system drive is never listed.</value>
+  </data>
+  <data name="Clean_DrivesReadFailed" xml:space="preserve">
+    <value>Couldn't read the list of drives: {0}</value>
+  </data>
+  <data name="Clean_Scan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Clean_Ready" xml:space="preserve">
+    <value>Press Scan to see what can be cleaned up. Nothing is deleted until you confirm.</value>
+  </data>
+  <data name="Clean_Scanning" xml:space="preserve">
+    <value>Scanning: {0}…</value>
+  </data>
+  <data name="Clean_ScanDone" xml:space="preserve">
+    <value>Scan finished. Tick what to delete; expand a category to see its biggest items.</value>
+  </data>
+  <data name="Clean_ScanCancelled" xml:space="preserve">
+    <value>Scan cancelled.</value>
+  </data>
+  <data name="Clean_ScanFailed" xml:space="preserve">
+    <value>The scan failed: {0}</value>
+  </data>
+  <data name="Clean_PermanentComputer" xml:space="preserve">
+    <value>Temp files and caches are deleted permanently, like Windows Disk Cleanup does; they don't go to the Recycle Bin. The Recycle Bin itself is only emptied if you tick it (it is unticked by default).</value>
+  </data>
+  <data name="Clean_PermanentDrives" xml:space="preserve">
+    <value>Removable drives have no Recycle Bin: anything deleted here is deleted permanently. Only known clutter is listed, never your own files.</value>
+  </data>
+  <data name="Clean_Admin" xml:space="preserve">
+    <value>administrator</value>
+  </data>
+  <data name="Clean_SizeUnknown" xml:space="preserve">
+    <value>size unknown</value>
+  </data>
+  <data name="Clean_Files" xml:space="preserve">
+    <value>{1} {0:plural:file|files}</value>
+  </data>
+  <data name="Clean_RecycleItems" xml:space="preserve">
+    <value>{1} {0:plural:item|items}</value>
+  </data>
+  <data name="Clean_Folders" xml:space="preserve">
+    <value>{1} {0:plural:empty folder|empty folders}</value>
+  </data>
+  <data name="Clean_NothingFound" xml:space="preserve">
+    <value>Nothing to clean up.</value>
+  </data>
+  <data name="Clean_NoteAdminUnreadable" xml:space="preserve">
+    <value>Some folders can only be read by an administrator. The administrator helper finds and deletes what the rules allow there, older than this scan.</value>
+  </data>
+  <data name="Clean_NoteInaccessible" xml:space="preserve">
+    <value>{1} {0:plural:folder|folders} couldn't be read and {0:plural:was|were} skipped.</value>
+  </data>
+  <data name="Clean_NoteTruncated" xml:space="preserve">
+    <value>Very many items: this plan holds the first {0}. Scan again after cleaning up to get the rest.</value>
+  </data>
+  <data name="Clean_NoteNoHelper" xml:space="preserve">
+    <value>Needs administrator rights, which aren't available here.</value>
+  </data>
+  <data name="Clean_ProblemNotSupported" xml:space="preserve">
+    <value>Not supported on this system yet.</value>
+  </data>
+  <data name="Clean_ProblemUnsafeLocation" xml:space="preserve">
+    <value>Skipped for safety: this folder is a link or points to a protected location.</value>
+  </data>
+  <data name="Clean_ProblemSystemDrive" xml:space="preserve">
+    <value>Skipped for safety: this is the system drive or it holds system folders.</value>
+  </data>
+  <data name="Clean_ProblemDriveUnavailable" xml:space="preserve">
+    <value>The drive isn't available any more. Plug it in again and press Refresh.</value>
+  </data>
+  <data name="Clean_ProblemRecycleBinChanged" xml:space="preserve">
+    <value>The Recycle Bin changed since the scan, so it was left alone. Scan again.</value>
+  </data>
+  <data name="Clean_ProblemFailed" xml:space="preserve">
+    <value>Couldn't be read or cleaned up.</value>
+  </data>
+  <data name="Clean_ShowItems" xml:space="preserve">
+    <value>Show items</value>
+  </data>
+  <data name="Clean_HideItems" xml:space="preserve">
+    <value>Hide items</value>
+  </data>
+  <data name="Clean_MoreItems" xml:space="preserve">
+    <value>…and {1} more {0:plural:item|items}</value>
+  </data>
+  <data name="Clean_Selected" xml:space="preserve">
+    <value>Selected: {0} in {1} {1:plural:category|categories}</value>
+  </data>
+  <data name="Clean_Clean" xml:space="preserve">
+    <value>Clean up</value>
+  </data>
+  <data name="Clean_ConfirmTitle" xml:space="preserve">
+    <value>Delete these items?</value>
+  </data>
+  <data name="Clean_ConfirmIntro" xml:space="preserve">
+    <value>Only the items in this plan are deleted, and only if they haven't changed since the scan. Files in use are skipped.</value>
+  </data>
+  <data name="Clean_ConfirmPermanent" xml:space="preserve">
+    <value>Files are deleted permanently; they don't go to the Recycle Bin.</value>
+  </data>
+  <data name="Clean_ConfirmPermanentDrive" xml:space="preserve">
+    <value>This drive has no Recycle Bin: the files are deleted permanently.</value>
+  </data>
+  <data name="Clean_ConfirmLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="Clean_ConfirmLineRecycle" xml:space="preserve">
+    <value>{0}: empty it ({1}, {2})</value>
+  </data>
+  <data name="Clean_ConfirmLineRescan" xml:space="preserve">
+    <value>{0}: every item its rules allow that is older than the scan (the total is known after cleaning up)</value>
+  </data>
+  <data name="Clean_ConfirmAdmin" xml:space="preserve">
+    <value>Windows asks for administrator rights once, for: {0}.</value>
+  </data>
+  <data name="Clean_ConfirmDrive" xml:space="preserve">
+    <value>Drive: {0}</value>
+  </data>
+  <data name="Clean_ConfirmDryRun" xml:space="preserve">
+    <value>Dry run: everything is checked, nothing is deleted.</value>
+  </data>
+  <data name="Clean_DeleteNow" xml:space="preserve">
+    <value>Delete permanently</value>
+  </data>
+  <data name="Clean_Cleaning" xml:space="preserve">
+    <value>Cleaning up: {0}…</value>
+  </data>
+  <data name="Clean_CleaningAdmin" xml:space="preserve">
+    <value>Cleaning up the administrator categories…</value>
+  </data>
+  <data name="Clean_WaitingForAdmin" xml:space="preserve">
+    <value>Waiting for administrator rights…</value>
+  </data>
+  <data name="Clean_Done" xml:space="preserve">
+    <value>Cleanup finished. Scan again to see what is left.</value>
+  </data>
+  <data name="Clean_Cancelled" xml:space="preserve">
+    <value>Cancelled. Items deleted before that stay deleted.</value>
+  </data>
+  <data name="Clean_CleanFailed" xml:space="preserve">
+    <value>The cleanup failed: {0}</value>
+  </data>
+  <data name="Clean_DriveChanged" xml:space="preserve">
+    <value>The selected drive is no longer a removable drive in the list. Press Refresh and scan again.</value>
+  </data>
+  <data name="Clean_ResultTitle" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Clean_ResultSummary" xml:space="preserve">
+    <value>Freed {0}; {2} {1:plural:item|items} deleted.</value>
+  </data>
+  <data name="Clean_ResultSummaryDry" xml:space="preserve">
+    <value>Dry run: would free {0} and delete {2} {1:plural:item|items}.</value>
+  </data>
+  <data name="Clean_ResultLine" xml:space="preserve">
+    <value>{0}: {1} deleted, {2} freed</value>
+  </data>
+  <data name="Clean_ResultSkipped" xml:space="preserve">
+    <value>skipped: {0} in use, {1} access denied, {2} changed since the scan</value>
+  </data>
+  <data name="Clean_ResultRejected" xml:space="preserve">
+    <value>{0} refused (outside the allowed folders), {1} failed</value>
+  </data>
+  <data name="Clean_ResultProblem" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Clean_AdminFailed" xml:space="preserve">
+    <value>The administrator categories weren't cleaned up: {0}</value>
+  </data>
+  <data name="Clean_LogTitle" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Clean_CatUserTemp" xml:space="preserve">
+    <value>Temporary files (your account)</value>
+  </data>
+  <data name="Clean_CatWindowsTemp" xml:space="preserve">
+    <value>Windows temporary files</value>
+  </data>
+  <data name="Clean_CatBrowserCache" xml:space="preserve">
+    <value>Browser caches</value>
+  </data>
+  <data name="Clean_CatThumbnailCache" xml:space="preserve">
+    <value>Thumbnail cache</value>
+  </data>
+  <data name="Clean_CatErrorReports" xml:space="preserve">
+    <value>Windows error reports</value>
+  </data>
+  <data name="Clean_CatCrashDumps" xml:space="preserve">
+    <value>Crash dumps</value>
+  </data>
+  <data name="Clean_CatWindowsUpdateCache" xml:space="preserve">
+    <value>Windows Update download cache</value>
+  </data>
+  <data name="Clean_CatShaderCache" xml:space="preserve">
+    <value>DirectX shader cache</value>
+  </data>
+  <data name="Clean_CatRecycleBin" xml:space="preserve">
+    <value>Recycle Bin</value>
+  </data>
+  <data name="Clean_CatMacLeftovers" xml:space="preserve">
+    <value>macOS leftovers</value>
+  </data>
+  <data name="Clean_CatWindowsLeftovers" xml:space="preserve">
+    <value>Windows leftovers</value>
+  </data>
+  <data name="Clean_CatEmptyFolders" xml:space="preserve">
+    <value>Empty folders</value>
+  </data>
+  <data name="Clean_CatDescUserTemp" xml:space="preserve">
+    <value>Files in your temp folder (%TEMP%) older than 24 hours.</value>
+  </data>
+  <data name="Clean_CatDescWindowsTemp" xml:space="preserve">
+    <value>Files in Windows\Temp older than 24 hours.</value>
+  </data>
+  <data name="Clean_CatDescBrowserCache" xml:space="preserve">
+    <value>Cached web data of Edge, Chrome, Brave, Vivaldi and Firefox. Never cookies, history, passwords or open tabs. Close the browsers first for a better result.</value>
+  </data>
+  <data name="Clean_CatDescThumbnailCache" xml:space="preserve">
+    <value>Explorer's picture previews (thumbcache_*.db). Rebuilt when needed; files in use are skipped.</value>
+  </data>
+  <data name="Clean_CatDescErrorReports" xml:space="preserve">
+    <value>Archived and queued Windows Error Reporting reports.</value>
+  </data>
+  <data name="Clean_CatDescCrashDumps" xml:space="preserve">
+    <value>Memory dumps that crashed apps left behind (%LOCALAPPDATA%\CrashDumps).</value>
+  </data>
+  <data name="Clean_CatDescWindowsUpdateCache" xml:space="preserve">
+    <value>Update files Windows already downloaded (SoftwareDistribution\Download). Windows downloads them again if it still needs them.</value>
+  </data>
+  <data name="Clean_CatDescShaderCache" xml:space="preserve">
+    <value>Compiled graphics shaders. Games and apps rebuild them, so their next start may be slower.</value>
+  </data>
+  <data name="Clean_CatDescRecycleBin" xml:space="preserve">
+    <value>Empties the Recycle Bin on all drives. What is in it is gone for good afterwards.</value>
+  </data>
+  <data name="Clean_CatDescMacLeftovers" xml:space="preserve">
+    <value>.Trashes, .Spotlight-V100, .fseventsd, .TemporaryItems, ._* (AppleDouble) and .DS_Store files a Mac leaves behind.</value>
+  </data>
+  <data name="Clean_CatDescWindowsLeftovers" xml:space="preserve">
+    <value>Thumbs.db and ehthumbs.db files, and the contents of the drive's own $RECYCLE.BIN folder.</value>
+  </data>
+  <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
+    <value>Folders with nothing in them at all. System Volume Information is never touched.</value>
+  </data>
 </root>
