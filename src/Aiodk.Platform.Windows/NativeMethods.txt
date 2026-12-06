@@ -13,3 +13,4 @@ EvtNext
 EvtClose
 GetNamedPipeClientProcessId
 GetNamedPipeServerProcessId
+GetDiskFreeSpace

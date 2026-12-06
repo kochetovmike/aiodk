@@ -1233,4 +1233,103 @@
   <data name="Storage_DryRunBanner" xml:space="preserve">
     <value>Probelauf: Alle Prüfungen und Schritte laufen und werden protokolliert, aber nichts wird geschrieben oder gelöscht.</value>
   </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Misst die Lese- und Schreibgeschwindigkeit mit einer temporären Testdatei unter Umgehung des Betriebssystem-Caches. Keine Administratorrechte nötig.</value>
+  </data>
+  <data name="Bench_NotSupported" xml:space="preserve">
+    <value>Der Datenträger-Benchmark ist auf diesem System noch nicht verfügbar.</value>
+  </data>
+  <data name="Bench_Volume" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="Bench_Size" xml:space="preserve">
+    <value>Testgröße</value>
+  </data>
+  <data name="Bench_Passes" xml:space="preserve">
+    <value>Durchläufe</value>
+  </data>
+  <data name="Bench_NoVolumes" xml:space="preserve">
+    <value>Kein Laufwerk mit Laufwerksbuchstaben gefunden. Schließen Sie ein Laufwerk an oder weisen Sie einen Buchstaben zu und aktualisieren Sie dann.</value>
+  </data>
+  <data name="Bench_NoLabel" xml:space="preserve">
+    <value>Ohne Bezeichnung</value>
+  </data>
+  <data name="Bench_Free" xml:space="preserve">
+    <value>{0} frei</value>
+  </data>
+  <data name="Bench_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="Bench_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Bench_Read" xml:space="preserve">
+    <value>Lesen</value>
+  </data>
+  <data name="Bench_Write" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="Bench_DescSeq" xml:space="preserve">
+    <value>Sequenziell, 1-MiB-Blöcke, Warteschlangentiefe {0}</value>
+  </data>
+  <data name="Bench_DescRnd" xml:space="preserve">
+    <value>Zufällig, 4-KiB-Blöcke, Warteschlangentiefe {0}</value>
+  </data>
+  <data name="Bench_MBps" xml:space="preserve">
+    <value>{0} MB/s</value>
+  </data>
+  <data name="Bench_Iops" xml:space="preserve">
+    <value>{0} IOPS</value>
+  </data>
+  <data name="Bench_StepReady" xml:space="preserve">
+    <value>Bereit. Wählen Sie ein Laufwerk und klicken Sie auf Starten.</value>
+  </data>
+  <data name="Bench_StepDone" xml:space="preserve">
+    <value>Fertig. Die Testdatei wurde gelöscht.</value>
+  </data>
+  <data name="Bench_StepCancelled" xml:space="preserve">
+    <value>Abgebrochen. Die Testdatei wurde gelöscht.</value>
+  </data>
+  <data name="Bench_StepFailed" xml:space="preserve">
+    <value>Der Benchmark ist fehlgeschlagen.</value>
+  </data>
+  <data name="Bench_StepFilling" xml:space="preserve">
+    <value>Testdatei ({0}) wird mit Zufallsdaten geschrieben…</value>
+  </data>
+  <data name="Bench_StepRead" xml:space="preserve">
+    <value>{0} Lesen, Durchlauf {1} von {2}</value>
+  </data>
+  <data name="Bench_StepWrite" xml:space="preserve">
+    <value>{0} Schreiben, Durchlauf {1} von {2}</value>
+  </data>
+  <data name="Bench_ScoreBest" xml:space="preserve">
+    <value>Jeder Wert ist der beste von {0} {0:plural:Durchlauf|Durchläufen}. 1 MB/s = 1.000.000 Byte pro Sekunde.</value>
+  </data>
+  <data name="Bench_NoSpace" xml:space="preserve">
+    <value>Nicht genug freier Speicher: Der Test braucht {0} (Testgröße plus 10 %), frei sind {1}. Wählen Sie eine kleinere Testgröße oder ein anderes Laufwerk.</value>
+  </data>
+  <data name="Bench_VolumesFailed" xml:space="preserve">
+    <value>Die Laufwerksliste konnte nicht gelesen werden. {0}</value>
+  </data>
+  <data name="Bench_VolumeUnavailable" xml:space="preserve">
+    <value>Das Laufwerk kann nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Bench_CannotCreate" xml:space="preserve">
+    <value>Die Testdatei konnte nicht erstellt werden (schreibgeschütztes Laufwerk oder keine Schreibrechte?): {0}</value>
+  </data>
+  <data name="Bench_SectorSize" xml:space="preserve">
+    <value>Dieses Laufwerk verwendet Sektoren größer als 4 KiB, die die 4K-Tests nicht nutzen können.</value>
+  </data>
+  <data name="Bench_Failed" xml:space="preserve">
+    <value>Der Benchmark ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Bench_TestFileDeleted" xml:space="preserve">
+    <value>Testdatei (gelöscht): {0}</value>
+  </data>
+  <data name="Bench_Note" xml:space="preserve">
+    <value>Die Ergebnisse hängen vom Laufwerk, seinem Cache, der Verbindung und dem Dateisystem ab. Mit einer schnellen SSD am anderen Ende können niedrige Werte auf eine langsame USB-Verbindung hinweisen; das Kabel selbst wird nicht getestet.</value>
+  </data>
+  <data name="Bench_NoteFile" xml:space="preserve">
+    <value>Die Testdatei liegt in einem versteckten Ordner aiodk-bench auf dem gewählten Laufwerk und wird danach gelöscht, auch wenn Sie abbrechen oder die Seite verlassen. Schreiben verursacht geringen Verschleiß bei Flash-Speicher.</value>
+  </data>
 </root>

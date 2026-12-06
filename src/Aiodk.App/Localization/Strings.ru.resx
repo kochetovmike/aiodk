@@ -1233,4 +1233,103 @@
   <data name="Storage_DryRunBanner" xml:space="preserve">
     <value>Пробный запуск: все проверки и шаги выполняются и записываются в журнал, но ничего не записывается и не удаляется.</value>
   </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Измеряет скорость чтения и записи с помощью временного тестового файла в обход кэша ОС. Права администратора не нужны.</value>
+  </data>
+  <data name="Bench_NotSupported" xml:space="preserve">
+    <value>Тест скорости дисков пока недоступен в этой системе.</value>
+  </data>
+  <data name="Bench_Volume" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="Bench_Size" xml:space="preserve">
+    <value>Размер теста</value>
+  </data>
+  <data name="Bench_Passes" xml:space="preserve">
+    <value>Проходы</value>
+  </data>
+  <data name="Bench_NoVolumes" xml:space="preserve">
+    <value>Не найдено ни одного диска с буквой. Подключите диск или назначьте ему букву, затем обновите.</value>
+  </data>
+  <data name="Bench_NoLabel" xml:space="preserve">
+    <value>Без метки</value>
+  </data>
+  <data name="Bench_Free" xml:space="preserve">
+    <value>свободно {0}</value>
+  </data>
+  <data name="Bench_Start" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="Bench_Test" xml:space="preserve">
+    <value>Тест</value>
+  </data>
+  <data name="Bench_Read" xml:space="preserve">
+    <value>Чтение</value>
+  </data>
+  <data name="Bench_Write" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="Bench_DescSeq" xml:space="preserve">
+    <value>Последовательно, блоки 1 МиБ, глубина очереди {0}</value>
+  </data>
+  <data name="Bench_DescRnd" xml:space="preserve">
+    <value>Случайно, блоки 4 КиБ, глубина очереди {0}</value>
+  </data>
+  <data name="Bench_MBps" xml:space="preserve">
+    <value>{0} МБ/с</value>
+  </data>
+  <data name="Bench_Iops" xml:space="preserve">
+    <value>{0} IOPS</value>
+  </data>
+  <data name="Bench_StepReady" xml:space="preserve">
+    <value>Готово. Выберите диск и нажмите «Запустить».</value>
+  </data>
+  <data name="Bench_StepDone" xml:space="preserve">
+    <value>Готово. Тестовый файл удалён.</value>
+  </data>
+  <data name="Bench_StepCancelled" xml:space="preserve">
+    <value>Остановлено. Тестовый файл удалён.</value>
+  </data>
+  <data name="Bench_StepFailed" xml:space="preserve">
+    <value>Тест завершился с ошибкой.</value>
+  </data>
+  <data name="Bench_StepFilling" xml:space="preserve">
+    <value>Запись тестового файла ({0}) случайными данными…</value>
+  </data>
+  <data name="Bench_StepRead" xml:space="preserve">
+    <value>{0}, чтение, проход {1} из {2}</value>
+  </data>
+  <data name="Bench_StepWrite" xml:space="preserve">
+    <value>{0}, запись, проход {1} из {2}</value>
+  </data>
+  <data name="Bench_ScoreBest" xml:space="preserve">
+    <value>Каждое значение — лучший результат из {0} {0:plural:прохода|проходов|проходов}. 1 МБ/с = 1 000 000 байт в секунду.</value>
+  </data>
+  <data name="Bench_NoSpace" xml:space="preserve">
+    <value>Недостаточно свободного места: тесту нужно {0} (размер теста плюс 10 %), свободно {1}. Выберите меньший размер теста или другой диск.</value>
+  </data>
+  <data name="Bench_VolumesFailed" xml:space="preserve">
+    <value>Не удалось прочитать список дисков. {0}</value>
+  </data>
+  <data name="Bench_VolumeUnavailable" xml:space="preserve">
+    <value>Диск недоступен: {0}</value>
+  </data>
+  <data name="Bench_CannotCreate" xml:space="preserve">
+    <value>Не удалось создать тестовый файл (диск только для чтения или нет прав на запись?): {0}</value>
+  </data>
+  <data name="Bench_SectorSize" xml:space="preserve">
+    <value>Размер сектора этого диска больше 4 КиБ, тесты 4K с ним не работают.</value>
+  </data>
+  <data name="Bench_Failed" xml:space="preserve">
+    <value>Тест завершился с ошибкой: {0}</value>
+  </data>
+  <data name="Bench_TestFileDeleted" xml:space="preserve">
+    <value>Тестовый файл (удалён): {0}</value>
+  </data>
+  <data name="Bench_Note" xml:space="preserve">
+    <value>Результаты зависят от диска, его кэша, подключения и файловой системы. Если на другом конце быстрый SSD, низкие значения могут указывать на медленное USB-соединение, но сам кабель этим не проверяется.</value>
+  </data>
+  <data name="Bench_NoteFile" xml:space="preserve">
+    <value>Тестовый файл создаётся в скрытой папке aiodk-bench на выбранном диске и удаляется после теста, в том числе при остановке или уходе со страницы. Запись немного изнашивает флеш-память.</value>
+  </data>
 </root>

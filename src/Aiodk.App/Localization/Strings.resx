@@ -1233,4 +1233,103 @@
   <data name="Storage_DryRunBanner" xml:space="preserve">
     <value>Dry run: every check and step runs and is logged, but nothing is written or deleted.</value>
   </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Measures read and write speed with a temporary test file, bypassing the OS cache. Needs no administrator rights.</value>
+  </data>
+  <data name="Bench_NotSupported" xml:space="preserve">
+    <value>The disk benchmark isn't available on this system yet.</value>
+  </data>
+  <data name="Bench_Volume" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+  <data name="Bench_Size" xml:space="preserve">
+    <value>Test size</value>
+  </data>
+  <data name="Bench_Passes" xml:space="preserve">
+    <value>Passes</value>
+  </data>
+  <data name="Bench_NoVolumes" xml:space="preserve">
+    <value>No drive with a drive letter was found. Connect a drive or assign a letter, then refresh.</value>
+  </data>
+  <data name="Bench_NoLabel" xml:space="preserve">
+    <value>No label</value>
+  </data>
+  <data name="Bench_Free" xml:space="preserve">
+    <value>{0} free</value>
+  </data>
+  <data name="Bench_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Bench_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Bench_Read" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="Bench_Write" xml:space="preserve">
+    <value>Write</value>
+  </data>
+  <data name="Bench_DescSeq" xml:space="preserve">
+    <value>Sequential, 1 MiB blocks, queue depth {0}</value>
+  </data>
+  <data name="Bench_DescRnd" xml:space="preserve">
+    <value>Random, 4 KiB blocks, queue depth {0}</value>
+  </data>
+  <data name="Bench_MBps" xml:space="preserve">
+    <value>{0} MB/s</value>
+  </data>
+  <data name="Bench_Iops" xml:space="preserve">
+    <value>{0} IOPS</value>
+  </data>
+  <data name="Bench_StepReady" xml:space="preserve">
+    <value>Ready. Choose a drive and press Start.</value>
+  </data>
+  <data name="Bench_StepDone" xml:space="preserve">
+    <value>Done. The test file was deleted.</value>
+  </data>
+  <data name="Bench_StepCancelled" xml:space="preserve">
+    <value>Stopped. The test file was deleted.</value>
+  </data>
+  <data name="Bench_StepFailed" xml:space="preserve">
+    <value>The benchmark failed.</value>
+  </data>
+  <data name="Bench_StepFilling" xml:space="preserve">
+    <value>Writing the {0} test file with random data…</value>
+  </data>
+  <data name="Bench_StepRead" xml:space="preserve">
+    <value>{0} read, pass {1} of {2}</value>
+  </data>
+  <data name="Bench_StepWrite" xml:space="preserve">
+    <value>{0} write, pass {1} of {2}</value>
+  </data>
+  <data name="Bench_ScoreBest" xml:space="preserve">
+    <value>Each value is the best of {0} {0:plural:pass|passes}. 1 MB/s = 1,000,000 bytes per second.</value>
+  </data>
+  <data name="Bench_NoSpace" xml:space="preserve">
+    <value>Not enough free space: the test needs {0} (test size plus 10 %), {1} is free. Choose a smaller test size or another drive.</value>
+  </data>
+  <data name="Bench_VolumesFailed" xml:space="preserve">
+    <value>Could not read the list of drives. {0}</value>
+  </data>
+  <data name="Bench_VolumeUnavailable" xml:space="preserve">
+    <value>The drive can't be read: {0}</value>
+  </data>
+  <data name="Bench_CannotCreate" xml:space="preserve">
+    <value>The test file couldn't be created (read-only drive or no write access?): {0}</value>
+  </data>
+  <data name="Bench_SectorSize" xml:space="preserve">
+    <value>This drive uses a sector size larger than 4 KiB, which the 4K tests can't use.</value>
+  </data>
+  <data name="Bench_Failed" xml:space="preserve">
+    <value>The benchmark failed: {0}</value>
+  </data>
+  <data name="Bench_TestFileDeleted" xml:space="preserve">
+    <value>Test file (deleted): {0}</value>
+  </data>
+  <data name="Bench_Note" xml:space="preserve">
+    <value>Results depend on the drive, its cache, the connection and the file system. With a fast SSD on the other end, low numbers can point to a slow USB link, but this doesn't test the cable itself.</value>
+  </data>
+  <data name="Bench_NoteFile" xml:space="preserve">
+    <value>The test file goes into a hidden aiodk-bench folder on the chosen drive and is deleted afterwards, also when you stop or leave this page. Writing causes slight wear on flash memory.</value>
+  </data>
 </root>
