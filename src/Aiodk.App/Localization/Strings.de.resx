@@ -51,6 +51,27 @@
   <data name="Nav_Tools" xml:space="preserve">
     <value>Werkzeuge</value>
   </data>
+  <data name="NavGroup_Diagnostics" xml:space="preserve">
+    <value>Diagnose</value>
+  </data>
+  <data name="Nav_ToggleGroupTip" xml:space="preserve">
+    <value>Bereich ein- oder ausblenden</value>
+  </data>
+  <data name="Nav_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
+  <data name="Nav_Format" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Nav_Flash" xml:space="preserve">
+    <value>Image schreiben</value>
+  </data>
+  <data name="Nav_CleanupComputer" xml:space="preserve">
+    <value>Computer bereinigen</value>
+  </data>
+  <data name="Nav_CleanupDrives" xml:space="preserve">
+    <value>Laufwerke bereinigen</value>
+  </data>
   <data name="Common_Refresh" xml:space="preserve">
     <value>Aktualisieren</value>
   </data>
@@ -612,15 +633,6 @@
   <data name="Ports_ExportNet" xml:space="preserve">
     <value>Netzwerkports ({0})</value>
   </data>
-  <data name="Tools_Title" xml:space="preserve">
-    <value>Werkzeuge</value>
-  </data>
-  <data name="Tools_Subtitle" xml:space="preserve">
-    <value>Werkzeuge, die auf Datenträger schreiben, kommen in einer späteren Version.</value>
-  </data>
-  <data name="Tools_SafetyNote" xml:space="preserve">
-    <value>Diese Werkzeuge schreiben auf Datenträger oder löschen sie. Sie werden erst ausgeliefert, wenn die Sicherheitsschicht von aiodk ihre Tests besteht: Der Systemdatenträger ist immer ausgeblendet, Ziele werden direkt vor dem Schreiben anhand von Nummer, Seriennummer und Größe geprüft, und Sie bestätigen durch Eingabe der Größe oder Bezeichnung.</value>
-  </data>
   <data name="Tools_ComingLater" xml:space="preserve">
     <value>Kommt in einer späteren Version</value>
   </data>
@@ -654,10 +666,76 @@
   <data name="Tools_FlashText" xml:space="preserve">
     <value>Schreibt .img-Dateien und Linux-Hybrid-ISOs auf ein USB-Laufwerk und prüft das Ergebnis durch Zurücklesen (SHA-256).</value>
   </data>
-  <data name="Tools_CleanupTitle" xml:space="preserve">
-    <value>Cache-Bereinigung</value>
+  <data name="Tools_Unavailable" xml:space="preserve">
+    <value>Noch nicht verfügbar. Werkzeuge, die auf Datenträger schreiben, kommen erst, wenn die Sicherheitsschicht von aiodk ihre Tests besteht.</value>
   </data>
-  <data name="Tools_CleanupText" xml:space="preserve">
-    <value>Durchsucht temporäre Ordner, Browser-Caches und Datenmüll auf mobilen Laufwerken; Sie prüfen den Plan, danach wird nur das Genehmigte gelöscht.</value>
+  <data name="Tools_DetailsTitle" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Tools_StatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Tools_RiskLabel" xml:space="preserve">
+    <value>Risiko</value>
+  </data>
+  <data name="Tools_AdminLabel" xml:space="preserve">
+    <value>Administratorrechte</value>
+  </data>
+  <data name="Tools_AdminNotNeeded" xml:space="preserve">
+    <value>Nicht nötig</value>
+  </data>
+  <data name="Tools_AdminRequired" xml:space="preserve">
+    <value>Erforderlich, über den Hilfsprozess mit erhöhten Rechten</value>
+  </data>
+  <data name="Tools_AdminSystemFolders" xml:space="preserve">
+    <value>Nur für Systemordner</value>
+  </data>
+  <data name="Tools_TargetLabel" xml:space="preserve">
+    <value>Arbeitet mit</value>
+  </data>
+  <data name="Tools_SafetyTitle" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Tools_BenchmarkTarget" xml:space="preserve">
+    <value>Einer temporären Testdatei auf dem gewählten Laufwerk</value>
+  </data>
+  <data name="Tools_BenchmarkSafety" xml:space="preserve">
+    <value>Umgeht die Betriebssystem-Caches, damit das Ergebnis das Laufwerk zeigt und nicht den Arbeitsspeicher, und löscht die Testdatei danach. Schreiben verursacht leichten Flash-Verschleiß.</value>
+  </data>
+  <data name="Tools_FormatTarget" xml:space="preserve">
+    <value>Einem ganzen Wechseldatenträger; interne Datenträger nur über eine erweiterte Option</value>
+  </data>
+  <data name="Tools_FormatSafety" xml:space="preserve">
+    <value>Der Systemdatenträger ist immer ausgeblendet. Das Ziel wird direkt vor dem Schreiben anhand von Nummer, Seriennummer und Größe geprüft; Sie bestätigen durch Eingabe der Größe oder Bezeichnung, gefolgt von einem abbrechbaren 3-Sekunden-Countdown.</value>
+  </data>
+  <data name="Tools_FlashTarget" xml:space="preserve">
+    <value>Einem ganzen Wechseldatenträger (.img-Dateien und Linux-Hybrid-ISOs)</value>
+  </data>
+  <data name="Tools_FlashSafety" xml:space="preserve">
+    <value>Dieselben Prüfungen wie beim Formatieren. Alle Volumes werden vorher gesperrt und ausgehängt, und das geschriebene Image wird zurückgelesen und per SHA-256 verglichen.</value>
+  </data>
+  <data name="Tools_CleanupComputerTitle" xml:space="preserve">
+    <value>Cache-Bereinigung (Computer)</value>
+  </data>
+  <data name="Tools_CleanupComputerText" xml:space="preserve">
+    <value>Durchsucht temporäre Ordner, Browser-Caches, den Miniaturansichten-Cache und den Papierkorb und löscht nur, was Sie genehmigen.</value>
+  </data>
+  <data name="Tools_CleanupComputerTarget" xml:space="preserve">
+    <value>Freigegebenen Cache-Ordnern auf diesem Computer</value>
+  </data>
+  <data name="Tools_CleanupComputerSafety" xml:space="preserve">
+    <value>Erst wird gescannt, dann prüfen Sie einen Plan; gelöscht werden nur geplante Einträge, wenn möglich in den Papierkorb. Nur freigegebene Ordner, folgt nie Verknüpfungen, überspringt geöffnete Dateien, keine Registry-Bereinigung.</value>
+  </data>
+  <data name="Tools_CleanupDrivesTitle" xml:space="preserve">
+    <value>Cache-Bereinigung (mobile Laufwerke)</value>
+  </data>
+  <data name="Tools_CleanupDrivesText" xml:space="preserve">
+    <value>Findet versteckten Datenmüll, den andere Systeme auf USB-Laufwerken und Speicherkarten hinterlassen (._*-Dateien, .Trashes, .Spotlight-V100, Thumbs.db, $RECYCLE.BIN).</value>
+  </data>
+  <data name="Tools_CleanupDrivesTarget" xml:space="preserve">
+    <value>Wechseldatenträgern und Speicherkarten</value>
+  </data>
+  <data name="Tools_CleanupDrivesSafety" xml:space="preserve">
+    <value>Erst wird gescannt, dann prüfen Sie einen Plan; gelöscht werden nur geplante Einträge. Nur bekannte Datenmüll-Muster, nie Ihre eigenen Dateien, folgt nie Verknüpfungen.</value>
   </data>
 </root>

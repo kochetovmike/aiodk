@@ -51,6 +51,27 @@
   <data name="Nav_Tools" xml:space="preserve">
     <value>Tools</value>
   </data>
+  <data name="NavGroup_Diagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="Nav_ToggleGroupTip" xml:space="preserve">
+    <value>Show or hide this section</value>
+  </data>
+  <data name="Nav_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
+  <data name="Nav_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Nav_Flash" xml:space="preserve">
+    <value>Flash image</value>
+  </data>
+  <data name="Nav_CleanupComputer" xml:space="preserve">
+    <value>Clean up computer</value>
+  </data>
+  <data name="Nav_CleanupDrives" xml:space="preserve">
+    <value>Clean up drives</value>
+  </data>
   <data name="Common_Refresh" xml:space="preserve">
     <value>Refresh</value>
   </data>
@@ -612,15 +633,6 @@
   <data name="Ports_ExportNet" xml:space="preserve">
     <value>Network ports ({0})</value>
   </data>
-  <data name="Tools_Title" xml:space="preserve">
-    <value>Tools</value>
-  </data>
-  <data name="Tools_Subtitle" xml:space="preserve">
-    <value>Tools that write to disks arrive in a later version.</value>
-  </data>
-  <data name="Tools_SafetyNote" xml:space="preserve">
-    <value>These tools write to or erase disks. They ship only after aiodk's safety layer passes its tests: the system disk is always hidden, targets are checked by number, serial and size right before writing, and you confirm by typing the size or label.</value>
-  </data>
   <data name="Tools_ComingLater" xml:space="preserve">
     <value>Coming in a later version</value>
   </data>
@@ -654,10 +666,76 @@
   <data name="Tools_FlashText" xml:space="preserve">
     <value>Write .img files and Linux hybrid ISOs to a USB drive and verify the result by reading it back (SHA-256).</value>
   </data>
-  <data name="Tools_CleanupTitle" xml:space="preserve">
-    <value>Cache cleanup</value>
+  <data name="Tools_Unavailable" xml:space="preserve">
+    <value>Not available yet. Tools that write to disks ship only after aiodk's safety layer passes its tests.</value>
   </data>
-  <data name="Tools_CleanupText" xml:space="preserve">
-    <value>Scan temp folders, browser caches and portable-drive clutter, review the plan, then delete only what you approved.</value>
+  <data name="Tools_DetailsTitle" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Tools_StatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Tools_RiskLabel" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="Tools_AdminLabel" xml:space="preserve">
+    <value>Administrator rights</value>
+  </data>
+  <data name="Tools_AdminNotNeeded" xml:space="preserve">
+    <value>Not needed</value>
+  </data>
+  <data name="Tools_AdminRequired" xml:space="preserve">
+    <value>Required, through the elevated helper</value>
+  </data>
+  <data name="Tools_AdminSystemFolders" xml:space="preserve">
+    <value>Only for system folders</value>
+  </data>
+  <data name="Tools_TargetLabel" xml:space="preserve">
+    <value>Works on</value>
+  </data>
+  <data name="Tools_SafetyTitle" xml:space="preserve">
+    <value>Safety</value>
+  </data>
+  <data name="Tools_BenchmarkTarget" xml:space="preserve">
+    <value>A temporary test file on the drive you choose</value>
+  </data>
+  <data name="Tools_BenchmarkSafety" xml:space="preserve">
+    <value>Bypasses OS caches so the result shows the drive, not RAM, and deletes its test file afterwards. Writing causes slight flash wear.</value>
+  </data>
+  <data name="Tools_FormatTarget" xml:space="preserve">
+    <value>A whole removable drive; internal disks only behind an advanced switch</value>
+  </data>
+  <data name="Tools_FormatSafety" xml:space="preserve">
+    <value>The system disk is always hidden. The target is checked by number, serial and size right before writing; you confirm by typing its size or label, followed by a 3-second countdown you can cancel.</value>
+  </data>
+  <data name="Tools_FlashTarget" xml:space="preserve">
+    <value>A whole removable drive (.img files and Linux hybrid ISOs)</value>
+  </data>
+  <data name="Tools_FlashSafety" xml:space="preserve">
+    <value>Same checks as Format. All volumes are locked and dismounted first, and the written image is read back and compared by SHA-256.</value>
+  </data>
+  <data name="Tools_CleanupComputerTitle" xml:space="preserve">
+    <value>Cache cleanup (computer)</value>
+  </data>
+  <data name="Tools_CleanupComputerText" xml:space="preserve">
+    <value>Scans temp folders, browser caches, the thumbnail cache and the Recycle Bin, and deletes only what you approve.</value>
+  </data>
+  <data name="Tools_CleanupComputerTarget" xml:space="preserve">
+    <value>Allow-listed cache folders on this computer</value>
+  </data>
+  <data name="Tools_CleanupComputerSafety" xml:space="preserve">
+    <value>Scan first, then you review a plan; only planned items are deleted, to the Recycle Bin where possible. Allow-listed folders only, never follows links, skips files in use, no registry cleaning.</value>
+  </data>
+  <data name="Tools_CleanupDrivesTitle" xml:space="preserve">
+    <value>Cache cleanup (portable drives)</value>
+  </data>
+  <data name="Tools_CleanupDrivesText" xml:space="preserve">
+    <value>Finds the hidden clutter other systems leave on USB drives and memory cards (._* files, .Trashes, .Spotlight-V100, Thumbs.db, $RECYCLE.BIN).</value>
+  </data>
+  <data name="Tools_CleanupDrivesTarget" xml:space="preserve">
+    <value>Removable drives and memory cards</value>
+  </data>
+  <data name="Tools_CleanupDrivesSafety" xml:space="preserve">
+    <value>Scan first, then you review a plan; only planned items are deleted. Known clutter patterns only, never your own files, never follows links.</value>
   </data>
 </root>

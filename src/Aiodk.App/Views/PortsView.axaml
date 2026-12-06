@@ -6,7 +6,7 @@
              x:Class="Aiodk.App.Views.PortsView"
              x:DataType="vm:PortsViewModel">
   <!-- No outer ScrollViewer: the network list virtualizes inside the remaining height. -->
-  <DockPanel Margin="24,20,24,16">
+  <DockPanel Margin="20,16,20,16">
     <c:PageHeader DockPanel.Dock="Top" Margin="0,0,0,8" />
 
     <TabStrip DockPanel.Dock="Top"

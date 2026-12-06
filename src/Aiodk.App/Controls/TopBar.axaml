@@ -8,7 +8,7 @@
   <Border Background="{DynamicResource SurfaceBrush}"
           BorderBrush="{DynamicResource BorderBrush}"
           BorderThickness="0,0,0,1"
-          Padding="20,8">
+          Padding="20,6">
     <StackPanel>
       <!-- Tagline left, language + theme switches right. Page navigation lives in the sidebar (SideNav). -->
       <Grid ColumnDefinitions="*,Auto">

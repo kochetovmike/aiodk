@@ -6,7 +6,7 @@
              x:Class="Aiodk.App.Views.DashboardView"
              x:DataType="vm:DashboardViewModel">
   <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Margin="24,20,24,24" Spacing="16">
+    <StackPanel Margin="20,16,20,20" Spacing="12">
       <c:PageHeader />
 
       <!-- Elevation state -->

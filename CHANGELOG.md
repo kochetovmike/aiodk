@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.2.5] - 2026-12-06
+
+Diagnostics and Tools sections in the sidebar, and a plainer look.
+
+### Downloads
+
+- Installer: [aiodk-0.2.5-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.5/aiodk-0.2.5-win-x64-setup.exe)
+- Portable: [aiodk-0.2.5-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.2.5/aiodk-0.2.5-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.2.5/SHA256SUMS)
+
+### Features
+
+- **Sidebar sections:** the sidebar now has two collapsible sections. **Diagnostics** holds the read-only pages (Dashboard, Battery, CPU, GPU, Memory, Storage, Ports). **Tools** has one page per planned tool: Benchmark, Format, Flash image, Clean up computer and Clean up drives. Every tool page uses the same layout (what it does, status, risk, admin rights, what it works on, safety rules). The tools are not available yet; they ship after the safety layer passes its tests.
+- **Plainer look:** neutral dark greys with white text (white with black text in light mode); violet stays the only accent. Corners are 2 px instead of 6–10 px, and spacing is tighter.
+
+### Fixes
+
+- Dashboard usage bars no longer overflow narrow tiles.
+
 ## [0.2.4] - 2026-12-06
 
 App icon and a calmer website.

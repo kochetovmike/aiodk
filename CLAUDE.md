@@ -19,7 +19,7 @@ dotnet format Aiodk.sln --verify-no-changes              # CI format check (LF l
 dotnet run --project src/Aiodk.App                       # run the app
 dotnet build src/Aiodk.App -p:AiodkNoPlatform=true       # UI only, with UnsupportedPlatformBackend
 dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64   # single-file, self-contained, trimmed aiodk.exe
-ISCC /DAppVersion=0.2.4 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
+ISCC /DAppVersion=0.2.5 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
 ```
 
 - Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README and CHANGELOG link to the versioned download URLs, so update them on each release (the website updates itself).
@@ -61,7 +61,8 @@ Windows is first (Linux next, then macOS). Windows data comes from CIM/WMI class
 
 ## UI conventions
 
-- Dark theme by default. Colours are named tokens in `Themes/Tokens.Dark.axaml` / `Tokens.Light.axaml`; views never use raw hex. Violet accent is for focus and primary actions only; destructive buttons are red. No glow, blur, acrylic or transparency.
+- Dark theme by default. Colours are named tokens in `Themes/Tokens.Dark.axaml` / `Tokens.Light.axaml`; views never use raw hex. Neutral greys with white text (black on white in light mode); no tinted surfaces. Corners are 2 px (`ControlCornerRadius` in `Styles.axaml`), spacing is tight and utilitarian. Violet accent is for focus and primary actions only; destructive buttons are red. No glow, blur, acrylic or transparency.
+- Navigation: `SideNav` shows the `NavGroup`s from `MainViewModel` (collapsible **Diagnostics** and **Tools**), each a `ListBox` with its own `Selected`; `Navigate()` keeps exactly one selected across groups. Every tool page is the one standard `ToolPageViewModel`/`ToolPageView`, configured per `PageKind`.
 - Icons and flags are vector `StreamGeometry` paths in `Assets/Icons.axaml` (no emoji flags, no image files or icon fonts, no WebView).
 - Strings in `Localization/Strings{,.de,.ru}.resx` via the `{l:Tr Key}` markup extension (live switching). Use a plural-aware formatter (Russian has three plural forms). Layouts must tolerate DE/RU text 20–35% longer. Technical terms (SMART, NVMe, USB, CIM) stay untranslated.
 - Performance budget: under 120 MB RAM and near-0% idle CPU on the dashboard (CI-enforced). Pages are created on first open and released on leave; only the visible page polls, and polling stops when minimized.

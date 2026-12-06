@@ -8,7 +8,24 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace Aiodk.App.ViewModels;
 
-public enum PageKind { Dashboard, Battery, Cpu, Gpu, Memory, Storage, Ports, Tools }
+public enum PageKind
+{
+    // Diagnostics (read-only)
+    Dashboard,
+    Battery,
+    Cpu,
+    Gpu,
+    Memory,
+    Storage,
+    Ports,
+
+    // Tools (write to disks; placeholders until the safety layer ships)
+    Benchmark,
+    Format,
+    Flash,
+    CleanupComputer,
+    CleanupDrives,
+}
 
 /// <summary>
 /// Base for every page. A page is created the first time it is opened and disposed when the user leaves it.

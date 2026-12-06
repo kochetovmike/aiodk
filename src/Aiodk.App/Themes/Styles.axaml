@@ -2,20 +2,23 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <!--
     App-wide styles. Colours always come from the tokens (Tokens.Dark/Light.axaml) via DynamicResource.
-    No transitions, glow, blur, acrylic or transparency.
+    No transitions, glow, blur, acrylic or transparency. Utilitarian: square-ish corners (2 px), tight spacing.
   -->
 
   <Styles.Resources>
-    <!-- Top-bar tab: text + icon, violet underline when selected. -->
+    <!-- Fluent's built-in controls (buttons, menus, combo boxes, flyouts) use these radii. -->
+    <CornerRadius x:Key="ControlCornerRadius">2</CornerRadius>
+    <CornerRadius x:Key="OverlayCornerRadius">2</CornerRadius>
+    <!-- Sub-page tab (Ports): text + icon, violet underline when selected. -->
     <ControlTheme x:Key="NavTabItem" TargetType="TabStripItem">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
       <Setter Property="Padding" Value="12,0" />
-      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="MinHeight" Value="36" />
       <Setter Property="Cursor" Value="Hand" />
       <Setter Property="Template">
         <ControlTemplate>
-          <Border Name="PART_Root" Background="{TemplateBinding Background}" CornerRadius="6,6,0,0">
+          <Border Name="PART_Root" Background="{TemplateBinding Background}">
             <Grid RowDefinitions="*,2">
               <ContentPresenter Name="PART_ContentPresenter"
                                 Margin="{TemplateBinding Padding}"
@@ -40,19 +43,30 @@
       </Style>
     </ControlTheme>
 
+    <!-- Sidebar section: a bare list (no border, background or scroll viewer of its own). -->
+    <ControlTheme x:Key="SideNavList" TargetType="ListBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="SelectionMode" Value="Single" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
     <!-- Sidebar page link: full width, violet bar on the left when selected. -->
-    <ControlTheme x:Key="SideNavItem" TargetType="TabStripItem">
+    <ControlTheme x:Key="SideNavItem" TargetType="ListBoxItem">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
-      <Setter Property="Padding" Value="12,0" />
-      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="MinHeight" Value="32" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="Cursor" Value="Hand" />
       <Setter Property="Template">
         <ControlTemplate>
-          <Border Name="PART_Root" Background="{TemplateBinding Background}" CornerRadius="6">
+          <Border Name="PART_Root" Background="{TemplateBinding Background}">
             <Grid ColumnDefinitions="3,*">
-              <Border Name="PART_Bar" Background="{DynamicResource AccentBrush}" CornerRadius="2" Margin="0,8" IsVisible="False" />
+              <Border Name="PART_Bar" Background="{DynamicResource AccentBrush}" IsVisible="False" />
               <ContentPresenter Name="PART_ContentPresenter"
                                 Grid.Column="1"
                                 Margin="{TemplateBinding Padding}"
@@ -76,13 +90,46 @@
         <Setter Property="IsVisible" Value="True" />
       </Style>
     </ControlTheme>
+
+    <!-- Sidebar section header: small caption with a chevron; click to collapse or expand. -->
+    <ControlTheme x:Key="SideNavGroupHeader" TargetType="ToggleButton">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="MinHeight" Value="28" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+            <Grid ColumnDefinitions="Auto,*">
+              <PathIcon Name="PART_Chevron" Data="{StaticResource Icon.ChevronDown}" Width="10" Height="10" Margin="0,0,8,0"
+                        Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+              <ContentPresenter Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}"
+                                Foreground="{TemplateBinding Foreground}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      </Style>
+      <Style Selector="^:unchecked /template/ PathIcon#PART_Chevron">
+        <Setter Property="RenderTransform" Value="rotate(-90deg)" />
+      </Style>
+    </ControlTheme>
   </Styles.Resources>
 
   <!-- 2 px violet focus ring for keyboard focus on every control. -->
   <Style Selector=":is(Control)">
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
-        <Border BorderThickness="2" BorderBrush="{DynamicResource AccentBrush}" CornerRadius="4" Margin="-3" />
+        <Border BorderThickness="2" BorderBrush="{DynamicResource AccentBrush}" CornerRadius="2" Margin="-3" />
       </FocusAdornerTemplate>
     </Setter>
   </Style>
@@ -94,7 +141,7 @@
 
   <!-- Typography -->
   <Style Selector="TextBlock.h1">
-    <Setter Property="FontSize" Value="22" />
+    <Setter Property="FontSize" Value="20" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
@@ -120,6 +167,11 @@
     <Setter Property="FontSize" Value="12" />
     <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="Margin" Value="0,0,24,8" />
+    <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
   <Style Selector="TextBlock.value">
     <Setter Property="TextWrapping" Value="Wrap" />
@@ -155,8 +207,8 @@
     <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="8" />
-    <Setter Property="Padding" Value="16" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Padding" Value="14,12" />
   </Style>
   <Style Selector="Border.card.warning">
     <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
@@ -174,8 +226,8 @@
 
   <!-- Badges -->
   <Style Selector="Border.badge">
-    <Setter Property="CornerRadius" Value="10" />
-    <Setter Property="Padding" Value="8,1" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Padding" Value="6,1" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
@@ -208,8 +260,8 @@
     <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="8" />
-    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Padding" Value="10,7" />
   </Style>
   <Style Selector="Border.banner.danger">
     <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
@@ -220,7 +272,7 @@
 
   <!-- Buttons -->
   <Style Selector="Button">
-    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="CornerRadius" Value="2" />
   </Style>
   <Style Selector="Button.icon">
     <Setter Property="Width" Value="32" />
@@ -253,9 +305,11 @@
   <Style Selector="ProgressBar.usage">
     <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
     <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <!-- Fluent's horizontal bar has a 200 px minimum width, which overflows narrow dashboard tiles. -->
+    <Setter Property="MinWidth" Value="0" />
     <Setter Property="MinHeight" Value="6" />
     <Setter Property="Height" Value="6" />
-    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="CornerRadius" Value="0" />
   </Style>
   <Style Selector="ProgressBar.usage.warning">
     <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
@@ -265,7 +319,7 @@
   <Style Selector="Border.flag">
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="CornerRadius" Value="0" />
     <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="Width" Value="23" />
     <Setter Property="Height" Value="16" />

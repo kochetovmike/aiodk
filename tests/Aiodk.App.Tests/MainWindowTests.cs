@@ -115,6 +115,52 @@ public sealed class MainWindowTests
     }
 
     [Fact]
+    public void Sidebar_has_diagnostics_and_tools_groups_with_one_selection()
+    {
+        Ui.Run(() =>
+        {
+            var (window, vm) = Open();
+            try
+            {
+                Assert.Equal(2, vm.NavGroups.Count);
+                var (diagnostics, tools) = (vm.NavGroups[0], vm.NavGroups[1]);
+                Assert.Equal(
+                    [PageKind.Dashboard, PageKind.Battery, PageKind.Cpu, PageKind.Gpu, PageKind.Memory, PageKind.Storage, PageKind.Ports],
+                    diagnostics.Items.Select(i => i.Kind));
+                Assert.Equal(
+                    [PageKind.Benchmark, PageKind.Format, PageKind.Flash, PageKind.CleanupComputer, PageKind.CleanupDrives],
+                    tools.Items.Select(i => i.Kind));
+                Assert.Equal(PageKind.Dashboard, diagnostics.Selected?.Kind);
+                Assert.Null(tools.Selected);
+
+                // Clicking a tool (the group's list sets Selected) opens it and clears the other group.
+                tools.Selected = tools.Items[2];
+                Pump();
+                var page = Assert.IsType<ToolPageViewModel>(vm.CurrentPage);
+                Assert.Equal(PageKind.Flash, page.Kind);
+                Assert.False(page.CanRefresh);
+                Assert.Null(diagnostics.Selected);
+                Assert.Equal(PageKind.Flash, vm.SelectedTab?.Kind);
+
+                // Collapsing hides a section; navigating into it expands it again.
+                diagnostics.IsExpanded = false;
+                Pump();
+                Assert.DoesNotContain(vm.Tabs[1].Title, AllText(window));
+                vm.Navigate(PageKind.Memory);
+                Pump();
+                Assert.True(diagnostics.IsExpanded);
+                Assert.Equal(PageKind.Memory, diagnostics.Selected?.Kind);
+                Assert.Null(tools.Selected);
+            }
+            finally
+            {
+                window.Close();
+                vm.Dispose();
+            }
+        });
+    }
+
+    [Fact]
     public void Language_switch_updates_tabs_and_page_without_restart()
     {
         Ui.Run(() =>

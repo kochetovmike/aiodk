@@ -5,7 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace Aiodk.App.ViewModels;
 
-/// <summary>A top-bar tab.</summary>
+/// <summary>A sidebar page link.</summary>
 public sealed partial class NavItem : ObservableObject
 {
     public NavItem(PageKind kind, string titleKey, string iconKey)
@@ -29,7 +29,54 @@ public sealed partial class NavItem : ObservableObject
 }
 
 /// <summary>
-/// Shell state: tabs, the current page (created lazily, disposed on leave), theme and language switches.
+/// A collapsible sidebar section (Diagnostics, Tools). Each group keeps its own selection; only the group holding the
+/// current page has one, the others are cleared by <see cref="MainViewModel.Navigate"/>.
+/// </summary>
+public sealed partial class NavGroup : ObservableObject
+{
+    private readonly Action<NavItem> _onSelected;
+
+    public NavGroup(string titleKey, IReadOnlyList<NavItem> items, Action<NavItem> onSelected)
+    {
+        TitleKey = titleKey;
+        Items = items;
+        _onSelected = onSelected;
+        Title = Localizer.Instance[titleKey];
+    }
+
+    public string TitleKey { get; }
+    public IReadOnlyList<NavItem> Items { get; }
+
+    [ObservableProperty]
+    public partial string Title { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsExpanded { get; set; } = true;
+
+    /// <summary>Bound to the group's list; null when the current page is in another group.</summary>
+    [ObservableProperty]
+    public partial NavItem? Selected { get; set; }
+
+    partial void OnSelectedChanged(NavItem? value)
+    {
+        if (value is not null)
+        {
+            _onSelected(value);
+        }
+    }
+
+    public void Relocalize()
+    {
+        Title = Localizer.Instance[TitleKey];
+        foreach (var item in Items)
+        {
+            item.Relocalize();
+        }
+    }
+}
+
+/// <summary>
+/// Shell state: sidebar groups, the current page (created lazily, disposed on leave), theme and language switches.
 /// </summary>
 public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
@@ -39,22 +86,37 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public MainViewModel(AppServices services)
     {
         _services = services;
-        Tabs =
+        NavGroups =
         [
-            new(PageKind.Dashboard, "Nav_Dashboard", "Icon.Dashboard"),
-            new(PageKind.Battery, "Nav_Battery", "Icon.Battery"),
-            new(PageKind.Cpu, "Nav_Cpu", "Icon.Cpu"),
-            new(PageKind.Gpu, "Nav_Gpu", "Icon.Gpu"),
-            new(PageKind.Memory, "Nav_Memory", "Icon.Memory"),
-            new(PageKind.Storage, "Nav_Storage", "Icon.Storage"),
-            new(PageKind.Ports, "Nav_Ports", "Icon.Ports"),
-            new(PageKind.Tools, "Nav_Tools", "Icon.Tools"),
+            new("NavGroup_Diagnostics",
+            [
+                new(PageKind.Dashboard, "Nav_Dashboard", "Icon.Dashboard"),
+                new(PageKind.Battery, "Nav_Battery", "Icon.Battery"),
+                new(PageKind.Cpu, "Nav_Cpu", "Icon.Cpu"),
+                new(PageKind.Gpu, "Nav_Gpu", "Icon.Gpu"),
+                new(PageKind.Memory, "Nav_Memory", "Icon.Memory"),
+                new(PageKind.Storage, "Nav_Storage", "Icon.Storage"),
+                new(PageKind.Ports, "Nav_Ports", "Icon.Ports"),
+            ], OnNavItemSelected),
+            new("Nav_Tools",
+            [
+                new(PageKind.Benchmark, "Nav_Benchmark", "Icon.Gauge"),
+                new(PageKind.Format, "Nav_Format", "Icon.Eraser"),
+                new(PageKind.Flash, "Nav_Flash", "Icon.Flash"),
+                new(PageKind.CleanupComputer, "Nav_CleanupComputer", "Icon.Broom"),
+                new(PageKind.CleanupDrives, "Nav_CleanupDrives", "Icon.Stick"),
+            ], OnNavItemSelected),
         ];
+        Tabs = [.. NavGroups.SelectMany(g => g.Items)];
 
         Localizer.Instance.LanguageChanged += OnLanguageChanged;
         SelectedTab = Tabs[0];
     }
 
+    /// <summary>Sidebar sections in display order.</summary>
+    public IReadOnlyList<NavGroup> NavGroups { get; }
+
+    /// <summary>Every page link, across groups.</summary>
     public IReadOnlyList<NavItem> Tabs { get; }
 
     [ObservableProperty]
@@ -92,9 +154,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void OnLanguageChanged(object? sender, EventArgs e)
     {
-        foreach (var tab in Tabs)
+        foreach (var group in NavGroups)
         {
-            tab.Relocalize();
+            group.Relocalize();
         }
 
         OnPropertyChanged(nameof(LanguageCode));
@@ -133,7 +195,20 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             SelectedTab = Tabs.First(t => t.Kind == kind);
         }
+
+        // Mirror the selection into the sidebar: one highlighted link, in an expanded group.
+        foreach (var group in NavGroups)
+        {
+            var item = group.Items.FirstOrDefault(i => i.Kind == kind);
+            group.Selected = item;
+            if (item is not null)
+            {
+                group.IsExpanded = true;
+            }
+        }
     }
+
+    private void OnNavItemSelected(NavItem item) => Navigate(item.Kind);
 
     private PageViewModel CreatePage(PageKind kind) => kind switch
     {
@@ -144,7 +219,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         PageKind.Memory => new MemoryViewModel(_services),
         PageKind.Storage => new StorageViewModel(_services),
         PageKind.Ports => new PortsViewModel(_services),
-        PageKind.Tools => new ToolsViewModel(_services),
+        _ when ToolPageViewModel.IsTool(kind) => new ToolPageViewModel(_services, kind),
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
     };
 

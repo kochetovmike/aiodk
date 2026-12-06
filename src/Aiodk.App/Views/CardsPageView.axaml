@@ -6,7 +6,7 @@
              x:DataType="vm:CardsPageViewModel">
   <!-- Battery, CPU, GPU and Memory pages: one probe shown as cards. -->
   <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Margin="24,20,24,24" Spacing="16">
+    <StackPanel Margin="20,16,20,20" Spacing="12">
       <c:PageHeader />
       <c:StatusCard DataContext="{Binding Section}" />
       <ItemsControl ItemsSource="{Binding Cards}"

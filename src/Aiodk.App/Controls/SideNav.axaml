@@ -2,17 +2,18 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Aiodk.App.ViewModels"
              xmlns:c="using:Aiodk.App.Controls"
+             xmlns:l="using:Aiodk.App.Localization"
              x:Class="Aiodk.App.Controls.SideNav"
              x:DataType="vm:MainViewModel">
   <!-- Vertical page navigation on the left. Width grows with the longest (DE/RU) label instead of clipping. -->
   <Border Background="{DynamicResource SurfaceBrush}"
           BorderBrush="{DynamicResource BorderBrush}"
           BorderThickness="0,0,1,0"
-          MinWidth="200"
-          Padding="12,14">
+          MinWidth="210"
+          Padding="8,12">
     <DockPanel>
       <!-- Brand: the app icon (same geometry as Assets/aiodk.ico and site/favicon.svg) + name -->
-      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="6,0,0,18">
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="8,0,0,14">
         <Viewbox Width="24" Height="24">
           <Canvas Width="32" Height="32">
             <Rectangle Width="32" Height="32" RadiusX="7" RadiusY="7" Fill="#0E0B14" />
@@ -25,24 +26,42 @@
         <TextBlock Text="aiodk" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
       </StackPanel>
 
-      <TabStrip Name="Tabs"
-                ItemsSource="{Binding Tabs}"
-                SelectedItem="{Binding SelectedTab}"
-                ItemContainerTheme="{StaticResource SideNavItem}">
-        <TabStrip.ItemsPanel>
-          <ItemsPanelTemplate>
-            <StackPanel Orientation="Vertical" Spacing="2" />
-          </ItemsPanelTemplate>
-        </TabStrip.ItemsPanel>
-        <TabStrip.ItemTemplate>
-          <DataTemplate x:DataType="vm:NavItem">
-            <StackPanel Orientation="Horizontal" Spacing="10">
-              <PathIcon Width="16" Height="16" Data="{Binding IconKey, Converter={x:Static c:IconConverter.Instance}}" />
-              <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
-            </StackPanel>
-          </DataTemplate>
-        </TabStrip.ItemTemplate>
-      </TabStrip>
+      <!-- Two collapsible sections: Diagnostics (read-only reports) and Tools. Each section is its own list. -->
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ItemsControl Name="NavGroups" ItemsSource="{Binding NavGroups}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Vertical" Spacing="10" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:NavGroup">
+              <StackPanel Spacing="2">
+                <ToggleButton Theme="{StaticResource SideNavGroupHeader}"
+                              IsChecked="{Binding IsExpanded}"
+                              Content="{Binding Title}"
+                              ToolTip.Tip="{l:Tr Nav_ToggleGroupTip}"
+                              AutomationProperties.Name="{Binding Title}" />
+                <ListBox Theme="{StaticResource SideNavList}"
+                         ItemContainerTheme="{StaticResource SideNavItem}"
+                         ItemsSource="{Binding Items}"
+                         SelectedItem="{Binding Selected}"
+                         IsVisible="{Binding IsExpanded}"
+                         AutomationProperties.Name="{Binding Title}">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NavItem">
+                      <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PathIcon Width="16" Height="16" Data="{Binding IconKey, Converter={x:Static c:IconConverter.Instance}}" />
+                        <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
     </DockPanel>
   </Border>
 </UserControl>
