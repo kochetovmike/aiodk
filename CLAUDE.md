@@ -25,7 +25,7 @@ ISCC /DAppVersion=0.2.0 packaging/windows/aiodk.iss      # Inno Setup 6 installe
 - Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README, CHANGELOG and `site/index.html` link to the versioned download URLs, so update them on each release.
 - The installer drops `installed.txt` next to the exe, which makes the app keep settings in `%APPDATA%\aiodk` (see `SettingsStore`). Never change the installer's `AppId` GUID; Windows uses it for upgrades and uninstall.
 
-- The repo uses SHA-256 git object ids, so SourceLink is disabled in `Directory.Build.props`.
+- The repo uses SHA-256 git object ids. SourceLink is disabled in `Directory.Build.props` because of it, and workflows must not use `actions/checkout` (it creates SHA-1 repos and fails with "couldn't find remote ref"); they use the plain-git "Checkout (SHA-256 repository)" step instead.
 - Package versions are central in `Directory.Packages.props`; `nuget.config` pins nuget.org as the only source.
 - `Directory.Build.props` holds `<Version>` (bumped at release), .NET 10, nullable, warnings as errors, and workstation non-concurrent GC. Don't enable `InvariantGlobalization`: it breaks DE/RU number formatting.
 - The app uses software rendering (`Win32RenderingMode.Software` in `Program.cs`). The GPU renderer pushed the working set to ~180 MB vs ~100 MB, over the 120 MB budget.
