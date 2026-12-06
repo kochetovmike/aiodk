@@ -2,6 +2,35 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.3.0] - 2026-12-06
+
+Storage tools: Benchmark, Format, Flash image and Clean up, behind a safety layer and an elevated helper. Check for updates on the Home page.
+
+### Downloads
+
+- Installer: [aiodk-0.3.0-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.0/aiodk-0.3.0-win-x64-setup.exe)
+- Portable: [aiodk-0.3.0-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.0/aiodk-0.3.0-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.3.0/SHA256SUMS)
+
+### Added
+
+- **Benchmark:** sequential and random 4K read/write speed (SEQ1M Q8T1/Q1T1, RND4K Q32T1/Q1T1) in MB/s, with IOPS for the 4K tests, on any lettered volume. Bypasses the Windows cache and uses incompressible data. Test size 64 MiB–4 GiB, 1–5 passes, best pass reported. The test file sits in a hidden `aiodk-bench` folder and is always deleted. No administrator rights needed.
+- **Format:** erases a removable drive and creates one FAT32, exFAT or NTFS partition with MBR or GPT (quick format). FAT32 on drives over 32 GB, which Windows refuses, is written by aiodk itself and checked against Microsoft's FAT specification.
+- **Flash image:** writes `.img`, `.iso`, `.raw`, `.bin` and `.dd` images, also inside `.gz` or single-image `.zip` files, byte for byte to a USB drive or SD card, then reads the drive back and compares SHA-256. Warns about ISOs that won't boot from USB when written raw. Refuses images larger than the drive or stored on it. Optional check against a published SHA-256.
+- **Clean up computer:** temp files, browser caches (never cookies, history or passwords), thumbnail cache, error reports, crash dumps, Windows Update download cache, DirectX shader cache and, optionally, the Recycle Bin. Scan, review the plan, then confirm. Cache files are deleted permanently, like Windows Disk Cleanup.
+- **Clean up drives:** removes macOS leftovers (`._*`, `.DS_Store`, `.Trashes`, `.Spotlight-V100`, …), `Thumbs.db` and `$RECYCLE.BIN` contents, and optionally empty folders, on removable drives only.
+- **Safety layer:** the system disk is never listed; internal and >2 TB disks only behind an Advanced switch; the target is checked by number, serial and size before the confirmation, after it, and again in the helper right before the first write; you type the drive size (or label) and get a 3-second cancellable countdown; volumes are locked and dismounted first. Cleanup only touches allow-listed folders, never follows links, skips files in use or changed since the scan, and never touches the registry.
+- **Elevated helper:** formatting, flashing and cleaning system folders run in `aiodk.exe --helper`, started through one UAC prompt per operation. It accepts only a fixed command list over a local pipe that only your account can open, repeats every check, and writes a local audit log (`%LOCALAPPDATA%\aiodk\audit.log`).
+- **Dry run:** `aiodk.exe --dry-run` goes through every check and logs every step without writing or deleting anything.
+- **Check for updates** (Home page): one request to GitHub, only when you press the button. Portable copies show the latest version and link to the website. Installed copies can update in-app after a second confirmation: aiodk downloads the installer and `SHA256SUMS`, verifies size and SHA-256, runs the installer silently and starts again afterwards.
+
+### Changed
+
+- The window opens wider (1320 × 800), and the sidebar has the same width in every language.
+- The installer starts aiodk again after a silent per-user install (used by the in-app update).
+- `--self-test` also starts an unelevated helper and pings it over the pipe.
+- CI runs the storage tests against throwaway VHDX disks (`tests/disk-sandbox/`) on release branches and pull requests.
+
 ## [0.2.8] - 2026-12-06
 
 AIODK web tools on the website, and Claude Code skills for releases.
