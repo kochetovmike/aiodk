@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF &amp; formatting tools · aiodk web tools</title>
+  <meta name="description" content="Merge and split PDFs, convert JSON, YAML, TOML, CSV and Markdown, encode Base64 and URLs, convert Unix timestamps, and generate keys, placeholder text and QR codes. Everything runs in your browser. Part of aiodk by Michael Kochetov.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../web.css">
+  <style>
+    /* Tool picker: one row of grouped buttons, like the app's sidebar sections laid flat. */
+    .picker { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
+    .pgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .pgroup > span { width: 100%; color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+    .picker button {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .picker button:hover { color: var(--text); background: var(--raised); }
+    .picker button[aria-pressed="true"] { color: var(--text); background: var(--raised); box-shadow: inset 0 -2px 0 var(--accent); }
+    .tool > h2 { font-size: 1.1rem; margin: 0 0 0.2rem; }
+    .tool > .desc { color: var(--muted); margin: 0 0 0.75rem; }
+    .preview { width: 100%; min-height: 220px; height: 320px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+    .qr-out { display: inline-block; padding: 12px; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); margin: 0.25rem 0 0.6rem; }
+    .qr-out img, .qr-out canvas { display: block; width: 240px; height: 240px; image-rendering: pixelated; }
+    .loading { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="layout">
+  <aside class="sidenav">
+    <a class="brand" href="../../" aria-label="aiodk home">
+      <img src="../../favicon.svg" alt="" width="24" height="24">
+      <span>aiodk</span>
+    </a>
+    <nav aria-label="Sections">
+      <p class="nav-caption" aria-hidden="true">Sections</p>
+      <ul class="nav-list">
+        <li><a href="../../#download"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a></li>
+        <li><a href="../../#features"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Features</a></li>
+        <li><a href="../../#about"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.6v.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About</a></li>
+        <li><a href="https://github.com/kochetovmike/aiodk"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></li>
+      </ul>
+      <details class="nav-group" open>
+        <summary><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>AIODK web tools</summary>
+        <ul class="nav-list">
+          <li><a href="../speedtest/"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5a5.5 5.5 0 1 1 11 0M8 11.5l3-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Speed test &amp; diagnostics</a></li>
+          <li><a href="./" aria-current="page"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5zM9.5 1.5v3h3M6 8h4.5M6 10.5h4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>PDF &amp; formatting</a></li>
+        </ul>
+      </details>
+    </nav>
+  </aside>
+
+  <div class="content">
+  <main id="main" class="wrap tool-page">
+    <header>
+      <h1>PDF &amp; formatting tools</h1>
+      <p class="lead">Everything runs in this browser tab: files and text are never uploaded. The libraries come from this site, not from a third-party CDN.</p>
+    </header>
+
+    <nav class="picker" id="picker" aria-label="Tools">
+      <div class="pgroup"><span>PDF</span>
+        <button type="button" data-tool="merge">Merge PDFs</button>
+        <button type="button" data-tool="split">Split PDF</button>
+      </div>
+      <div class="pgroup"><span>Convert</span>
+        <button type="button" data-tool="json">JSON / YAML / TOML</button>
+        <button type="button" data-tool="csv">CSV / JSON / table</button>
+        <button type="button" data-tool="markdown">Markdown ↔ HTML</button>
+      </div>
+      <div class="pgroup"><span>Encode</span>
+        <button type="button" data-tool="base64">Base64</button>
+        <button type="button" data-tool="url">URL encode</button>
+        <button type="button" data-tool="escape">Escape</button>
+        <button type="button" data-tool="timestamp">Unix timestamp</button>
+      </div>
+      <div class="pgroup"><span>Generate</span>
+        <button type="button" data-tool="key">Random key</button>
+        <button type="button" data-tool="lorem">Lorem ipsum</button>
+        <button type="button" data-tool="qr">QR code</button>
+      </div>
+    </nav>
+
+    <!-- ===== Merge PDFs ===== -->
+    <section class="card tool" id="tool-merge" hidden>
+      <h2>Merge PDFs</h2>
+      <p class="desc">Combine two or more PDFs into one, in the order shown.</p>
+      <label class="drop" id="mg-drop">
+        <input type="file" id="mg-input" accept=".pdf,application/pdf" multiple>
+        Drop PDF files here or <strong>choose files</strong>
+        <small>Reorder with the arrows before merging.</small>
+      </label>
+      <ul class="files" id="mg-list"></ul>
+      <div class="row" id="mg-actions" hidden>
+        <button class="btn btn-primary" type="button" id="mg-go">Merge and download</button>
+        <button class="btn btn-secondary" type="button" id="mg-clear">Clear</button>
+        <span class="note" id="mg-count" style="margin:0"></span>
+      </div>
+      <div id="mg-progress" hidden><div class="progress"><i></i></div><p class="progress-label"></p></div>
+      <p class="err" id="mg-err" role="alert"></p>
+    </section>
+
+    <!-- ===== Split PDF ===== -->
+    <section class="card tool" id="tool-split" hidden>
+      <h2>Split PDF</h2>
+      <p class="desc">One file per page. Download single pages or all of them as a ZIP.</p>
+      <label class="drop" id="sp-drop">
+        <input type="file" id="sp-input" accept=".pdf,application/pdf">
+        Drop a PDF here or <strong>choose a file</strong>
+      </label>
+      <ul class="files" id="sp-file"></ul>
+      <div class="row" id="sp-actions" hidden>
+        <button class="btn btn-primary" type="button" id="sp-go">Split</button>
+      </div>
+      <div id="sp-progress" hidden><div class="progress"><i></i></div><p class="progress-label"></p></div>
+      <p class="err" id="sp-err" role="alert"></p>
+      <div id="sp-results" hidden>
+        <div class="row">
+          <button class="btn btn-primary" type="button" id="sp-zip">Download all as ZIP</button>
+          <span class="note" id="sp-count" style="margin:0"></span>
+        </div>
+        <ul class="files" id="sp-pages"></ul>
+      </div>
+    </section>
+
+    <!-- ===== JSON / YAML / TOML ===== -->
+    <section class="card tool" id="tool-json" hidden>
+      <h2>JSON / YAML / TOML</h2>
+      <p class="desc">Convert between the three formats, or pretty-print one (pick the same format twice). Ctrl+Enter converts.</p>
+      <div class="row">
+        <select id="fc-from" aria-label="From"><option value="json">JSON</option><option value="yaml">YAML</option><option value="toml">TOML</option></select>
+        <span class="arrow">→</span>
+        <select id="fc-to" aria-label="To"><option value="yaml">YAML</option><option value="json">JSON</option><option value="toml">TOML</option></select>
+        <button class="btn btn-primary" type="button" id="fc-go">Convert</button>
+        <button class="btn btn-secondary" type="button" id="fc-swap">⇄ Swap</button>
+      </div>
+      <div class="panels">
+        <div class="panel"><div class="panel-head">Input <button class="btn btn-secondary btn-sm" type="button" data-copy-from="fc-in">Copy</button></div>
+          <textarea id="fc-in" spellcheck="false" placeholder='{"name": "aiodk", "version": 1}'></textarea></div>
+        <div class="panel"><div class="panel-head">Output <button class="btn btn-secondary btn-sm" type="button" data-copy-from="fc-out">Copy</button></div>
+          <textarea id="fc-out" readonly spellcheck="false"></textarea></div>
+      </div>
+      <p class="err" id="fc-err" role="alert"></p>
+    </section>
+
+    <!-- ===== CSV / JSON / Markdown table ===== -->
+    <section class="card tool" id="tool-csv" hidden>
+      <h2>CSV / JSON / table</h2>
+      <p class="desc">Convert between CSV with a header row, a JSON array of objects and a Markdown table. Ctrl+Enter converts.</p>
+      <div class="row">
+        <select id="cv-from" aria-label="From"><option value="csv">CSV</option><option value="json">JSON array</option><option value="md">Markdown table</option></select>
+        <span class="arrow">→</span>
+        <select id="cv-to" aria-label="To"><option value="json">JSON array</option><option value="csv">CSV</option><option value="md">Markdown table</option></select>
+        <button class="btn btn-primary" type="button" id="cv-go">Convert</button>
+        <button class="btn btn-secondary" type="button" id="cv-swap">⇄ Swap</button>
+      </div>
+      <div class="panels">
+        <div class="panel"><div class="panel-head">Input <button class="btn btn-secondary btn-sm" type="button" data-copy-from="cv-in">Copy</button></div>
+          <textarea id="cv-in" spellcheck="false" placeholder="name,age,city&#10;Alice,30,London&#10;Bob,25,Paris"></textarea></div>
+        <div class="panel"><div class="panel-head">Output <button class="btn btn-secondary btn-sm" type="button" data-copy-from="cv-out">Copy</button></div>
+          <textarea id="cv-out" readonly spellcheck="false"></textarea></div>
+      </div>
+      <p class="err" id="cv-err" role="alert"></p>
+    </section>
+
+    <!-- ===== Markdown ===== -->
+    <section class="card tool" id="tool-markdown" hidden>
+      <h2>Markdown ↔ HTML</h2>
+      <p class="desc">Markdown to HTML, a live preview, or basic HTML back to Markdown.</p>
+      <div class="row">
+        <select id="md-mode" aria-label="Mode">
+          <option value="md2html">Markdown → HTML</option>
+          <option value="preview">Markdown preview</option>
+          <option value="html2md">HTML → Markdown (basic)</option>
+        </select>
+        <button class="btn btn-primary" type="button" id="md-go">Convert</button>
+      </div>
+      <div class="panels">
+        <div class="panel"><div class="panel-head">Input <button class="btn btn-secondary btn-sm" type="button" data-copy-from="md-in">Copy</button></div>
+          <textarea id="md-in" spellcheck="false" placeholder="# Hello&#10;&#10;Some **Markdown** or HTML…"></textarea></div>
+        <div class="panel"><div class="panel-head"><span id="md-label">HTML</span> <button class="btn btn-secondary btn-sm" type="button" data-copy-from="md-out" id="md-copy">Copy</button></div>
+          <textarea id="md-out" readonly spellcheck="false"></textarea>
+          <!-- The preview runs in a sandboxed frame without scripts, so pasted HTML can't run on this site. -->
+          <iframe id="md-preview" class="preview" sandbox="" title="Markdown preview" hidden></iframe></div>
+      </div>
+      <p class="err" id="md-err" role="alert"></p>
+    </section>
+
+    <!-- ===== Base64 ===== -->
+    <section class="card tool" id="tool-base64" hidden>
+      <div class="card-head">
+        <h2 style="font-size:1.1rem">Base64</h2>
+        <div class="seg" role="tablist" aria-label="Base64 mode" id="b64-tabs">
+          <button role="tab" type="button" data-pane="b64-text" aria-selected="true">Text</button>
+          <button role="tab" type="button" data-pane="b64-file" aria-selected="false">File</button>
+        </div>
+      </div>
+      <div id="b64-text">
+        <p class="desc">Text is encoded as UTF-8.</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button" id="b64-enc">Encode →</button>
+          <button class="btn btn-secondary" type="button" id="b64-dec">← Decode</button>
+          <label class="check"><input type="checkbox" id="b64-urlsafe"> URL-safe alphabet (-_ without padding)</label>
+          <button class="btn btn-secondary" type="button" id="b64-swap">⇄ Swap</button>
+        </div>
+        <div class="panels">
+          <div class="panel"><div class="panel-head">Input <button class="btn btn-secondary btn-sm" type="button" data-copy-from="b64-in">Copy</button></div>
+            <textarea id="b64-in" spellcheck="false" placeholder="Text to encode, or Base64 to decode"></textarea></div>
+          <div class="panel"><div class="panel-head">Output <button class="btn btn-secondary btn-sm" type="button" data-copy-from="b64-out">Copy</button></div>
+            <textarea id="b64-out" readonly spellcheck="false"></textarea></div>
+        </div>
+        <p class="err" id="b64-err" role="alert"></p>
+      </div>
+      <div id="b64-file" hidden>
+        <div class="panels">
+          <div class="panel">
+            <div class="panel-head">File → Base64</div>
+            <label class="drop" id="b64f-drop"><input type="file" id="b64f-input">Drop a file here or <strong>choose a file</strong><small id="b64f-name">No file chosen</small></label>
+            <div class="panel-head" style="margin-top:0.4rem">Base64 <button class="btn btn-secondary btn-sm" type="button" data-copy-from="b64f-out">Copy</button></div>
+            <textarea id="b64f-out" readonly spellcheck="false"></textarea>
+          </div>
+          <div class="panel">
+            <div class="panel-head">Base64 → file</div>
+            <textarea id="b64f-in" spellcheck="false" placeholder="Paste Base64 (a data: URL works too)"></textarea>
+            <div class="row" style="margin-top:0.4rem">
+              <input type="text" id="b64f-filename" value="decoded.bin" aria-label="File name" class="grow">
+              <button class="btn btn-primary" type="button" id="b64f-dec">Decode and download</button>
+            </div>
+          </div>
+        </div>
+        <p class="err" id="b64f-err" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- ===== URL encode ===== -->
+    <section class="card tool" id="tool-url" hidden>
+      <h2>URL encode / decode</h2>
+      <p class="desc">Component mode encodes everything except letters, digits and <code>-_.!~*'()</code>; full-URL mode keeps <code>:/?#&amp;=</code>.</p>
+      <div class="row">
+        <button class="btn btn-primary" type="button" id="url-enc">Encode</button>
+        <button class="btn btn-secondary" type="button" id="url-dec">Decode</button>
+        <select id="url-mode" aria-label="Mode"><option value="component">Component (encodeURIComponent)</option><option value="full">Full URL (encodeURI)</option></select>
+        <button class="btn btn-secondary" type="button" id="url-swap">⇄ Swap</button>
+      </div>
+      <div class="panels">
+        <div class="panel"><div class="panel-head">Input <button class="btn btn-secondary btn-sm" type="button" data-copy-from="url-in">Copy</button></div>
+          <textarea id="url-in" spellcheck="false" placeholder="https://example.com/search?q=hello world&amp;lang=de"></textarea></div>
+        <div class="panel"><div class="panel-head">Output <button class="btn btn-secondary btn-sm" type="button" data-copy-from="url-out">Copy</button></div>
+          <textarea id="url-out" readonly spellcheck="false"></textarea></div>
+      </div>
+      <p class="err" id="url-err" role="alert"></p>
+    </section>
+
+    <!-- ===== Escape ===== -->
+    <section class="card tool" id="tool-escape" hidden>
+      <h2>Escape / unescape</h2>
+      <p class="desc">Escape text for HTML, XML, regular expressions, SQL string literals or JSON strings.</p>
+      <div class="row">
+        <div class="seg" id="esc-types" aria-label="Escape type">
+          <button type="button" data-esc="html" aria-pressed="true">HTML</button>
+          <button type="button" data-esc="xml" aria-pressed="false">XML</button>
+          <button type="button" data-esc="regex" aria-pressed="false">Regex</button>
+          <button type="button" data-esc="sql" aria-pressed="false">SQL string</button>
+          <button type="button" data-esc="json" aria-pressed="false">JSON string</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" type="button" id="esc-go">Escape</button>
+        <button class="btn btn-secondary" type="button" id="unesc-go">Unescape</button>
+        <button class="btn btn-secondary" type="button" id="esc-swap">⇄ Swap</button>
+      </div>
+      <div class="panels">
+        <div class="panel"><div class="panel-head">Input <button class="btn btn-secondary btn-sm" type="button" data-copy-from="esc-in">Copy</button></div>
+          <textarea id="esc-in" spellcheck="false" placeholder="<a href=&quot;x&quot;>Tom &amp; Jerry's</a>"></textarea></div>
+        <div class="panel"><div class="panel-head">Output <button class="btn btn-secondary btn-sm" type="button" data-copy-from="esc-out">Copy</button></div>
+          <textarea id="esc-out" readonly spellcheck="false"></textarea></div>
+      </div>
+      <p class="note">SQL escaping here is for reading and quick edits. In code, use parameterised queries instead.</p>
+      <p class="err" id="esc-err" role="alert"></p>
+    </section>
+
+    <!-- ===== Unix timestamp ===== -->
+    <section class="card tool" id="tool-timestamp" hidden>
+      <h2>Unix timestamp</h2>
+      <p class="desc">Seconds or milliseconds since 1970-01-01 UTC, to and from a date. Values below 10 000 000 000 count as seconds.</p>
+      <div class="row">
+        <label class="field grow"><span>Unix timestamp</span><input type="text" id="ts-unix" inputmode="numeric" placeholder="1700000000" autocomplete="off"></label>
+        <button class="btn btn-primary" type="button" id="ts-from-unix" style="align-self:flex-end">To date →</button>
+      </div>
+      <div class="row">
+        <label class="field grow"><span>Date (ISO 8601, or any date the browser understands)</span><input type="text" id="ts-date" placeholder="2026-12-06T12:00:00Z" autocomplete="off"></label>
+        <button class="btn btn-primary" type="button" id="ts-from-date" style="align-self:flex-end">To timestamp →</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-secondary" type="button" id="ts-now">Use current time</button>
+        <span class="note" style="margin:0">Now: <span class="mono" id="ts-now-val">—</span></span>
+      </div>
+      <dl class="kv" id="ts-result" hidden>
+        <dt>Unix (seconds)</dt><dd class="mono" id="ts-s"></dd>
+        <dt>Unix (milliseconds)</dt><dd class="mono" id="ts-ms"></dd>
+        <dt>ISO 8601 (UTC)</dt><dd class="mono" id="ts-iso"></dd>
+        <dt>Local time</dt><dd id="ts-local"></dd>
+        <dt>UTC</dt><dd id="ts-utc"></dd>
+        <dt>Relative</dt><dd id="ts-rel"></dd>
+      </dl>
+      <p class="err" id="ts-err" role="alert"></p>
+    </section>
+
+    <!-- ===== Random key ===== -->
+    <section class="card tool" id="tool-key" hidden>
+      <h2>Random key</h2>
+      <p class="desc">Passwords, API keys and secrets from the browser's cryptographic random generator, without bias.</p>
+      <div class="row">
+        <label class="field"><span>Length</span><input type="number" id="kg-len" value="32" min="1" max="4096" style="width:7rem"></label>
+        <button class="btn btn-primary" type="button" id="kg-go" style="align-self:flex-end">Generate</button>
+        <button class="btn btn-secondary" type="button" data-copy-from="kg-out" style="align-self:flex-end">Copy</button>
+      </div>
+      <div class="row" style="gap:0.5rem 1.25rem">
+        <label class="check"><input type="checkbox" id="kg-lower" checked> a–z</label>
+        <label class="check"><input type="checkbox" id="kg-upper" checked> A–Z</label>
+        <label class="check"><input type="checkbox" id="kg-digits" checked> 0–9</label>
+        <label class="check"><input type="checkbox" id="kg-special" checked> Symbols (!@#$…)</label>
+        <label class="check"><input type="checkbox" id="kg-similar"> Leave out look-alikes (Il1O0)</label>
+      </div>
+      <textarea id="kg-out" readonly spellcheck="false" style="min-height:90px;word-break:break-all"></textarea>
+      <p class="note" id="kg-info"></p>
+      <p class="err" id="kg-err" role="alert"></p>
+    </section>
+
+    <!-- ===== Lorem ipsum ===== -->
+    <section class="card tool" id="tool-lorem" hidden>
+      <h2>Lorem ipsum</h2>
+      <p class="desc">Placeholder text for layouts.</p>
+      <div class="row">
+        <input type="number" id="li-count" value="3" min="1" max="200" style="width:6rem" aria-label="Count">
+        <select id="li-unit" aria-label="Unit"><option value="paragraphs">Paragraphs</option><option value="sentences">Sentences</option><option value="words">Words</option></select>
+        <button class="btn btn-primary" type="button" id="li-go">Generate</button>
+        <button class="btn btn-secondary" type="button" data-copy-from="li-out">Copy</button>
+        <label class="check"><input type="checkbox" id="li-classic" checked> Start with “Lorem ipsum dolor sit amet…”</label>
+      </div>
+      <textarea id="li-out" readonly style="min-height:260px;font-family:var(--font);font-size:0.95rem"></textarea>
+    </section>
+
+    <!-- ===== QR code ===== -->
+    <section class="card tool" id="tool-qr" hidden>
+      <h2>QR code</h2>
+      <p class="desc">A QR code for a link, Wi-Fi details or any text, as a PNG.</p>
+      <form class="row" id="qr-form">
+        <input type="text" id="qr-in" class="grow" placeholder="https://kochetovmike.github.io/aiodk/" autocomplete="off" spellcheck="false" aria-label="Text or link">
+        <select id="qr-level" aria-label="Error correction">
+          <option value="L">Low error correction</option><option value="M" selected>Medium error correction</option>
+          <option value="Q">Quartile error correction</option><option value="H">High error correction</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Generate</button>
+      </form>
+      <div id="qr-result" hidden>
+        <div class="qr-out" id="qr-out"></div>
+        <div class="row">
+          <button class="btn btn-primary" type="button" id="qr-png">Download PNG</button>
+          <button class="btn btn-secondary" type="button" id="qr-copy">Copy image</button>
+        </div>
+      </div>
+      <p class="note">Wi-Fi: <code>WIFI:T:WPA;S:network-name;P:password;;</code> lets phones join by scanning.</p>
+      <p class="err" id="qr-err" role="alert"></p>
+    </section>
+
+    <p class="note">Based on <a href="https://kochetovmike.github.io/browsertools/">OneTabTools</a>. Libraries: pdf-lib, JSZip, js-yaml, smol-toml, marked and QRCode.js, served from this site (<a href="../vendor/THIRD-PARTY-LICENSES.txt">licenses</a>).</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>MIT license · © 2026 <a href="https://kochetovmike.github.io/">Michael Kochetov</a>, Austria</p>
+      <ul class="footer-links">
+        <li><a href="../../">aiodk</a></li>
+        <li><a href="https://github.com/kochetovmike/aiodk">Source</a></li>
+        <li><a href="https://github.com/kochetovmike/aiodk/blob/main/PRIVACY.md">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+  </div>
+  </div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+
+/* ---------- Libraries: loaded from ../vendor/ the first time a tool needs them ---------- */
+const LIBS = { pdf: 'pdf-lib.min.js', zip: 'jszip.min.js', yaml: 'js-yaml.min.js', marked: 'marked.min.js', qr: 'qrcode.min.js' };
+const loading = {};
+function need(name) {
+  if (!loading[name]) {
+    loading[name] = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '../vendor/' + LIBS[name];
+      s.onload = resolve;
+      s.onerror = () => { delete loading[name]; reject(new Error('Could not load ' + LIBS[name] + '. Check the connection and try again.')); };
+      document.head.appendChild(s);
+    });
+  }
+  return loading[name];
+}
+let tomlLib = null;
+const toml = () => (tomlLib = tomlLib || import('../vendor/smol-toml.esm.js'));
+
+/* ---------- Shared helpers ---------- */
+const err = (id, msg) => { $(id).textContent = msg || ''; };
+function fmtSize(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(1) + ' MB';
+}
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function flash(btn, text) {
+  const label = btn.dataset.label || btn.textContent;
+  btn.dataset.label = label;
+  btn.textContent = text; btn.classList.add('ok');
+  setTimeout(() => { btn.textContent = label; btn.classList.remove('ok'); }, 1200);
+}
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); flash(btn, 'Copied'); }
+  catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    flash(btn, ok ? 'Copied' : 'Copy failed');
+  }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-copy-from]');
+  if (!b) return;
+  const el = $(b.dataset.copyFrom);
+  const text = 'value' in el ? el.value : el.textContent;
+  if (text) copyText(text, b);
+});
+function swap(inId, outId, fromId, toId) {
+  if (fromId) { const f = $(fromId), t = $(toId); [f.value, t.value] = [t.value, f.value]; }
+  if ($(outId).value) { $(inId).value = $(outId).value; $(outId).value = ''; }
+}
+function onCtrlEnter(id, fn) { $(id).addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') fn(); }); }
+function progress(id, pct, label) {
+  const box = $(id);
+  box.hidden = pct === null;
+  if (pct === null) return;
+  box.querySelector('i').style.width = pct + '%';
+  box.querySelector('.progress-label').textContent = label;
+}
+function dropZone(zoneId, inputId, onFiles) {
+  const zone = $(zoneId), input = $(inputId);
+  zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+  zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('over'); onFiles([...e.dataTransfer.files]); });
+  input.addEventListener('change', () => { onFiles([...input.files]); input.value = ''; });
+}
+const isPdf = (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+const ICON = {
+  up: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 9l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  down: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  x: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+};
+function iconButton(icon, title, onClick, disabled) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'icon-btn'; b.title = title; b.setAttribute('aria-label', title);
+  b.innerHTML = ICON[icon]; b.disabled = !!disabled;
+  b.addEventListener('click', onClick);
+  return b;
+}
+function fileRow(name, size, ...buttons) {
+  const li = document.createElement('li');
+  const n = document.createElement('span'); n.className = 'name'; n.textContent = name; n.title = name;
+  const s = document.createElement('span'); s.className = 'size'; s.textContent = size;
+  li.append(n, s, ...buttons);
+  return li;
+}
+
+/* ---------- Tool picker with #hash links ---------- */
+const TOOLS = [...document.querySelectorAll('#picker [data-tool]')].map((b) => b.dataset.tool);
+function show(tool) {
+  if (!TOOLS.includes(tool)) tool = 'merge';
+  document.querySelectorAll('#picker [data-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === tool)));
+  document.querySelectorAll('.tool').forEach((s) => { s.hidden = s.id !== 'tool-' + tool; });
+  document.title = document.querySelector(`#picker [data-tool="${tool}"]`).textContent + ' · aiodk web tools';
+}
+$('picker').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tool]');
+  if (!b) return;
+  history.replaceState(null, '', '#' + b.dataset.tool);
+  show(b.dataset.tool);
+});
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* ---------- Merge PDFs ---------- */
+(() => {
+  let files = [], nextId = 0;
+  function render() {
+    const list = $('mg-list');
+    list.textContent = '';
+    files.forEach((f, i) => list.appendChild(fileRow(f.file.name, fmtSize(f.file.size),
+      iconButton('up', 'Move up', () => move(i, -1), i === 0),
+      iconButton('down', 'Move down', () => move(i, 1), i === files.length - 1),
+      iconButton('x', 'Remove', () => { files.splice(i, 1); render(); }))));
+    $('mg-actions').hidden = files.length === 0;
+    $('mg-count').textContent = files.length + (files.length === 1 ? ' file' : ' files') + (files.length < 2 ? ' (add at least two)' : '');
+    $('mg-go').disabled = files.length < 2;
+  }
+  function move(i, d) { [files[i], files[i + d]] = [files[i + d], files[i]]; render(); }
+  dropZone('mg-drop', 'mg-input', (incoming) => {
+    const pdfs = incoming.filter(isPdf);
+    err('mg-err', pdfs.length < incoming.length ? 'Only PDF files can be merged; the others were left out.' : '');
+    pdfs.forEach((file) => files.push({ file, id: nextId++ }));
+    render();
+  });
+  $('mg-clear').addEventListener('click', () => { files = []; err('mg-err'); progress('mg-progress', null); render(); });
+  $('mg-go').addEventListener('click', async () => {
+    err('mg-err');
+    $('mg-go').disabled = $('mg-clear').disabled = true;
+    try {
+      progress('mg-progress', 2, 'Loading PDF library…');
+      await need('pdf');
+      const out = await PDFLib.PDFDocument.create();
+      for (let i = 0; i < files.length; i++) {
+        progress('mg-progress', Math.round((i / files.length) * 90), `Reading ${files[i].file.name}…`);
+        const doc = await PDFLib.PDFDocument.load(await files[i].file.arrayBuffer());
+        (await out.copyPages(doc, doc.getPageIndices())).forEach((p) => out.addPage(p));
+      }
+      progress('mg-progress', 95, 'Writing merged.pdf…');
+      download(new Blob([await out.save()], { type: 'application/pdf' }), 'merged.pdf');
+      progress('mg-progress', 100, `Done: ${out.getPageCount()} pages in merged.pdf.`);
+    } catch (e) {
+      progress('mg-progress', null);
+      err('mg-err', 'Merge failed: ' + (/encrypt/i.test(e.message) ? 'one of the files is password-protected.' : e.message));
+    } finally {
+      $('mg-go').disabled = files.length < 2;
+      $('mg-clear').disabled = false;
+    }
+  });
+})();
+
+/* ---------- Split PDF ---------- */
+(() => {
+  let source = null, pages = [];
+  const base = () => source.name.replace(/\.pdf$/i, '');
+  function reset() { pages = []; $('sp-pages').textContent = ''; $('sp-results').hidden = true; }
+  dropZone('sp-drop', 'sp-input', async (incoming) => {
+    const f = incoming[0];
+    err('sp-err'); reset(); $('sp-file').textContent = ''; $('sp-actions').hidden = true; source = null;
+    if (!f) return;
+    if (!isPdf(f)) { err('sp-err', 'Choose a PDF file.'); return; }
+    try {
+      await need('pdf');
+      const doc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      const n = doc.getPageCount();
+      source = f;
+      $('sp-file').appendChild(fileRow(f.name, `${fmtSize(f.size)} · ${n} page${n === 1 ? '' : 's'}`,
+        iconButton('x', 'Remove', () => { source = null; reset(); $('sp-file').textContent = ''; $('sp-actions').hidden = true; })));
+      $('sp-actions').hidden = false;
+    } catch (e) {
+      err('sp-err', 'Could not read the PDF: ' + (/encrypt/i.test(e.message) ? 'it is password-protected.' : e.message));
+    }
+  });
+  $('sp-go').addEventListener('click', async () => {
+    if (!source) return;
+    err('sp-err'); reset();
+    $('sp-go').disabled = true;
+    try {
+      const src = await PDFLib.PDFDocument.load(await source.arrayBuffer());
+      const total = src.getPageCount();
+      for (let i = 0; i < total; i++) {
+        progress('sp-progress', Math.round(((i + 1) / total) * 95), `Page ${i + 1} of ${total}…`);
+        const doc = await PDFLib.PDFDocument.create();
+        doc.addPage((await doc.copyPages(src, [i]))[0]);
+        pages.push({ bytes: await doc.save(), name: `${base()}_page${i + 1}.pdf` });
+      }
+      progress('sp-progress', null);
+      pages.forEach((p, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn btn-secondary btn-sm'; b.textContent = 'Download';
+        b.addEventListener('click', () => download(new Blob([p.bytes], { type: 'application/pdf' }), p.name));
+        $('sp-pages').appendChild(fileRow(`Page ${i + 1}`, fmtSize(p.bytes.byteLength), b));
+      });
+      $('sp-count').textContent = `${pages.length} page${pages.length === 1 ? '' : 's'}`;
+      $('sp-results').hidden = false;
+    } catch (e) {
+      progress('sp-progress', null);
+      err('sp-err', 'Split failed: ' + e.message);
+    } finally {
+      $('sp-go').disabled = false;
+    }
+  });
+  $('sp-zip').addEventListener('click', async () => {
+    const btn = $('sp-zip');
+    btn.disabled = true; btn.textContent = 'Zipping…';
+    try {
+      await need('zip');
+      const zip = new JSZip();
+      pages.forEach((p) => zip.file(p.name, p.bytes));
+      download(await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }), base() + '_pages.zip');
+    } catch (e) {
+      err('sp-err', 'ZIP failed: ' + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Download all as ZIP';
+    }
+  });
+})();
+
+/* ---------- JSON / YAML / TOML ---------- */
+(() => {
+  async function parse(text, fmt) {
+    if (fmt === 'json') return JSON.parse(text);
+    if (fmt === 'yaml') { await need('yaml'); return jsyaml.load(text); }
+    return (await toml()).parse(text);
+  }
+  async function serialize(obj, fmt) {
+    if (fmt === 'json') return JSON.stringify(obj, null, 2);
+    if (fmt === 'yaml') { await need('yaml'); return jsyaml.dump(obj, { lineWidth: -1 }); }
+    if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('TOML needs a table (key = value pairs) at the top level, not a list or a single value.');
+    return (await toml()).stringify(obj);
+  }
+  async function run() {
+    err('fc-err');
+    const text = $('fc-in').value;
+    if (!text.trim()) return;
+    try { $('fc-out').value = await serialize(await parse(text, $('fc-from').value), $('fc-to').value); }
+    catch (e) { $('fc-out').value = ''; err('fc-err', e.message); }
+  }
+  $('fc-go').addEventListener('click', run);
+  $('fc-swap').addEventListener('click', () => swap('fc-in', 'fc-out', 'fc-from', 'fc-to'));
+  onCtrlEnter('fc-in', run);
+})();
+
+/* ---------- CSV / JSON / Markdown table ---------- */
+(() => {
+  // RFC 4180-style CSV: quoted fields may contain commas, quotes ("") and line breaks.
+  function parseCsvRows(text) {
+    const rows = []; let row = [], cur = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+        else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(cur); cur = '';
+        if (row.some((v) => v !== '')) rows.push(row);
+        row = [];
+      } else cur += c;
+    }
+    row.push(cur);
+    if (row.some((v) => v !== '')) rows.push(row);
+    if (q) throw new Error('A quoted field is not closed.');
+    return rows;
+  }
+  function fromCsv(text) {
+    const rows = parseCsvRows(text);
+    if (!rows.length) throw new Error('No data.');
+    const head = rows[0].map((h) => h.trim());
+    return rows.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? '').trim()])));
+  }
+  const keysOf = (rows) => [...new Set(rows.flatMap((r) => Object.keys(r)))];
+  const cell = (v) => (v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v));
+  function toCsv(rows) {
+    const keys = keysOf(rows);
+    const esc = (v) => { const s = cell(v); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    return [keys.map(esc).join(','), ...rows.map((r) => keys.map((k) => esc(r[k])).join(','))].join('\n');
+  }
+  function toMd(rows) {
+    const keys = keysOf(rows);
+    const esc = (v) => cell(v).replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
+    return ['| ' + keys.map(esc).join(' | ') + ' |', '| ' + keys.map(() => '---').join(' | ') + ' |',
+      ...rows.map((r) => '| ' + keys.map((k) => esc(r[k])).join(' | ') + ' |')].join('\n');
+  }
+  function fromMd(text) {
+    const lines = text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.startsWith('|'));
+    if (lines.length < 2) throw new Error('Expected a header row and a separator row (| --- |).');
+    const split = (l) => l.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|').replace(/<br\s*\/?>/gi, '\n'));
+    const head = split(lines[0]);
+    return lines.slice(2).map((l) => { const v = split(l); return Object.fromEntries(head.map((h, i) => [h, v[i] ?? ''])); });
+  }
+  function run() {
+    err('cv-err');
+    const text = $('cv-in').value;
+    if (!text.trim()) return;
+    try {
+      const from = $('cv-from').value, to = $('cv-to').value;
+      let rows = from === 'csv' ? fromCsv(text) : from === 'md' ? fromMd(text) : JSON.parse(text);
+      if (!Array.isArray(rows) || rows.some((r) => r === null || typeof r !== 'object' || Array.isArray(r))) throw new Error('Expected a JSON array of objects, like [{"name": "Alice"}].');
+      $('cv-out').value = to === 'csv' ? toCsv(rows) : to === 'md' ? toMd(rows) : JSON.stringify(rows, null, 2);
+    } catch (e) { $('cv-out').value = ''; err('cv-err', e.message); }
+  }
+  $('cv-go').addEventListener('click', run);
+  $('cv-swap').addEventListener('click', () => swap('cv-in', 'cv-out', 'cv-from', 'cv-to'));
+  onCtrlEnter('cv-in', run);
+})();
+
+/* ---------- Markdown ---------- */
+(() => {
+  function htmlToMarkdown(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html'); // inert: nothing runs or loads
+    const walk = (node, ctx = {}) => {
+      if (node.nodeType === 3) return ctx.pre ? node.nodeValue : node.nodeValue.replace(/\s+/g, ' ');
+      if (node.nodeType !== 1) return '';
+      const kids = (c = ctx) => [...node.childNodes].map((n) => walk(n, c)).join('');
+      const tag = node.tagName.toLowerCase();
+      switch (tag) {
+        case 'h1': case 'h2': case 'h3': case 'h4': case 'h5': case 'h6': return `\n\n${'#'.repeat(+tag[1])} ${kids().trim()}\n\n`;
+        case 'p': return `\n\n${kids().trim()}\n\n`;
+        case 'br': return '  \n';
+        case 'hr': return '\n\n---\n\n';
+        case 'strong': case 'b': return `**${kids()}**`;
+        case 'em': case 'i': return `*${kids()}*`;
+        case 'del': case 's': return `~~${kids()}~~`;
+        case 'code': return ctx.pre ? kids() : '`' + kids() + '`';
+        case 'pre': return '\n\n```\n' + kids({ ...ctx, pre: true }).replace(/\n$/, '') + '\n```\n\n';
+        case 'a': return `[${kids()}](${node.getAttribute('href') || ''})`;
+        case 'img': return `![${node.getAttribute('alt') || ''}](${node.getAttribute('src') || ''})`;
+        case 'blockquote': return '\n\n' + kids().trim().split('\n').map((l) => '> ' + l).join('\n') + '\n\n';
+        case 'ul': case 'ol': {
+          const items = [...node.children].filter((c) => c.tagName === 'LI');
+          return '\n\n' + items.map((li, i) => (tag === 'ol' ? `${i + 1}. ` : '- ') + walk(li, ctx).trim()).join('\n') + '\n\n';
+        }
+        case 'script': case 'style': case 'head': return '';
+        default: return kids();
+      }
+    };
+    return walk(doc.body).replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function previewDoc(body) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const [bg, fg, link, line] = dark ? ['#0F0F0F', '#FFFFFF', '#B14EFF', '#333333'] : ['#FFFFFF', '#000000', '#7A1FE0', '#D4D4D4'];
+    return `<!doctype html><meta charset="utf-8"><style>body{margin:12px;background:${bg};color:${fg};font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+      a{color:${link}}pre,code{font-family:Consolas,monospace;font-size:.9em}pre{border:1px solid ${line};padding:8px;overflow:auto}
+      table{border-collapse:collapse}td,th{border:1px solid ${line};padding:4px 8px}img{max-width:100%}blockquote{border-left:3px solid ${line};margin-left:0;padding-left:12px}</style>${body}`;
+  }
+  async function run() {
+    err('md-err');
+    const mode = $('md-mode').value, input = $('md-in').value;
+    const preview = mode === 'preview';
+    $('md-out').hidden = preview; $('md-preview').hidden = !preview; $('md-copy').hidden = preview;
+    $('md-label').textContent = { md2html: 'HTML', preview: 'Preview', html2md: 'Markdown' }[mode];
+    try {
+      if (mode === 'html2md') { $('md-out').value = htmlToMarkdown(input); return; }
+      await need('marked');
+      const html = marked.parse(input);
+      if (preview) $('md-preview').srcdoc = previewDoc(html); else $('md-out').value = html;
+    } catch (e) { err('md-err', e.message); }
+  }
+  $('md-go').addEventListener('click', run);
+  $('md-mode').addEventListener('change', run);
+  let t = 0;
+  $('md-in').addEventListener('input', () => { if ($('md-mode').value === 'preview') { clearTimeout(t); t = setTimeout(run, 150); } });
+  onCtrlEnter('md-in', run);
+})();
+
+/* ---------- Base64 ---------- */
+(() => {
+  $('b64-tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pane]');
+    if (!b) return;
+    $('b64-tabs').querySelectorAll('[data-pane]').forEach((x) => { x.setAttribute('aria-selected', String(x === b)); $(x.dataset.pane).hidden = x !== b; });
+  });
+  function bytesToB64(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function b64ToBytes(text) {
+    let s = text.trim().replace(/^data:[^,]*,/, '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+    if (s.length % 4) s += '='.repeat(4 - (s.length % 4));
+    const bin = atob(s);
+    return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  }
+  $('b64-enc').addEventListener('click', () => {
+    err('b64-err');
+    let out = bytesToB64(new TextEncoder().encode($('b64-in').value));
+    if ($('b64-urlsafe').checked) out = out.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    $('b64-out').value = out;
+  });
+  $('b64-dec').addEventListener('click', () => {
+    err('b64-err');
+    try { $('b64-out').value = new TextDecoder('utf-8', { fatal: true }).decode(b64ToBytes($('b64-in').value)); }
+    catch (e) { err('b64-err', e.name === 'TypeError' ? 'The data decodes to binary, not text. Use the File tab to save it as a file.' : 'Not valid Base64.'); }
+  });
+  $('b64-swap').addEventListener('click', () => swap('b64-in', 'b64-out'));
+  dropZone('b64f-drop', 'b64f-input', async (files) => {
+    const f = files[0];
+    if (!f) return;
+    err('b64f-err');
+    if (f.size > 50 * 1048576) { err('b64f-err', 'Files up to 50 MB, please; Base64 makes them a third larger.'); return; }
+    $('b64f-name').textContent = `${f.name} · ${fmtSize(f.size)}`;
+    $('b64f-out').value = bytesToB64(new Uint8Array(await f.arrayBuffer()));
+  });
+  $('b64f-dec').addEventListener('click', () => {
+    err('b64f-err');
+    const text = $('b64f-in').value;
+    if (!text.trim()) { err('b64f-err', 'Paste Base64 data first.'); return; }
+    try { download(new Blob([b64ToBytes(text)]), $('b64f-filename').value.trim() || 'decoded.bin'); }
+    catch (_) { err('b64f-err', 'Not valid Base64.'); }
+  });
+})();
+
+/* ---------- URL encode ---------- */
+(() => {
+  function run(encode) {
+    err('url-err');
+    const v = $('url-in').value, full = $('url-mode').value === 'full';
+    try { $('url-out').value = encode ? (full ? encodeURI(v) : encodeURIComponent(v)) : (full ? decodeURI(v) : decodeURIComponent(v.replace(/\+/g, ' '))); }
+    catch (e) { err('url-err', encode ? e.message : 'Cannot decode: a % sequence is malformed.'); }
+  }
+  $('url-enc').addEventListener('click', () => run(true));
+  $('url-dec').addEventListener('click', () => run(false));
+  $('url-swap').addEventListener('click', () => swap('url-in', 'url-out'));
+})();
+
+/* ---------- Escape ---------- */
+(() => {
+  const entityDecode = (s) => new DOMParser().parseFromString(`<!doctype html><textarea>${s.replace(/</g, '&lt;')}</textarea>`, 'text/html').querySelector('textarea').value;
+  const ESC = {
+    html: { esc: (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'), un: entityDecode },
+    xml: {
+      esc: (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;'),
+      un: (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&'),
+    },
+    regex: { esc: (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'), un: (s) => s.replace(/\\([.*+?^${}()|[\]\\/])/g, '$1') },
+    sql: { esc: (s) => s.replace(/'/g, "''"), un: (s) => s.replace(/''/g, "'") },
+    json: {
+      esc: (s) => JSON.stringify(s).slice(1, -1),
+      un: (s) => { try { return JSON.parse('"' + s.replace(/(^|[^\\])"/g, '$1\\"') + '"'); } catch (e) { throw new Error('Not a valid JSON string escape: ' + e.message); } },
+    },
+  };
+  let type = 'html';
+  $('esc-types').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-esc]');
+    if (!b) return;
+    type = b.dataset.esc;
+    $('esc-types').querySelectorAll('[data-esc]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  function run(escape) {
+    err('esc-err');
+    try { $('esc-out').value = ESC[type][escape ? 'esc' : 'un']($('esc-in').value); } catch (e) { err('esc-err', e.message); }
+  }
+  $('esc-go').addEventListener('click', () => run(true));
+  $('unesc-go').addEventListener('click', () => run(false));
+  $('esc-swap').addEventListener('click', () => swap('esc-in', 'esc-out'));
+})();
+
+/* ---------- Unix timestamp ---------- */
+(() => {
+  const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+  function relative(ms) {
+    const diff = (ms - Date.now()) / 1000;
+    const units = [['year', 31536000], ['month', 2592000], ['day', 86400], ['hour', 3600], ['minute', 60], ['second', 1]];
+    for (const [u, s] of units) if (Math.abs(diff) >= s || u === 'second') return rtf.format(Math.round(diff / s), u);
+    return '';
+  }
+  function showDate(d) {
+    if (isNaN(d.getTime())) { err('ts-err', 'That date is out of range.'); $('ts-result').hidden = true; return; }
+    err('ts-err');
+    const ms = d.getTime();
+    $('ts-s').textContent = Math.floor(ms / 1000);
+    $('ts-ms').textContent = ms;
+    $('ts-iso').textContent = d.toISOString();
+    $('ts-local').textContent = d.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'long' });
+    $('ts-utc').textContent = d.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'long', timeZone: 'UTC' });
+    $('ts-rel').textContent = relative(ms);
+    $('ts-result').hidden = false;
+  }
+  function fromUnix() {
+    const raw = $('ts-unix').value.trim();
+    if (!/^-?\d+(\.\d+)?$/.test(raw)) { err('ts-err', 'Enter a number of seconds or milliseconds.'); return; }
+    let v = Number(raw);
+    if (Math.abs(v) < 1e10) v *= 1000;
+    const d = new Date(v);
+    if (!isNaN(d)) $('ts-date').value = d.toISOString();
+    showDate(d);
+  }
+  function fromDate() {
+    const raw = $('ts-date').value.trim();
+    if (!raw) return;
+    const d = new Date(raw);
+    if (isNaN(d)) { err('ts-err', 'The browser cannot read that date. Try 2026-12-06T12:00:00Z.'); return; }
+    $('ts-unix').value = Math.floor(d.getTime() / 1000);
+    showDate(d);
+  }
+  $('ts-from-unix').addEventListener('click', fromUnix);
+  $('ts-from-date').addEventListener('click', fromDate);
+  $('ts-unix').addEventListener('keydown', (e) => { if (e.key === 'Enter') fromUnix(); });
+  $('ts-date').addEventListener('keydown', (e) => { if (e.key === 'Enter') fromDate(); });
+  $('ts-now').addEventListener('click', () => { const d = new Date(); $('ts-unix').value = Math.floor(d / 1000); $('ts-date').value = d.toISOString(); showDate(d); });
+  const tick = () => { $('ts-now-val').textContent = Math.floor(Date.now() / 1000); };
+  tick();
+  setInterval(() => { if (!document.hidden && !$('tool-timestamp').hidden) tick(); }, 1000);
+})();
+
+/* ---------- Random key ---------- */
+(() => {
+  const SETS = { lower: 'abcdefghijklmnopqrstuvwxyz', upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', digits: '0123456789', special: '!@#$%^&*()-_=+[]{};:,.<>?' };
+  function generate() {
+    err('kg-err');
+    const len = parseInt($('kg-len').value, 10);
+    if (!(len >= 1 && len <= 4096)) { err('kg-err', 'Length must be between 1 and 4096.'); return; }
+    let chars = Object.keys(SETS).filter((k) => $('kg-' + k).checked).map((k) => SETS[k]).join('');
+    if ($('kg-similar').checked) chars = chars.replace(/[Il1O0]/g, '');
+    if (!chars) { err('kg-err', 'Choose at least one kind of character.'); return; }
+    // Rejection sampling: drop random values that would favour the first characters (modulo bias).
+    const limit = Math.floor(256 / chars.length) * chars.length;
+    let out = '';
+    while (out.length < len) {
+      for (const b of crypto.getRandomValues(new Uint8Array(len * 2))) {
+        if (b < limit) out += chars[b % chars.length];
+        if (out.length === len) break;
+      }
+    }
+    $('kg-out').value = out;
+    $('kg-info').textContent = `${len} characters from a set of ${chars.length}: about ${Math.floor(len * Math.log2(chars.length))} bits of entropy.`;
+  }
+  $('kg-go').addEventListener('click', generate);
+  generate();
+})();
+
+/* ---------- Lorem ipsum ---------- */
+(() => {
+  const WORDS = ('lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim '
+    + 'veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum '
+    + 'fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum pellentesque '
+    + 'habitant morbi tristique senectus netus malesuada fames turpis egestas pretium aenean pharetra ac placerat vestibulum lectus mauris ultrices eros '
+    + 'purus faucibus ornare suspendisse lacus volutpat maecenas blandit aliquam etiam erat scelerisque semper auctor neque vitae tempus quam nec nam '
+    + 'donec risus feugiat nisl fusce rutrum tellus elementum sagittis vivamus at augue eget arcu dictum varius ultricies tincidunt aliquet bibendum '
+    + 'odio euismod lacinia cras eu').split(' ');
+  const CLASSIC = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const word = () => WORDS[Math.floor(Math.random() * WORDS.length)];
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  function sentence() {
+    const w = Array.from({ length: rnd(6, 14) }, word);
+    if (w.length > 8 && Math.random() < 0.5) w[rnd(3, w.length - 3)] += ',';
+    return cap(w.join(' ')) + '.';
+  }
+  const paragraph = (first) => Array.from({ length: rnd(4, 7) }, (_, i) => (first && i === 0 ? CLASSIC : sentence())).join(' ');
+  function generate() {
+    const n = Math.min(Math.max(parseInt($('li-count').value, 10) || 1, 1), 200);
+    const classic = $('li-classic').checked, unit = $('li-unit').value;
+    let out;
+    if (unit === 'paragraphs') out = Array.from({ length: n }, (_, i) => paragraph(classic && i === 0)).join('\n\n');
+    else if (unit === 'sentences') out = Array.from({ length: n }, (_, i) => (classic && i === 0 ? CLASSIC : sentence())).join(' ');
+    else {
+      const w = classic ? CLASSIC.replace(/[^a-zA-Z ]/g, '').toLowerCase().split(' ').slice(0, n) : [];
+      while (w.length < n) w.push(word());
+      out = cap(w.join(' '));
+    }
+    $('li-out').value = out;
+  }
+  $('li-go').addEventListener('click', generate);
+  generate();
+})();
+
+/* ---------- QR code ---------- */
+(() => {
+  const canvas = () => $('qr-out').querySelector('canvas');
+  $('qr-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err('qr-err');
+    const text = $('qr-in').value.trim();
+    if (!text) { err('qr-err', 'Enter a link or some text.'); return; }
+    try {
+      await need('qr');
+      $('qr-out').textContent = '';
+      new QRCode($('qr-out'), { text, width: 512, height: 512, colorDark: '#000000', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel[$('qr-level').value] });
+      $('qr-result').hidden = false;
+    } catch (ex) {
+      $('qr-result').hidden = true;
+      err('qr-err', text.length > 300 ? 'Too much text for a QR code. Shorten it, or choose a lower error correction (up to about 2,900 characters with Low).' : 'Could not make the QR code: ' + (ex && ex.message || ex));
+    }
+  });
+  $('qr-png').addEventListener('click', () => {
+    const c = canvas();
+    if (!c) return;
+    c.toBlob((blob) => download(blob, ($('qr-in').value.trim().replace(/[^a-z0-9]+/gi, '_').slice(0, 40) || 'qrcode') + '.png'));
+  });
+  $('qr-copy').addEventListener('click', () => {
+    const c = canvas(), btn = $('qr-copy');
+    if (!c) return;
+    c.toBlob(async (blob) => {
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); flash(btn, 'Copied'); }
+      catch (_) { flash(btn, 'Copy failed'); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

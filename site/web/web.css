@@ -1,0 +1,152 @@
+/* aiodk web tools: controls shared by the speed test and the PDF & formatting pages.
+   Loaded after ../../styles.css and uses its tokens; no colours are defined here. */
+
+.tool-page { padding-top: 1.5rem; padding-bottom: 2rem; }
+.tool-page > header { margin-bottom: 1.25rem; max-width: 46rem; }
+.tool-page h1 { font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.75rem); margin-bottom: 0.4rem; }
+.tool-page .lead { margin: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+  min-width: 0;
+}
+.card > h2 { font-size: 1rem; margin: 0 0 0.6rem; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.6rem; }
+.card-head h2 { font-size: 1rem; margin: 0; }
+.note { color: var(--muted); font-size: 0.85rem; margin: 0.6rem 0 0; }
+.note:first-child { margin-top: 0; }
+
+/* Form controls */
+button, input, select, textarea { font: inherit; color: inherit; }
+button.btn { cursor: pointer; min-height: 34px; padding: 0.35rem 0.9rem; }
+button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-sm { min-height: 26px !important; padding: 0.1rem 0.55rem !important; font-size: 0.8rem; font-weight: 600; }
+.btn-danger { background: var(--surface); color: var(--danger); border-color: var(--border); }
+.btn.ok { color: var(--success); }
+input[type="text"], input[type="number"], input[type="search"], select, textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.55rem;
+  min-height: 34px;
+  max-width: 100%;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+textarea {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  tab-size: 2;
+}
+textarea[readonly] { background: var(--surface); }
+label.check { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.row .grow { flex: 1 1 14rem; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 0.25rem; }
+.field > span { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.arrow { color: var(--muted); }
+
+/* Two text panels side by side (stacked on narrow screens) */
+.panels { display: grid; gap: 0.75rem; }
+@media (min-width: 900px) { .panels { grid-template-columns: 1fr 1fr; } }
+.panel { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+
+.err {
+  border: 1px solid var(--danger);
+  border-left-width: 3px;
+  border-radius: var(--radius);
+  color: var(--danger);
+  padding: 0.4rem 0.7rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+.err:empty { display: none; }
+
+/* Segmented tabs (OS picker, Base64 text/file) */
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius); }
+.seg button {
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--border);
+  padding: 0.25rem 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.seg button:last-child { border-right: 0; }
+.seg button:hover { color: var(--text); background: var(--raised); }
+.seg button[aria-selected="true"], .seg button[aria-pressed="true"] { color: var(--text); background: var(--raised); box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* Progress bar */
+.progress { height: 6px; background: var(--raised); border-radius: var(--radius); overflow: hidden; }
+.progress > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+.progress-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+
+/* Key/value list */
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.25rem; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .kv { grid-template-columns: 1fr; gap: 0 0; } .kv dd { margin-bottom: 0.45rem; } }
+.mono { font-family: var(--mono); font-size: 0.9em; }
+
+/* Result table */
+.table-wrap { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+table.data th { text-align: left; color: var(--muted); font-size: 0.8rem; font-weight: 600; border-bottom: 1px solid var(--border); padding: 0.3rem 0.75rem 0.3rem 0; }
+table.data td { border-bottom: 1px solid var(--border); padding: 0.35rem 0.75rem 0.35rem 0; vertical-align: top; overflow-wrap: anywhere; }
+table.data tr:last-child td { border-bottom: 0; }
+
+/* File drop zone and file list */
+.drop {
+  display: block;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  cursor: pointer;
+}
+.drop:hover, .drop.over { border-color: var(--accent); color: var(--text); }
+.drop input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drop strong { color: var(--text); }
+.drop small { display: block; margin-top: 0.3rem; }
+.files { list-style: none; margin: 0.6rem 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.files li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.5rem;
+  min-width: 0;
+}
+.files .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files .size { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.icon-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--muted);
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.icon-btn:hover:not(:disabled) { color: var(--text); background: var(--raised); }
+.icon-btn:disabled { opacity: 0.3; cursor: default; }
+.icon-btn svg { width: 14px; height: 14px; }
