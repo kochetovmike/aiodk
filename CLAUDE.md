@@ -19,7 +19,11 @@ dotnet format Aiodk.sln --verify-no-changes              # CI format check (LF l
 dotnet run --project src/Aiodk.App                       # run the app
 dotnet build src/Aiodk.App -p:AiodkNoPlatform=true       # UI only, with UnsupportedPlatformBackend
 dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64   # single-file, self-contained, trimmed aiodk.exe
+ISCC /DAppVersion=0.2.0 packaging/windows/aiodk.iss      # Inno Setup 6 installer -> artifacts/installer/ (run after publish)
 ```
+
+- Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README, CHANGELOG and `site/index.html` link to the versioned download URLs, so update them on each release.
+- The installer drops `installed.txt` next to the exe, which makes the app keep settings in `%APPDATA%\aiodk` (see `SettingsStore`). Never change the installer's `AppId` GUID; Windows uses it for upgrades and uninstall.
 
 - The repo uses SHA-256 git object ids, so SourceLink is disabled in `Directory.Build.props`.
 - Package versions are central in `Directory.Packages.props`; `nuget.config` pins nuget.org as the only source.

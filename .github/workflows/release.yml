@@ -37,14 +37,27 @@ jobs:
       - name: Publish portable exe
         run: dotnet publish src/Aiodk.App/Aiodk.App.csproj -c Release -r win-x64 -o publish/win-x64
 
-      # TODO before v1.0: sign aiodk.exe (SignPath Foundation or Azure Trusted Signing).
+      # TODO before v1.0: sign aiodk.exe and the installer (SignPath Foundation or Azure Trusted Signing).
       # Unsigned builds trigger SmartScreen warnings.
+
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          $numeric = ($env:VERSION -split '-')[0]
+          & $iscc /Q "/DAppVersion=$env:VERSION" "/DNumericVersion=$numeric" "/DSourceDir=..\..\publish\win-x64" "/DOutputDir=..\..\publish\installer" packaging\windows\aiodk.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
 
       - name: Stage assets
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item publish/win-x64/aiodk.exe "dist/aiodk-$env:VERSION-win-x64-portable.exe"
+          Copy-Item "publish/installer/aiodk-$env:VERSION-win-x64-setup.exe" dist/
           Push-Location dist
           Get-ChildItem -File | ForEach-Object {
             "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name

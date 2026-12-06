@@ -10,7 +10,7 @@ Only the latest release is supported. aiodk is pre-1.0, so expect breaking chang
 
 ## What aiodk does to your system
 
-**v0.1 is read-only.** It queries hardware information (CIM/WMI, Windows device I/O controls, and `smartctl` if installed) and never writes to disks other than its own `settings.json` and the report files you export.
+**aiodk is currently read-only (v0.2).** It queries hardware information (CIM/WMI, Windows device I/O controls, and `smartctl` if installed) and never writes to disks other than its own `settings.json` and the report files you export.
 
 The app runs as a normal user. Some data (SMART health, other users' network ports) needs administrator rights; aiodk then offers to restart itself elevated through the standard UAC prompt.
 

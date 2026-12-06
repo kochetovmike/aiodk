@@ -37,7 +37,7 @@ The dashboard polls `ILiveMetricsProbe`, which is cheap (no CIM), and only while
 
 ## Admin rights
 
-The app always starts as a normal user. In v0.1, data that needs admin (SMART, other users' network ports) shows a **Restart as administrator** button that relaunches the app through UAC. From M2, privileged and destructive work moves to `Aiodk.Helper`, a separate elevated process with a fixed command list that validates every argument itself.
+The app always starts as a normal user. For now, data that needs admin (SMART, other users' network ports) shows a **Restart as administrator** button that relaunches the app through UAC. From M2, privileged and destructive work moves to `Aiodk.Helper`, a separate elevated process with a fixed command list that validates every argument itself.
 
 ## Reports and schemas
 

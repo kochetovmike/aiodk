@@ -33,7 +33,7 @@
     <!-- Hero -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-text">
-        <p class="badge"><span class="dot" aria-hidden="true"></span>v0.1 draft · Windows · read-only</p>
+        <p class="badge"><span class="dot" aria-hidden="true"></span>v0.2 draft · Windows · read-only</p>
         <h1 id="hero-title">aiodk <span class="dash">—</span> <span class="subtitle">All-in-One Device Kit</span></h1>
         <p class="lead">One set of utilities to rule them all. Check your battery, CPU, GPU, memory, disks, drive health, USB and network ports in one light, portable app.</p>
         <p class="privacy-note">
@@ -102,17 +102,17 @@
           <article class="dl-card" aria-labelledby="dl-portable-title">
             <h3 id="dl-portable-title">Portable</h3>
             <p>A single <code>.exe</code>. No install, nothing left behind. Settings are saved next to the file.</p>
-            <p class="asset-name"><code id="portable-name">aiodk-X.Y.Z-win-x64-portable.exe</code></p>
-            <a id="dl-portable" class="btn btn-primary btn-block" href="https://github.com/kochetovmike/aiodk/releases/latest">
+            <p class="asset-name"><code id="portable-name">aiodk-0.2.0-win-x64-portable.exe</code></p>
+            <a id="dl-portable" class="btn btn-primary btn-block" href="https://github.com/kochetovmike/aiodk/releases/download/v0.2.0/aiodk-0.2.0-win-x64-portable.exe">
               Download portable <span class="btn-meta" id="portable-meta"></span>
             </a>
           </article>
 
           <article class="dl-card" aria-labelledby="dl-setup-title">
             <h3 id="dl-setup-title">Full version <span class="muted">(installer)</span></h3>
-            <p>A standard Windows installer for everyday use. Settings are kept in <code>%APPDATA%\aiodk</code>.</p>
-            <p class="asset-name"><code id="setup-name">aiodk-X.Y.Z-win-x64-setup.exe</code></p>
-            <a id="dl-setup" class="btn btn-secondary btn-block" href="https://github.com/kochetovmike/aiodk/releases/latest">
+            <p>A standard Windows installer for everyday use. Installs for your user account without admin rights, adds a Start menu entry and a clean uninstaller, and shows the MIT license during setup. Settings are kept in <code>%APPDATA%\aiodk</code>.</p>
+            <p class="asset-name"><code id="setup-name">aiodk-0.2.0-win-x64-setup.exe</code></p>
+            <a id="dl-setup" class="btn btn-secondary btn-block" href="https://github.com/kochetovmike/aiodk/releases/download/v0.2.0/aiodk-0.2.0-win-x64-setup.exe">
               Download installer <span class="btn-meta" id="setup-meta"></span>
             </a>
             <div id="dl-setup-missing" class="setup-missing" hidden>
@@ -124,9 +124,20 @@
 
         <div class="verify">
           <h3>Verify your download</h3>
-          <p>Each release includes <a id="sums-link" href="https://github.com/kochetovmike/aiodk/releases/latest"><code>SHA256SUMS</code></a> and a signed build-provenance attestation. With the GitHub CLI:</p>
+          <p>Each release includes <a id="sums-link" href="https://github.com/kochetovmike/aiodk/releases/download/v0.2.0/SHA256SUMS"><code>SHA256SUMS</code></a> and a signed build-provenance attestation. With the GitHub CLI:</p>
           <pre><code>gh attestation verify &lt;file&gt; --repo kochetovmike/aiodk</code></pre>
           <p class="small muted">Builds are not code-signed yet, so Windows SmartScreen may warn on first run. Choose <em>More info → Run anyway</em> once you've checked the hash.</p>
+        </div>
+
+        <div class="verify" id="source">
+          <h3>Open source: check the code yourself</h3>
+          <p>aiodk is MIT-licensed and every line is public. Both downloads are built by GitHub Actions straight from the tagged source, never on someone's laptop, and the attestation above proves which commit a file came from.</p>
+          <ul>
+            <li><a href="https://github.com/kochetovmike/aiodk">Source code on GitHub</a></li>
+            <li><a href="https://github.com/kochetovmike/aiodk/tree/v0.2.0">Exact source of v0.2.0</a></li>
+            <li><a href="https://github.com/kochetovmike/aiodk/blob/main/.github/workflows/release.yml">The release build workflow</a></li>
+            <li><a href="https://github.com/kochetovmike/aiodk#building-from-source">Build it yourself</a></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -134,13 +145,13 @@
     <!-- Feature tree -->
     <section id="features" class="section" aria-labelledby="features-title">
       <div class="wrap">
-        <h2 id="features-title">What's in v0.1</h2>
+        <h2 id="features-title">What's in v0.2</h2>
         <p class="section-lead">Every page is read-only. Nothing writes to your disks.</p>
 
         <div class="tree-wrap">
-          <ul class="tree" aria-label="aiodk v0.1 feature tree">
+          <ul class="tree" aria-label="aiodk v0.2 feature tree">
             <li class="root">
-              <span class="node node-root">aiodk v0.1</span>
+              <span class="node node-root">aiodk v0.2</span>
               <ul>
                 <li>
                   <span class="node">Dashboard</span>
@@ -195,6 +206,13 @@
                     <li><span class="leaf">Portable settings next to the exe</span></li>
                   </ul>
                 </li>
+                <li>
+                  <span class="node">Packages</span>
+                  <ul>
+                    <li><span class="leaf">Installer (per-user, no admin, uninstaller)</span></li>
+                    <li><span class="leaf">Portable single .exe</span></li>
+                  </ul>
+                </li>
               </ul>
             </li>
           </ul>
@@ -208,7 +226,6 @@
                 <li><span class="leaf">Format a drive</span></li>
                 <li><span class="leaf">Flash an image to USB</span></li>
                 <li><span class="leaf">Cache cleanup (computer and portable drives)</span></li>
-                <li><span class="leaf">Installer (full version)</span></li>
                 <li><span class="leaf">Update check, off by default (opt-in)</span></li>
               </ul>
             </li>
@@ -242,7 +259,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>aiodk is open source under the <a href="https://github.com/kochetovmike/aiodk/blob/main/LICENSE">MIT license</a>.</p>
+      <p>aiodk is open source under the <a href="https://github.com/kochetovmike/aiodk/blob/main/LICENSE">MIT license</a>. © 2026 Michael Kochetov, Austria.</p>
       <ul class="footer-links">
         <li><a href="https://github.com/kochetovmike/aiodk">GitHub repository</a></li>
         <li><a href="https://github.com/kochetovmike/aiodk/blob/main/PRIVACY.md">Privacy</a></li>

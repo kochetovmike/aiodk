@@ -14,6 +14,6 @@
 - **Network ports** owned by other users' processes may not show their process name unless aiodk runs as administrator.
 - **Unsigned builds** trigger SmartScreen warnings until code signing is set up.
 
-## Not in v0.1
+## Not available yet
 
-macOS and Linux backends, disk benchmark and link speed test, format, flash, cache cleanup, the elevated helper, installers, and the update check.
+macOS and Linux backends, disk benchmark and link speed test, format, flash, cache cleanup, the elevated helper, and the update check.

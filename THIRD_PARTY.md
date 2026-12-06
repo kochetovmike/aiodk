@@ -15,6 +15,6 @@
 
 | Program | License | Use |
 | --- | --- | --- |
-| [smartmontools](https://www.smartmontools.org/) (`smartctl`) | GPL-2.0-or-later | Drive health. v0.1 does **not** bundle it; if it's installed (or placed in a `smartmontools/` folder next to `aiodk.exe`), aiodk runs it as a separate program. A later version will ship a pinned build in `vendor/smartmontools/` with hashes and its license text. |
+| [smartmontools](https://www.smartmontools.org/) (`smartctl`) | GPL-2.0-or-later | Drive health. aiodk does **not** bundle it yet; if it's installed (or placed in a `smartmontools/` folder next to `aiodk.exe`), aiodk runs it as a separate program. A later version will ship a pinned build in `vendor/smartmontools/` with hashes and its license text. |
 
 Test-only packages (xunit, Microsoft.NET.Test.Sdk, and similar) are not shipped.

@@ -8,10 +8,10 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
 
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Product>All-in-One Device Kit</Product>
-    <Company>aiodk contributors</Company>
-    <Copyright>Copyright (c) 2026 aiodk contributors</Copyright>
+    <Company>Michael Kochetov</Company>
+    <Copyright>Copyright (c) 2026 Michael Kochetov</Copyright>
     <RepositoryUrl>https://github.com/kochetovmike/aiodk</RepositoryUrl>
 
     <!-- Keep memory low: workstation GC, no concurrent GC. -->

@@ -4,6 +4,7 @@ namespace Aiodk.App.Settings;
 
 /// <summary>
 /// Loads and saves <c>settings.json</c>.
+/// Installed copies (an <c>installed.txt</c> marker next to the exe) always use <c>%APPDATA%\aiodk</c>.
 /// Portable mode: the file lives next to the exe when <c>portable.txt</c> or a <c>settings.json</c> is already there,
 /// or when that folder is writable and no per-user file exists yet. Otherwise it lives in <c>%APPDATA%\aiodk</c>
 /// (the platform's ApplicationData folder on other OSes).
@@ -12,6 +13,9 @@ public sealed class SettingsStore
 {
     public const string FileName = "settings.json";
     public const string PortableMarker = "portable.txt";
+
+    /// <summary>Written by the Windows installer; forces settings into the per-user folder.</summary>
+    public const string InstalledMarker = "installed.txt";
 
     public SettingsStore(string filePath) => FilePath = filePath;
 
@@ -29,6 +33,12 @@ public sealed class SettingsStore
     {
         var portableFile = Path.Combine(exeDir, FileName);
         var userFile = Path.Combine(userDir, FileName);
+
+        // The installer drops installed.txt next to the exe: an installed copy always uses the per-user folder.
+        if (File.Exists(Path.Combine(exeDir, InstalledMarker)))
+        {
+            return userFile;
+        }
 
         if (File.Exists(Path.Combine(exeDir, PortableMarker)) || File.Exists(portableFile))
         {

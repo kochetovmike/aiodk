@@ -54,6 +54,26 @@ public sealed class SettingsTests
     }
 
     [Fact]
+    public void Installed_copy_always_uses_per_user_folder()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "aiodk-tests", Guid.NewGuid().ToString("N"));
+        var exeDir = Path.Combine(root, "exe");
+        var userDir = Path.Combine(root, "user");
+        Directory.CreateDirectory(exeDir);
+        try
+        {
+            // Writable install folder that even has a stray settings.json: installed.txt still wins.
+            File.WriteAllText(Path.Combine(exeDir, SettingsStore.InstalledMarker), string.Empty);
+            File.WriteAllText(Path.Combine(exeDir, SettingsStore.FileName), "{}");
+            Assert.Equal(Path.Combine(userDir, SettingsStore.FileName), SettingsStore.ResolvePath(exeDir, userDir));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
     public void Broken_file_falls_back_to_defaults()
     {
         var path = Path.Combine(Path.GetTempPath(), "aiodk-tests", Guid.NewGuid().ToString("N") + ".json");
