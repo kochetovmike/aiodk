@@ -2,6 +2,13 @@
 
 Plans, not promises: order and scope change as work goes on. Every item keeps the app's rules: no network calls you didn't start, honest wording about what the hardware can report, and a person confirming anything destructive. Shipped work is listed in [CHANGELOG.md](../CHANGELOG.md).
 
+## Highest priority: background tasks and history
+
+- **Tasks keep running when you switch tabs.** Today a page is released when you leave it, so a benchmark, format, flash, cleanup, speed test or other long run is tied to its tab. Long runs move into app-level tasks that own their progress, log and cancellation: you can open other tabs while a task runs, and coming back to its tab shows the live progress again. Closing the app with a task running asks first. Destructive tasks keep every safety step (typed confirmation, countdown, helper re-checks); only where the progress is shown changes. Idle pages still poll nothing, so the RAM and CPU budget holds.
+- **History.** One list of the latest tasks, both running and finished, with status, duration and result, opening each task's live or final view. Finished format, flash and cleanup runs come from the audit log, which stays the record for destructive steps.
+  - Reachable from the **Audit log** page and from a **History** button in the top-right corner, left of the language selector.
+  - Kept on this computer only, like the audit log.
+
 ## Coming weeks: distribution
 
 - **winget.** A manifest for the Inno Setup installer from each GitHub release (silent install switches, SHA-256 from `SHA256SUMS`), submitted to `microsoft/winget-pkgs`, so `winget install aiodk` works. Later releases can open the manifest update from `release.yml` (for example with `wingetcreate`).
@@ -24,6 +31,12 @@ The Storage Benchmark extended to the rest of the hardware. Read-only, so no ele
 - **Disk:** a mixed read/write profile and a sustained-write test that finds where an SSD's fast cache runs out.
 - **USB link check:** measured speed against the negotiated link speed from the Ports page.
 - Results export like other reports, with optional comparison against earlier runs kept on this computer. "Benchmark" means a measurement, not a health verdict.
+
+## RAM test
+
+- A memory test that writes and checks patterns (walking ones, moving inversions, random data) across as much free RAM as Windows lets the app lock, with errors reported by address range.
+- Honest about its limits: from inside Windows it can't test memory that Windows or other apps are using, so a clean result is "no errors in the tested part". For a full test the page points to Windows Memory Diagnostic (`mdsched.exe`), which runs before Windows starts.
+- Runs as a background task (see above) and can be cancelled at any time.
 
 ## MCP server for local AI assistants
 
