@@ -74,7 +74,7 @@ The UI comes in English, German and Russian. It starts in English with a dark th
 - **Cable speed can't be read by any OS.** aiodk shows each USB device's negotiated link speed and flags devices that linked slower than they support.
 - **No CPU package temperature or fan speed on Windows.** Windows has no built-in API for them without a kernel driver; GPU temperature appears only when the graphics driver reports it.
 
-More in [docs/known-limitations.md](docs/known-limitations.md).
+More in [docs/known-limitations.md](docs/known-limitations.md). Plans are in [docs/roadmap.md](docs/roadmap.md).
 
 ## Building from source
 
