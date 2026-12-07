@@ -61,6 +61,8 @@ internal static class SelfTest
         Check("wifi", backend.Wifi);
         Check("crashes", backend.Crashes);
         Check("bathist", backend.BatteryHistory);
+        Check("identity", backend.SystemIdentity);
+        Check("security", backend.Security);
 
         try
         {

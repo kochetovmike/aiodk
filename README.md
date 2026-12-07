@@ -28,6 +28,7 @@ aiodk makes **no network calls on its own** and never uploads anything. Network 
 
 | Page | What it shows |
 | --- | --- |
+| Device check | A full check for buying or selling a laptop: identity and specs, Windows activation, TPM and Secure Boot, battery wear, drive health and speed, an optional CPU load test, crashes, and hands-on tests (dead pixels, keyboard, speakers, touchpad); a verdict and reason per item; export as JSON/HTML |
 | Dashboard | Live CPU load, memory, battery, uptime; summary of every report; export a full system report |
 | Battery | Design vs full-charge capacity (wear), cycle count, chemistry, charge state; capacity history and average drain from the Windows battery report |
 | CPU | Model, cores/threads, clocks, cache, load and performance vs base clock |
@@ -63,6 +64,8 @@ Storage tools:
 | Audit log | Every format, flash and cleanup step the helper logged, with filters |
 
 Format and Flash never list the system disk, show internal and >2 TB disks only behind an Advanced switch, check the drive's serial and size again right before writing, and ask you to type its size before a 3-second countdown. Writing to disks and cleaning system folders run in a separate administrator helper (one UAC prompt per operation) that repeats every check and keeps a local audit log. Start `aiodk.exe --dry-run` to go through every step without writing anything. Driver tools are to be decided. The app opens on a Home page with an overview of everything above.
+
+Long runs (benchmarks, format, flash, cleanup, network tests, Device check) keep running when you switch pages; the **History** button in the top-right corner lists running and finished ones.
 
 Every report can be exported as JSON (validated by the schemas in [`schemas/`](schemas/)) or as a self-contained HTML page.
 

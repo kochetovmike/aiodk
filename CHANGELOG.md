@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- **Device check** (new tab next to Home): a full check for buying or selling a laptop, with a plain verdict and reason for each item: model, serial number, BIOS/UEFI, Windows edition and activation, TPM, Secure Boot, battery wear, cycles and capacity trend, drive health, wear and data written, memory, displays, Wi-Fi, USB, blue screens, unexpected shutdowns and startup load. Quick takes about 20 s; Thorough about a minute. No admin rights needed.
+- **Device check speed and load tests:** a short drive speed test (temporary file, deleted afterwards) and, in Thorough, a 30 s CPU load test that reports throttling ("ran at X % of base clock") and the hottest temperature.
+- **Device check by hand:** dead pixels, keyboard, speakers (left/right) and touchpad buttons, each marked Pass/Fail and included in the report. Export as JSON or HTML for sharing, with serial numbers hidden by default.
+- SMART reports include data written for NVMe drives.
 - **Tasks keep running across pages:** benchmark, format, flash, cleanup, speed test, ping, traceroute, DNS lookup and port check run as app tasks, so you can open other pages meanwhile and come back to live progress. The sidebar marks busy tools.
 - **History** (top-right button, also linked from the Audit log page): running and finished tasks with state, duration and result, including format, flash and cleanup runs from the audit log. Summaries are kept locally in `history.json` (last 100; Clear history).
 - Closing aiodk while tasks run asks first and warns when a drive is being written.
