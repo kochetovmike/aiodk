@@ -2601,4 +2601,823 @@
   <data name="Format_Filling" xml:space="preserve">
     <value>Overwriting with zeros… {0} ({1} of {2}, {3}, about {4} left)</value>
   </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="HomeDesc_History" xml:space="preserve">
+    <value>Latest tests and tool runs, running and finished</value>
+  </data>
+  <data name="Tasks_SummaryBenchmark" xml:space="preserve">
+    <value>{0}: read {1}, write {2}</value>
+  </data>
+  <data name="Tasks_SummaryFlash" xml:space="preserve">
+    <value>{0}, {1} written</value>
+  </data>
+  <data name="Tasks_SummaryScan" xml:space="preserve">
+    <value>Scan finished: {0} found</value>
+  </data>
+  <data name="Tasks_SummarySpeed" xml:space="preserve">
+    <value>Download {0}, upload {1}, ping {2}</value>
+  </data>
+  <data name="Tasks_TitleScan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Tasks_TitleClean" xml:space="preserve">
+    <value>Clean up</value>
+  </data>
+  <data name="Tasks_RunningTip" xml:space="preserve">
+    <value>Running. It keeps running while you use other pages.</value>
+  </data>
+  <data name="Tasks_CloseTitle" xml:space="preserve">
+    <value>These tasks are still running:</value>
+  </data>
+  <data name="Tasks_CloseDestructive" xml:space="preserve">
+    <value>A drive is being written or files are being deleted. Stopping now can leave the drive unusable until it is formatted again.</value>
+  </data>
+  <data name="Tasks_CloseText" xml:space="preserve">
+    <value>Closing aiodk stops them. Keep aiodk open to let them finish.</value>
+  </data>
+  <data name="Tasks_CloseStop" xml:space="preserve">
+    <value>Stop tasks and close</value>
+  </data>
+  <data name="Tasks_CloseKeep" xml:space="preserve">
+    <value>Keep running</value>
+  </data>
+  <data name="Tasks_Closing" xml:space="preserve">
+    <value>Stopping tasks…</value>
+  </data>
+  <data name="History_Button" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="History_ButtonTip" xml:space="preserve">
+    <value>History: latest tests and tool runs</value>
+  </data>
+  <data name="History_ButtonTipRunning" xml:space="preserve">
+    <value>History: {0} {0:plural:task|tasks} running</value>
+  </data>
+  <data name="History_Subtitle" xml:space="preserve">
+    <value>The latest tests and tool runs, newest first. Running ones open their page; older ones show a short summary. Kept only on this computer.</value>
+  </data>
+  <data name="History_StoredIn" xml:space="preserve">
+    <value>Summaries are kept in {0} (no logs, no measurements).</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>{0} {0:plural:entry|entries}</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Nothing here yet. Benchmarks, network tests, formats, flashes and cleanups appear here once you run them.</value>
+  </data>
+  <data name="History_OpenAuditLog" xml:space="preserve">
+    <value>Audit log</value>
+  </data>
+  <data name="History_Clear" xml:space="preserve">
+    <value>Clear history</value>
+  </data>
+  <data name="History_ClearConfirm" xml:space="preserve">
+    <value>Delete the history file and forget finished tasks of this session? Running tasks continue. The audit log is not changed, so its format, flash and cleanup runs stay listed.</value>
+  </data>
+  <data name="History_Cleared" xml:space="preserve">
+    <value>History cleared.</value>
+  </data>
+  <data name="History_ClearFailed" xml:space="preserve">
+    <value>The history file could not be deleted.</value>
+  </data>
+  <data name="History_CloseDetails" xml:space="preserve">
+    <value>Close details</value>
+  </data>
+  <data name="History_What" xml:space="preserve">
+    <value>What</value>
+  </data>
+  <data name="History_State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="History_Started" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="History_Ended" xml:space="preserve">
+    <value>Ended</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="History_Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="History_Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="History_SourceSession" xml:space="preserve">
+    <value>This session</value>
+  </data>
+  <data name="History_SourceAudit" xml:space="preserve">
+    <value>Audit log</value>
+  </data>
+  <data name="History_SourceEarlier" xml:space="preserve">
+    <value>Earlier session (summary only)</value>
+  </data>
+  <data name="History_StateRunning" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="History_StateRunningPercent" xml:space="preserve">
+    <value>Running, {0}</value>
+  </data>
+  <data name="History_StateSucceeded" xml:space="preserve">
+    <value>Finished</value>
+  </data>
+  <data name="History_StateFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="History_StateCancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="History_StateUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="History_ToolCleanup" xml:space="preserve">
+    <value>Clean up</value>
+  </data>
+  <data name="Nav_DeviceCheck" xml:space="preserve">
+    <value>Device check</value>
+  </data>
+  <data name="HomeDesc_DeviceCheck" xml:space="preserve">
+    <value>full test for buying or selling: battery, drive, speed, keyboard, screen</value>
+  </data>
+  <data name="Check_HomeBranch" xml:space="preserve">
+    <value>Full check</value>
+  </data>
+  <data name="Check_Subtitle" xml:space="preserve">
+    <value>Everything a buyer wants to know about this device, with a plain verdict for each check. Nothing is sent anywhere.</value>
+  </data>
+  <data name="Check_Quick" xml:space="preserve">
+    <value>Quick</value>
+  </data>
+  <data name="Check_Thorough" xml:space="preserve">
+    <value>Thorough</value>
+  </data>
+  <data name="Check_OptReadOnly" xml:space="preserve">
+    <value>Read-only checks</value>
+  </data>
+  <data name="Check_OptReadOnlyHint" xml:space="preserve">
+    <value>Model, serial number, Windows activation, TPM, battery wear, drive health, memory, displays, Wi-Fi, USB, crashes, startup.</value>
+  </data>
+  <data name="Check_OptDiskSpeed" xml:space="preserve">
+    <value>Drive speed test</value>
+  </data>
+  <data name="Check_OptDiskSpeedHint" xml:space="preserve">
+    <value>Writes a temporary 256 MB file on the Windows drive and deletes it afterwards.</value>
+  </data>
+  <data name="Check_OptCpuLoad" xml:space="preserve">
+    <value>CPU load test (30 s)</value>
+  </data>
+  <data name="Check_OptCpuLoadHint" xml:space="preserve">
+    <value>Keeps all cores busy and records clock and temperature to spot throttling. The fans may get loud.</value>
+  </data>
+  <data name="Check_EstimateSeconds" xml:space="preserve">
+    <value>Takes about {0} seconds.</value>
+  </data>
+  <data name="Check_EstimateMinutes" xml:space="preserve">
+    <value>Takes about {0} {0:plural:minute|minutes}.</value>
+  </data>
+  <data name="Check_Start" xml:space="preserve">
+    <value>Start check</value>
+  </data>
+  <data name="Check_Privacy" xml:space="preserve">
+    <value>Runs on this computer only, without administrator rights.</value>
+  </data>
+  <data name="Check_LiveSample" xml:space="preserve">
+    <value>Load {0}, clock {1} of base, {2}</value>
+  </data>
+  <data name="Check_Cancelled" xml:space="preserve">
+    <value>The check was cancelled.</value>
+  </data>
+  <data name="Check_Failed" xml:space="preserve">
+    <value>The check failed: {0}</value>
+  </data>
+  <data name="Check_Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Check_CountGood" xml:space="preserve">
+    <value>Good: {0}</value>
+  </data>
+  <data name="Check_CountAttention" xml:space="preserve">
+    <value>Attention: {0}</value>
+  </data>
+  <data name="Check_CountProblem" xml:space="preserve">
+    <value>Problem: {0}</value>
+  </data>
+  <data name="Check_CountOther" xml:space="preserve">
+    <value>Not available: {0}</value>
+  </data>
+  <data name="Check_TopIssues" xml:space="preserve">
+    <value>Most important</value>
+  </data>
+  <data name="Check_NoIssues" xml:space="preserve">
+    <value>No issues found in the checks that could run.</value>
+  </data>
+  <data name="Check_HideSerials" xml:space="preserve">
+    <value>Hide serial numbers in the export</value>
+  </data>
+  <data name="Check_NewCheck" xml:space="preserve">
+    <value>New check</value>
+  </data>
+  <data name="Check_ExportHint" xml:space="preserve">
+    <value>Export the result as JSON or HTML with the Export button at the top to share it with a buyer or seller.</value>
+  </data>
+  <data name="Check_ManualTitle" xml:space="preserve">
+    <value>Checks by hand</value>
+  </data>
+  <data name="Check_ManualHint" xml:space="preserve">
+    <value>Do these yourself and mark each one. The results go into the report.</value>
+  </data>
+  <data name="Check_Pass" xml:space="preserve">
+    <value>Works</value>
+  </data>
+  <data name="Check_Fail" xml:space="preserve">
+    <value>Doesn't work</value>
+  </data>
+  <data name="Check_Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Check_OpenDeadPixel" xml:space="preserve">
+    <value>Start dead-pixel test</value>
+  </data>
+  <data name="Check_OpenKeyboard" xml:space="preserve">
+    <value>Open keyboard test</value>
+  </data>
+  <data name="Check_KeyboardHint" xml:space="preserve">
+    <value>Press every key. Keys light up by position; labels follow a US layout. The Fn key is invisible to Windows.</value>
+  </data>
+  <data name="Check_KeysPressed" xml:space="preserve">
+    <value>Keys pressed: {0} of {1}</value>
+  </data>
+  <data name="Check_PlayLeft" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Check_PlayRight" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Check_PlayBoth" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="Check_SoundFailed" xml:space="preserve">
+    <value>The test tone could not be played.</value>
+  </data>
+  <data name="Check_OpenTouchpad" xml:space="preserve">
+    <value>Open touchpad test</value>
+  </data>
+  <data name="Check_TouchpadHint" xml:space="preserve">
+    <value>In this area: click left, click right, click with the middle button (or three fingers) and scroll up and down.</value>
+  </data>
+  <data name="Check_LeftClick" xml:space="preserve">
+    <value>Left click</value>
+  </data>
+  <data name="Check_RightClick" xml:space="preserve">
+    <value>Right click</value>
+  </data>
+  <data name="Check_MiddleClick" xml:space="preserve">
+    <value>Middle click</value>
+  </data>
+  <data name="Check_ScrollUp" xml:space="preserve">
+    <value>Scroll up</value>
+  </data>
+  <data name="Check_ScrollDown" xml:space="preserve">
+    <value>Scroll down</value>
+  </data>
+  <data name="Check_Hint_DeadPixels" xml:space="preserve">
+    <value>Shows full-screen colours. Look for dots that stay dark or bright. Click or press a key for the next colour, Esc to stop.</value>
+  </data>
+  <data name="Check_Hint_Keyboard" xml:space="preserve">
+    <value>Press every key once and watch it light up on the layout.</value>
+  </data>
+  <data name="Check_Hint_Speakers" xml:space="preserve">
+    <value>Play a tone on the left, the right and both speakers. Listen for crackling or a silent side.</value>
+  </data>
+  <data name="Check_Hint_Touchpad" xml:space="preserve">
+    <value>Click and scroll in the test area. Also check that the cursor moves smoothly.</value>
+  </data>
+  <data name="Check_Manual_NotDone" xml:space="preserve">
+    <value>Not checked</value>
+  </data>
+  <data name="Check_Manual_Pass" xml:space="preserve">
+    <value>Works</value>
+  </data>
+  <data name="Check_Manual_Fail" xml:space="preserve">
+    <value>Doesn't work</value>
+  </data>
+  <data name="Check_Manual_Skip" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="Check_V_Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="Check_V_Attention" xml:space="preserve">
+    <value>Attention</value>
+  </data>
+  <data name="Check_V_Problem" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Check_V_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Check_V_NotAvailable" xml:space="preserve">
+    <value>Not available</value>
+  </data>
+  <data name="Check_V_NeedsElevation" xml:space="preserve">
+    <value>Needs admin rights</value>
+  </data>
+  <data name="Check_Cat_Overview" xml:space="preserve">
+    <value>Overview and specs</value>
+  </data>
+  <data name="Check_Cat_Security" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Check_Cat_Battery" xml:space="preserve">
+    <value>Battery</value>
+  </data>
+  <data name="Check_Cat_Storage" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Check_Cat_Processor" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Check_Cat_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Check_Cat_Graphics" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="Check_Cat_Displays" xml:space="preserve">
+    <value>Displays</value>
+  </data>
+  <data name="Check_Cat_Connectivity" xml:space="preserve">
+    <value>Wi-Fi and USB</value>
+  </data>
+  <data name="Check_Cat_Stability" xml:space="preserve">
+    <value>Stability</value>
+  </data>
+  <data name="Check_Cat_Manual" xml:space="preserve">
+    <value>Checks by hand</value>
+  </data>
+  <data name="Check_Step_Identity" xml:space="preserve">
+    <value>Reading model, serial number and Windows activation...</value>
+  </data>
+  <data name="Check_Step_Security" xml:space="preserve">
+    <value>Checking TPM and Secure Boot...</value>
+  </data>
+  <data name="Check_Step_Processor" xml:space="preserve">
+    <value>Reading the processor...</value>
+  </data>
+  <data name="Check_Step_Memory" xml:space="preserve">
+    <value>Reading the memory modules...</value>
+  </data>
+  <data name="Check_Step_Graphics" xml:space="preserve">
+    <value>Reading the graphics adapters...</value>
+  </data>
+  <data name="Check_Step_Displays" xml:space="preserve">
+    <value>Reading the displays...</value>
+  </data>
+  <data name="Check_Step_Battery" xml:space="preserve">
+    <value>Reading the battery and its history...</value>
+  </data>
+  <data name="Check_Step_Storage" xml:space="preserve">
+    <value>Reading drive health (SMART)...</value>
+  </data>
+  <data name="Check_Step_DiskSpeed" xml:space="preserve">
+    <value>Measuring drive speed...</value>
+  </data>
+  <data name="Check_Step_Connectivity" xml:space="preserve">
+    <value>Reading Wi-Fi and USB...</value>
+  </data>
+  <data name="Check_Step_Stability" xml:space="preserve">
+    <value>Reading crashes and startup programs...</value>
+  </data>
+  <data name="Check_Step_CpuLoad" xml:space="preserve">
+    <value>CPU load test: all cores busy...</value>
+  </data>
+  <data name="Check_Step_Done" xml:space="preserve">
+    <value>Finishing...</value>
+  </data>
+  <data name="Check_N_Model" xml:space="preserve">
+    <value>Manufacturer and model</value>
+  </data>
+  <data name="Check_N_SerialNumber" xml:space="preserve">
+    <value>Serial number</value>
+  </data>
+  <data name="Check_N_Firmware" xml:space="preserve">
+    <value>BIOS / UEFI firmware</value>
+  </data>
+  <data name="Check_N_Os" xml:space="preserve">
+    <value>Windows edition</value>
+  </data>
+  <data name="Check_N_Activation" xml:space="preserve">
+    <value>Windows activation</value>
+  </data>
+  <data name="Check_N_SpecsCpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Check_N_SpecsMemory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Check_N_SpecsGpu" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="Check_N_SpecsStorage" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Check_N_SpecsDisplay" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Check_N_Tpm" xml:space="preserve">
+    <value>TPM</value>
+  </data>
+  <data name="Check_N_SecureBoot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="Check_N_BatteryWear" xml:space="preserve">
+    <value>Battery capacity</value>
+  </data>
+  <data name="Check_N_BatteryCycles" xml:space="preserve">
+    <value>Charge cycles</value>
+  </data>
+  <data name="Check_N_BatteryTrend" xml:space="preserve">
+    <value>Capacity history</value>
+  </data>
+  <data name="Check_N_BatteryPower" xml:space="preserve">
+    <value>Charge and power source</value>
+  </data>
+  <data name="Check_N_DiskHealth" xml:space="preserve">
+    <value>Drive health (SMART)</value>
+  </data>
+  <data name="Check_N_DiskWear" xml:space="preserve">
+    <value>Drive wear</value>
+  </data>
+  <data name="Check_N_DiskUsage" xml:space="preserve">
+    <value>Drive usage</value>
+  </data>
+  <data name="Check_N_DiskTemperature" xml:space="preserve">
+    <value>Drive temperature</value>
+  </data>
+  <data name="Check_N_FreeSpace" xml:space="preserve">
+    <value>Free space on the Windows drive</value>
+  </data>
+  <data name="Check_N_DiskSpeed" xml:space="preserve">
+    <value>Drive speed (sequential)</value>
+  </data>
+  <data name="Check_N_DiskSpeedRandom" xml:space="preserve">
+    <value>Drive speed (small random)</value>
+  </data>
+  <data name="Check_N_CpuClock" xml:space="preserve">
+    <value>Clock under load</value>
+  </data>
+  <data name="Check_N_CpuTemperature" xml:space="preserve">
+    <value>Temperature under load</value>
+  </data>
+  <data name="Check_N_MemorySize" xml:space="preserve">
+    <value>Memory size</value>
+  </data>
+  <data name="Check_N_MemoryChannels" xml:space="preserve">
+    <value>Memory modules and channels</value>
+  </data>
+  <data name="Check_N_MemorySpeed" xml:space="preserve">
+    <value>Memory speed</value>
+  </data>
+  <data name="Check_N_Gpu" xml:space="preserve">
+    <value>Graphics adapter</value>
+  </data>
+  <data name="Check_N_Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Check_N_Wifi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Check_N_Usb" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="Check_N_BlueScreens" xml:space="preserve">
+    <value>Blue screens</value>
+  </data>
+  <data name="Check_N_Shutdowns" xml:space="preserve">
+    <value>Unexpected shutdowns</value>
+  </data>
+  <data name="Check_N_AppCrashes" xml:space="preserve">
+    <value>App crashes</value>
+  </data>
+  <data name="Check_N_Startup" xml:space="preserve">
+    <value>Startup programs</value>
+  </data>
+  <data name="Check_N_DeadPixels" xml:space="preserve">
+    <value>Dead pixels</value>
+  </data>
+  <data name="Check_N_Keyboard" xml:space="preserve">
+    <value>Keyboard</value>
+  </data>
+  <data name="Check_N_Speakers" xml:space="preserve">
+    <value>Speakers</value>
+  </data>
+  <data name="Check_N_Touchpad" xml:space="preserve">
+    <value>Touchpad and buttons</value>
+  </data>
+  <data name="Check_N_Webcam" xml:space="preserve">
+    <value>Webcam</value>
+  </data>
+  <data name="Check_N_Microphone" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="Check_R_NeedsAdmin" xml:space="preserve">
+    <value>Windows only gives this to administrators. Restart aiodk as administrator to include it.</value>
+  </data>
+  <data name="Check_R_NotReported" xml:space="preserve">
+    <value>Not reported on this device.</value>
+  </data>
+  <data name="Check_R_ProbeFailed" xml:space="preserve">
+    <value>Could not be read: {0}</value>
+  </data>
+  <data name="Check_R_ModelInfo" xml:space="preserve">
+    <value>As the firmware reports it. Compare it with the listing.</value>
+  </data>
+  <data name="Check_R_SerialInfo" xml:space="preserve">
+    <value>Should match the sticker on the device and the maker's warranty lookup.</value>
+  </data>
+  <data name="Check_R_SerialMissing" xml:space="preserve">
+    <value>The firmware reports no real serial number. Common on self-built PCs, unusual for a branded laptop.</value>
+  </data>
+  <data name="Check_R_FirmwareInfo" xml:space="preserve">
+    <value>Released {0}. The maker's support page may have a newer version.</value>
+  </data>
+  <data name="Check_R_OsInfo" xml:space="preserve">
+    <value>The installed edition and version.</value>
+  </data>
+  <data name="Check_R_ActivationOk" xml:space="preserve">
+    <value>Windows is activated.</value>
+  </data>
+  <data name="Check_R_ActivationNone" xml:space="preserve">
+    <value>Windows is not activated. Ask the seller for a valid license.</value>
+  </data>
+  <data name="Check_R_ActivationGrace" xml:space="preserve">
+    <value>Windows runs in a grace period and must be activated soon.</value>
+  </data>
+  <data name="Check_R_SpecsInfo" xml:space="preserve">
+    <value>Compare with the listing.</value>
+  </data>
+  <data name="Check_R_TpmOk" xml:space="preserve">
+    <value>TPM {0} is present, as Windows 11 requires.</value>
+  </data>
+  <data name="Check_R_TpmOld" xml:space="preserve">
+    <value>Only TPM {0} was found. Windows 11 requires TPM 2.0.</value>
+  </data>
+  <data name="Check_R_TpmNone" xml:space="preserve">
+    <value>No TPM found, or it is turned off in the firmware settings. Windows 11 requires TPM 2.0.</value>
+  </data>
+  <data name="Check_R_SecureBootOn" xml:space="preserve">
+    <value>Secure Boot is on: only signed boot loaders can start.</value>
+  </data>
+  <data name="Check_R_SecureBootOff" xml:space="preserve">
+    <value>Secure Boot is off. It can be turned on in the UEFI settings.</value>
+  </data>
+  <data name="Check_R_LegacyBios" xml:space="preserve">
+    <value>The PC starts in legacy BIOS mode, so Secure Boot is not available. Windows 11 requires UEFI.</value>
+  </data>
+  <data name="Check_R_NoBattery" xml:space="preserve">
+    <value>No battery found. Normal for a desktop; on a laptop the battery is missing or not detected.</value>
+  </data>
+  <data name="Check_R_BatteryWearGood" xml:space="preserve">
+    <value>The battery holds {0} % of its design capacity. Above 80 % is normal wear.</value>
+  </data>
+  <data name="Check_R_BatteryWearFair" xml:space="preserve">
+    <value>The battery holds only {0} % of its design capacity. Expect clearly shorter runtime than new.</value>
+  </data>
+  <data name="Check_R_BatteryWearPoor" xml:space="preserve">
+    <value>The battery holds only {0} % of its design capacity. Plan for a replacement.</value>
+  </data>
+  <data name="Check_R_CyclesLow" xml:space="preserve">
+    <value>Charge cycles so far: {0}. Most laptop batteries are rated for 300 to 1000.</value>
+  </data>
+  <data name="Check_R_CyclesHigh" xml:space="preserve">
+    <value>Charge cycles so far: {0}. The battery has been used a lot.</value>
+  </data>
+  <data name="Check_R_CyclesVeryHigh" xml:space="preserve">
+    <value>Charge cycles so far: {0}. That is beyond the rated life of most laptop batteries.</value>
+  </data>
+  <data name="Check_R_TrendInfo" xml:space="preserve">
+    <value>Capacity went from {0} % to {1} % of design over {2} days.</value>
+  </data>
+  <data name="Check_R_TrendFast" xml:space="preserve">
+    <value>Capacity went from {0} % to {1} % of design over {2} days, faster than normal wear.</value>
+  </data>
+  <data name="Check_R_TrendNoData" xml:space="preserve">
+    <value>Windows has too little battery history on this device for a trend.</value>
+  </data>
+  <data name="Check_R_PowerInfo" xml:space="preserve">
+    <value>Unplug the charger briefly to check that the laptop keeps running on battery.</value>
+  </data>
+  <data name="Check_R_DiskHealthy" xml:space="preserve">
+    <value>The drive reports no health problems.</value>
+  </data>
+  <data name="Check_R_DiskErrors" xml:space="preserve">
+    <value>Reallocated, pending or media errors reported: {0}. A few can be harmless; a growing number means wear.</value>
+  </data>
+  <data name="Check_R_DiskWarning" xml:space="preserve">
+    <value>The drive reports a health warning. Back up the data.</value>
+  </data>
+  <data name="Check_R_DiskFailing" xml:space="preserve">
+    <value>The drive reports that it is failing. Back up the data and replace it.</value>
+  </data>
+  <data name="Check_R_DiskAdapter" xml:space="preserve">
+    <value>Health is not available through this USB adapter or enclosure.</value>
+  </data>
+  <data name="Check_R_DiskHealthUnknown" xml:space="preserve">
+    <value>The drive did not report a health status.</value>
+  </data>
+  <data name="Check_R_WearLow" xml:space="preserve">
+    <value>{0} % of the rated write endurance is used.</value>
+  </data>
+  <data name="Check_R_WearMid" xml:space="preserve">
+    <value>{0} % of the rated write endurance is used: the drive has been written a lot.</value>
+  </data>
+  <data name="Check_R_WearHigh" xml:space="preserve">
+    <value>{0} % of the rated write endurance is used: near the end of its rated life.</value>
+  </data>
+  <data name="Check_R_UsageInfo" xml:space="preserve">
+    <value>Shows how much the drive has been used. A new device should show very few hours.</value>
+  </data>
+  <data name="Check_R_TempNormal" xml:space="preserve">
+    <value>{0} °C, normal for a drive.</value>
+  </data>
+  <data name="Check_R_TempWarm" xml:space="preserve">
+    <value>{0} °C is warm for a drive. Check the cooling.</value>
+  </data>
+  <data name="Check_R_TempHot" xml:space="preserve">
+    <value>{0} °C is hot for a drive; it may slow down to protect itself.</value>
+  </data>
+  <data name="Check_R_SpaceOk" xml:space="preserve">
+    <value>{0} % free.</value>
+  </data>
+  <data name="Check_R_SpaceLow" xml:space="preserve">
+    <value>Only {0} % free. Windows needs room for updates.</value>
+  </data>
+  <data name="Check_R_SpeedGood" xml:space="preserve">
+    <value>{0} MB/s read is typical for a {1} drive (rough guide).</value>
+  </data>
+  <data name="Check_R_SpeedSlow" xml:space="preserve">
+    <value>{0} MB/s read is slower than typical for a {1} drive (rough guide): a budget model, a slow link or heat.</value>
+  </data>
+  <data name="Check_R_SpeedVerySlow" xml:space="preserve">
+    <value>{0} MB/s read is far below a typical {1} drive (rough guide). Check the drive and its connection.</value>
+  </data>
+  <data name="Check_R_SpeedInfo" xml:space="preserve">
+    <value>{0} MB/s read. No typical value is known for this kind of drive.</value>
+  </data>
+  <data name="Check_R_RandomInfo" xml:space="preserve">
+    <value>Small random reads make the system feel quick. SSDs reach roughly 30 to 90 MB/s here, hard drives about 1 MB/s.</value>
+  </data>
+  <data name="Check_R_SpeedFailed" xml:space="preserve">
+    <value>The speed test could not run: {0}</value>
+  </data>
+  <data name="Check_R_ClockGood" xml:space="preserve">
+    <value>With all cores busy the CPU ran at {0} % of its base clock on average.</value>
+  </data>
+  <data name="Check_R_ClockThrottled" xml:space="preserve">
+    <value>With all cores busy the CPU ran at only {0} % of its base clock on average: it slows down from heat or power limits.</value>
+  </data>
+  <data name="Check_R_ClockHeavy" xml:space="preserve">
+    <value>With all cores busy the CPU ran at only {0} % of its base clock on average: strong throttling. Check the cooling and the power plan.</value>
+  </data>
+  <data name="Check_R_ClockUnknown" xml:space="preserve">
+    <value>Windows did not report the CPU clock during the test.</value>
+  </data>
+  <data name="Check_R_LoadTempOk" xml:space="preserve">
+    <value>Hottest reading under load: {0} °C.</value>
+  </data>
+  <data name="Check_R_LoadTempWarm" xml:space="preserve">
+    <value>{0} °C under load is close to where laptops start to throttle.</value>
+  </data>
+  <data name="Check_R_LoadTempHot" xml:space="preserve">
+    <value>{0} °C under load: the cooling is struggling. Check the fans and vents.</value>
+  </data>
+  <data name="Check_R_TempUnavailable" xml:space="preserve">
+    <value>Windows exposes no temperature sensor on this PC.</value>
+  </data>
+  <data name="Check_R_LoadSkippedBattery" xml:space="preserve">
+    <value>Skipped: running on battery below 20 %. Connect the charger and run the thorough check again.</value>
+  </data>
+  <data name="Check_R_RamOk" xml:space="preserve">
+    <value>{0} GB of memory.</value>
+  </data>
+  <data name="Check_R_RamSmall" xml:space="preserve">
+    <value>{0} GB of memory is tight for Windows 11 with a browser and office apps; 16 GB is comfortable.</value>
+  </data>
+  <data name="Check_R_DualChannel" xml:space="preserve">
+    <value>Modules installed: {0}. Most likely dual-channel (a guess from the slots, not measured).</value>
+  </data>
+  <data name="Check_R_SingleChannelFreeSlot" xml:space="preserve">
+    <value>One module and a free slot: single-channel, which slows integrated graphics. A second module can be added.</value>
+  </data>
+  <data name="Check_R_SingleModule" xml:space="preserve">
+    <value>One module reported. Soldered memory can show up as one module, so the channel mode can't be told from here.</value>
+  </data>
+  <data name="Check_R_RamSpeed" xml:space="preserve">
+    <value>Running at {0} MT/s.</value>
+  </data>
+  <data name="Check_R_RamBelowRated" xml:space="preserve">
+    <value>Running at {0} MT/s, below the rated {1} MT/s. The processor or a mixed pair of modules can limit it.</value>
+  </data>
+  <data name="Check_R_GpuInfo" xml:space="preserve">
+    <value>No display driver resets in the last 30 days.</value>
+  </data>
+  <data name="Check_R_GpuResets" xml:space="preserve">
+    <value>Display driver resets in the last 30 days: {0}. Frequent resets point to driver or hardware problems.</value>
+  </data>
+  <data name="Check_R_DisplayInfo" xml:space="preserve">
+    <value>Use the dead-pixel test below to look for stuck or dead pixels.</value>
+  </data>
+  <data name="Check_R_WifiInfo" xml:space="preserve">
+    <value>Wi-Fi adapter found. The Wi-Fi standard is shown while connected.</value>
+  </data>
+  <data name="Check_R_NoWifi" xml:space="preserve">
+    <value>No Wi-Fi adapter found, or it is turned off.</value>
+  </data>
+  <data name="Check_R_UsbInfo" xml:space="preserve">
+    <value>Plug a USB stick into each port to check that it works.</value>
+  </data>
+  <data name="Check_R_UsbSlowLink" xml:space="preserve">
+    <value>USB devices running slower than they support: {0}. Check the cable or try another port.</value>
+  </data>
+  <data name="Check_R_NoBlueScreens" xml:space="preserve">
+    <value>No blue screens in the last {0} days.</value>
+  </data>
+  <data name="Check_R_SomeBlueScreens" xml:space="preserve">
+    <value>Blue screens in the last {0} days: {1}. Ask the seller about them.</value>
+  </data>
+  <data name="Check_R_ManyBlueScreens" xml:space="preserve">
+    <value>Blue screens in the last {0} days: {1}. The system is unstable.</value>
+  </data>
+  <data name="Check_R_NoShutdowns" xml:space="preserve">
+    <value>No unexpected shutdowns in the last {0} days.</value>
+  </data>
+  <data name="Check_R_SomeShutdowns" xml:space="preserve">
+    <value>Unexpected shutdowns in the last {0} days: {1} (power loss, hard reset or hang).</value>
+  </data>
+  <data name="Check_R_AppCrashesInfo" xml:space="preserve">
+    <value>App crashes or hangs in the last {0} days: {1}.</value>
+  </data>
+  <data name="Check_R_StartupOk" xml:space="preserve">
+    <value>Programs that start with Windows: {0}.</value>
+  </data>
+  <data name="Check_R_StartupHeavy" xml:space="preserve">
+    <value>Programs that start with Windows: {0}. Many of them slow down the start.</value>
+  </data>
+  <data name="Check_R_ManualPass" xml:space="preserve">
+    <value>You marked this as working.</value>
+  </data>
+  <data name="Check_R_ManualFail" xml:space="preserve">
+    <value>You marked this as not working.</value>
+  </data>
+  <data name="Check_R_ManualSkipped" xml:space="preserve">
+    <value>Not checked.</value>
+  </data>
+  <data name="Check_R_CheckWebcam" xml:space="preserve">
+    <value>Check by hand: open the Camera app and look at the picture.</value>
+  </data>
+  <data name="Check_R_CheckMicrophone" xml:space="preserve">
+    <value>Check by hand: record a short clip with the Sound Recorder app and play it back.</value>
+  </data>
+  <data name="Check_TaskSummary" xml:space="preserve">
+    <value>Device check: good {0}, attention {1}, problem {2}</value>
+  </data>
+  <data name="NavGroup_OsTools" xml:space="preserve">
+    <value>OS tools</value>
+  </data>
+  <data name="NavGroup_InProgress" xml:space="preserve">
+    <value>in progress</value>
+  </data>
+  <data name="Nav_OsTools" xml:space="preserve">
+    <value>OS tools</value>
+  </data>
+  <data name="HomeDesc_OsTools" xml:space="preserve">
+    <value>tools for Windows itself, coming in the next release</value>
+  </data>
+  <data name="Tools_OsToolsTitle" xml:space="preserve">
+    <value>OS tools</value>
+  </data>
+  <data name="Tools_OsToolsText" xml:space="preserve">
+    <value>Tools for Windows itself. This section is in progress and arrives in the next release.</value>
+  </data>
+  <data name="Tools_OsToolsRisk" xml:space="preserve">
+    <value>Depends on the tool; each one will say</value>
+  </data>
+  <data name="Tools_OsToolsAdmin" xml:space="preserve">
+    <value>Depends on the tool</value>
+  </data>
+  <data name="Tools_OsToolsTarget" xml:space="preserve">
+    <value>Windows on this computer</value>
+  </data>
+  <data name="Tools_OsToolsSafety" xml:space="preserve">
+    <value>Anything that changes Windows will show what it does and ask before it runs.</value>
+  </data>
+  <data name="Tools_InProgress" xml:space="preserve">
+    <value>In progress: coming in the next release</value>
+  </data>
+  <data name="Tools_OsToolsUnavailable" xml:space="preserve">
+    <value>Not available yet: OS tools are in progress and arrive in the next release.</value>
+  </data>
 </root>

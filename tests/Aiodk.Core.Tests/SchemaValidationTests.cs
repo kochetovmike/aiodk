@@ -44,7 +44,7 @@ public sealed class SchemaValidationTests
     [Fact]
     public void AllPlannedSchemasExist()
     {
-        string[] expected = ["battery", "cpu", "gpu", "memory", "disks", "smart", "usb-ports", "net-ports", "system", "benchmark", "cleanup-plan"];
+        string[] expected = ["battery", "cpu", "gpu", "memory", "disks", "smart", "usb-ports", "net-ports", "system", "benchmark", "cleanup-plan", "device-check"];
         Assert.Equal(expected.Order(StringComparer.Ordinal), Schemas.Value.Keys.Order(StringComparer.Ordinal));
     }
 
@@ -52,7 +52,7 @@ public sealed class SchemaValidationTests
     public void SchemaKeys_MatchSchemaFiles()
     {
         foreach (var key in new[] { ReportSchemas.Battery, ReportSchemas.Cpu, ReportSchemas.Gpu, ReportSchemas.Memory, ReportSchemas.Disks,
-                     ReportSchemas.Smart, ReportSchemas.UsbPorts, ReportSchemas.NetPorts, ReportSchemas.System, ReportSchemas.Benchmark })
+                     ReportSchemas.Smart, ReportSchemas.UsbPorts, ReportSchemas.NetPorts, ReportSchemas.System, ReportSchemas.Benchmark, ReportSchemas.DeviceCheck })
         {
             Assert.True(File.Exists(Path.Combine(SchemaDir, key + ".schema.json")), key);
         }
@@ -66,6 +66,22 @@ public sealed class SchemaValidationTests
     [Fact] public void Smart() => AssertValid("smart", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.Smart, SampleData.Smart(), Backend)));
     [Fact] public void UsbPorts() => AssertValid("usb-ports", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.UsbPorts, SampleData.Usb(), Backend)));
     [Fact] public void NetPorts() => AssertValid("net-ports", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.NetPorts, SampleData.NetPorts(), Backend)));
+
+    [Fact]
+    public async Task DeviceCheck()
+    {
+        var time = new Aiodk.Core.Tests.Benchmark.ManualTimeProvider();
+        var backend = new FakeBackend { BenchmarkIo = new Aiodk.Core.Tests.Benchmark.FakeBenchmarkIo(time) };
+        var options = new Aiodk.Core.DeviceCheck.DeviceCheckOptions { DiskRoot = @"C:\", DiskTestSizeBytes = 8 * 1024 * 1024, DiskPassDuration = TimeSpan.FromMilliseconds(20) };
+        var report = await new Aiodk.Core.DeviceCheck.DeviceCheckRunner(backend, time).RunAsync(options, null, TestContext.Current.CancellationToken);
+        report = report with
+        {
+            CpuLoad = Aiodk.Core.DeviceCheck.CpuLoadTest.Summarize(30, 8, 3000, [new(0, 3, 110, 45), new(6, 100, 95, null)]),
+        };
+        AssertValid("device-check", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.DeviceCheck, report, Backend)));
+        AssertValid("device-check", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.DeviceCheck, report.WithoutSerialNumbers(), Backend)));
+        Assert.Contains("Device check", ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.DeviceCheck, report, Backend)), StringComparison.Ordinal);
+    }
 
     [Fact] public void Benchmark() => AssertValid("benchmark", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.Benchmark, BenchmarkReportTests.Sample(), Backend)));
 

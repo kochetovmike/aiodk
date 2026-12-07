@@ -31,7 +31,11 @@ public sealed record SmartDiskHealth(
     long? ReadErrorsTotal,
     long? WriteErrorsTotal,
     IReadOnlyList<SmartAttribute> Attributes,
-    string? Note);
+    string? Note)
+{
+    /// <summary>Host data written over the drive's life in bytes (NVMe "data units written"); null where the drive doesn't report it reliably.</summary>
+    public long? DataWrittenBytes { get; init; }
+}
 
 /// <summary>ATA SMART attribute row (empty list for NVMe).</summary>
 public sealed record SmartAttribute(

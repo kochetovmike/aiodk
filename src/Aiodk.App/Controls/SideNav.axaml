@@ -55,10 +55,14 @@
                          AutomationProperties.Name="{Binding Title}">
                   <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:NavItem">
-                      <StackPanel Orientation="Horizontal" Spacing="10">
+                      <Grid ColumnDefinitions="Auto,*,Auto">
                         <PathIcon Width="16" Height="16" Data="{Binding IconKey, Converter={x:Static c:IconConverter.Instance}}" />
-                        <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
-                      </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <!-- A task of this tool runs (it keeps running on other pages) -->
+                        <Ellipse Grid.Column="2" Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
+                                 Fill="{DynamicResource AccentBrush}" IsVisible="{Binding IsBusy}"
+                                 ToolTip.Tip="{l:Tr Tasks_RunningTip}" />
+                      </Grid>
                     </DataTemplate>
                   </ListBox.ItemTemplate>
                 </ListBox>

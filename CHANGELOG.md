@@ -2,6 +2,31 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.3.2] - 2026-12-07
+
+Device check: a full check for buying or selling a laptop. Tests and tools keep running when you switch pages, with a History of running and finished runs.
+
+### Downloads
+
+- Installer: [aiodk-0.3.2-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/aiodk-0.3.2-win-x64-setup.exe)
+- Portable: [aiodk-0.3.2-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/aiodk-0.3.2-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/SHA256SUMS)
+
+### Added
+
+- **Device check** (new tab next to Home): a full check for buying or selling a laptop, with a plain verdict and reason for each item: model, serial number, BIOS/UEFI, Windows edition and activation, TPM, Secure Boot, battery wear, cycles and capacity trend, drive health, wear and data written, memory, displays, Wi-Fi, USB, blue screens, unexpected shutdowns and startup load. Quick takes about 20 s; Thorough about a minute. No admin rights needed.
+- **Device check speed and load tests:** a short drive speed test (temporary file, deleted afterwards) and, in Thorough, a 30 s CPU load test that reports throttling ("ran at X % of base clock") and the hottest temperature.
+- **Device check by hand:** dead pixels, keyboard, speakers (left/right) and touchpad buttons, each marked Pass/Fail and included in the report. Export as JSON or HTML for sharing, with serial numbers hidden by default.
+- SMART reports include data written for NVMe drives.
+- **OS tools** section at the bottom of the sidebar, marked "in progress"; its tools arrive in the next release.
+- **Tasks keep running across pages:** benchmark, format, flash, cleanup, speed test, ping, traceroute, DNS lookup and port check run as app tasks, so you can open other pages meanwhile and come back to live progress. The sidebar marks busy tools.
+- **History** (top-right button, also linked from the Audit log page): running and finished tasks with state, duration and result, including format, flash and cleanup runs from the audit log. Summaries are kept locally in `history.json` (last 100; Clear history).
+- Closing aiodk while tasks run asks first and warns when a drive is being written.
+
+### Changed
+
+- Sidebar sections start collapsed when the app opens; the section of the page you open expands.
+
 ## [0.3.1] - 2026-12-07
 
 New diagnostics pages (Temperatures, Displays, Startup & load, Crash history, Wi-Fi), battery capacity history, full format, benchmark export and an audit log viewer. Fixes flashing on USB drives that failed with "Incorrect function".

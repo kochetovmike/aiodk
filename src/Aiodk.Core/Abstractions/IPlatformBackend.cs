@@ -30,6 +30,13 @@ public interface IPlatformBackend
     IProbe<CrashReport> Crashes { get; }
     IProbe<BatteryHistoryReport> BatteryHistory { get; }
 
+    // v0.3.2 device check (read-only, no admin rights needed).
+    IProbe<SystemIdentityReport> SystemIdentity { get; }
+    IProbe<SecurityReport> Security { get; }
+
+    /// <summary>Plays the device check's speaker test tones.</summary>
+    ISoundOutput Sound { get; }
+
     /// <summary>Starts the elevated helper for Format, Flash and system-folder cleanup.</summary>
     IHelperLauncher Helper { get; }
 

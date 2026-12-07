@@ -9,14 +9,14 @@ Made by [Michael Kochetov](https://kochetovmike.github.io/) in Austria.
 
 **Website:** [kochetovmike.github.io/aiodk](https://kochetovmike.github.io/aiodk/)
 
-## Download (v0.3.1, Windows 10/11 x64)
+## Download (v0.3.2, Windows 10/11 x64)
 
 | Package | File | Notes |
 | --- | --- | --- |
-| **Installer** | [aiodk-0.3.1-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.1/aiodk-0.3.1-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\aiodk`. |
-| **Portable** | [aiodk-0.3.1-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.1/aiodk-0.3.1-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
+| **Installer** | [aiodk-0.3.2-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/aiodk-0.3.2-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\aiodk`. |
+| **Portable** | [aiodk-0.3.2-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/aiodk-0.3.2-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
 
-Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.3.1/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/aiodk`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/aiodk/releases](https://github.com/kochetovmike/aiodk/releases).
+Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/aiodk`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/aiodk/releases](https://github.com/kochetovmike/aiodk/releases).
 
 > **Status: v0.3.** Windows only. Read-only reports, network tools and storage tools (benchmark, format, flash, cleanup). macOS and Linux are planned for later milestones.
 
@@ -28,6 +28,7 @@ aiodk makes **no network calls on its own** and never uploads anything. Network 
 
 | Page | What it shows |
 | --- | --- |
+| Device check | A full check for buying or selling a laptop: identity and specs, Windows activation, TPM and Secure Boot, battery wear, drive health and speed, an optional CPU load test, crashes, and hands-on tests (dead pixels, keyboard, speakers, touchpad); a verdict and reason per item; export as JSON/HTML |
 | Dashboard | Live CPU load, memory, battery, uptime; summary of every report; export a full system report |
 | Battery | Design vs full-charge capacity (wear), cycle count, chemistry, charge state; capacity history and average drain from the Windows battery report |
 | CPU | Model, cores/threads, clocks, cache, load and performance vs base clock |
@@ -64,6 +65,8 @@ Storage tools:
 
 Format and Flash never list the system disk, show internal and >2 TB disks only behind an Advanced switch, check the drive's serial and size again right before writing, and ask you to type its size before a 3-second countdown. Writing to disks and cleaning system folders run in a separate administrator helper (one UAC prompt per operation) that repeats every check and keeps a local audit log. Start `aiodk.exe --dry-run` to go through every step without writing anything. Driver tools are to be decided. The app opens on a Home page with an overview of everything above.
 
+Long runs (benchmarks, format, flash, cleanup, network tests, Device check) keep running when you switch pages; the **History** button in the top-right corner lists running and finished ones.
+
 Every report can be exported as JSON (validated by the schemas in [`schemas/`](schemas/)) or as a self-contained HTML page.
 
 The UI comes in English, German and Russian. It starts in English with a dark theme; both switch with one click.
@@ -90,7 +93,7 @@ Portable single-file Windows build, then the installer (needs [Inno Setup 6](htt
 
 ```sh
 dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64
-ISCC /DAppVersion=0.3.1 packaging/windows/aiodk.iss     # -> artifacts/installer/aiodk-0.3.1-win-x64-setup.exe
+ISCC /DAppVersion=0.3.2 packaging/windows/aiodk.iss     # -> artifacts/installer/aiodk-0.3.2-win-x64-setup.exe
 ```
 
 See [docs/architecture.md](docs/architecture.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

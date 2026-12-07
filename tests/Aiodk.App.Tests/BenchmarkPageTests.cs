@@ -131,6 +131,7 @@ public sealed class BenchmarkPageTests
         Ui.Run(() =>
         {
             TestAppBuilder.Services.SetLanguage("en");
+            TestAppBuilder.Services.Tasks.ClearFinished();
             var io = new InMemoryBenchmarkIo();
             TestAppBuilder.Backend.BenchmarkIo = io;
             var (window, vm) = Open();
@@ -201,14 +202,54 @@ public sealed class BenchmarkPageTests
                     TestAppBuilder.Services.FileSaver = previousSaver;
                 }
 
-                // Leaving the page during a run cancels it and deletes the test file.
+                // The run is an app task: leaving the page doesn't stop it, and the page shows it again when reopened.
                 page.PassDuration = TimeSpan.FromSeconds(30);
                 _ = page.StartCommand.ExecuteAsync(null);
                 PumpUntil(() => io.Files.Count == 2);
                 Assert.False(page.HasExport); // the previous result is dropped when a new run starts
+                var task = Assert.Single(TestAppBuilder.Services.Tasks.Running);
+                Assert.Equal(PageKind.Benchmark, task.Kind);
+                Assert.True(vm.Tabs.Single(t => t.Kind == PageKind.Benchmark).IsBusy); // sidebar marker
+                Assert.Equal(1, vm.RunningCount); // History button badge
                 vm.Navigate(PageKind.Home);
-                PumpUntil(() => io.Files[1].Disposed);
+                Pump();
                 Assert.Null(vm.CurrentPage as BenchmarkViewModel);
+                Thread.Sleep(100);
+                Pump();
+                Assert.True(task.IsRunning);
+                Assert.False(io.Files[1].Disposed);
+
+                // Closing the window now asks first; the prompt lists the task (not destructive: no drive warning).
+                Assert.False(vm.RequestClose());
+                Assert.True(vm.IsClosePromptOpen);
+                Assert.False(vm.CloseHasDestructive);
+                Assert.Contains(vm.ClosePromptLines, l => l.StartsWith("Benchmark: E:", StringComparison.Ordinal));
+                vm.CancelCloseCommand.Execute(null);
+                Assert.False(vm.IsClosePromptOpen);
+
+                // History lists it as running; clicking it opens the Benchmark page attached to the same task.
+                vm.OpenHistoryCommand.Execute(null);
+                var history = Assert.IsType<HistoryViewModel>(vm.CurrentPage);
+                PumpUntil(() => !history.IsBusy);
+                var row = history.Rows.First(r => r.Task == task);
+                Assert.True(row.IsRunning);
+                Assert.Contains("Benchmark", AllText(window));
+                history.OpenCommand.Execute(row);
+                Pump();
+                var again = Assert.IsType<BenchmarkViewModel>(vm.CurrentPage);
+                Assert.NotSame(page, again);
+                Assert.True(again.IsRunning);
+                Assert.True(again.StopCommand.CanExecute(null));
+                Assert.Equal("E", again.SelectedVolume?.Letter);
+                PumpUntil(() => again.Progress > 0);
+
+                // Stop cancels the task; the test file is deleted and the marker goes away.
+                again.StopCommand.Execute(null);
+                PumpUntil(() => !task.IsRunning && io.Files[1].Disposed);
+                Assert.Equal(Aiodk.App.Tasks.TaskState.Cancelled, task.State);
+                Assert.False(again.IsRunning);
+                Assert.False(vm.Tabs.Single(t => t.Kind == PageKind.Benchmark).IsBusy);
+                Assert.True(vm.RequestClose());
             }
             finally
             {

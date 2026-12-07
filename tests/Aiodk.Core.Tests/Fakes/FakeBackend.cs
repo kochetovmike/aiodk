@@ -37,6 +37,9 @@ internal sealed class FakeBackend : IPlatformBackend, IElevation, ILiveMetricsPr
     public IProbe<Aiodk.Core.Models.WifiReport> Wifi { get; set; } = UnsupportedProbe<Aiodk.Core.Models.WifiReport>.Instance;
     public IProbe<Aiodk.Core.Models.CrashReport> Crashes { get; set; } = UnsupportedProbe<Aiodk.Core.Models.CrashReport>.Instance;
     public IProbe<Aiodk.Core.Models.BatteryHistoryReport> BatteryHistory { get; set; } = UnsupportedProbe<Aiodk.Core.Models.BatteryHistoryReport>.Instance;
+    public IProbe<Aiodk.Core.Models.SystemIdentityReport> SystemIdentity { get; set; } = UnsupportedProbe<Aiodk.Core.Models.SystemIdentityReport>.Instance;
+    public IProbe<Aiodk.Core.Models.SecurityReport> Security { get; set; } = UnsupportedProbe<Aiodk.Core.Models.SecurityReport>.Instance;
+    public ISoundOutput Sound { get; set; } = UnsupportedSoundOutput.Instance;
 
     public bool IsElevated => false;
     public bool CanRestartElevated => false;

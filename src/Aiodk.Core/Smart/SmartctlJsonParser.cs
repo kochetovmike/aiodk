@@ -66,6 +66,7 @@ public static class SmartctlJsonParser
         var powerCycles = Long(root, "power_cycle_count") ?? Long(nvmeLog, "power_cycles");
         var percentageUsed = ToInt(Long(nvmeLog, "percentage_used"));
         var mediaErrors = Long(nvmeLog, "media_errors");
+        var dataUnitsWritten = Long(nvmeLog, "data_units_written");
         var criticalWarning = Long(nvmeLog, "critical_warning");
         var availableSpare = Long(nvmeLog, "available_spare");
         var availableSpareThreshold = Long(nvmeLog, "available_spare_threshold");
@@ -187,8 +188,15 @@ public static class SmartctlJsonParser
             readErrors,
             writeErrors,
             attributes,
-            notes.Count > 0 ? string.Join(" ", notes) : null);
+            notes.Count > 0 ? string.Join(" ", notes) : null)
+        {
+            DataWrittenBytes = NvmeDataUnitsToBytes(dataUnitsWritten),
+        };
     }
+
+    /// <summary>NVMe data units are 1000 blocks of 512 bytes; saturates instead of overflowing.</summary>
+    public static long? NvmeDataUnitsToBytes(long? units) =>
+        units is { } u and >= 0 ? (u > long.MaxValue / 512_000 ? long.MaxValue : u * 512_000) : null;
 
     /// <summary>Parses the output of <c>smartctl --json --scan-open</c>.</summary>
     public static IReadOnlyList<SmartctlDevice> ParseScan(string json)

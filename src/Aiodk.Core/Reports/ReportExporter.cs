@@ -152,6 +152,7 @@ public static class ReportSchemas
     public const string NetPorts = "net-ports";
     public const string System = "system";
     public const string Benchmark = "benchmark";
+    public const string DeviceCheck = "device-check";
 }
 
 /// <summary>Every report section; each one carries its own probe status.</summary>

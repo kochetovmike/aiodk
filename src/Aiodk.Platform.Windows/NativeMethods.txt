@@ -46,3 +46,7 @@ WLAN_INTERFACE_INFO_LIST
 WLAN_INTF_OPCODE
 NtQuerySystemInformation
 FlushFileBuffers
+GetFirmwareType
+Tbsi_GetDeviceInfo
+TPM_DEVICE_INFO
+PlaySound

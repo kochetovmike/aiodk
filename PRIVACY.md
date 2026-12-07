@@ -44,6 +44,10 @@ These pages read only from this computer and make no network calls.
 - **Wi-Fi** reads the adapter's cached list of nearby networks. Pressing **Scan** asks the Wi-Fi adapter to listen for networks again; it connects to nothing and sends nothing to the internet. Windows may require the Location permission to show network names.
 - **Startup & load** reads the startup registry keys and folders and the process list; it changes nothing.
 
+## Device check
+
+Device check runs only on this computer and makes no network calls. Its drive speed test writes one temporary file on the Windows drive (like Benchmark) and deletes it; everything else only reads. Its report is shown on screen and saved only if you export it; exports hide serial numbers unless you untick that option.
+
 ## Website web tools
 
 The aiodk website has two browser tools, [Speed test & diagnostics](https://kochetovmike.github.io/aiodk/web/speedtest/) and [PDF & formatting](https://kochetovmike.github.io/aiodk/web/pdf-tools/). They follow the same rule as the app:
@@ -62,6 +66,8 @@ None. No analytics, no crash reporting, no usage statistics.
 | File | Contents |
 | --- | --- |
 | `settings.json` | Theme and language. The portable exe stores it next to `aiodk.exe` (or in `%APPDATA%\aiodk\` if that folder is read-only); the installed app always uses `%APPDATA%\aiodk\`. |
+| `history.json` | Short summaries of the last 100 tests and tool runs: tool, target name, start and end time, result line. No logs or measurements. In `%LOCALAPPDATA%\aiodk\` (portable: next to `settings.json`). Never sent anywhere; **Clear history** deletes it. |
+| `audit.log` | One line per format, flash and cleanup step, in `%LOCALAPPDATA%\aiodk\` (see Storage tools above). |
 | Exported reports | Only where you save them. They contain hardware details such as disk serial numbers and machine name; review them before sharing. |
 
 Exported reports are never uploaded. If you attach one to a bug report, you choose what to share.
