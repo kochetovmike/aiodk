@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- **Tasks keep running across pages:** benchmark, format, flash, cleanup, speed test, ping, traceroute, DNS lookup and port check run as app tasks, so you can open other pages meanwhile and come back to live progress. The sidebar marks busy tools.
+- **History** (top-right button, also linked from the Audit log page): running and finished tasks with state, duration and result, including format, flash and cleanup runs from the audit log. Summaries are kept locally in `history.json` (last 100; Clear history).
+- Closing aiodk while tasks run asks first and warns when a drive is being written.
+
 ## [0.3.1] - 2026-12-07
 
 New diagnostics pages (Temperatures, Displays, Startup & load, Crash history, Wi-Fi), battery capacity history, full format, benchmark export and an audit log viewer. Fixes flashing on USB drives that failed with "Incorrect function".
