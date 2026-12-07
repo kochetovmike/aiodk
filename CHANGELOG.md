@@ -2,7 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
-## [Unreleased]
+## [0.3.2] - 2026-12-07
+
+Device check: a full check for buying or selling a laptop. Tests and tools keep running when you switch pages, with a History of running and finished runs.
+
+### Downloads
+
+- Installer: [aiodk-0.3.2-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/aiodk-0.3.2-win-x64-setup.exe)
+- Portable: [aiodk-0.3.2-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/aiodk-0.3.2-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/SHA256SUMS)
 
 ### Added
 

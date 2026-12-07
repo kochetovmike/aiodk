@@ -13,7 +13,7 @@ Preview locally:
 
 ```sh
 python site/build.py --out _site                 # latest published release (GitHub API)
-python site/build.py --out _site --tag v0.3.1    # a specific published release
+python site/build.py --out _site --tag v0.3.2    # a specific published release
 python site/build.py --out _site --no-release    # the "no release yet" page
 python site/build.py --out _site --release-json tests/fixtures/site/release.json --sums-file tests/fixtures/site/SHA256SUMS   # offline
 python -m http.server -d _site                   # then open http://localhost:8000
