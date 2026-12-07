@@ -61,6 +61,10 @@ public sealed class CpuLoadTest
                 t.Start();
             }
 
+            // Time the load from here: starting below-normal threads can take a while on a busy machine, and that
+            // wait must not eat the run (it once left a short run with no load sample at all).
+            started = _time.GetTimestamp();
+
             while (true)
             {
                 var elapsed = _time.GetElapsedTime(started);
