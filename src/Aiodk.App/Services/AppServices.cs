@@ -1,5 +1,7 @@
 using Aiodk.App.Localization;
 using Aiodk.App.Settings;
+using Aiodk.App.Tasks;
+using Aiodk.App.ViewModels;
 using Aiodk.Core.Abstractions;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -15,12 +17,21 @@ public sealed class AppServices
         Backend = backend;
         SettingsStore = settingsStore;
         Settings = settings;
+        Tasks = new TaskManager(new HistoryStore(HistoryStore.ResolvePath(settingsStore.FilePath,
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData))));
     }
 
     public IPlatformBackend Backend { get; }
     public SettingsStore SettingsStore { get; }
     public AppSettings Settings { get; }
     public Localizer L => Localizer.Instance;
+
+    /// <summary>Long runs of the tool pages; they outlive the page that started them.</summary>
+    public TaskManager Tasks { get; }
+
+    /// <summary>Opens a page (set by the main window's view model); pages use it for links such as Audit log -> History.</summary>
+    public Action<PageKind>? Navigate { get; set; }
 
     /// <summary>Set by the main window once it has a TopLevel (save dialogs need one).</summary>
     public IFileSaver? FileSaver { get; set; }

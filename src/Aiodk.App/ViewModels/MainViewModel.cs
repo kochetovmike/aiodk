@@ -1,5 +1,6 @@
 using Aiodk.App.Localization;
 using Aiodk.App.Services;
+using Aiodk.App.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -24,6 +25,10 @@ public sealed partial class NavItem : ObservableObject
 
     [ObservableProperty]
     public partial string Title { get; set; }
+
+    /// <summary>A task of this tool runs: the sidebar shows a small marker.</summary>
+    [ObservableProperty]
+    public partial bool IsBusy { get; set; }
 
     public void Relocalize() => Title = Localizer.Instance[TitleKey];
 }
@@ -145,8 +150,108 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Tabs = [.. NavGroups.SelectMany(g => g.Items)];
 
         Localizer.Instance.LanguageChanged += OnLanguageChanged;
+        _services.Tasks.RunningChanged += OnRunningChanged;
+        _services.Navigate = Navigate;
+        UpdateBusy();
         SelectedTab = Tabs[0];
     }
+
+    // ---- Background tasks ---------------------------------------------------------------------------------------
+
+    /// <summary>Count shown on the History button while tasks run.</summary>
+    public int RunningCount => _services.Tasks.RunningCount;
+
+    public bool HasRunningTasks => RunningCount > 0;
+
+    public string HistoryTip => RunningCount > 0 ? Localizer.Instance.Format("History_ButtonTipRunning", RunningCount) : Localizer.Instance["History_ButtonTip"];
+
+    [RelayCommand]
+    private void OpenHistory() => Navigate(PageKind.History);
+
+    private void OnRunningChanged(object? sender, EventArgs e) => UpdateBusy();
+
+    private void UpdateBusy()
+    {
+        foreach (var item in Tabs)
+        {
+            item.IsBusy = _services.Tasks.IsRunning(item.Kind);
+        }
+
+        OnPropertyChanged(nameof(RunningCount));
+        OnPropertyChanged(nameof(HasRunningTasks));
+        OnPropertyChanged(nameof(HistoryTip));
+        if (IsClosePromptOpen)
+        {
+            UpdateClosePrompt();
+        }
+    }
+
+    // ---- Closing with running tasks -----------------------------------------------------------------------------
+
+    private bool _exitConfirmed;
+
+    /// <summary>The "tasks are still running" prompt is shown instead of closing.</summary>
+    [ObservableProperty]
+    public partial bool IsClosePromptOpen { get; private set; }
+
+    /// <summary>One line per running task: "Format: SanDisk Ultra (32 GB)".</summary>
+    [ObservableProperty]
+    public partial IReadOnlyList<string> ClosePromptLines { get; private set; } = [];
+
+    /// <summary>A running task writes to a drive or deletes files: the prompt warns that stopping can leave it unusable.</summary>
+    [ObservableProperty]
+    public partial bool CloseHasDestructive { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsClosing { get; private set; }
+
+    /// <summary>Raised after the user confirmed and the tasks were cancelled; the window then closes.</summary>
+    public event EventHandler? CloseRequested;
+
+    /// <summary>
+    /// The window asks before it closes. True: close now (nothing runs, or the user already confirmed). False: the prompt
+    /// opens and the window stays.
+    /// </summary>
+    public bool RequestClose()
+    {
+        if (_exitConfirmed || !_services.Tasks.HasRunning)
+        {
+            return true;
+        }
+
+        UpdateClosePrompt();
+        IsClosePromptOpen = true;
+        return false;
+    }
+
+    private void UpdateClosePrompt()
+    {
+        var running = _services.Tasks.Running;
+        ClosePromptLines = [.. running.Select(t => $"{ToolName(t.Kind)}: {t.Title}")];
+        CloseHasDestructive = running.Any(t => t.IsDestructive);
+        if (running.Count == 0 && IsClosePromptOpen && !IsClosing)
+        {
+            IsClosePromptOpen = false; // everything finished while the prompt was open
+        }
+    }
+
+    [RelayCommand]
+    private void CancelClose() => IsClosePromptOpen = false;
+
+    /// <summary>Stops every task (waits up to 15 s for them to end cleanly), then closes the window.</summary>
+    [RelayCommand]
+    private async Task ConfirmCloseAsync()
+    {
+        IsClosing = true;
+        _exitConfirmed = true;
+        _services.Tasks.CancelAll();
+        await _services.Tasks.WaitAllAsync(TimeSpan.FromSeconds(15));
+        IsClosePromptOpen = false;
+        CloseRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Localized name of a tool page.</summary>
+    public static string ToolName(PageKind kind) => Localizer.Instance["Nav_" + kind];
 
     /// <summary>Sidebar sections in display order.</summary>
     public IReadOnlyList<NavGroup> NavGroups { get; }
@@ -200,6 +305,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(IsRussian));
         OnPropertyChanged(nameof(ThemeToggleTip));
         OnPropertyChanged(nameof(WindowTitle));
+        OnPropertyChanged(nameof(HistoryTip));
+        if (IsClosePromptOpen)
+        {
+            UpdateClosePrompt();
+        }
     }
 
     // ---- Navigation ---------------------------------------------------------------------------
@@ -228,7 +338,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         if (SelectedTab?.Kind != kind)
         {
-            SelectedTab = Tabs.First(t => t.Kind == kind);
+            // Null for pages outside the sidebar (History).
+            SelectedTab = Tabs.FirstOrDefault(t => t.Kind == kind);
         }
 
         // Mirror the selection into the sidebar: one highlighted link, in an expanded group.
@@ -264,6 +375,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         PageKind.Crashes => new CrashesViewModel(_services),
         PageKind.WiFi => new WiFiViewModel(_services),
         PageKind.AuditLog => new AuditLogViewModel(_services),
+        PageKind.History => new HistoryViewModel(_services),
         PageKind.Benchmark => new Storage.BenchmarkViewModel(_services),
         PageKind.Format => new Storage.FormatViewModel(_services),
         PageKind.Flash => new Storage.FlashViewModel(_services),
@@ -287,6 +399,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public void Dispose()
     {
         Localizer.Instance.LanguageChanged -= OnLanguageChanged;
+        _services.Tasks.RunningChanged -= OnRunningChanged;
+        if (_services.Navigate == (Action<PageKind>)Navigate)
+        {
+            _services.Navigate = null;
+        }
+
         CurrentPage?.Dispose();
         CurrentPage = null;
     }

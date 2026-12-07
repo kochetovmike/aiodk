@@ -87,6 +87,7 @@ public sealed class FlashPageTests
     {
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             var (window, vm, page) = OpenFlash();
             try
             {
@@ -115,6 +116,7 @@ public sealed class FlashPageTests
         var path = WriteImage("disk.img");
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             var (window, vm, page) = OpenFlash();
             try
             {
@@ -159,6 +161,7 @@ public sealed class FlashPageTests
         var xz = WriteImage("image.img.xz");
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             var (window, vm, page) = OpenFlash();
             try
             {
@@ -190,6 +193,7 @@ public sealed class FlashPageTests
         var sha = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             var (window, vm, page) = OpenFlash();
             try
             {
@@ -227,6 +231,7 @@ public sealed class FlashPageTests
         var path = WriteImage("go.img");
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             var (window, vm, page) = OpenFlash();
             try
             {
