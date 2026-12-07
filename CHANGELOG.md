@@ -2,6 +2,8 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [Unreleased]
+
 ## [0.3.1] - 2026-12-07
 
 New diagnostics pages (Temperatures, Displays, Startup & load, Crash history, Wi-Fi), battery capacity history, full format, benchmark export and an audit log viewer. Fixes flashing on USB drives that failed with "Incorrect function".
