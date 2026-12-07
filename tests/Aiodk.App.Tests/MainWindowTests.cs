@@ -130,8 +130,8 @@ public sealed class MainWindowTests
                 Assert.Equal(PageKind.Home, vm.SelectedTab?.Kind);
                 Assert.False(home.CanRefresh);
 
-                // The tree mirrors the sidebar sections (everything except the standalone Home link).
-                Assert.Equal(vm.NavGroups.Count - 1, home.Branches.Count);
+                // The tree mirrors the sidebar sections; the pages next to Home (Device check) get their own branch.
+                Assert.Equal(vm.NavGroups.Count, home.Branches.Count);
                 Assert.Equal(vm.Tabs.Count - 1, home.Branches.Sum(b => b.Entries.Count));
                 var texts = AllText(window).ToList();
                 Assert.Contains(texts, t => t.Contains("Michael Kochetov", StringComparison.Ordinal));
@@ -163,7 +163,7 @@ public sealed class MainWindowTests
                     vm.NavGroups.Select(g => g.TitleKey));
                 var (homeGroup, diagnostics, network, tools) = (vm.NavGroups[0], vm.NavGroups[1], vm.NavGroups[2], vm.NavGroups[3]);
                 Assert.False(homeGroup.HasHeader);
-                Assert.Equal([PageKind.Home], homeGroup.Items.Select(i => i.Kind));
+                Assert.Equal([PageKind.Home, PageKind.DeviceCheck], homeGroup.Items.Select(i => i.Kind));
                 Assert.Equal(
                     [PageKind.SpeedTest, PageKind.Ping, PageKind.Traceroute, PageKind.DnsLookup, PageKind.PortCheck, PageKind.NetworkAdapters, PageKind.WiFi],
                     network.Items.Select(i => i.Kind));

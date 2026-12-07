@@ -113,6 +113,7 @@ internal static class HtmlReportWriter
         UsbReport => "USB port",
         NetPortReport => "Network port",
         BenchmarkReport => "Disk benchmark",
+        Aiodk.Core.DeviceCheck.DeviceCheckReport => "Device check",
         _ => throw new NotSupportedException($"No HTML renderer for {data.GetType().Name}."),
     };
 
@@ -129,6 +130,7 @@ internal static class HtmlReportWriter
             case UsbReport u: Usb(sb, u); break;
             case NetPortReport n: NetPorts(sb, n); break;
             case BenchmarkReport b: Benchmark(sb, b); break;
+            case Aiodk.Core.DeviceCheck.DeviceCheckReport c: DeviceCheck(sb, c); break;
             default: throw new NotSupportedException($"No HTML renderer for {data.GetType().Name}.");
         }
     }
@@ -406,6 +408,73 @@ internal static class HtmlReportWriter
                 E(e.ProcessName),
             });
         Table(sb, ["Protocol", "Local", "Remote", "State", "PID", "Process"], rows, numericColumns: [4]);
+    }
+
+    // ---------------------------------------------------------------- device check
+
+    private static void DeviceCheck(StringBuilder sb, Aiodk.Core.DeviceCheck.DeviceCheckReport report)
+    {
+        var s = report.Summary;
+        Card(sb, "Summary", null,
+        [
+            ("Good", Badge(s.Good.ToString(Inv), "ok")),
+            ("Attention", Badge(s.Attention.ToString(Inv), s.Attention > 0 ? "warn" : "muted")),
+            ("Problem", Badge(s.Problem.ToString(Inv), s.Problem > 0 ? "danger" : "muted")),
+            ("Not available", E(s.NotAvailable.ToString(Inv))),
+            ("Needs administrator rights", E(s.NeedsElevation.ToString(Inv))),
+            ("Started", E(report.StartedAt.ToString("yyyy-MM-dd HH:mm", Inv))),
+            ("Duration", E(report.DurationSeconds.ToString("0", Inv) + " s")),
+        ], note: report.SerialNumbersHidden ? "Serial numbers are hidden in this copy." : null, after: b =>
+        {
+            if (s.TopIssues.Count > 0)
+            {
+                b.Append("<h3>Top issues</h3><ul>");
+                foreach (var issue in s.TopIssues)
+                {
+                    b.Append("<li>").Append(E(issue)).Append("</li>");
+                }
+
+                b.Append("</ul>");
+            }
+        });
+
+        foreach (var group in report.Items.GroupBy(i => i.Category))
+        {
+            sb.Append("<h3>").Append(E(CategoryLabel(group.Key))).Append("</h3>");
+            Table(sb, ["Check", "Value", "Result", "Why"],
+                group.Select(i => new[]
+                {
+                    E(i.Subject is null ? i.Name : i.Name + " - " + i.Subject), E(i.Value), CheckBadge(i.Verdict), E(i.Explanation),
+                }));
+        }
+
+        if (report.CpuLoad is { Samples.Count: > 0 } load)
+        {
+            sb.Append("<h3>CPU load test samples</h3>");
+            Table(sb, ["Seconds", "Load %", "Clock % of base", "Temperature °C"],
+                load.Samples.Select(x => new[]
+                {
+                    E(x.Seconds.ToString("0.#", Inv)), E(x.LoadPercent?.ToString("0", Inv)), E(x.PerformancePercent?.ToString("0", Inv)),
+                    E(x.TemperatureCelsius?.ToString("0.#", Inv)),
+                }), numericColumns: [0, 1, 2, 3]);
+        }
+
+        static string CheckBadge(Aiodk.Core.DeviceCheck.CheckVerdict v) => v switch
+        {
+            Aiodk.Core.DeviceCheck.CheckVerdict.Good => Badge("Good", "ok"),
+            Aiodk.Core.DeviceCheck.CheckVerdict.Attention => Badge("Attention", "warn"),
+            Aiodk.Core.DeviceCheck.CheckVerdict.Problem => Badge("Problem", "danger"),
+            Aiodk.Core.DeviceCheck.CheckVerdict.Info => Badge("Info", "accent"),
+            Aiodk.Core.DeviceCheck.CheckVerdict.NeedsElevation => Badge("Needs administrator rights", "muted"),
+            _ => Badge("Not available", "muted"),
+        };
+
+        static string CategoryLabel(Aiodk.Core.DeviceCheck.CheckCategory c) => c switch
+        {
+            Aiodk.Core.DeviceCheck.CheckCategory.Overview => "Overview and specs",
+            Aiodk.Core.DeviceCheck.CheckCategory.Manual => "Checks done by hand",
+            _ => c.ToString(),
+        };
     }
 
     // ---------------------------------------------------------------- building blocks

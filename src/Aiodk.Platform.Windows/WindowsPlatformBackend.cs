@@ -45,6 +45,13 @@ public sealed class WindowsPlatformBackend : IPlatformBackend
         Wifi = Aiodk.Platform.Windows.Wifi.WifiProbeFactory.Create();
         Crashes = Aiodk.Platform.Windows.Crashes.CrashesProbeFactory.Create();
         BatteryHistory = Aiodk.Platform.Windows.BatteryHistory.BatteryHistoryProbeFactory.Create();
+        SystemIdentity = OperatingSystem.IsWindowsVersionAtLeast(6, 0, 6000)
+            ? new Aiodk.Platform.Windows.DeviceCheck.SystemIdentityProbe()
+            : UnsupportedProbe<Aiodk.Core.Models.SystemIdentityReport>.Instance;
+        Security = OperatingSystem.IsWindowsVersionAtLeast(8)
+            ? new Aiodk.Platform.Windows.DeviceCheck.SecurityProbe()
+            : UnsupportedProbe<Aiodk.Core.Models.SecurityReport>.Instance;
+        Sound = new Aiodk.Platform.Windows.DeviceCheck.WindowsSoundOutput();
     }
 
     public string OsName => "Windows";
@@ -71,4 +78,7 @@ public sealed class WindowsPlatformBackend : IPlatformBackend
     public IProbe<Aiodk.Core.Models.WifiReport> Wifi { get; }
     public IProbe<Aiodk.Core.Models.CrashReport> Crashes { get; }
     public IProbe<Aiodk.Core.Models.BatteryHistoryReport> BatteryHistory { get; }
+    public IProbe<Aiodk.Core.Models.SystemIdentityReport> SystemIdentity { get; }
+    public IProbe<Aiodk.Core.Models.SecurityReport> Security { get; }
+    public ISoundOutput Sound { get; }
 }

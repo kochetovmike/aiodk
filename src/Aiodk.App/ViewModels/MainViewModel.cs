@@ -108,7 +108,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _services = services;
         NavGroups =
         [
-            new(null, [new(PageKind.Home, "Nav_Home", "Icon.Home")], OnNavItemSelected),
+            new(null,
+            [
+                new(PageKind.Home, "Nav_Home", "Icon.Home"),
+                new(PageKind.DeviceCheck, "Nav_DeviceCheck", "Icon.Checklist"),
+            ], OnNavItemSelected),
             new("NavGroup_Diagnostics",
             [
                 new(PageKind.Dashboard, "Nav_Dashboard", "Icon.Dashboard"),
@@ -366,6 +370,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         PageKind.Storage => new StorageViewModel(_services),
         PageKind.Ports => new PortsViewModel(_services),
         PageKind.Home => new HomeViewModel(_services, NavGroups, Navigate),
+        PageKind.DeviceCheck => new DeviceCheckViewModel(_services),
         PageKind.SpeedTest => new SpeedTestViewModel(_services),
         PageKind.Ping or PageKind.Traceroute or PageKind.DnsLookup or PageKind.PortCheck => new NetToolViewModel(_services, kind),
         PageKind.NetworkAdapters => new NetworkAdaptersViewModel(_services),

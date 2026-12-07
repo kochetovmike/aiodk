@@ -14,7 +14,11 @@ internal sealed record NvmeHealthLog(
     long PowerOnHours,
     long UnsafeShutdowns,
     long MediaErrors,
-    long ErrorLogEntries);
+    long ErrorLogEntries)
+{
+    /// <summary>Data units written (1000 x 512 bytes each), bytes 48-63 of the log.</summary>
+    public long DataUnitsWritten { get; init; }
+}
 
 /// <summary>Maps the native Windows health sources (reliability counters, NVMe health log) to <see cref="SmartDiskHealth"/>.</summary>
 internal static class SmartMapper
@@ -82,7 +86,10 @@ internal static class SmartMapper
             PowerOnHours: Low64(log[128..]),
             UnsafeShutdowns: Low64(log[144..]),
             MediaErrors: Low64(log[160..]),
-            ErrorLogEntries: Low64(log[176..]));
+            ErrorLogEntries: Low64(log[176..]))
+        {
+            DataUnitsWritten = Low64(log[48..]),
+        };
     }
 
     /// <summary>The 128-bit counters are little-endian; anything above 2^63 saturates.</summary>
@@ -135,7 +142,10 @@ internal static class SmartMapper
             ReadErrorsTotal: null,
             WriteErrorsTotal: null,
             Attributes: [],
-            Note: log.CriticalWarning != 0 ? $"NVMe critical warning flags: 0x{log.CriticalWarning:X2}" : null);
+            Note: log.CriticalWarning != 0 ? $"NVMe critical warning flags: 0x{log.CriticalWarning:X2}" : null)
+        {
+            DataWrittenBytes = Aiodk.Core.Smart.SmartctlJsonParser.NvmeDataUnitsToBytes(log.DataUnitsWritten),
+        };
     }
 
     /// <summary>Fills null fields of <paramref name="primary"/> from <paramref name="secondary"/> (same disk, other source).</summary>
@@ -146,6 +156,7 @@ internal static class SmartMapper
         PowerOnHours = primary.PowerOnHours ?? secondary.PowerOnHours,
         PowerCycles = primary.PowerCycles ?? secondary.PowerCycles,
         PercentageUsed = primary.PercentageUsed ?? secondary.PercentageUsed,
+        DataWrittenBytes = primary.DataWrittenBytes ?? secondary.DataWrittenBytes,
         MediaErrors = primary.MediaErrors ?? secondary.MediaErrors,
         ReadErrorsTotal = primary.ReadErrorsTotal ?? secondary.ReadErrorsTotal,
         WriteErrorsTotal = primary.WriteErrorsTotal ?? secondary.WriteErrorsTotal,

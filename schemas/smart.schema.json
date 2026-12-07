@@ -55,7 +55,8 @@
         "readErrorsTotal": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
         "writeErrorsTotal": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
         "attributes": { "type": "array", "items": { "$ref": "#/$defs/smartAttribute" }, "description": "ATA SMART attributes; empty for NVMe." },
-        "note": { "$ref": "#/$defs/nullableString" }
+        "note": { "$ref": "#/$defs/nullableString" },
+        "dataWrittenBytes": { "type": ["integer", "null"], "minimum": 0, "description": "Host data written over the drive's life (NVMe data units written x 512,000 bytes); null when not reported." }
       }
     },
     "smartAttribute": {

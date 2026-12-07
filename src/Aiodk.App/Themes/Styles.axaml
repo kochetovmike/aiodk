@@ -249,6 +249,21 @@
     <Setter Property="Margin" Value="0,0,12,0" />
   </Style>
 
+  <!-- On-screen keyboard (Device check): a key lights up once pressed -->
+  <Style Selector="Border.keycap">
+    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadius}" />
+  </Style>
+  <Style Selector="Border.keycap.pressed">
+    <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Border.keycap.pressed > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+  </Style>
+
   <!-- Badges -->
   <Style Selector="Border.badge">
     <Setter Property="CornerRadius" Value="2" />
