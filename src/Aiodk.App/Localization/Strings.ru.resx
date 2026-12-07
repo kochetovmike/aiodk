@@ -2601,6 +2601,141 @@
   <data name="Format_Filling" xml:space="preserve">
     <value>Перезапись нулями… {0} ({1} из {2}, {3}, осталось около {4})</value>
   </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="HomeDesc_History" xml:space="preserve">
+    <value>Последние тесты и запуски инструментов, текущие и завершённые</value>
+  </data>
+  <data name="Tasks_SummaryBenchmark" xml:space="preserve">
+    <value>{0}: чтение {1}, запись {2}</value>
+  </data>
+  <data name="Tasks_SummaryFlash" xml:space="preserve">
+    <value>{0}, записано {1}</value>
+  </data>
+  <data name="Tasks_SummaryScan" xml:space="preserve">
+    <value>Поиск завершён: найдено {0}</value>
+  </data>
+  <data name="Tasks_SummarySpeed" xml:space="preserve">
+    <value>Загрузка {0}, отдача {1}, пинг {2}</value>
+  </data>
+  <data name="Tasks_TitleScan" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="Tasks_TitleClean" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
+  <data name="Tasks_RunningTip" xml:space="preserve">
+    <value>Выполняется. Задача продолжается, пока вы работаете на других страницах.</value>
+  </data>
+  <data name="Tasks_CloseTitle" xml:space="preserve">
+    <value>Эти задачи ещё выполняются:</value>
+  </data>
+  <data name="Tasks_CloseDestructive" xml:space="preserve">
+    <value>Сейчас идёт запись на накопитель или удаление файлов. Остановка может сделать накопитель непригодным до повторного форматирования.</value>
+  </data>
+  <data name="Tasks_CloseText" xml:space="preserve">
+    <value>При закрытии aiodk они будут остановлены. Оставьте aiodk открытым, чтобы они завершились.</value>
+  </data>
+  <data name="Tasks_CloseStop" xml:space="preserve">
+    <value>Остановить задачи и закрыть</value>
+  </data>
+  <data name="Tasks_CloseKeep" xml:space="preserve">
+    <value>Продолжить работу</value>
+  </data>
+  <data name="Tasks_Closing" xml:space="preserve">
+    <value>Остановка задач…</value>
+  </data>
+  <data name="History_Button" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="History_ButtonTip" xml:space="preserve">
+    <value>История: последние тесты и запуски инструментов</value>
+  </data>
+  <data name="History_ButtonTipRunning" xml:space="preserve">
+    <value>История: {0:plural:выполняется|выполняются|выполняется} {0} {0:plural:задача|задачи|задач}</value>
+  </data>
+  <data name="History_Subtitle" xml:space="preserve">
+    <value>Последние тесты и запуски инструментов, сначала новые. Текущие открывают свою страницу, более старые показывают краткую сводку. Хранится только на этом компьютере.</value>
+  </data>
+  <data name="History_StoredIn" xml:space="preserve">
+    <value>Сводки хранятся в {0} (без журналов и данных измерений).</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>{0} {0:plural:запись|записи|записей}</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Пока пусто. Здесь появятся бенчмарки, сетевые тесты, форматирования, записи образов и очистки после их запуска.</value>
+  </data>
+  <data name="History_OpenAuditLog" xml:space="preserve">
+    <value>Журнал аудита</value>
+  </data>
+  <data name="History_Clear" xml:space="preserve">
+    <value>Очистить историю</value>
+  </data>
+  <data name="History_ClearConfirm" xml:space="preserve">
+    <value>Удалить файл истории и забыть завершённые задачи этого сеанса? Текущие задачи продолжатся. Журнал аудита не меняется, поэтому его форматирования, записи образов и очистки останутся в списке.</value>
+  </data>
+  <data name="History_Cleared" xml:space="preserve">
+    <value>История очищена.</value>
+  </data>
+  <data name="History_ClearFailed" xml:space="preserve">
+    <value>Не удалось удалить файл истории.</value>
+  </data>
+  <data name="History_CloseDetails" xml:space="preserve">
+    <value>Закрыть подробности</value>
+  </data>
+  <data name="History_What" xml:space="preserve">
+    <value>Что</value>
+  </data>
+  <data name="History_State" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="History_Started" xml:space="preserve">
+    <value>Начало</value>
+  </data>
+  <data name="History_Ended" xml:space="preserve">
+    <value>Окончание</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="History_Result" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="History_Source" xml:space="preserve">
+    <value>Источник</value>
+  </data>
+  <data name="History_SourceSession" xml:space="preserve">
+    <value>Этот сеанс</value>
+  </data>
+  <data name="History_SourceAudit" xml:space="preserve">
+    <value>Журнал аудита</value>
+  </data>
+  <data name="History_SourceEarlier" xml:space="preserve">
+    <value>Предыдущий сеанс (только сводка)</value>
+  </data>
+  <data name="History_StateRunning" xml:space="preserve">
+    <value>Выполняется</value>
+  </data>
+  <data name="History_StateRunningPercent" xml:space="preserve">
+    <value>Выполняется, {0}</value>
+  </data>
+  <data name="History_StateSucceeded" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="History_StateFailed" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="History_StateCancelled" xml:space="preserve">
+    <value>Отменено</value>
+  </data>
+  <data name="History_StateUnknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="History_ToolCleanup" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
   <data name="Nav_DeviceCheck" xml:space="preserve">
     <value>Проверка устройства</value>
   </data>
@@ -3245,141 +3380,6 @@
   </data>
   <data name="Check_R_CheckMicrophone" xml:space="preserve">
     <value>Проверьте вручную: запишите короткий фрагмент в приложении «Звукозапись» и воспроизведите его.</value>
-  </data>
-  <data name="Nav_History" xml:space="preserve">
-    <value>История</value>
-  </data>
-  <data name="HomeDesc_History" xml:space="preserve">
-    <value>Последние тесты и запуски инструментов, текущие и завершённые</value>
-  </data>
-  <data name="Tasks_SummaryBenchmark" xml:space="preserve">
-    <value>{0}: чтение {1}, запись {2}</value>
-  </data>
-  <data name="Tasks_SummaryFlash" xml:space="preserve">
-    <value>{0}, записано {1}</value>
-  </data>
-  <data name="Tasks_SummaryScan" xml:space="preserve">
-    <value>Поиск завершён: найдено {0}</value>
-  </data>
-  <data name="Tasks_SummarySpeed" xml:space="preserve">
-    <value>Загрузка {0}, отдача {1}, пинг {2}</value>
-  </data>
-  <data name="Tasks_TitleScan" xml:space="preserve">
-    <value>Поиск</value>
-  </data>
-  <data name="Tasks_TitleClean" xml:space="preserve">
-    <value>Очистка</value>
-  </data>
-  <data name="Tasks_RunningTip" xml:space="preserve">
-    <value>Выполняется. Задача продолжается, пока вы работаете на других страницах.</value>
-  </data>
-  <data name="Tasks_CloseTitle" xml:space="preserve">
-    <value>Эти задачи ещё выполняются:</value>
-  </data>
-  <data name="Tasks_CloseDestructive" xml:space="preserve">
-    <value>Сейчас идёт запись на накопитель или удаление файлов. Остановка может сделать накопитель непригодным до повторного форматирования.</value>
-  </data>
-  <data name="Tasks_CloseText" xml:space="preserve">
-    <value>При закрытии aiodk они будут остановлены. Оставьте aiodk открытым, чтобы они завершились.</value>
-  </data>
-  <data name="Tasks_CloseStop" xml:space="preserve">
-    <value>Остановить задачи и закрыть</value>
-  </data>
-  <data name="Tasks_CloseKeep" xml:space="preserve">
-    <value>Продолжить работу</value>
-  </data>
-  <data name="Tasks_Closing" xml:space="preserve">
-    <value>Остановка задач…</value>
-  </data>
-  <data name="History_Button" xml:space="preserve">
-    <value>История</value>
-  </data>
-  <data name="History_ButtonTip" xml:space="preserve">
-    <value>История: последние тесты и запуски инструментов</value>
-  </data>
-  <data name="History_ButtonTipRunning" xml:space="preserve">
-    <value>История: {0:plural:выполняется|выполняются|выполняется} {0} {0:plural:задача|задачи|задач}</value>
-  </data>
-  <data name="History_Subtitle" xml:space="preserve">
-    <value>Последние тесты и запуски инструментов, сначала новые. Текущие открывают свою страницу, более старые показывают краткую сводку. Хранится только на этом компьютере.</value>
-  </data>
-  <data name="History_StoredIn" xml:space="preserve">
-    <value>Сводки хранятся в {0} (без журналов и данных измерений).</value>
-  </data>
-  <data name="History_Count" xml:space="preserve">
-    <value>{0} {0:plural:запись|записи|записей}</value>
-  </data>
-  <data name="History_Empty" xml:space="preserve">
-    <value>Пока пусто. Здесь появятся бенчмарки, сетевые тесты, форматирования, записи образов и очистки после их запуска.</value>
-  </data>
-  <data name="History_OpenAuditLog" xml:space="preserve">
-    <value>Журнал аудита</value>
-  </data>
-  <data name="History_Clear" xml:space="preserve">
-    <value>Очистить историю</value>
-  </data>
-  <data name="History_ClearConfirm" xml:space="preserve">
-    <value>Удалить файл истории и забыть завершённые задачи этого сеанса? Текущие задачи продолжатся. Журнал аудита не меняется, поэтому его форматирования, записи образов и очистки останутся в списке.</value>
-  </data>
-  <data name="History_Cleared" xml:space="preserve">
-    <value>История очищена.</value>
-  </data>
-  <data name="History_ClearFailed" xml:space="preserve">
-    <value>Не удалось удалить файл истории.</value>
-  </data>
-  <data name="History_CloseDetails" xml:space="preserve">
-    <value>Закрыть подробности</value>
-  </data>
-  <data name="History_What" xml:space="preserve">
-    <value>Что</value>
-  </data>
-  <data name="History_State" xml:space="preserve">
-    <value>Состояние</value>
-  </data>
-  <data name="History_Started" xml:space="preserve">
-    <value>Начало</value>
-  </data>
-  <data name="History_Ended" xml:space="preserve">
-    <value>Окончание</value>
-  </data>
-  <data name="History_Duration" xml:space="preserve">
-    <value>Длительность</value>
-  </data>
-  <data name="History_Result" xml:space="preserve">
-    <value>Результат</value>
-  </data>
-  <data name="History_Source" xml:space="preserve">
-    <value>Источник</value>
-  </data>
-  <data name="History_SourceSession" xml:space="preserve">
-    <value>Этот сеанс</value>
-  </data>
-  <data name="History_SourceAudit" xml:space="preserve">
-    <value>Журнал аудита</value>
-  </data>
-  <data name="History_SourceEarlier" xml:space="preserve">
-    <value>Предыдущий сеанс (только сводка)</value>
-  </data>
-  <data name="History_StateRunning" xml:space="preserve">
-    <value>Выполняется</value>
-  </data>
-  <data name="History_StateRunningPercent" xml:space="preserve">
-    <value>Выполняется, {0}</value>
-  </data>
-  <data name="History_StateSucceeded" xml:space="preserve">
-    <value>Завершено</value>
-  </data>
-  <data name="History_StateFailed" xml:space="preserve">
-    <value>Ошибка</value>
-  </data>
-  <data name="History_StateCancelled" xml:space="preserve">
-    <value>Отменено</value>
-  </data>
-  <data name="History_StateUnknown" xml:space="preserve">
-    <value>Неизвестно</value>
-  </data>
-  <data name="History_ToolCleanup" xml:space="preserve">
-    <value>Очистка</value>
   </data>
   <data name="Check_TaskSummary" xml:space="preserve">
     <value>Проверка устройства: хорошо {0}, внимание {1}, проблема {2}</value>
