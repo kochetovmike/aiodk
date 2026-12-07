@@ -2601,4 +2601,649 @@
   <data name="Format_Filling" xml:space="preserve">
     <value>Перезапись нулями… {0} ({1} из {2}, {3}, осталось около {4})</value>
   </data>
+  <data name="Nav_DeviceCheck" xml:space="preserve">
+    <value>Проверка устройства</value>
+  </data>
+  <data name="HomeDesc_DeviceCheck" xml:space="preserve">
+    <value>полная проверка при покупке или продаже: батарея, диск, скорость, клавиатура, экран</value>
+  </data>
+  <data name="Check_HomeBranch" xml:space="preserve">
+    <value>Полная проверка</value>
+  </data>
+  <data name="Check_Subtitle" xml:space="preserve">
+    <value>Всё, что покупатель хочет знать об этом устройстве, с понятной оценкой каждой проверки. Ничего никуда не отправляется.</value>
+  </data>
+  <data name="Check_Quick" xml:space="preserve">
+    <value>Быстрая</value>
+  </data>
+  <data name="Check_Thorough" xml:space="preserve">
+    <value>Тщательная</value>
+  </data>
+  <data name="Check_OptReadOnly" xml:space="preserve">
+    <value>Проверки только на чтение</value>
+  </data>
+  <data name="Check_OptReadOnlyHint" xml:space="preserve">
+    <value>Модель, серийный номер, активация Windows, TPM, износ батареи, состояние дисков, память, экраны, Wi-Fi, USB, сбои, автозагрузка.</value>
+  </data>
+  <data name="Check_OptDiskSpeed" xml:space="preserve">
+    <value>Тест скорости диска</value>
+  </data>
+  <data name="Check_OptDiskSpeedHint" xml:space="preserve">
+    <value>Записывает временный файл 256 МБ на диск Windows и затем удаляет его.</value>
+  </data>
+  <data name="Check_OptCpuLoad" xml:space="preserve">
+    <value>Нагрузочный тест процессора (30 с)</value>
+  </data>
+  <data name="Check_OptCpuLoadHint" xml:space="preserve">
+    <value>Загружает все ядра и записывает частоту и температуру, чтобы заметить троттлинг. Вентиляторы могут шуметь.</value>
+  </data>
+  <data name="Check_EstimateSeconds" xml:space="preserve">
+    <value>Займёт около {0} {0:plural:секунды|секунд|секунд}.</value>
+  </data>
+  <data name="Check_EstimateMinutes" xml:space="preserve">
+    <value>Займёт около {0} {0:plural:минуты|минут|минут}.</value>
+  </data>
+  <data name="Check_Start" xml:space="preserve">
+    <value>Начать проверку</value>
+  </data>
+  <data name="Check_Privacy" xml:space="preserve">
+    <value>Работает только на этом компьютере, без прав администратора.</value>
+  </data>
+  <data name="Check_LiveSample" xml:space="preserve">
+    <value>Нагрузка {0}, частота {1} от базовой, {2}</value>
+  </data>
+  <data name="Check_Cancelled" xml:space="preserve">
+    <value>Проверка отменена.</value>
+  </data>
+  <data name="Check_Failed" xml:space="preserve">
+    <value>Проверка не удалась: {0}</value>
+  </data>
+  <data name="Check_Summary" xml:space="preserve">
+    <value>Итог</value>
+  </data>
+  <data name="Check_CountGood" xml:space="preserve">
+    <value>Хорошо: {0}</value>
+  </data>
+  <data name="Check_CountAttention" xml:space="preserve">
+    <value>Внимание: {0}</value>
+  </data>
+  <data name="Check_CountProblem" xml:space="preserve">
+    <value>Проблема: {0}</value>
+  </data>
+  <data name="Check_CountOther" xml:space="preserve">
+    <value>Нет данных: {0}</value>
+  </data>
+  <data name="Check_TopIssues" xml:space="preserve">
+    <value>Самое важное</value>
+  </data>
+  <data name="Check_NoIssues" xml:space="preserve">
+    <value>В проверках, которые удалось выполнить, проблем не найдено.</value>
+  </data>
+  <data name="Check_HideSerials" xml:space="preserve">
+    <value>Скрыть серийные номера при экспорте</value>
+  </data>
+  <data name="Check_NewCheck" xml:space="preserve">
+    <value>Новая проверка</value>
+  </data>
+  <data name="Check_ExportHint" xml:space="preserve">
+    <value>Экспортируйте результат в JSON или HTML кнопкой «Экспорт» вверху, чтобы поделиться им с покупателем или продавцом.</value>
+  </data>
+  <data name="Check_ManualTitle" xml:space="preserve">
+    <value>Ручные проверки</value>
+  </data>
+  <data name="Check_ManualHint" xml:space="preserve">
+    <value>Выполните их сами и отметьте каждую. Результаты попадут в отчёт.</value>
+  </data>
+  <data name="Check_Pass" xml:space="preserve">
+    <value>Работает</value>
+  </data>
+  <data name="Check_Fail" xml:space="preserve">
+    <value>Не работает</value>
+  </data>
+  <data name="Check_Skip" xml:space="preserve">
+    <value>Пропустить</value>
+  </data>
+  <data name="Check_OpenDeadPixel" xml:space="preserve">
+    <value>Начать тест пикселей</value>
+  </data>
+  <data name="Check_OpenKeyboard" xml:space="preserve">
+    <value>Открыть тест клавиатуры</value>
+  </data>
+  <data name="Check_KeyboardHint" xml:space="preserve">
+    <value>Нажмите каждую клавишу. Клавиши подсвечиваются по положению, подписи как в раскладке US. Клавишу Fn Windows не видит.</value>
+  </data>
+  <data name="Check_KeysPressed" xml:space="preserve">
+    <value>Нажато клавиш: {0} из {1}</value>
+  </data>
+  <data name="Check_PlayLeft" xml:space="preserve">
+    <value>Левый</value>
+  </data>
+  <data name="Check_PlayRight" xml:space="preserve">
+    <value>Правый</value>
+  </data>
+  <data name="Check_PlayBoth" xml:space="preserve">
+    <value>Оба</value>
+  </data>
+  <data name="Check_SoundFailed" xml:space="preserve">
+    <value>Не удалось воспроизвести тестовый сигнал.</value>
+  </data>
+  <data name="Check_OpenTouchpad" xml:space="preserve">
+    <value>Открыть тест тачпада</value>
+  </data>
+  <data name="Check_TouchpadHint" xml:space="preserve">
+    <value>В этой области: щёлкните левой кнопкой, правой, средней (или тремя пальцами) и прокрутите вверх и вниз.</value>
+  </data>
+  <data name="Check_LeftClick" xml:space="preserve">
+    <value>Левый щелчок</value>
+  </data>
+  <data name="Check_RightClick" xml:space="preserve">
+    <value>Правый щелчок</value>
+  </data>
+  <data name="Check_MiddleClick" xml:space="preserve">
+    <value>Средний щелчок</value>
+  </data>
+  <data name="Check_ScrollUp" xml:space="preserve">
+    <value>Прокрутка вверх</value>
+  </data>
+  <data name="Check_ScrollDown" xml:space="preserve">
+    <value>Прокрутка вниз</value>
+  </data>
+  <data name="Check_Hint_DeadPixels" xml:space="preserve">
+    <value>Показывает цвета на весь экран. Ищите точки, которые остаются тёмными или светлыми. Щелчок или клавиша для следующего цвета, Esc для выхода.</value>
+  </data>
+  <data name="Check_Hint_Keyboard" xml:space="preserve">
+    <value>Нажмите каждую клавишу один раз и посмотрите, как она подсветится на схеме.</value>
+  </data>
+  <data name="Check_Hint_Speakers" xml:space="preserve">
+    <value>Воспроизведите сигнал слева, справа и на обоих динамиках. Прислушайтесь к треску или молчащей стороне.</value>
+  </data>
+  <data name="Check_Hint_Touchpad" xml:space="preserve">
+    <value>Щёлкайте и прокручивайте в тестовой области. Также проверьте, плавно ли движется указатель.</value>
+  </data>
+  <data name="Check_Manual_NotDone" xml:space="preserve">
+    <value>Не проверено</value>
+  </data>
+  <data name="Check_Manual_Pass" xml:space="preserve">
+    <value>Работает</value>
+  </data>
+  <data name="Check_Manual_Fail" xml:space="preserve">
+    <value>Не работает</value>
+  </data>
+  <data name="Check_Manual_Skip" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Check_V_Good" xml:space="preserve">
+    <value>Хорошо</value>
+  </data>
+  <data name="Check_V_Attention" xml:space="preserve">
+    <value>Внимание</value>
+  </data>
+  <data name="Check_V_Problem" xml:space="preserve">
+    <value>Проблема</value>
+  </data>
+  <data name="Check_V_Info" xml:space="preserve">
+    <value>Инфо</value>
+  </data>
+  <data name="Check_V_NotAvailable" xml:space="preserve">
+    <value>Нет данных</value>
+  </data>
+  <data name="Check_V_NeedsElevation" xml:space="preserve">
+    <value>Нужны права администратора</value>
+  </data>
+  <data name="Check_Cat_Overview" xml:space="preserve">
+    <value>Обзор и характеристики</value>
+  </data>
+  <data name="Check_Cat_Security" xml:space="preserve">
+    <value>Безопасность</value>
+  </data>
+  <data name="Check_Cat_Battery" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="Check_Cat_Storage" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="Check_Cat_Processor" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Check_Cat_Memory" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Check_Cat_Graphics" xml:space="preserve">
+    <value>Графика</value>
+  </data>
+  <data name="Check_Cat_Displays" xml:space="preserve">
+    <value>Экраны</value>
+  </data>
+  <data name="Check_Cat_Connectivity" xml:space="preserve">
+    <value>Wi-Fi и USB</value>
+  </data>
+  <data name="Check_Cat_Stability" xml:space="preserve">
+    <value>Стабильность</value>
+  </data>
+  <data name="Check_Cat_Manual" xml:space="preserve">
+    <value>Ручные проверки</value>
+  </data>
+  <data name="Check_Step_Identity" xml:space="preserve">
+    <value>Чтение модели, серийного номера и активации Windows...</value>
+  </data>
+  <data name="Check_Step_Security" xml:space="preserve">
+    <value>Проверка TPM и Secure Boot...</value>
+  </data>
+  <data name="Check_Step_Processor" xml:space="preserve">
+    <value>Чтение данных процессора...</value>
+  </data>
+  <data name="Check_Step_Memory" xml:space="preserve">
+    <value>Чтение модулей памяти...</value>
+  </data>
+  <data name="Check_Step_Graphics" xml:space="preserve">
+    <value>Чтение видеоадаптеров...</value>
+  </data>
+  <data name="Check_Step_Displays" xml:space="preserve">
+    <value>Чтение экранов...</value>
+  </data>
+  <data name="Check_Step_Battery" xml:space="preserve">
+    <value>Чтение батареи и её истории...</value>
+  </data>
+  <data name="Check_Step_Storage" xml:space="preserve">
+    <value>Чтение состояния дисков (SMART)...</value>
+  </data>
+  <data name="Check_Step_DiskSpeed" xml:space="preserve">
+    <value>Измерение скорости диска...</value>
+  </data>
+  <data name="Check_Step_Connectivity" xml:space="preserve">
+    <value>Чтение Wi-Fi и USB...</value>
+  </data>
+  <data name="Check_Step_Stability" xml:space="preserve">
+    <value>Чтение сбоев и автозагрузки...</value>
+  </data>
+  <data name="Check_Step_CpuLoad" xml:space="preserve">
+    <value>Нагрузочный тест: все ядра заняты...</value>
+  </data>
+  <data name="Check_Step_Done" xml:space="preserve">
+    <value>Завершение...</value>
+  </data>
+  <data name="Check_N_Model" xml:space="preserve">
+    <value>Производитель и модель</value>
+  </data>
+  <data name="Check_N_SerialNumber" xml:space="preserve">
+    <value>Серийный номер</value>
+  </data>
+  <data name="Check_N_Firmware" xml:space="preserve">
+    <value>Прошивка BIOS / UEFI</value>
+  </data>
+  <data name="Check_N_Os" xml:space="preserve">
+    <value>Выпуск Windows</value>
+  </data>
+  <data name="Check_N_Activation" xml:space="preserve">
+    <value>Активация Windows</value>
+  </data>
+  <data name="Check_N_SpecsCpu" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Check_N_SpecsMemory" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Check_N_SpecsGpu" xml:space="preserve">
+    <value>Графика</value>
+  </data>
+  <data name="Check_N_SpecsStorage" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="Check_N_SpecsDisplay" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="Check_N_Tpm" xml:space="preserve">
+    <value>TPM</value>
+  </data>
+  <data name="Check_N_SecureBoot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="Check_N_BatteryWear" xml:space="preserve">
+    <value>Ёмкость батареи</value>
+  </data>
+  <data name="Check_N_BatteryCycles" xml:space="preserve">
+    <value>Циклы зарядки</value>
+  </data>
+  <data name="Check_N_BatteryTrend" xml:space="preserve">
+    <value>История ёмкости</value>
+  </data>
+  <data name="Check_N_BatteryPower" xml:space="preserve">
+    <value>Заряд и источник питания</value>
+  </data>
+  <data name="Check_N_DiskHealth" xml:space="preserve">
+    <value>Состояние диска (SMART)</value>
+  </data>
+  <data name="Check_N_DiskWear" xml:space="preserve">
+    <value>Износ диска</value>
+  </data>
+  <data name="Check_N_DiskUsage" xml:space="preserve">
+    <value>Использование диска</value>
+  </data>
+  <data name="Check_N_DiskTemperature" xml:space="preserve">
+    <value>Температура диска</value>
+  </data>
+  <data name="Check_N_FreeSpace" xml:space="preserve">
+    <value>Свободно на диске Windows</value>
+  </data>
+  <data name="Check_N_DiskSpeed" xml:space="preserve">
+    <value>Скорость диска (последовательная)</value>
+  </data>
+  <data name="Check_N_DiskSpeedRandom" xml:space="preserve">
+    <value>Скорость диска (мелкие случайные)</value>
+  </data>
+  <data name="Check_N_CpuClock" xml:space="preserve">
+    <value>Частота под нагрузкой</value>
+  </data>
+  <data name="Check_N_CpuTemperature" xml:space="preserve">
+    <value>Температура под нагрузкой</value>
+  </data>
+  <data name="Check_N_MemorySize" xml:space="preserve">
+    <value>Объём памяти</value>
+  </data>
+  <data name="Check_N_MemoryChannels" xml:space="preserve">
+    <value>Модули и каналы</value>
+  </data>
+  <data name="Check_N_MemorySpeed" xml:space="preserve">
+    <value>Частота памяти</value>
+  </data>
+  <data name="Check_N_Gpu" xml:space="preserve">
+    <value>Видеоадаптер</value>
+  </data>
+  <data name="Check_N_Display" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="Check_N_Wifi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Check_N_Usb" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="Check_N_BlueScreens" xml:space="preserve">
+    <value>Синие экраны</value>
+  </data>
+  <data name="Check_N_Shutdowns" xml:space="preserve">
+    <value>Неожиданные выключения</value>
+  </data>
+  <data name="Check_N_AppCrashes" xml:space="preserve">
+    <value>Сбои приложений</value>
+  </data>
+  <data name="Check_N_Startup" xml:space="preserve">
+    <value>Программы автозагрузки</value>
+  </data>
+  <data name="Check_N_DeadPixels" xml:space="preserve">
+    <value>Битые пиксели</value>
+  </data>
+  <data name="Check_N_Keyboard" xml:space="preserve">
+    <value>Клавиатура</value>
+  </data>
+  <data name="Check_N_Speakers" xml:space="preserve">
+    <value>Динамики</value>
+  </data>
+  <data name="Check_N_Touchpad" xml:space="preserve">
+    <value>Тачпад и кнопки</value>
+  </data>
+  <data name="Check_N_Webcam" xml:space="preserve">
+    <value>Веб-камера</value>
+  </data>
+  <data name="Check_N_Microphone" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="Check_R_NeedsAdmin" xml:space="preserve">
+    <value>Windows выдаёт это только администраторам. Перезапустите aiodk от имени администратора, чтобы включить это.</value>
+  </data>
+  <data name="Check_R_NotReported" xml:space="preserve">
+    <value>На этом устройстве не сообщается.</value>
+  </data>
+  <data name="Check_R_ProbeFailed" xml:space="preserve">
+    <value>Не удалось прочитать: {0}</value>
+  </data>
+  <data name="Check_R_ModelInfo" xml:space="preserve">
+    <value>Так сообщает прошивка. Сравните с объявлением.</value>
+  </data>
+  <data name="Check_R_SerialInfo" xml:space="preserve">
+    <value>Должен совпадать с наклейкой на устройстве и проверкой гарантии у производителя.</value>
+  </data>
+  <data name="Check_R_SerialMissing" xml:space="preserve">
+    <value>Прошивка не сообщает настоящий серийный номер. Обычно для самосборных ПК, необычно для фирменного ноутбука.</value>
+  </data>
+  <data name="Check_R_FirmwareInfo" xml:space="preserve">
+    <value>Выпущена {0}. На сайте поддержки производителя может быть более новая версия.</value>
+  </data>
+  <data name="Check_R_OsInfo" xml:space="preserve">
+    <value>Установленный выпуск и версия.</value>
+  </data>
+  <data name="Check_R_ActivationOk" xml:space="preserve">
+    <value>Windows активирована.</value>
+  </data>
+  <data name="Check_R_ActivationNone" xml:space="preserve">
+    <value>Windows не активирована. Спросите у продавца действующую лицензию.</value>
+  </data>
+  <data name="Check_R_ActivationGrace" xml:space="preserve">
+    <value>Windows работает в льготном периоде, её нужно скоро активировать.</value>
+  </data>
+  <data name="Check_R_SpecsInfo" xml:space="preserve">
+    <value>Сравните с объявлением.</value>
+  </data>
+  <data name="Check_R_TpmOk" xml:space="preserve">
+    <value>TPM {0} есть, как требует Windows 11.</value>
+  </data>
+  <data name="Check_R_TpmOld" xml:space="preserve">
+    <value>Найден только TPM {0}. Windows 11 требует TPM 2.0.</value>
+  </data>
+  <data name="Check_R_TpmNone" xml:space="preserve">
+    <value>TPM не найден или выключен в настройках прошивки. Windows 11 требует TPM 2.0.</value>
+  </data>
+  <data name="Check_R_SecureBootOn" xml:space="preserve">
+    <value>Secure Boot включён: запускаются только подписанные загрузчики.</value>
+  </data>
+  <data name="Check_R_SecureBootOff" xml:space="preserve">
+    <value>Secure Boot выключен. Его можно включить в настройках UEFI.</value>
+  </data>
+  <data name="Check_R_LegacyBios" xml:space="preserve">
+    <value>ПК загружается в режиме Legacy BIOS, поэтому Secure Boot недоступен. Windows 11 требует UEFI.</value>
+  </data>
+  <data name="Check_R_NoBattery" xml:space="preserve">
+    <value>Батарея не найдена. Нормально для настольного ПК; у ноутбука батареи нет или она не определяется.</value>
+  </data>
+  <data name="Check_R_BatteryWearGood" xml:space="preserve">
+    <value>Батарея держит {0} % от проектной ёмкости. Выше 80 % это обычный износ.</value>
+  </data>
+  <data name="Check_R_BatteryWearFair" xml:space="preserve">
+    <value>Батарея держит только {0} % от проектной ёмкости. Время работы заметно меньше, чем у новой.</value>
+  </data>
+  <data name="Check_R_BatteryWearPoor" xml:space="preserve">
+    <value>Батарея держит только {0} % от проектной ёмкости. Стоит запланировать замену.</value>
+  </data>
+  <data name="Check_R_CyclesLow" xml:space="preserve">
+    <value>Циклов зарядки: {0}. Большинство батарей ноутбуков рассчитаны на 300-1000.</value>
+  </data>
+  <data name="Check_R_CyclesHigh" xml:space="preserve">
+    <value>Циклов зарядки: {0}. Батарея активно использовалась.</value>
+  </data>
+  <data name="Check_R_CyclesVeryHigh" xml:space="preserve">
+    <value>Циклов зарядки: {0}. Это больше расчётного ресурса большинства батарей ноутбуков.</value>
+  </data>
+  <data name="Check_R_TrendInfo" xml:space="preserve">
+    <value>Ёмкость изменилась с {0} % до {1} % от проектной за {2} {2:plural:день|дня|дней}.</value>
+  </data>
+  <data name="Check_R_TrendFast" xml:space="preserve">
+    <value>Ёмкость упала с {0} % до {1} % от проектной за {2} {2:plural:день|дня|дней}, быстрее обычного износа.</value>
+  </data>
+  <data name="Check_R_TrendNoData" xml:space="preserve">
+    <value>У Windows слишком мало истории батареи на этом устройстве, чтобы показать тенденцию.</value>
+  </data>
+  <data name="Check_R_PowerInfo" xml:space="preserve">
+    <value>Ненадолго отключите зарядку, чтобы убедиться, что ноутбук работает от батареи.</value>
+  </data>
+  <data name="Check_R_DiskHealthy" xml:space="preserve">
+    <value>Диск не сообщает о проблемах.</value>
+  </data>
+  <data name="Check_R_DiskErrors" xml:space="preserve">
+    <value>Переназначенных, ожидающих секторов или ошибок носителя: {0}. Немного может быть безвредно; растущее число означает износ.</value>
+  </data>
+  <data name="Check_R_DiskWarning" xml:space="preserve">
+    <value>Диск сообщает о предупреждении. Сделайте резервную копию данных.</value>
+  </data>
+  <data name="Check_R_DiskFailing" xml:space="preserve">
+    <value>Диск сообщает о неисправности. Скопируйте данные и замените его.</value>
+  </data>
+  <data name="Check_R_DiskAdapter" xml:space="preserve">
+    <value>Состояние недоступно через этот USB-адаптер или корпус.</value>
+  </data>
+  <data name="Check_R_DiskHealthUnknown" xml:space="preserve">
+    <value>Диск не сообщил своё состояние.</value>
+  </data>
+  <data name="Check_R_WearLow" xml:space="preserve">
+    <value>Израсходовано {0} % расчётного ресурса записи.</value>
+  </data>
+  <data name="Check_R_WearMid" xml:space="preserve">
+    <value>Израсходовано {0} % расчётного ресурса записи: на диск много записывали.</value>
+  </data>
+  <data name="Check_R_WearHigh" xml:space="preserve">
+    <value>Израсходовано {0} % расчётного ресурса записи: близко к концу расчётного срока.</value>
+  </data>
+  <data name="Check_R_UsageInfo" xml:space="preserve">
+    <value>Показывает, сколько диск использовался. У нового устройства должно быть очень мало часов.</value>
+  </data>
+  <data name="Check_R_TempNormal" xml:space="preserve">
+    <value>{0} °C, нормально для диска.</value>
+  </data>
+  <data name="Check_R_TempWarm" xml:space="preserve">
+    <value>{0} °C тепло для диска. Проверьте охлаждение.</value>
+  </data>
+  <data name="Check_R_TempHot" xml:space="preserve">
+    <value>{0} °C горячо для диска; он может замедлиться для самозащиты.</value>
+  </data>
+  <data name="Check_R_SpaceOk" xml:space="preserve">
+    <value>Свободно {0} %.</value>
+  </data>
+  <data name="Check_R_SpaceLow" xml:space="preserve">
+    <value>Свободно только {0} %. Windows нужно место для обновлений.</value>
+  </data>
+  <data name="Check_R_SpeedGood" xml:space="preserve">
+    <value>Чтение {0} МБ/с типично для диска {1} (ориентировочно).</value>
+  </data>
+  <data name="Check_R_SpeedSlow" xml:space="preserve">
+    <value>Чтение {0} МБ/с медленнее типичного для диска {1} (ориентировочно): бюджетная модель, медленное подключение или нагрев.</value>
+  </data>
+  <data name="Check_R_SpeedVerySlow" xml:space="preserve">
+    <value>Чтение {0} МБ/с намного ниже типичного диска {1} (ориентировочно). Проверьте диск и подключение.</value>
+  </data>
+  <data name="Check_R_SpeedInfo" xml:space="preserve">
+    <value>Чтение {0} МБ/с. Типичное значение для такого диска неизвестно.</value>
+  </data>
+  <data name="Check_R_RandomInfo" xml:space="preserve">
+    <value>Мелкие случайные операции определяют отзывчивость системы. SSD показывают здесь примерно 30-90 МБ/с, жёсткие диски около 1 МБ/с.</value>
+  </data>
+  <data name="Check_R_SpeedFailed" xml:space="preserve">
+    <value>Тест скорости не удалось выполнить: {0}</value>
+  </data>
+  <data name="Check_R_ClockGood" xml:space="preserve">
+    <value>При полной нагрузке всех ядер процессор в среднем работал на {0} % базовой частоты.</value>
+  </data>
+  <data name="Check_R_ClockThrottled" xml:space="preserve">
+    <value>При полной нагрузке процессор в среднем работал только на {0} % базовой частоты: он замедляется из-за нагрева или ограничений питания.</value>
+  </data>
+  <data name="Check_R_ClockHeavy" xml:space="preserve">
+    <value>При полной нагрузке процессор в среднем работал только на {0} % базовой частоты: сильный троттлинг. Проверьте охлаждение и схему питания.</value>
+  </data>
+  <data name="Check_R_ClockUnknown" xml:space="preserve">
+    <value>Windows не сообщила частоту процессора во время теста.</value>
+  </data>
+  <data name="Check_R_LoadTempOk" xml:space="preserve">
+    <value>Максимум под нагрузкой: {0} °C.</value>
+  </data>
+  <data name="Check_R_LoadTempWarm" xml:space="preserve">
+    <value>{0} °C под нагрузкой близко к порогу, где ноутбуки начинают троттлить.</value>
+  </data>
+  <data name="Check_R_LoadTempHot" xml:space="preserve">
+    <value>{0} °C под нагрузкой: охлаждение не справляется. Проверьте вентиляторы и решётки.</value>
+  </data>
+  <data name="Check_R_TempUnavailable" xml:space="preserve">
+    <value>Windows не предоставляет датчик температуры на этом ПК.</value>
+  </data>
+  <data name="Check_R_LoadSkippedBattery" xml:space="preserve">
+    <value>Пропущено: работа от батареи с зарядом ниже 20 %. Подключите зарядку и запустите тщательную проверку снова.</value>
+  </data>
+  <data name="Check_R_RamOk" xml:space="preserve">
+    <value>{0} ГБ памяти.</value>
+  </data>
+  <data name="Check_R_RamSmall" xml:space="preserve">
+    <value>{0} ГБ памяти мало для Windows 11 с браузером и офисом; 16 ГБ комфортно.</value>
+  </data>
+  <data name="Check_R_DualChannel" xml:space="preserve">
+    <value>Установлено модулей: {0}. Скорее всего двухканальный режим (оценка по слотам, не измерение).</value>
+  </data>
+  <data name="Check_R_SingleChannelFreeSlot" xml:space="preserve">
+    <value>Один модуль и свободный слот: одноканальный режим, он замедляет встроенную графику. Можно добавить второй модуль.</value>
+  </data>
+  <data name="Check_R_SingleModule" xml:space="preserve">
+    <value>Сообщается об одном модуле. Распаянная память может выглядеть как один модуль, поэтому режим каналов здесь не определить.</value>
+  </data>
+  <data name="Check_R_RamSpeed" xml:space="preserve">
+    <value>Работает на {0} MT/s.</value>
+  </data>
+  <data name="Check_R_RamBelowRated" xml:space="preserve">
+    <value>Работает на {0} MT/s, ниже заявленных {1} MT/s. Это может ограничивать процессор или разные модули в паре.</value>
+  </data>
+  <data name="Check_R_GpuInfo" xml:space="preserve">
+    <value>За последние 30 дней видеодрайвер не перезапускался.</value>
+  </data>
+  <data name="Check_R_GpuResets" xml:space="preserve">
+    <value>Перезапусков видеодрайвера за последние 30 дней: {0}. Частые перезапуски указывают на проблемы с драйвером или оборудованием.</value>
+  </data>
+  <data name="Check_R_DisplayInfo" xml:space="preserve">
+    <value>Используйте тест пикселей ниже, чтобы найти застрявшие или битые пиксели.</value>
+  </data>
+  <data name="Check_R_WifiInfo" xml:space="preserve">
+    <value>Адаптер Wi-Fi найден. Стандарт Wi-Fi виден, пока есть подключение.</value>
+  </data>
+  <data name="Check_R_NoWifi" xml:space="preserve">
+    <value>Адаптер Wi-Fi не найден или выключен.</value>
+  </data>
+  <data name="Check_R_UsbInfo" xml:space="preserve">
+    <value>Вставьте флешку в каждый порт, чтобы проверить, что он работает.</value>
+  </data>
+  <data name="Check_R_UsbSlowLink" xml:space="preserve">
+    <value>USB-устройств, работающих медленнее возможного: {0}. Проверьте кабель или попробуйте другой порт.</value>
+  </data>
+  <data name="Check_R_NoBlueScreens" xml:space="preserve">
+    <value>Синих экранов за последние {0} {0:plural:день|дня|дней} не было.</value>
+  </data>
+  <data name="Check_R_SomeBlueScreens" xml:space="preserve">
+    <value>Синих экранов за последние {0} {0:plural:день|дня|дней}: {1}. Спросите о них продавца.</value>
+  </data>
+  <data name="Check_R_ManyBlueScreens" xml:space="preserve">
+    <value>Синих экранов за последние {0} {0:plural:день|дня|дней}: {1}. Система нестабильна.</value>
+  </data>
+  <data name="Check_R_NoShutdowns" xml:space="preserve">
+    <value>Неожиданных выключений за последние {0} {0:plural:день|дня|дней} не было.</value>
+  </data>
+  <data name="Check_R_SomeShutdowns" xml:space="preserve">
+    <value>Неожиданных выключений за последние {0} {0:plural:день|дня|дней}: {1} (потеря питания, жёсткий сброс или зависание).</value>
+  </data>
+  <data name="Check_R_AppCrashesInfo" xml:space="preserve">
+    <value>Сбоев и зависаний приложений за последние {0} {0:plural:день|дня|дней}: {1}.</value>
+  </data>
+  <data name="Check_R_StartupOk" xml:space="preserve">
+    <value>Программ, запускающихся с Windows: {0}.</value>
+  </data>
+  <data name="Check_R_StartupHeavy" xml:space="preserve">
+    <value>Программ, запускающихся с Windows: {0}. Многие из них замедляют запуск.</value>
+  </data>
+  <data name="Check_R_ManualPass" xml:space="preserve">
+    <value>Вы отметили как работающее.</value>
+  </data>
+  <data name="Check_R_ManualFail" xml:space="preserve">
+    <value>Вы отметили как неработающее.</value>
+  </data>
+  <data name="Check_R_ManualSkipped" xml:space="preserve">
+    <value>Не проверено.</value>
+  </data>
+  <data name="Check_R_CheckWebcam" xml:space="preserve">
+    <value>Проверьте вручную: откройте приложение «Камера» и посмотрите на изображение.</value>
+  </data>
+  <data name="Check_R_CheckMicrophone" xml:space="preserve">
+    <value>Проверьте вручную: запишите короткий фрагмент в приложении «Звукозапись» и воспроизведите его.</value>
+  </data>
 </root>

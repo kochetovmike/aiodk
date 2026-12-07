@@ -78,12 +78,15 @@ public sealed partial class HomeViewModel : PageViewModel
     private IReadOnlyList<HomeBranch> Build()
     {
         Highlights = [L["Home_Point1"], L["Home_Point2"], L["Home_Point3"], L["Home_Point4"], L["Home_Point5"]];
+        // Pages next to Home (Device check) get their own branch; Home itself is this page.
         return
         [
-            .. _groups.Where(g => g.HasHeader).Select(g => new HomeBranch(
-                L[g.TitleKey!],
-                g.Note,
-                [.. g.Items.Select(i => new HomeEntry(L[i.TitleKey], L["HomeDesc_" + i.Kind], new RelayCommand(() => _navigate(i.Kind))))])),
+            .. _groups.Select(g => (Group: g, Items: g.Items.Where(i => i.Kind != PageKind.Home).ToList()))
+                .Where(x => x.Items.Count > 0)
+                .Select(x => new HomeBranch(
+                    x.Group.TitleKey is { } key ? L[key] : L["Check_HomeBranch"],
+                    x.Group.Note,
+                    [.. x.Items.Select(i => new HomeEntry(L[i.TitleKey], L["HomeDesc_" + i.Kind], new RelayCommand(() => _navigate(i.Kind))))])),
         ];
     }
 }

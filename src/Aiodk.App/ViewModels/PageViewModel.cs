@@ -13,6 +13,9 @@ public enum PageKind
     // Start page: what aiodk is, what it can do, about.
     Home,
 
+    // Full device check (read-only probes, short benchmarks, checks by hand): next to Home, top of the sidebar.
+    DeviceCheck,
+
     // Diagnostics (read-only)
     Dashboard,
     Battery,

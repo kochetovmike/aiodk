@@ -19,6 +19,7 @@ public sealed class ViewLocator : IDataTemplate
         PortsViewModel => new PortsView(),
         ToolPageViewModel => new ToolPageView(),
         HomeViewModel => new HomeView(),
+        DeviceCheckViewModel => new DeviceCheckView(),
         SpeedTestViewModel => new SpeedTestView(),
         NetToolViewModel => new NetToolView(),
         TemperaturesViewModel => new TemperaturesView(),
