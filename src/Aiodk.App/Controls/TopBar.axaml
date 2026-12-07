@@ -15,6 +15,21 @@
         <TextBlock Classes="muted" Text="{l:Tr App_Tagline}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
 
         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <!-- History: latest tasks; the badge counts the running ones -->
+          <Button Name="HistoryButton"
+                  Classes="chrome"
+                  Command="{Binding OpenHistoryCommand}"
+                  ToolTip.Tip="{Binding HistoryTip}"
+                  AutomationProperties.Name="{Binding HistoryTip}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <PathIcon Data="{StaticResource Icon.History}" Width="16" Height="16" />
+              <TextBlock Text="{l:Tr History_Button}" VerticalAlignment="Center" />
+              <Border Name="RunningBadge" Classes="badge" IsVisible="{Binding HasRunningTasks}" Padding="5,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding RunningCount}" FontWeight="SemiBold" />
+              </Border>
+            </StackPanel>
+          </Button>
+
           <Button Name="LanguageButton"
                   Classes="chrome"
                   ToolTip.Tip="{l:Tr Language_ButtonTip}"

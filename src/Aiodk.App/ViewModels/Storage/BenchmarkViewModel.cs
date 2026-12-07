@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Aiodk.App.Localization;
 using Aiodk.App.Services;
+using Aiodk.App.Tasks;
 using Aiodk.Core.Benchmark;
 using Aiodk.Core.Models;
 using Aiodk.Core.Reports;
@@ -116,17 +117,30 @@ public sealed partial class BenchRow : ObservableObject
     }
 }
 
+/// <summary>Live state of one benchmark task; changed on the UI thread only (through <see cref="AppTask.Post"/>).</summary>
+internal sealed class BenchmarkRun(string letter, long sizeBytes, int passes)
+{
+    public string Letter { get; } = letter;
+    public long SizeBytes { get; } = sizeBytes;
+    public int Passes { get; } = passes;
+    public List<BenchmarkMeasurement> Measurements { get; } = [];
+    public BenchmarkProgress? Live { get; set; }
+    public string? TestFile { get; set; }
+}
+
 /// <summary>
-/// Non-destructive, CrystalDiskMark-style disk benchmark on a temporary file (no administrator rights). Leaving the page
-/// cancels a running benchmark; the test file is deleted when the run ends, fails or is cancelled.
+/// Non-destructive, CrystalDiskMark-style disk benchmark on a temporary file (no administrator rights). The run is an app
+/// task: it keeps going when the user opens another page, and this page shows it again when reopened. The test file is
+/// deleted when the run ends, fails or is cancelled.
 /// </summary>
 public sealed partial class BenchmarkViewModel : PageViewModel
 {
-    private CancellationTokenSource? _runCts;
     private BenchmarkProgress? _live;
     private string? _stepKey = "Bench_StepReady";
     private bool _volumesLoaded;
     private BenchmarkReport? _report;
+    private string? _ownError;
+    private string? _preferredLetter;
 
     public BenchmarkViewModel(AppServices services) : base(services, PageKind.Benchmark)
     {
@@ -135,6 +149,14 @@ public sealed partial class BenchmarkViewModel : PageViewModel
         PassChoices = [.. Enumerable.Range(BenchmarkOptions.MinPasses, BenchmarkOptions.MaxPasses - BenchmarkOptions.MinPasses + 1)];
         SelectedPasses = BenchmarkOptions.DefaultPasses;
         Rows = [.. BenchmarkTest.Standard.Select(t => new BenchRow(t))];
+        if (Services.Tasks.Latest(Kind) is { Data: BenchmarkRun run } task)
+        {
+            // Reopened during (or after) a run: show the options it was started with.
+            _preferredLetter = run.Letter;
+            SelectedSize = Sizes.FirstOrDefault(s => s.Bytes == run.SizeBytes) ?? SelectedSize;
+            SelectedPasses = run.Passes;
+            AttachTask(task);
+        }
     }
 
     protected override string TitleKey => "Tools_BenchmarkTitle";
@@ -181,20 +203,21 @@ public sealed partial class BenchmarkViewModel : PageViewModel
     [NotifyPropertyChangedFor(nameof(ScoreText))]
     public partial int SelectedPasses { get; set; }
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsIdle))]
-    [NotifyCanExecuteChangedFor(nameof(StartCommand), nameof(StopCommand))]
-    public partial bool IsRunning { get; set; }
+    /// <summary>The attached task is running (possibly started before this page was opened).</summary>
+    public bool IsRunning => RunTask?.IsRunning == true;
 
     public bool IsIdle => !IsRunning;
 
     /// <summary>0–100 across the whole run.</summary>
-    [ObservableProperty]
-    public partial double Progress { get; set; }
+    public double Progress => RunTask switch
+    {
+        null => 0,
+        { State: TaskState.Running } t => 100 * (t.Progress ?? 0),
+        { State: TaskState.Succeeded } => 100,
+        _ => 0,
+    };
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasError))]
-    public partial string? Error { get; set; }
+    public string? Error => _ownError ?? RunTask?.Error;
 
     public bool HasError => !string.IsNullOrEmpty(Error);
 
@@ -216,9 +239,7 @@ public sealed partial class BenchmarkViewModel : PageViewModel
     public bool HasSpaceWarning => SpaceWarning is not null;
 
     /// <summary>Path of the last test file (already deleted), for the "where" caption.</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasTestFile), nameof(TestFileText))]
-    public partial string? TestFile { get; set; }
+    public string? TestFile => (RunTask?.Data as BenchmarkRun)?.TestFile;
 
     public string? TestFileText => TestFile is { } f ? L.Format("Bench_TestFileDeleted", f) : null;
 
@@ -233,7 +254,7 @@ public sealed partial class BenchmarkViewModel : PageViewModel
             return;
         }
 
-        var keep = SelectedVolume?.Letter;
+        var keep = SelectedVolume?.Letter ?? _preferredLetter;
         var result = await Services.Backend.Disks.GetAsync(cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
         Volumes.Clear();
@@ -252,7 +273,7 @@ public sealed partial class BenchmarkViewModel : PageViewModel
         }
         else if (!IsRunning)
         {
-            Error = L.Format("Bench_VolumesFailed", result.Message ?? string.Empty);
+            SetOwnError(L.Format("Bench_VolumesFailed", result.Message ?? string.Empty));
         }
 
         SelectedVolume = Volumes.FirstOrDefault(v => v.Letter == keep) ?? Volumes.FirstOrDefault();
@@ -268,90 +289,108 @@ public sealed partial class BenchmarkViewModel : PageViewModel
             return;
         }
 
-        var cts = _runCts = new CancellationTokenSource();
-        var token = cts.Token;
-        foreach (var row in Rows)
-        {
-            row.Clear();
-        }
-
-        Error = null;
-        TestFile = null;
-        SetReport(null);
-        Progress = 0;
-        _live = null;
-        _stepKey = null;
-        IsRunning = true;
-        OnPropertyChanged(nameof(Step));
-
+        SetOwnError(null);
         var options = new BenchmarkOptions(SizeBytes, Math.Clamp(SelectedPasses, BenchmarkOptions.MinPasses, BenchmarkOptions.MaxPasses), PassDuration);
-        var runner = new BenchmarkRunner(Services.Backend.BenchmarkIo);
-        var progress = new Progress<BenchmarkProgress>(p =>
+        var run = new BenchmarkRun(volume.Letter, options.TestSizeBytes, options.Passes);
+        var io = Services.Backend.BenchmarkIo;
+        var info = BenchmarkVolumeInfo.From(volume.Volume, volume.Disk, volume.Letter);
+        var root = volume.Root;
+        var title = string.IsNullOrWhiteSpace(volume.Disk.Model) ? volume.Letter + ":" : $"{volume.Letter}: {volume.Disk.Model.Trim()}";
+        var task = StartTask(title, (t, ct) => RunAsync(t, run, io, root, info, options, ct), run);
+        await task.Completion;
+    }
+
+    /// <summary>The benchmark itself, on the thread pool; reports only through the task.</summary>
+    private static async Task RunAsync(AppTask task, BenchmarkRun run, IBenchmarkIo io, string root, BenchmarkVolumeInfo info,
+        BenchmarkOptions options, CancellationToken token)
+    {
+        var progress = task.CreateProgress<BenchmarkProgress>(p =>
         {
-            if (token.IsCancellationRequested || !ReferenceEquals(_runCts, cts))
+            if (token.IsCancellationRequested)
             {
                 return;
             }
 
-            _live = p;
-            Progress = 100 * p.Fraction;
+            run.Live = p;
             if (p.Completed is { } m)
             {
-                Rows.FirstOrDefault(r => r.Test == m.Test)?.Set(m);
+                run.Measurements.Add(m);
             }
 
-            OnPropertyChanged(nameof(Step));
+            task.SetProgress(p.Fraction);
         });
 
         try
         {
-            var result = await Task.Run(() => runner.RunAsync(volume.Root, options, progress, token), token);
-            foreach (var m in result.Measurements)
+            var result = await new BenchmarkRunner(io).RunAsync(root, options, progress, token).ConfigureAwait(false);
+            var report = BenchmarkReport.Create(info, result, options.PassDuration);
+            task.Post(() =>
             {
-                Rows.FirstOrDefault(r => r.Test == m.Test)?.Set(m);
-            }
-
-            TestFile = result.TestFilePath;
-            SetReport(BenchmarkReport.Create(BenchmarkVolumeInfo.From(volume.Volume, volume.Disk, volume.Letter), result, options.PassDuration));
-            Progress = 100;
-            _stepKey = "Bench_StepDone";
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
-        {
-            Progress = 0;
-            _stepKey = "Bench_StepCancelled";
+                run.Live = null;
+                run.Measurements.Clear();
+                run.Measurements.AddRange(result.Measurements);
+                run.TestFile = result.TestFilePath;
+            });
+            var first = result.Measurements.Where(m => m.Test == BenchmarkTest.Standard[0]).ToList();
+            task.SetResult(report, L.Format("Tasks_SummaryBenchmark", BenchmarkTest.Standard[0].Name,
+                BenchRow.MBps(first.FirstOrDefault(m => m.Direction == BenchmarkDirection.Read)),
+                BenchRow.MBps(first.FirstOrDefault(m => m.Direction == BenchmarkDirection.Write))));
         }
         catch (BenchmarkException ex)
         {
-            Progress = 0;
-            _stepKey = "Bench_StepFailed";
-            Error = Describe(ex);
+            task.Fail(Describe(ex));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            Progress = 0;
-            _stepKey = "Bench_StepFailed";
-            Error = L.Format("Bench_Failed", ex.Message);
+            task.Fail(L.Format("Bench_Failed", ex.Message));
         }
         finally
         {
-            _live = null;
-            if (ReferenceEquals(_runCts, cts))
-            {
-                _runCts = null;
-            }
-
-            cts.Dispose();
-            IsRunning = false;
-            OnPropertyChanged(nameof(Step));
-            NotifyExport();
+            task.Post(() => run.Live = null);
         }
     }
 
-    private void SetReport(BenchmarkReport? report)
+    protected override void OnTaskChanged()
     {
-        _report = report;
+        var task = RunTask;
+        var run = task?.Data as BenchmarkRun;
+        _live = task is { IsRunning: true } ? run?.Live : null;
+        _report = task is { State: TaskState.Succeeded } ? task.Result as BenchmarkReport : null;
+        _stepKey = task?.State switch
+        {
+            null => "Bench_StepReady",
+            TaskState.Running => null,
+            TaskState.Succeeded => "Bench_StepDone",
+            TaskState.Cancelled => "Bench_StepCancelled",
+            _ => "Bench_StepFailed",
+        };
+        foreach (var row in Rows)
+        {
+            var read = run?.Measurements.LastOrDefault(m => m.Test == row.Test && m.Direction == BenchmarkDirection.Read);
+            var write = run?.Measurements.LastOrDefault(m => m.Test == row.Test && m.Direction == BenchmarkDirection.Write);
+            row.Read = read;
+            row.Write = write;
+        }
+
+        OnPropertyChanged(nameof(IsRunning));
+        OnPropertyChanged(nameof(IsIdle));
+        OnPropertyChanged(nameof(Progress));
+        OnPropertyChanged(nameof(Error));
+        OnPropertyChanged(nameof(HasError));
+        OnPropertyChanged(nameof(TestFile));
+        OnPropertyChanged(nameof(HasTestFile));
+        OnPropertyChanged(nameof(TestFileText));
+        OnPropertyChanged(nameof(Step));
+        StartCommand.NotifyCanExecuteChanged();
+        StopCommand.NotifyCanExecuteChanged();
         NotifyExport();
+    }
+
+    private void SetOwnError(string? error)
+    {
+        _ownError = error;
+        OnPropertyChanged(nameof(Error));
+        OnPropertyChanged(nameof(HasError));
     }
 
     private void NotifyExport()
@@ -360,8 +399,9 @@ public sealed partial class BenchmarkViewModel : PageViewModel
         OnPropertyChanged(nameof(HasExport));
     }
 
+    /// <summary>Cancels the task (also when it was started before this page was opened).</summary>
     [RelayCommand(CanExecute = nameof(IsRunning))]
-    private void Stop() => _runCts?.Cancel();
+    private void Stop() => RunTask?.Cancel();
 
     internal static string Describe(BenchmarkException ex) => ex.Error switch
     {
@@ -406,5 +446,4 @@ public sealed partial class BenchmarkViewModel : PageViewModel
         OnPropertyChanged(nameof(HasSpaceWarning));
     }
 
-    protected override void DisposeCore() => _runCts?.Cancel();
 }

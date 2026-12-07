@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using Aiodk.App.Localization;
 using Aiodk.App.Services;
+using Aiodk.App.Tasks;
 using Aiodk.Core.Abstractions;
 using Aiodk.Core.Cleanup;
 using Aiodk.Core.Helper;
@@ -13,6 +14,16 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Aiodk.App.ViewModels.Storage;
+
+internal enum CleanupPhase { Scan, Clean }
+
+/// <summary>Live state of a cleanup task (changed on the UI thread only).</summary>
+internal sealed class CleanupRun(CleanupPhase phase, string? driveRoot)
+{
+    public CleanupPhase Phase { get; } = phase;
+    public string? DriveRoot { get; } = driveRoot;
+    public string? AdminError { get; set; }
+}
 
 /// <summary>A volume of a removable disk the drive cleanup may scan.</summary>
 public sealed record CleanupVolumeChoice(string Root, string Letter, string Display, DiskInfo Disk)
@@ -174,14 +185,15 @@ public sealed partial class CleanupCategoryRow : ObservableObject
 /// </summary>
 public sealed partial class CleanupViewModel : PageViewModel
 {
-    private CancellationTokenSource? _cts;
     private CleanupPlan? _plan;
     private CleanupRunResult? _lastResult;
     private string? _lastAdminError;
+    private AppTask? _applied;
 
     public CleanupViewModel(AppServices services, PageKind kind) : base(services, kind)
     {
         StatusText = L["Clean_Ready"];
+        AttachTask(Services.Tasks.Latest(kind));
     }
 
     protected override string TitleKey => Kind == PageKind.CleanupComputer ? "Tools_CleanupComputerTitle" : "Tools_CleanupDrivesTitle";
@@ -204,7 +216,11 @@ public sealed partial class CleanupViewModel : PageViewModel
 
     public ObservableCollection<CleanupCategoryRow> Rows { get; } = [];
     public ObservableCollection<CleanupVolumeChoice> Volumes { get; } = [];
-    public ObservableCollection<string> Log { get; } = [];
+    /// <summary>Lines of the attached task (helper steps), newest last.</summary>
+    public ObservableCollection<string> Log => RunTask?.Log ?? NoLog;
+
+    private static ObservableCollection<string> NoLog { get; } = [];
+
     public ObservableCollection<string> ResultLines { get; } = [];
 
     [ObservableProperty]
@@ -222,22 +238,17 @@ public sealed partial class CleanupViewModel : PageViewModel
     public bool HasVolumeError => !string.IsNullOrEmpty(VolumeError);
     public bool HasNoVolumes => VolumesLoaded && Volumes.Count == 0 && !HasVolumeError;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsIdle))]
-    [NotifyCanExecuteChangedFor(nameof(ScanCommand), nameof(CleanCommand), nameof(CancelCommand), nameof(RefreshVolumesCommand))]
-    public partial bool IsRunning { get; set; }
+    /// <summary>A scan or clean task of this page runs (also one started before the page was opened).</summary>
+    public bool IsRunning => RunTask?.IsRunning == true;
 
     public bool IsIdle => !IsRunning;
 
-    [ObservableProperty]
-    public partial double Progress { get; set; }
+    public double Progress => RunTask is { IsRunning: true } t ? 100 * (t.Progress ?? 0) : 0;
 
     [ObservableProperty]
     public partial string StatusText { get; set; }
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasError))]
-    public partial string? Error { get; set; }
+    public string? Error => RunTask?.Error;
 
     public bool HasError => !string.IsNullOrEmpty(Error);
 
@@ -288,7 +299,7 @@ public sealed partial class CleanupViewModel : PageViewModel
     private async Task LoadVolumesAsync(CancellationToken cancellationToken)
     {
         VolumeError = null;
-        var keep = SelectedVolume?.Root;
+        var keep = SelectedVolume?.Root ?? _plan?.DriveRoot ?? (RunTask?.Data as CleanupRun)?.DriveRoot;
         try
         {
             var result = await Services.Backend.Disks.GetAsync(cancellationToken);
@@ -357,53 +368,39 @@ public sealed partial class CleanupViewModel : PageViewModel
     [RelayCommand(CanExecute = nameof(CanScan))]
     private async Task ScanAsync()
     {
-        var cts = StartRun();
-        var token = cts.Token;
         ClearPlan();
         HasResult = false;
         ResultLines.Clear();
-        Log.Clear();
-        OnPropertyChanged(nameof(HasLog));
         var drive = IsDrives ? SelectedVolume?.Root : null;
-        var progress = new Progress<CleanupScanProgress>(p =>
+        var platform = Platform;
+        var scope = IsDrives ? CleanupScope.Drive : CleanupScope.Computer;
+        var title = L["Tasks_TitleScan"] + (drive is null ? "" : " " + drive);
+        var task = StartTask(title, (t, ct) => ScanWorkAsync(t, platform, scope, drive, ct), new CleanupRun(CleanupPhase.Scan, drive));
+        await task.Completion;
+    }
+
+    /// <summary>The scan, on the thread pool. The plan is the task's result; the page shows it for review.</summary>
+    private static Task ScanWorkAsync(AppTask task, ICleanupPlatform platform, CleanupScope scope, string? drive, CancellationToken token)
+    {
+        task.SetProgress(null, L["Clean_Ready"]);
+        var progress = task.CreateProgress<CleanupScanProgress>(p =>
         {
             if (!token.IsCancellationRequested)
             {
-                StatusText = L.Format("Clean_Scanning", L["Clean_Cat" + p.Category]);
+                task.SetStatus(L.Format("Clean_Scanning", L["Clean_Cat" + p.Category]));
             }
         });
         try
         {
-            var scanner = new CleanupScanner(Platform);
-            var scope = IsDrives ? CleanupScope.Drive : CleanupScope.Computer;
-            var cutoff = DateTimeOffset.UtcNow;
-            var plan = await Task.Run(() => scanner.Scan(scope, drive, cutoff, progress, token), token);
-            _plan = plan;
-            var helper = Services.Backend.Helper.IsSupported;
-            foreach (var c in plan.Categories)
-            {
-                var row = new CleanupCategoryRow(c, helper);
-                row.PropertyChanged += OnRowChanged;
-                Rows.Add(row);
-            }
-
-            HasPlan = true;
-            StatusText = L["Clean_ScanDone"];
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
-        {
-            StatusText = L["Clean_ScanCancelled"];
+            var plan = new CleanupScanner(platform).Scan(scope, drive, DateTimeOffset.UtcNow, progress, token);
+            task.SetResult(plan, L.Format("Tasks_SummaryScan", Fmt.Bytes(plan.Categories.Where(c => c.Problem is null).Sum(c => c.TotalBytes))));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            Error = L.Format("Clean_ScanFailed", ex.Message);
-            StatusText = L["Clean_Ready"];
+            task.Fail(L.Format("Clean_ScanFailed", ex.Message));
         }
-        finally
-        {
-            EndRun(cts);
-            NotifySelection();
-        }
+
+        return Task.CompletedTask;
     }
 
     private void OnRowChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -487,64 +484,76 @@ public sealed partial class CleanupViewModel : PageViewModel
             return;
         }
 
-        var cts = StartRun();
-        var token = cts.Token;
-        Log.Clear();
         ResultLines.Clear();
         HasResult = false;
-        _lastAdminError = null;
+        var job = new CleanJob(
+            plan,
+            [.. rows.Where(r => !r.NeedsAdmin).Select(r => r.Id)],
+            [.. rows.Where(r => r.NeedsAdmin).Select(r => r.Id)],
+            AppServices.DryRun,
+            IsDrives,
+            IsDrives ? SelectedVolume?.Root : null,
+            Audit);
+        var services = Services;
+        var title = L["Tasks_TitleClean"] + (plan.DriveRoot is { } root ? " " + root : "");
+        var task = StartTask(title, (t, ct) => CleanWorkAsync(services, t, job, ct), new CleanupRun(CleanupPhase.Clean, plan.DriveRoot),
+            destructive: true);
+        await task.Completion;
+    }
+
+    /// <summary>Everything the clean task needs, captured when the user confirmed.</summary>
+    private sealed record CleanJob(CleanupPlan Plan, IReadOnlyList<CleanupCategory> Local, IReadOnlyList<CleanupCategory> Admin,
+        bool DryRun, bool IsDrives, string? VolumeRoot, AuditLog Audit);
+
+    /// <summary>Deletes the planned items, on the thread pool: in-process first, then the admin part in the helper.</summary>
+    private static async Task CleanWorkAsync(AppServices services, AppTask task, CleanJob job, CancellationToken token)
+    {
         var results = new List<CleanupCategoryResult>();
         var cancelled = false;
+        string? adminError = null;
+        var plan = job.Plan;
         try
         {
-            if (IsDrives && !await DriveStillRemovableAsync(token))
+            if (job.IsDrives && !await DriveStillRemovableAsync(services, job.VolumeRoot, plan, token).ConfigureAwait(false))
             {
-                Error = L["Clean_DriveChanged"];
+                task.Fail(L["Clean_DriveChanged"]);
                 return;
             }
 
-            var local = rows.Where(r => !r.NeedsAdmin).Select(r => r.Id).ToList();
-            var admin = rows.Where(r => r.NeedsAdmin).Select(r => r.Id).ToList();
-            var dryRun = AppServices.DryRun;
-
-            if (local.Count > 0)
+            var platform = services.Backend.Cleanup;
+            if (job.Local.Count > 0)
             {
-                var progress = new Progress<CleanupRunProgress>(p =>
-                {
-                    Progress = 100 * p.Fraction * (admin.Count > 0 ? 0.5 : 1);
-                    StatusText = L.Format("Clean_Cleaning", L["Clean_Cat" + p.Category]);
-                });
-                var executor = new CleanupExecutor(Platform);
-                var run = await Task.Run(() => executor.Execute(plan, local, dryRun, progress, token), CancellationToken.None);
+                var progress = task.CreateProgress<CleanupRunProgress>(p =>
+                    task.SetProgress(p.Fraction * (job.Admin.Count > 0 ? 0.5 : 1), L.Format("Clean_Cleaning", L["Clean_Cat" + p.Category])));
+                var run = new CleanupExecutor(platform).Execute(plan, job.Local, job.DryRun, progress, token);
                 results.AddRange(run.Categories);
                 cancelled |= run.Cancelled;
                 foreach (var r in run.Categories)
                 {
-                    AuditCategory(r, run.DryRun, run.Cancelled);
+                    AuditCategory(job, r, run.DryRun, run.Cancelled);
                 }
             }
 
-            if (admin.Count > 0 && !token.IsCancellationRequested)
+            if (job.Admin.Count > 0 && !token.IsCancellationRequested)
             {
-                StatusText = L["Clean_WaitingForAdmin"];
-                AddLog(L["Clean_WaitingForAdmin"]);
-                var payload = CleanPathsProtocol.Build(plan, admin);
-                var helperProgress = new Progress<HelperProgress>(p =>
+                task.SetStatus(L["Clean_WaitingForAdmin"]);
+                task.AddLog(L["Clean_WaitingForAdmin"]);
+                var payload = CleanPathsProtocol.Build(plan, job.Admin);
+                var helperProgress = task.CreateProgress<HelperProgress>(p =>
                 {
                     if (p.IsLog)
                     {
-                        AddLog(p.Text ?? "");
+                        task.AddLog(p.Text);
                     }
                     else if (p.Fraction is { } f)
                     {
-                        Progress = 100 * (local.Count > 0 ? 0.5 + f / 2 : f);
-                        StatusText = L["Clean_CleaningAdmin"];
+                        task.SetProgress(job.Local.Count > 0 ? 0.5 + f / 2 : f, L["Clean_CleaningAdmin"]);
                     }
                 });
                 try
                 {
                     var element = JsonSerializer.SerializeToElement(payload, CleanupJsonContext.Default.CleanPathsPayload);
-                    var reply = await HelperRunner.RunAsync(Services, HelperCommands.CleanPaths, element, helperProgress, token);
+                    var reply = await HelperRunner.RunAsync(services, HelperCommands.CleanPaths, element, helperProgress, token).ConfigureAwait(false);
                     if (reply?.Deserialize(CleanupJsonContext.Default.CleanupRunResult) is { } adminRun)
                     {
                         results.AddRange(adminRun.Categories);
@@ -554,50 +563,53 @@ public sealed partial class CleanupViewModel : PageViewModel
                 catch (Exception ex) when (ex is HelperLaunchException or HelperOperationException or HelperProtocolException
                     or OperationCanceledException or IOException or JsonException)
                 {
-                    _lastAdminError = HelperRunner.Describe(ex);
-                    AddLog(_lastAdminError);
+                    adminError = HelperRunner.Describe(ex);
+                    task.AddLog(adminError);
                     cancelled |= ex is OperationCanceledException;
                 }
             }
 
             cancelled |= token.IsCancellationRequested;
-            _lastResult = new CleanupRunResult(results, dryRun, cancelled);
-            ShowResult();
-            ClearPlan();
-            Progress = 100;
-            StatusText = cancelled ? L["Clean_Cancelled"] : L["Clean_Done"];
+            var result = new CleanupRunResult(results, job.DryRun, cancelled);
+            task.Post(() =>
+            {
+                if (task.Data is CleanupRun data)
+                {
+                    data.AdminError = adminError;
+                }
+            });
+            task.SetProgress(1, cancelled ? L["Clean_Cancelled"] : L["Clean_Done"]);
+            task.SetResult(result, L.Format(result.DryRun ? "Clean_ResultSummaryDry" : "Clean_ResultSummary",
+                Fmt.Bytes(result.FreedBytes), result.Deleted, Fmt.Number(result.Deleted)));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            Error = L.Format("Clean_CleanFailed", ex.Message);
-        }
-        finally
-        {
-            EndRun(cts);
+            task.Fail(L.Format("Clean_CleanFailed", ex.Message));
         }
     }
 
+    /// <summary>Cancels the scan or clean task (also one started before this page was opened).</summary>
     [RelayCommand(CanExecute = nameof(IsRunning))]
-    private void Cancel() => _cts?.Cancel();
+    private void Cancel() => RunTask?.Cancel();
 
-    private async Task<bool> DriveStillRemovableAsync(CancellationToken token)
+    private static async Task<bool> DriveStillRemovableAsync(AppServices services, string? volumeRoot, CleanupPlan plan, CancellationToken token)
     {
-        if (SelectedVolume is not { } v || _plan?.DriveRoot is not { } root || !string.Equals(root, v.Root, StringComparison.OrdinalIgnoreCase))
+        if (volumeRoot is null || plan.DriveRoot is not { } root || !string.Equals(root, volumeRoot, StringComparison.OrdinalIgnoreCase))
         {
             return false;
         }
 
-        var result = await Services.Backend.Disks.GetAsync(token);
-        return result.Data is { } report && RemovableVolumes(report.Disks).Any(x => x.Root == v.Root);
+        var result = await services.Backend.Disks.GetAsync(token).ConfigureAwait(false);
+        return result.Data is { } report && RemovableVolumes(report.Disks).Any(x => x.Root == volumeRoot);
     }
 
-    private void AuditCategory(CleanupCategoryResult r, bool dryRun, bool cancelled)
+    private static void AuditCategory(CleanJob job, CleanupCategoryResult r, bool dryRun, bool cancelled)
     {
-        var target = IsDrives && _plan?.DriveRoot is { } d ? $"{r.Id} on {d}" : r.Id.ToString();
+        var target = job.IsDrives && job.Plan.DriveRoot is { } d ? $"{r.Id} on {d}" : r.Id.ToString();
         var detail = string.Create(CultureInfo.InvariantCulture,
             $"deleted {r.Deleted}, freed {r.FreedBytes} bytes, in use {r.InUse}, denied {r.Denied}, changed {r.Changed}, rejected {r.Rejected}, failed {r.Failed}{(r.Problem is { } p ? ", problem " + p : "")}");
         var outcome = r.Problem is not null || r.Rejected > 0 ? "failed" : cancelled ? "cancelled" : "ok";
-        Audit.Append(new AuditEntry(DateTimeOffset.Now, "clean", null, target, outcome, dryRun, detail));
+        job.Audit.Append(new AuditEntry(DateTimeOffset.Now, "clean", null, target, outcome, dryRun, detail));
     }
 
     private void ShowResult()
@@ -646,42 +658,71 @@ public sealed partial class CleanupViewModel : PageViewModel
         HasResult = true;
     }
 
-    private void AddLog(string text)
+    protected override void OnTaskChanged()
     {
-        if (string.IsNullOrWhiteSpace(text))
+        var task = RunTask;
+        if (task is { IsRunning: true })
         {
-            return;
+            if (!string.IsNullOrEmpty(task.StatusText))
+            {
+                StatusText = task.StatusText;
+            }
+        }
+        else if (task is { Data: CleanupRun run } && !ReferenceEquals(_applied, task))
+        {
+            // A task ended (or the page was opened after it ended): show its outcome once.
+            _applied = task;
+            if (run.Phase == CleanupPhase.Scan)
+            {
+                if (task is { State: TaskState.Succeeded, Result: CleanupPlan plan })
+                {
+                    ShowPlan(plan);
+                    StatusText = L["Clean_ScanDone"];
+                }
+                else
+                {
+                    StatusText = task.State == TaskState.Cancelled ? L["Clean_ScanCancelled"] : L["Clean_Ready"];
+                }
+            }
+            else if (task.Result is CleanupRunResult result)
+            {
+                _lastResult = result;
+                _lastAdminError = run.AdminError;
+                ShowResult();
+                ClearPlan();
+                StatusText = result.Cancelled ? L["Clean_Cancelled"] : L["Clean_Done"];
+            }
         }
 
-        if (Log.Count >= 200)
+        foreach (var name in new[]
+                 {
+                     nameof(IsRunning), nameof(IsIdle), nameof(Progress), nameof(Error), nameof(HasError), nameof(Log), nameof(HasLog),
+                     nameof(CanScan),
+                 })
         {
-            Log.RemoveAt(0);
+            OnPropertyChanged(name);
         }
 
-        Log.Add(text);
-        OnPropertyChanged(nameof(HasLog));
+        ScanCommand.NotifyCanExecuteChanged();
+        CleanCommand.NotifyCanExecuteChanged();
+        CancelCommand.NotifyCanExecuteChanged();
+        RefreshVolumesCommand.NotifyCanExecuteChanged();
     }
 
-    private CancellationTokenSource StartRun()
+    private void ShowPlan(CleanupPlan plan)
     {
-        _cts?.Dispose();
-        _cts = new CancellationTokenSource();
-        Error = null;
-        Progress = 0;
-        IsRunning = true;
-        return _cts;
-    }
-
-    private void EndRun(CancellationTokenSource cts)
-    {
-        if (ReferenceEquals(_cts, cts))
+        ClearPlan();
+        _plan = plan;
+        var helper = Services.Backend.Helper.IsSupported;
+        foreach (var c in plan.Categories)
         {
-            _cts = null;
+            var row = new CleanupCategoryRow(c, helper);
+            row.PropertyChanged += OnRowChanged;
+            Rows.Add(row);
         }
 
-        cts.Dispose();
-        IsRunning = false;
-        OnPropertyChanged(nameof(CanScan));
+        HasPlan = true;
+        NotifySelection();
     }
 
     private void ClearPlan()
@@ -700,14 +741,12 @@ public sealed partial class CleanupViewModel : PageViewModel
     partial void OnSelectedVolumeChanged(CleanupVolumeChoice? value)
     {
         OnPropertyChanged(nameof(CanScan));
-        if (_plan is not null && !IsRunning)
+        if (_plan is not null && !IsRunning && !string.Equals(_plan.DriveRoot, value?.Root, StringComparison.OrdinalIgnoreCase))
         {
             ClearPlan(); // a plan belongs to the drive it was made for
             StatusText = L["Clean_Ready"];
         }
     }
-
-    partial void OnIsRunningChanged(bool value) => OnPropertyChanged(nameof(CanScan));
 
     protected override void Relocalize()
     {
@@ -722,9 +761,5 @@ public sealed partial class CleanupViewModel : PageViewModel
         ShowResult();
     }
 
-    protected override void DisposeCore()
-    {
-        _cts?.Cancel();
-        ClearPlan();
-    }
+    protected override void DisposeCore() => ClearPlan(); // a running scan or clean keeps going as a task
 }

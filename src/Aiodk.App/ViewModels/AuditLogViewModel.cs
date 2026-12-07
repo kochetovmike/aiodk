@@ -208,6 +208,10 @@ public sealed partial class AuditLogViewModel : PageViewModel
         }
     }
 
+    /// <summary>History lists these runs next to the other tools' tasks.</summary>
+    [RelayCommand]
+    private void OpenHistory() => Services.Navigate?.Invoke(PageKind.History);
+
     [RelayCommand(CanExecute = nameof(CanClear))]
     private void AskClear() => IsConfirmOpen = true;
 

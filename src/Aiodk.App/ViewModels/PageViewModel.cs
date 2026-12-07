@@ -1,6 +1,7 @@
 using System.Globalization;
 using Aiodk.App.Localization;
 using Aiodk.App.Services;
+using Aiodk.App.Tasks;
 using Aiodk.Core.Models;
 using Aiodk.Core.Reports;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -45,6 +46,9 @@ public enum PageKind
 
     // Driver tools (to be decided): placeholder page.
     DriverUpdates,
+
+    // Not in the sidebar: reached from the top bar's History button and the Audit log page.
+    History,
 }
 
 /// <summary>
@@ -181,6 +185,55 @@ public abstract partial class PageViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void DismissNotice() => Notice = null;
 
+    // ---- Background task ------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The task this page shows: the one it started, or (when the page was opened) the running or last finished task of
+    /// its kind. Leaving the page never cancels it.
+    /// </summary>
+    protected AppTask? RunTask { get; private set; }
+
+    /// <summary>Shows <paramref name="task"/> (or nothing) and follows its changes until the page is left.</summary>
+    protected void AttachTask(AppTask? task)
+    {
+        if (!ReferenceEquals(RunTask, task))
+        {
+            if (RunTask is { } old)
+            {
+                old.PropertyChanged -= OnRunTaskChanged;
+            }
+
+            RunTask = task;
+            if (task is not null)
+            {
+                task.PropertyChanged += OnRunTaskChanged;
+            }
+        }
+
+        OnTaskChanged();
+    }
+
+    /// <summary>Starts this page's long run as an app task (or returns the one already running) and attaches to it.</summary>
+    protected AppTask StartTask(string title, Func<AppTask, CancellationToken, Task> work, object? data = null, bool destructive = false)
+    {
+        var task = Services.Tasks.Start(Kind, title, work, data, destructive);
+        AttachTask(task);
+        return task;
+    }
+
+    /// <summary>Called on the UI thread whenever the attached task changes (and once when attached).</summary>
+    protected virtual void OnTaskChanged()
+    {
+    }
+
+    private void OnRunTaskChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (!_disposed && ReferenceEquals(sender, RunTask))
+        {
+            OnTaskChanged();
+        }
+    }
+
     protected void ShowNotice(string text, bool isError)
     {
         NoticeIsError = isError;
@@ -252,6 +305,11 @@ public abstract partial class PageViewModel : ObservableObject, IDisposable
         _loadCts?.Cancel();
         _loadCts?.Dispose();
         _loadCts = null;
+        if (RunTask is { } task)
+        {
+            task.PropertyChanged -= OnRunTaskChanged;
+        }
+
         DisposeCore();
         GC.SuppressFinalize(this);
     }

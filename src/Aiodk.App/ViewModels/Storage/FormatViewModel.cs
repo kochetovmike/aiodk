@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Text.Json;
 using Aiodk.App.Localization;
 using Aiodk.App.Services;
+using Aiodk.App.Tasks;
 using Aiodk.Core.Format;
 using Aiodk.Core.Helper;
 using Aiodk.Core.Models;
@@ -35,10 +36,9 @@ public sealed record SchemeChoice(PartitionScheme Value)
 /// </summary>
 public sealed partial class FormatViewModel : PageViewModel
 {
-    private const int MaxLogLines = 500;
-
-    private CancellationTokenSource? _runCts;
+    private CancellationTokenSource? _prepareCts;
     private DiskIdentity? _optionsFor;
+    private string? _ownError;
 
     public FormatViewModel(AppServices services) : this(services, new DestructiveConfirmViewModel())
     {
@@ -53,6 +53,7 @@ public sealed partial class FormatViewModel : PageViewModel
         Confirm.PropertyChanged += OnConfirmChanged;
         SelectedFileSystem = FileSystems[0];
         SelectedScheme = Schemes[0];
+        AttachTask(Services.Tasks.Latest(Kind));
     }
 
     protected override string TitleKey => "Tools_FormatTitle";
@@ -96,33 +97,34 @@ public sealed partial class FormatViewModel : PageViewModel
 
     public bool ShowFullEstimate => IsFull && FullEstimate is not null;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsIdle))]
-    public partial bool IsRunning { get; set; }
+    /// <summary>A format task runs (also one started before this page was opened).</summary>
+    public bool IsRunning => RunTask?.IsRunning == true;
 
     public bool IsIdle => !IsRunning;
 
     /// <summary>0–100.</summary>
-    [ObservableProperty]
-    public partial double Progress { get; set; }
+    public double Progress => RunTask switch
+    {
+        { State: TaskState.Running } t => 100 * (t.Progress ?? 0),
+        { State: TaskState.Succeeded } => 100,
+        { } t => 100 * (t.Progress ?? 0),
+        null => 0,
+    };
 
-    [ObservableProperty]
-    public partial string? Status { get; set; }
+    public string? Status => RunTask is { IsRunning: true } t ? t.StatusText : null;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasError))]
-    public partial string? Error { get; set; }
+    public string? Error => _ownError ?? RunTask?.Error;
 
     public bool HasError => !string.IsNullOrEmpty(Error);
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasResult))]
-    public partial string? ResultText { get; set; }
+    public string? ResultText => RunTask is { State: TaskState.Succeeded } t ? t.Summary : null;
 
     public bool HasResult => !string.IsNullOrEmpty(ResultText);
 
     /// <summary>Steps reported by the helper (English, technical), newest last.</summary>
-    public ObservableCollection<string> Log { get; } = [];
+    public ObservableCollection<string> Log => RunTask?.Log ?? NoLog;
+
+    private static ObservableCollection<string> NoLog { get; } = [];
 
     public bool HasLog => Log.Count > 0;
 
@@ -172,8 +174,8 @@ public sealed partial class FormatViewModel : PageViewModel
             return;
         }
 
-        Error = null;
-        ResultText = null;
+        SetOwnError(null);
+        AttachTask(null); // a new attempt: stop showing the previous run's result
         var fs = SelectedFileSystem.Value;
         var scheme = SelectedScheme.Value;
         var label = NormalizedLabel;
@@ -181,9 +183,10 @@ public sealed partial class FormatViewModel : PageViewModel
         var advanced = Picker.Advanced;
         var full = IsFull;
 
-        _runCts = new CancellationTokenSource();
-        var token = _runCts.Token;
-        var started = false;
+        _prepareCts?.Dispose();
+        _prepareCts = new CancellationTokenSource();
+        var token = _prepareCts.Token;
+        AppTask task;
         try
         {
             // The disk list may be minutes old: re-read it before asking, and again right before starting.
@@ -201,72 +204,74 @@ public sealed partial class FormatViewModel : PageViewModel
                 return;
             }
 
-            started = true;
-            IsRunning = true;
-            Progress = 0;
-            Status = L["Format_Starting"];
-            Log.Clear();
-            RefreshLog();
-            var progress = new Progress<HelperProgress>(p =>
-            {
-                if (p.IsLog)
-                {
-                    if (p.Text is { } t)
-                    {
-                        if (Log.Count >= MaxLogLines)
-                        {
-                            Log.RemoveAt(0);
-                        }
-
-                        Log.Add(t);
-                        RefreshLog();
-                    }
-                }
-                else if (p.Fraction is { } f)
-                {
-                    Progress = 100 * f;
-                    Status = FullFormatProgress.FromWire(p.Text) is { } fill
-                        ? DescribeFill(fill)
-                        : L.Format("Format_Running", Fmt.Percent(Progress));
-                }
-            });
-
+            // Confirmed and re-checked: the run itself is an app task, so it keeps going if the user opens another page.
             var request = new FormatRequest(expected, advanced, fs, scheme, label, full);
+            var title = $"{(string.IsNullOrWhiteSpace(disk.Model) ? L.Format("Picker_DiskNumber", disk.Number) : disk.Model.Trim())} ({Fmt.Bytes(disk.SizeBytes)})";
+            task = StartTask(title, (t, ct) => RunAsync(Services, t, request, ct), destructive: true);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            SetOwnError(HelperRunner.Describe(ex));
+            return;
+        }
+        finally
+        {
+            _prepareCts?.Dispose();
+            _prepareCts = null;
+        }
+
+        await task.Completion;
+
+        // Show the drive as it is now (new volume, or whatever is left after a failure).
+        try
+        {
+            await Picker.RefreshAsync(CancellationToken.None);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            Picker.Error = ex.Message;
+        }
+    }
+
+    /// <summary>The helper run, on the thread pool; reports only through the task. The helper repeats every check.</summary>
+    private static async Task RunAsync(AppServices services, AppTask task, FormatRequest request, CancellationToken token)
+    {
+        task.SetProgress(0, L["Format_Starting"]);
+        var progress = task.CreateProgress<HelperProgress>(p =>
+        {
+            if (p.IsLog)
+            {
+                task.AddLog(p.Text);
+            }
+            else if (p.Fraction is { } f)
+            {
+                task.SetProgress(f, FullFormatProgress.FromWire(p.Text) is { } fill
+                    ? DescribeFill(fill, 100 * f)
+                    : L.Format("Format_Running", Fmt.Percent(100 * f)));
+            }
+        });
+
+        try
+        {
             var payload = JsonSerializer.SerializeToElement(request, FormatJsonContext.Default.FormatRequest);
-            var json = await HelperRunner.RunAsync(Services, HelperCommands.FormatDisk, payload, progress, token);
+            var json = await HelperRunner.RunAsync(services, HelperCommands.FormatDisk, payload, progress, token).ConfigureAwait(false);
             var result = json?.Deserialize(FormatJsonContext.Default.FormatResult);
-            Progress = 100;
-            Status = null;
-            ResultText = result switch
+            task.SetProgress(1, string.Empty);
+            task.SetResult(null, result switch
             {
                 null => L["Format_Done"],
                 { DryRun: true } => L["Format_DoneDryRun"],
                 { DriveLetter: { Length: > 0 } letter } => L.Format("Format_DoneLetter", FormatRules.Name(result.FileSystem), letter),
                 _ => L.Format("Format_DoneNoLetter", FormatRules.Name(result.FileSystem)),
-            };
+            });
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            Status = null;
-            Error = HelperRunner.Describe(ex);
-        }
-        finally
-        {
-            IsRunning = false;
-            _runCts?.Dispose();
-            _runCts = null;
-        }
-
-        if (started)
-        {
-            // Show the drive as it is now (new volume, or whatever is left after a failure).
-            try
+            // Cancelling ends as Cancelled, but the page still says what happened (the helper's message).
+            task.Fail(HelperRunner.Describe(ex));
+            if (ex is OperationCanceledException && token.IsCancellationRequested)
             {
-                await Picker.RefreshAsync(CancellationToken.None);
-            }
-            catch (Exception ex) when (ex is not OutOfMemoryException)
-            {
-                Picker.Error = ex.Message;
+                throw;
             }
         }
     }
@@ -281,13 +286,14 @@ public sealed partial class FormatViewModel : PageViewModel
             return current;
         }
 
-        Error = L["Format_DiskChanged"];
+        SetOwnError(L["Format_DiskChanged"]);
         await Picker.RefreshAsync(token);
         return null;
     }
 
+    /// <summary>Cancels the format task (also one started before this page was opened).</summary>
     [RelayCommand(CanExecute = nameof(IsRunning))]
-    private void Cancel() => _runCts?.Cancel();
+    private void Cancel() => RunTask?.Cancel();
 
     private string BuildSummary(DiskInfo d)
     {
@@ -310,11 +316,11 @@ public sealed partial class FormatViewModel : PageViewModel
         return L.Format("Format_SummaryFull", name, Fmt.Bytes(d.SizeBytes), volumes, Fmt.Duration(FullFormat.Estimate(d.SizeBytes)));
     }
 
-    private string DescribeFill(FullFormatProgress p)
+    private static string DescribeFill(FullFormatProgress p, double percent)
     {
         var speed = L.Format("Flash_Speed", (p.BytesPerSecond / 1e6).ToString("0.0", L.Culture));
         var eta = p.EtaSeconds is { } s ? Fmt.Duration(TimeSpan.FromSeconds(s)) : Fmt.Missing;
-        return L.Format("Format_Filling", Fmt.Percent(Progress), Fmt.Bytes(p.Bytes), Fmt.Bytes(p.Total), speed, eta);
+        return L.Format("Format_Filling", Fmt.Percent(percent), Fmt.Bytes(p.Bytes), Fmt.Bytes(p.Total), speed, eta);
     }
 
     private void OnSelectionChanged(object? sender, EventArgs e)
@@ -346,17 +352,26 @@ public sealed partial class FormatViewModel : PageViewModel
 
     partial void OnIsFullChanged(bool value) => RefreshOptions();
 
-    partial void OnIsRunningChanged(bool value)
+    protected override void OnTaskChanged()
     {
+        foreach (var name in new[]
+                 {
+                     nameof(IsRunning), nameof(IsIdle), nameof(Progress), nameof(Status), nameof(Error), nameof(HasError),
+                     nameof(ResultText), nameof(HasResult), nameof(Log), nameof(HasLog), nameof(ShowProgress),
+                 })
+        {
+            OnPropertyChanged(name);
+        }
+
         CancelCommand.NotifyCanExecuteChanged();
-        OnPropertyChanged(nameof(ShowProgress));
         RefreshOptions();
     }
 
-    private void RefreshLog()
+    private void SetOwnError(string? error)
     {
-        OnPropertyChanged(nameof(HasLog));
-        OnPropertyChanged(nameof(ShowProgress));
+        _ownError = error;
+        OnPropertyChanged(nameof(Error));
+        OnPropertyChanged(nameof(HasError));
     }
 
     private void RefreshOptions()
@@ -380,7 +395,7 @@ public sealed partial class FormatViewModel : PageViewModel
 
     protected override void DisposeCore()
     {
-        _runCts?.Cancel();
+        _prepareCts?.Cancel(); // only the confirmation step; a started format keeps running as a task
         Confirm.Cancel();
         Picker.SelectionChanged -= OnSelectionChanged;
         Confirm.PropertyChanged -= OnConfirmChanged;
