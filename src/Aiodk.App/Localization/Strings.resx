@@ -3384,4 +3384,40 @@
   <data name="Check_TaskSummary" xml:space="preserve">
     <value>Device check: good {0}, attention {1}, problem {2}</value>
   </data>
+  <data name="NavGroup_OsTools" xml:space="preserve">
+    <value>OS tools</value>
+  </data>
+  <data name="NavGroup_InProgress" xml:space="preserve">
+    <value>in progress</value>
+  </data>
+  <data name="Nav_OsTools" xml:space="preserve">
+    <value>OS tools</value>
+  </data>
+  <data name="HomeDesc_OsTools" xml:space="preserve">
+    <value>tools for Windows itself, coming in the next release</value>
+  </data>
+  <data name="Tools_OsToolsTitle" xml:space="preserve">
+    <value>OS tools</value>
+  </data>
+  <data name="Tools_OsToolsText" xml:space="preserve">
+    <value>Tools for Windows itself. This section is in progress and arrives in the next release.</value>
+  </data>
+  <data name="Tools_OsToolsRisk" xml:space="preserve">
+    <value>Depends on the tool; each one will say</value>
+  </data>
+  <data name="Tools_OsToolsAdmin" xml:space="preserve">
+    <value>Depends on the tool</value>
+  </data>
+  <data name="Tools_OsToolsTarget" xml:space="preserve">
+    <value>Windows on this computer</value>
+  </data>
+  <data name="Tools_OsToolsSafety" xml:space="preserve">
+    <value>Anything that changes Windows will show what it does and ask before it runs.</value>
+  </data>
+  <data name="Tools_InProgress" xml:space="preserve">
+    <value>In progress: coming in the next release</value>
+  </data>
+  <data name="Tools_OsToolsUnavailable" xml:space="preserve">
+    <value>Not available yet: OS tools are in progress and arrive in the next release.</value>
+  </data>
 </root>

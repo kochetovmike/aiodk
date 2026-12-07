@@ -3384,4 +3384,40 @@
   <data name="Check_TaskSummary" xml:space="preserve">
     <value>Проверка устройства: хорошо {0}, внимание {1}, проблема {2}</value>
   </data>
+  <data name="NavGroup_OsTools" xml:space="preserve">
+    <value>Инструменты ОС</value>
+  </data>
+  <data name="NavGroup_InProgress" xml:space="preserve">
+    <value>в работе</value>
+  </data>
+  <data name="Nav_OsTools" xml:space="preserve">
+    <value>Инструменты ОС</value>
+  </data>
+  <data name="HomeDesc_OsTools" xml:space="preserve">
+    <value>инструменты для самой Windows, в следующем выпуске</value>
+  </data>
+  <data name="Tools_OsToolsTitle" xml:space="preserve">
+    <value>Инструменты ОС</value>
+  </data>
+  <data name="Tools_OsToolsText" xml:space="preserve">
+    <value>Инструменты для самой Windows. Раздел в работе и появится в следующем выпуске.</value>
+  </data>
+  <data name="Tools_OsToolsRisk" xml:space="preserve">
+    <value>Зависит от инструмента; каждый скажет сам</value>
+  </data>
+  <data name="Tools_OsToolsAdmin" xml:space="preserve">
+    <value>Зависит от инструмента</value>
+  </data>
+  <data name="Tools_OsToolsTarget" xml:space="preserve">
+    <value>Windows на этом компьютере</value>
+  </data>
+  <data name="Tools_OsToolsSafety" xml:space="preserve">
+    <value>Всё, что меняет Windows, сначала покажет, что будет сделано, и спросит.</value>
+  </data>
+  <data name="Tools_InProgress" xml:space="preserve">
+    <value>В работе: появится в следующем выпуске</value>
+  </data>
+  <data name="Tools_OsToolsUnavailable" xml:space="preserve">
+    <value>Пока недоступно: инструменты ОС в работе и появятся в следующем выпуске.</value>
+  </data>
 </root>

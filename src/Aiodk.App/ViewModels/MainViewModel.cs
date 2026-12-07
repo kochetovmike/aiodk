@@ -50,6 +50,8 @@ public sealed partial class NavGroup : ObservableObject
         Title = titleKey is null ? string.Empty : Localizer.Instance[titleKey];
         Items = items;
         _onSelected = onSelected;
+        // Sections start collapsed at launch; the header-less Home link is always shown.
+        IsExpanded = titleKey is null;
     }
 
     public string? TitleKey { get; }
@@ -70,7 +72,7 @@ public sealed partial class NavGroup : ObservableObject
     public bool HasNote => Note is not null;
 
     [ObservableProperty]
-    public partial bool IsExpanded { get; set; } = true;
+    public partial bool IsExpanded { get; set; }
 
     /// <summary>Bound to the group's list; null when the current page is in another group.</summary>
     [ObservableProperty]
@@ -150,6 +152,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             [
                 new(PageKind.DriverUpdates, "Nav_DriverUpdates", "Icon.Driver"),
             ], OnNavItemSelected, "NavGroup_Tbd"),
+            new("NavGroup_OsTools",
+            [
+                new(PageKind.OsTools, "Nav_OsTools", "Icon.Tools"),
+            ], OnNavItemSelected, "NavGroup_InProgress"),
         ];
         Tabs = [.. NavGroups.SelectMany(g => g.Items)];
 

@@ -3384,4 +3384,40 @@
   <data name="Check_TaskSummary" xml:space="preserve">
     <value>Gerätecheck: gut {0}, beachten {1}, Problem {2}</value>
   </data>
+  <data name="NavGroup_OsTools" xml:space="preserve">
+    <value>OS-Werkzeuge</value>
+  </data>
+  <data name="NavGroup_InProgress" xml:space="preserve">
+    <value>in Arbeit</value>
+  </data>
+  <data name="Nav_OsTools" xml:space="preserve">
+    <value>OS-Werkzeuge</value>
+  </data>
+  <data name="HomeDesc_OsTools" xml:space="preserve">
+    <value>Werkzeuge für Windows selbst, im nächsten Release</value>
+  </data>
+  <data name="Tools_OsToolsTitle" xml:space="preserve">
+    <value>OS-Werkzeuge</value>
+  </data>
+  <data name="Tools_OsToolsText" xml:space="preserve">
+    <value>Werkzeuge für Windows selbst. Dieser Bereich ist in Arbeit und kommt im nächsten Release.</value>
+  </data>
+  <data name="Tools_OsToolsRisk" xml:space="preserve">
+    <value>Hängt vom Werkzeug ab; jedes sagt es selbst</value>
+  </data>
+  <data name="Tools_OsToolsAdmin" xml:space="preserve">
+    <value>Hängt vom Werkzeug ab</value>
+  </data>
+  <data name="Tools_OsToolsTarget" xml:space="preserve">
+    <value>Windows auf diesem Computer</value>
+  </data>
+  <data name="Tools_OsToolsSafety" xml:space="preserve">
+    <value>Alles, was Windows verändert, zeigt vorher, was es tut, und fragt nach.</value>
+  </data>
+  <data name="Tools_InProgress" xml:space="preserve">
+    <value>In Arbeit: kommt im nächsten Release</value>
+  </data>
+  <data name="Tools_OsToolsUnavailable" xml:space="preserve">
+    <value>Noch nicht verfügbar: OS-Werkzeuge sind in Arbeit und kommen im nächsten Release.</value>
+  </data>
 </root>

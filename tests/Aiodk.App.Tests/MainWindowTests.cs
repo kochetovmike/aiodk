@@ -159,7 +159,7 @@ public sealed class MainWindowTests
             try
             {
                 Assert.Equal(
-                    [null, "NavGroup_Diagnostics", "NavGroup_NetworkTools", "NavGroup_StorageTools", "NavGroup_DriverTools"],
+                    [null, "NavGroup_Diagnostics", "NavGroup_NetworkTools", "NavGroup_StorageTools", "NavGroup_DriverTools", "NavGroup_OsTools"],
                     vm.NavGroups.Select(g => g.TitleKey));
                 var (homeGroup, diagnostics, network, tools) = (vm.NavGroups[0], vm.NavGroups[1], vm.NavGroups[2], vm.NavGroups[3]);
                 Assert.False(homeGroup.HasHeader);
@@ -172,6 +172,12 @@ public sealed class MainWindowTests
                 Assert.False(network.HasNote);
                 Assert.False(tools.HasNote);
                 Assert.True(vm.NavGroups[4].HasNote);
+                Assert.Equal([PageKind.OsTools], vm.NavGroups[5].Items.Select(i => i.Kind));
+                Assert.True(vm.NavGroups[5].HasNote);
+
+                // Sections start collapsed at launch; the header-less Home link is always shown.
+                Assert.True(homeGroup.IsExpanded);
+                Assert.All(vm.NavGroups.Skip(1), g => Assert.False(g.IsExpanded));
                 Assert.Equal(
                     [PageKind.Dashboard, PageKind.Battery, PageKind.Cpu, PageKind.Gpu, PageKind.Memory, PageKind.Storage, PageKind.Ports,
                      PageKind.Temperatures, PageKind.Displays, PageKind.Startup, PageKind.Crashes],

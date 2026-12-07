@@ -18,9 +18,14 @@ Device check: a full check for buying or selling a laptop. Tests and tools keep 
 - **Device check speed and load tests:** a short drive speed test (temporary file, deleted afterwards) and, in Thorough, a 30 s CPU load test that reports throttling ("ran at X % of base clock") and the hottest temperature.
 - **Device check by hand:** dead pixels, keyboard, speakers (left/right) and touchpad buttons, each marked Pass/Fail and included in the report. Export as JSON or HTML for sharing, with serial numbers hidden by default.
 - SMART reports include data written for NVMe drives.
+- **OS tools** section at the bottom of the sidebar, marked "in progress"; its tools arrive in the next release.
 - **Tasks keep running across pages:** benchmark, format, flash, cleanup, speed test, ping, traceroute, DNS lookup and port check run as app tasks, so you can open other pages meanwhile and come back to live progress. The sidebar marks busy tools.
 - **History** (top-right button, also linked from the Audit log page): running and finished tasks with state, duration and result, including format, flash and cleanup runs from the audit log. Summaries are kept locally in `history.json` (last 100; Clear history).
 - Closing aiodk while tasks run asks first and warns when a drive is being written.
+
+### Changed
+
+- Sidebar sections start collapsed when the app opens; the section of the page you open expands.
 
 ## [0.3.1] - 2026-12-07
 
