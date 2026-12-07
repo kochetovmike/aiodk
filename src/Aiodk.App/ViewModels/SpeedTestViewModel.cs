@@ -1,24 +1,30 @@
 using Aiodk.App.Localization;
 using Aiodk.App.Services;
+using Aiodk.App.Tasks;
 using Aiodk.Core.Network;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Aiodk.App.ViewModels;
 
+/// <summary>Live state of a speed test task (changed on the UI thread only).</summary>
+internal sealed class SpeedTestRun
+{
+    public SpeedTestProgress? Live { get; set; }
+}
+
 /// <summary>
 /// Internet speed test (ping, jitter, download, upload) against Cloudflare's speed endpoints, the same method as
-/// kochetovmike.github.io/netspeedtest. Nothing is sent until the user presses Start; leaving the page stops the test.
+/// kochetovmike.github.io/netspeedtest. Nothing is sent until the user presses Start. The test runs as an app task: it
+/// keeps going on other pages until it ends or the user presses Stop.
 /// </summary>
 public sealed partial class SpeedTestViewModel : PageViewModel
 {
-    private CancellationTokenSource? _runCts;
-    private SpeedTestResult? _result;
-    private SpeedTestProgress? _live;
+    public SpeedTestViewModel(AppServices services) : base(services, PageKind.SpeedTest) => AttachTask(Services.Tasks.Latest(Kind));
 
-    public SpeedTestViewModel(AppServices services) : base(services, PageKind.SpeedTest)
-    {
-    }
+    private SpeedTestResult? FinishedResult => RunTask is { State: TaskState.Succeeded } t ? t.Result as SpeedTestResult : null;
+
+    private SpeedTestProgress? LiveProgress => RunTask is { IsRunning: true, Data: SpeedTestRun run } ? run.Live : null;
 
     protected override string TitleKey => "Speed_Title";
 
@@ -26,115 +32,111 @@ public sealed partial class SpeedTestViewModel : PageViewModel
 
     public override bool CanRefresh => false;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsIdle))]
-    [NotifyCanExecuteChangedFor(nameof(StartCommand), nameof(StopCommand))]
-    public partial bool IsRunning { get; set; }
+    public bool IsRunning => RunTask?.IsRunning == true;
 
     public bool IsIdle => !IsRunning;
 
     /// <summary>0–100 across the whole test (latency 10 %, download 45 %, upload 45 %).</summary>
-    [ObservableProperty]
-    public partial double Progress { get; set; }
+    public double Progress => RunTask switch
+    {
+        { State: TaskState.Succeeded } => 100,
+        { IsRunning: true } t => 100 * (t.Progress ?? 0),
+        _ => 0,
+    };
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasError))]
-    public partial string? Error { get; set; }
+    public string? Error => RunTask?.Error;
 
     public bool HasError => !string.IsNullOrEmpty(Error);
 
-    public string Status => IsRunning && _live is { } p
+    public string Status => IsRunning && LiveProgress is { } p
         ? L[p.Phase switch
         {
             SpeedTestPhase.Latency => "Speed_PhaseLatency",
             SpeedTestPhase.Download => "Speed_PhaseDownload",
             _ => "Speed_PhaseUpload",
         }]
-        : _result is not null ? L["Speed_Done"] : L["Speed_Ready"];
+        : FinishedResult is not null ? L["Speed_Done"] : L["Speed_Ready"];
 
-    public string Ping => Fmt.Ms(_result?.Latency.PingMs ?? _live?.Latency?.PingMs, 1);
-    public string Jitter => Fmt.Ms(_result?.Latency.JitterMs ?? _live?.Latency?.JitterMs, 1);
+    public string Ping => Fmt.Ms(FinishedResult?.Latency.PingMs ?? LiveProgress?.Latency?.PingMs, 1);
+    public string Jitter => Fmt.Ms(FinishedResult?.Latency.JitterMs ?? LiveProgress?.Latency?.JitterMs, 1);
 
-    public string Download => _result is { } r ? Fmt.Throughput(r.DownloadMbps)
-        : _live is { Phase: SpeedTestPhase.Download } p ? Fmt.Throughput(p.LiveMbps) : Fmt.Missing;
+    public string Download => FinishedResult is { } r ? Fmt.Throughput(r.DownloadMbps)
+        : LiveProgress is { Phase: SpeedTestPhase.Download } p ? Fmt.Throughput(p.LiveMbps) : Fmt.Missing;
 
-    public string Upload => _result is { } r ? Fmt.Throughput(r.UploadMbps)
-        : _live is { Phase: SpeedTestPhase.Upload } p ? Fmt.Throughput(p.LiveMbps) : Fmt.Missing;
+    public string Upload => FinishedResult is { } r ? Fmt.Throughput(r.UploadMbps)
+        : LiveProgress is { Phase: SpeedTestPhase.Upload } p ? Fmt.Throughput(p.LiveMbps) : Fmt.Missing;
 
-    public string DataUsed => _result is { } r ? Fmt.Bytes(r.DownloadBytes + r.UploadBytes)
-        : _live is { Bytes: > 0 } p ? Fmt.Bytes(p.Bytes) : Fmt.Missing;
+    public string DataUsed => FinishedResult is { } r ? Fmt.Bytes(r.DownloadBytes + r.UploadBytes)
+        : LiveProgress is { Bytes: > 0 } p ? Fmt.Bytes(p.Bytes) : Fmt.Missing;
 
-    public string Server => _result?.Server is { } s
+    public string Server => FinishedResult?.Server is { } s
         ? string.Join(" · ", new[] { s.Colo, s.City, s.Country }.Where(x => !string.IsNullOrWhiteSpace(x))) is { Length: > 0 } text
             ? L.Format("Speed_ServerFormat", text) : Fmt.Missing
         : Fmt.Missing;
 
-    public string PublicIp => Fmt.Text(_result?.Server.PublicIp);
-    public string Network => _result?.Server.Asn is { Length: > 0 } asn ? "AS" + asn : Fmt.Missing;
+    public string PublicIp => Fmt.Text(FinishedResult?.Server.PublicIp);
+    public string Network => FinishedResult?.Server.Asn is { Length: > 0 } asn ? "AS" + asn : Fmt.Missing;
 
-    public bool HasResult => _result is not null;
+    public bool HasResult => FinishedResult is not null;
 
     protected override Task LoadAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
     [RelayCommand(CanExecute = nameof(IsIdle))]
     private async Task StartAsync()
     {
-        _runCts = new CancellationTokenSource();
-        var token = _runCts.Token;
-        _result = null;
-        _live = null;
-        Error = null;
-        Progress = 0;
-        IsRunning = true;
-        Refresh();
+        var task = StartTask("speed.cloudflare.com", RunAsync, new SpeedTestRun());
+        await task.Completion;
+    }
+
+    /// <summary>The test, on the thread pool; reports only through the task.</summary>
+    private static async Task RunAsync(AppTask task, CancellationToken token)
+    {
         try
         {
             using var client = SpeedTest.CreateClient($"aiodk/{AppServices.AppVersion}");
             var test = new SpeedTest(client);
-            var progress = new Progress<SpeedTestProgress>(p =>
+            var progress = task.CreateProgress<SpeedTestProgress>(p =>
             {
-                if (token.IsCancellationRequested)
+                if (token.IsCancellationRequested || task.Data is not SpeedTestRun run)
                 {
                     return;
                 }
 
-                _live = p;
-                Progress = 100 * p.Phase switch
+                run.Live = p;
+                task.SetProgress(p.Phase switch
                 {
                     SpeedTestPhase.Latency => 0.1 * p.Fraction,
                     SpeedTestPhase.Download => 0.1 + 0.45 * p.Fraction,
                     _ => 0.55 + 0.45 * p.Fraction,
-                };
-                Refresh();
+                });
             });
-            _result = await test.RunAsync(progress, token);
-            Progress = 100;
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
-        {
-            _live = null;
-            Progress = 0;
+            var result = await test.RunAsync(progress, token).ConfigureAwait(false);
+            task.SetResult(result, L.Format("Tasks_SummarySpeed", Fmt.Throughput(result.DownloadMbps), Fmt.Throughput(result.UploadMbps),
+                Fmt.Ms(result.Latency.PingMs, 1)));
         }
         catch (Exception ex) when (ex is SpeedTestException or HttpRequestException or IOException)
         {
-            _live = null;
-            Error = L.Format("Speed_Failed", ex.Message);
-        }
-        finally
-        {
-            IsRunning = false;
-            _runCts?.Dispose();
-            _runCts = null;
-            Refresh();
+            task.Fail(L.Format("Speed_Failed", ex.Message));
         }
     }
 
+    /// <summary>Stops the test (also one started before this page was opened).</summary>
     [RelayCommand(CanExecute = nameof(IsRunning))]
-    private void Stop() => _runCts?.Cancel();
+    private void Stop() => RunTask?.Cancel();
 
     protected override void Relocalize() => Refresh();
 
-    protected override void DisposeCore() => _runCts?.Cancel();
+    protected override void OnTaskChanged()
+    {
+        OnPropertyChanged(nameof(IsRunning));
+        OnPropertyChanged(nameof(IsIdle));
+        OnPropertyChanged(nameof(Progress));
+        OnPropertyChanged(nameof(Error));
+        OnPropertyChanged(nameof(HasError));
+        StartCommand.NotifyCanExecuteChanged();
+        StopCommand.NotifyCanExecuteChanged();
+        Refresh();
+    }
 
     private void Refresh()
     {

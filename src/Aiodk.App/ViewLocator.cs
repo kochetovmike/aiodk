@@ -28,6 +28,7 @@ public sealed class ViewLocator : IDataTemplate
         CrashesViewModel => new CrashesView(),
         WiFiViewModel => new WiFiView(),
         AuditLogViewModel => new AuditLogView(),
+        HistoryViewModel => new HistoryView(),
         BenchmarkViewModel => new BenchmarkView(),
         FormatViewModel => new FormatView(),
         FlashViewModel => new FlashView(),

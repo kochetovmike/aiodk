@@ -40,6 +40,12 @@
                 AutomationProperties.Name="{l:Tr Audit_OpenFolder}">
           <TextBlock Text="{l:Tr Audit_OpenFolder}" />
         </Button>
+        <Button Name="OpenHistoryButton" Command="{Binding OpenHistoryCommand}" AutomationProperties.Name="{l:Tr History_Button}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Data="{StaticResource Icon.History}" Width="14" Height="14" />
+            <TextBlock Text="{l:Tr History_Button}" />
+          </StackPanel>
+        </Button>
         <Button Name="ClearButton" Classes="danger" Command="{Binding AskClearCommand}" AutomationProperties.Name="{l:Tr Audit_Clear}">
           <TextBlock Text="{l:Tr Audit_Clear}" />
         </Button>

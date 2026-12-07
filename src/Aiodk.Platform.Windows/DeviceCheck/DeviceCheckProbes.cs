@@ -3,12 +3,12 @@ using System.Runtime.Versioning;
 using Aiodk.Core.Abstractions;
 using Aiodk.Core.Models;
 using Aiodk.Platform.Windows.Cim;
-using Microsoft.Win32;
 using global::Windows.Win32;
 using global::Windows.Win32.Foundation;
 using global::Windows.Win32.Media.Audio;
 using global::Windows.Win32.System.SystemInformation;
 using global::Windows.Win32.System.TpmBaseServices;
+using Microsoft.Win32;
 
 namespace Aiodk.Platform.Windows.DeviceCheck;
 

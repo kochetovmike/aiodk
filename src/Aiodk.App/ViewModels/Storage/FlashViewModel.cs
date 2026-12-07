@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text.Json;
 using Aiodk.App.Localization;
 using Aiodk.App.Services;
+using Aiodk.App.Tasks;
 using Aiodk.Core.Flash;
 using Aiodk.Core.Helper;
 using Aiodk.Core.Models;
@@ -16,6 +17,13 @@ namespace Aiodk.App.ViewModels.Storage;
 /// <summary>State of the optional "compare with the published SHA-256" check.</summary>
 public enum HashCheckState { None, Running, Match, Mismatch, Invalid, Failed }
 
+/// <summary>Live state of one flash task (changed on the UI thread only).</summary>
+internal sealed class FlashRun(FlashImageInfo image)
+{
+    public FlashImageInfo Image { get; } = image;
+    public FlashProgress? Live { get; set; }
+}
+
 /// <summary>
 /// Flash image: writes a disk image byte for byte to a removable drive through the elevated helper, which then reads it
 /// back and compares SHA-256. The image is inspected here first (size, hybrid ISO, partition table); the helper repeats
@@ -23,12 +31,9 @@ public enum HashCheckState { None, Running, Match, Mismatch, Invalid, Failed }
 /// </summary>
 public sealed partial class FlashViewModel : PageViewModel
 {
-    private const int MaxLogLines = 300;
-
-    private CancellationTokenSource? _runCts;
+    private CancellationTokenSource? _prepareCts;
     private CancellationTokenSource? _hashCts;
-    private FlashProgress? _live;
-    private FlashResult? _result;
+    private string? _ownError;
     private ImageException? _imageException;
     private string? _imageReadError;
     private string? _actualHash;
@@ -40,7 +45,17 @@ public sealed partial class FlashViewModel : PageViewModel
         Picker.SelectionChanged += OnPickerChanged;
         Confirm = new DestructiveConfirmViewModel();
         Confirm.PropertyChanged += OnConfirmChanged;
+        if (Services.Tasks.Latest(Kind) is { Data: FlashRun run } task)
+        {
+            // Reopened during (or after) a run: show its image, progress and result again.
+            Image = run.Image;
+            AttachTask(task);
+        }
     }
+
+    private FlashProgress? LiveProgress => RunTask is { IsRunning: true, Data: FlashRun run } ? run.Live : null;
+
+    private FlashResult? FinishedResult => RunTask is { State: TaskState.Succeeded } t ? t.Result as FlashResult : null;
 
     protected override string TitleKey => "Tools_FlashTitle";
 
@@ -53,7 +68,9 @@ public sealed partial class FlashViewModel : PageViewModel
     public DestructiveConfirmViewModel Confirm { get; }
 
     /// <summary>Lines the helper logged during the current run.</summary>
-    public ObservableCollection<string> Log { get; } = [];
+    public ObservableCollection<string> Log => RunTask?.Log ?? NoLog;
+
+    private static ObservableCollection<string> NoLog { get; } = [];
 
     // ---- Image -------------------------------------------------------------------------------------------------------
 
@@ -126,8 +143,8 @@ public sealed partial class FlashViewModel : PageViewModel
         Image = null;
         _imageException = null;
         _imageReadError = null;
-        _result = null;
-        Error = null;
+        AttachTask(null);
+        SetOwnError(null);
         HashState = HashCheckState.None;
         IsInspecting = true;
         RaiseImage();
@@ -267,35 +284,35 @@ public sealed partial class FlashViewModel : PageViewModel
 
     // ---- Run ---------------------------------------------------------------------------------------------------------
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsIdle), nameof(ShowProgress))]
-    [NotifyCanExecuteChangedFor(nameof(FlashCommand), nameof(CancelCommand), nameof(CheckHashCommand))]
-    public partial bool IsRunning { get; private set; }
+    /// <summary>A flash task runs (also one started before this page was opened).</summary>
+    public bool IsRunning => RunTask?.IsRunning == true;
 
     public bool IsIdle => !IsRunning;
 
     /// <summary>0–100: writing is the first half, verifying the second.</summary>
-    [ObservableProperty]
-    public partial double Progress { get; private set; }
+    public double Progress => RunTask switch
+    {
+        { State: TaskState.Succeeded } => 100,
+        { } t => 100 * (t.Progress ?? 0),
+        null => 0,
+    };
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasError))]
-    public partial string? Error { get; private set; }
+    public string? Error => _ownError ?? RunTask?.Error;
 
     public bool HasError => !string.IsNullOrEmpty(Error);
 
     public bool ShowProgress => IsRunning || Log.Count > 0;
 
-    public string Status => _live is { } p ? Describe(p) : IsRunning ? L["Flash_Starting"] : _result is not null ? ResultTitle : "";
+    public string Status => LiveProgress is { } p ? Describe(p) : IsRunning ? L["Flash_Starting"] : FinishedResult is not null ? ResultTitle : "";
 
-    public bool HasResult => _result is not null;
-    public bool ResultVerified => _result is { Match: true, DryRun: false };
-    public bool ResultIsDryRun => _result is { DryRun: true };
-    public string ResultTitle => _result is { DryRun: true } ? L["Flash_DryRunDone"] : L["Flash_Verified"];
-    public string ResultBytes => _result is { } r ? $"{Fmt.Bytes(r.DryRun ? r.ImageBytes : r.BytesWritten)} ({Fmt.Number(r.DryRun ? r.ImageBytes : r.BytesWritten)} B)" : Fmt.Missing;
-    public string ResultDuration => _result is { } r ? TimeSpan.FromSeconds(Math.Round(r.DurationSeconds)).ToString(@"h\:mm\:ss", CultureInfo.InvariantCulture) : Fmt.Missing;
-    public string ResultSource => Fmt.Text(_result?.SourceSha256);
-    public string ResultReadBack => Fmt.Text(_result?.ReadBackSha256);
+    public bool HasResult => FinishedResult is not null;
+    public bool ResultVerified => FinishedResult is { Match: true, DryRun: false };
+    public bool ResultIsDryRun => FinishedResult is { DryRun: true };
+    public string ResultTitle => FinishedResult is { DryRun: true } ? L["Flash_DryRunDone"] : L["Flash_Verified"];
+    public string ResultBytes => FinishedResult is { } r ? $"{Fmt.Bytes(r.DryRun ? r.ImageBytes : r.BytesWritten)} ({Fmt.Number(r.DryRun ? r.ImageBytes : r.BytesWritten)} B)" : Fmt.Missing;
+    public string ResultDuration => FinishedResult is { } r ? TimeSpan.FromSeconds(Math.Round(r.DurationSeconds)).ToString(@"h\:mm\:ss", CultureInfo.InvariantCulture) : Fmt.Missing;
+    public string ResultSource => Fmt.Text(FinishedResult?.SourceSha256);
+    public string ResultReadBack => Fmt.Text(FinishedResult?.ReadBackSha256);
 
     private bool CanFlash => Image is not null && !IsInspecting && !IsRunning && !_preparing && !IsHashing && !Confirm.IsOpen
         && Picker.SelectedAllowed is not null && !HasBlocker;
@@ -310,13 +327,12 @@ public sealed partial class FlashViewModel : PageViewModel
 
         _preparing = true;
         FlashCommand.NotifyCanExecuteChanged();
-        Error = null;
-        _result = null;
-        _live = null;
-        RaiseRun();
-        _runCts?.Dispose();
-        _runCts = new CancellationTokenSource();
-        var token = _runCts.Token;
+        SetOwnError(null);
+        AttachTask(null);
+        _prepareCts?.Dispose();
+        _prepareCts = new CancellationTokenSource();
+        var token = _prepareCts.Token;
+        AppTask? task = null;
         try
         {
             // Re-read the disk before asking, so the confirmation describes the drive as it is now.
@@ -344,43 +360,36 @@ public sealed partial class FlashViewModel : PageViewModel
             var payload = new FlashPayload(choice.Identity, Picker.Advanced, image.Path, image.Format, image.ZipEntry, image.ImageSize);
             if (FlashChecks.Validate(payload) is { } invalid)
             {
-                Error = invalid;
+                SetOwnError(invalid);
                 return;
             }
 
-            Log.Clear();
-            Progress = 0;
-            IsRunning = true;
-            RaiseRun();
-            var progress = new Progress<HelperProgress>(OnHelperProgress);
-            var json = await HelperRunner.RunAsync(Services, HelperCommands.FlashImage,
-                JsonSerializer.SerializeToElement(payload, FlashJsonContext.Default.FlashPayload), progress, token);
-            _result = json?.Deserialize(FlashJsonContext.Default.FlashResult);
-            if (_result is null)
-            {
-                Error = L.Format("Helper_Failed", "no result");
-            }
-            else
-            {
-                Progress = 100;
-            }
+            // Confirmed and re-checked: the write runs as an app task and keeps going if the user opens another page.
+            task = StartTask($"{ImageName} -> {choice.Title} ({choice.Size})", (t, ct) => RunAsync(Services, t, payload, ct),
+                new FlashRun(image), destructive: true);
         }
         catch (OperationCanceledException)
         {
-            Error = IsRunning ? L["Flash_CancelledNote"] : null;
         }
         catch (Exception ex)
         {
-            Error = HelperRunner.Describe(ex);
+            SetOwnError(HelperRunner.Describe(ex));
         }
         finally
         {
             _preparing = false;
-            _live = null;
-            IsRunning = false;
+            _prepareCts?.Dispose();
+            _prepareCts = null;
             RaiseRun();
             FlashCommand.NotifyCanExecuteChanged();
         }
+
+        if (task is null)
+        {
+            return;
+        }
+
+        await task.Completion;
 
         // Volumes changed (or vanished); show the drive as it is now.
         try
@@ -393,8 +402,68 @@ public sealed partial class FlashViewModel : PageViewModel
         }
     }
 
+    /// <summary>The helper run, on the thread pool; reports only through the task.</summary>
+    private static async Task RunAsync(AppServices services, AppTask task, FlashPayload payload, CancellationToken token)
+    {
+        task.SetProgress(0, L["Flash_Starting"]);
+        var progress = task.CreateProgress<HelperProgress>(p =>
+        {
+            // Log lines may arrive just after the result; keep them. Progress only matters while running.
+            if (p.IsLog)
+            {
+                task.AddLog(p.Text);
+                return;
+            }
+
+            if (task.Data is not FlashRun run || !task.IsRunning)
+            {
+                return;
+            }
+
+            run.Live = FlashProgress.FromWire(p.Text) ?? run.Live;
+            task.SetProgress(p.Fraction ?? task.Progress, run.Live is { } live ? Describe(live) : null);
+        });
+
+        try
+        {
+            var json = await HelperRunner.RunAsync(services, HelperCommands.FlashImage,
+                JsonSerializer.SerializeToElement(payload, FlashJsonContext.Default.FlashPayload), progress, token).ConfigureAwait(false);
+            var result = json?.Deserialize(FlashJsonContext.Default.FlashResult);
+            if (result is null)
+            {
+                task.Fail(L.Format("Helper_Failed", "no result"));
+                return;
+            }
+
+            task.SetProgress(1);
+            task.SetResult(result, result.DryRun
+                ? L["Flash_DryRunDone"]
+                : L.Format("Tasks_SummaryFlash", L["Flash_Verified"], Fmt.Bytes(result.BytesWritten)));
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            task.Fail(L["Flash_CancelledNote"]);
+            throw;
+        }
+        catch (Exception ex)
+        {
+            task.Fail(HelperRunner.Describe(ex));
+        }
+        finally
+        {
+            task.Post(() =>
+            {
+                if (task.Data is FlashRun run)
+                {
+                    run.Live = null;
+                }
+            });
+        }
+    }
+
+    /// <summary>Cancels the flash task (also one started before this page was opened).</summary>
     [RelayCommand(CanExecute = nameof(IsRunning))]
-    private void Cancel() => _runCts?.Cancel();
+    private void Cancel() => RunTask?.Cancel();
 
     /// <summary>Reads the disk list again; null (with <see cref="Error"/> set) if the drive changed or no longer fits.</summary>
     private async Task<DiskInfo?> RecheckAsync(DiskChoice choice, FlashImageInfo image, CancellationToken token)
@@ -402,51 +471,18 @@ public sealed partial class FlashViewModel : PageViewModel
         var current = await Picker.RereadSelectedAsync(token);
         if (IdentityCheck.Compare(choice.Identity, current).Count > 0 || current is null)
         {
-            Error = L["Flash_DiskChanged"];
+            SetOwnError(L["Flash_DiskChanged"]);
             await Picker.RefreshAsync(token);
             return null;
         }
 
         if (BlockerFor(image, current) is { } blocked)
         {
-            Error = blocked;
+            SetOwnError(blocked);
             return null;
         }
 
         return current;
-    }
-
-    private void OnHelperProgress(HelperProgress p)
-    {
-        // Log lines may arrive just after the result; keep them. Progress only matters while running.
-        if (p.IsLog)
-        {
-            if (!string.IsNullOrWhiteSpace(p.Text))
-            {
-                if (Log.Count >= MaxLogLines)
-                {
-                    Log.RemoveAt(0);
-                }
-
-                Log.Add(p.Text);
-                OnPropertyChanged(nameof(ShowProgress));
-            }
-
-            return;
-        }
-
-        if (!IsRunning)
-        {
-            return;
-        }
-
-        if (p.Fraction is { } f)
-        {
-            Progress = Math.Clamp(f, 0, 1) * 100;
-        }
-
-        _live = FlashProgress.FromWire(p.Text) ?? _live;
-        OnPropertyChanged(nameof(Status));
     }
 
     private static string Describe(FlashProgress p)
@@ -479,7 +515,7 @@ public sealed partial class FlashViewModel : PageViewModel
         Picker.SelectionChanged -= OnPickerChanged;
         Confirm.PropertyChanged -= OnConfirmChanged;
         Confirm.Cancel();
-        _runCts?.Cancel();
+        _prepareCts?.Cancel(); // only the confirmation step; a started flash keeps running as a task
         _hashCts?.Cancel();
     }
 
@@ -512,6 +548,27 @@ public sealed partial class FlashViewModel : PageViewModel
         OnPropertyChanged(nameof(HasBlocker));
         OnPropertyChanged(nameof(Summary));
         FlashCommand.NotifyCanExecuteChanged();
+    }
+
+    protected override void OnTaskChanged()
+    {
+        OnPropertyChanged(nameof(IsRunning));
+        OnPropertyChanged(nameof(IsIdle));
+        OnPropertyChanged(nameof(Progress));
+        OnPropertyChanged(nameof(Error));
+        OnPropertyChanged(nameof(HasError));
+        OnPropertyChanged(nameof(Log));
+        FlashCommand.NotifyCanExecuteChanged();
+        CancelCommand.NotifyCanExecuteChanged();
+        CheckHashCommand.NotifyCanExecuteChanged();
+        RaiseRun();
+    }
+
+    private void SetOwnError(string? error)
+    {
+        _ownError = error;
+        OnPropertyChanged(nameof(Error));
+        OnPropertyChanged(nameof(HasError));
     }
 
     private void RaiseRun()

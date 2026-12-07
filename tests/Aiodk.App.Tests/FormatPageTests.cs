@@ -43,6 +43,7 @@ public sealed class FormatPageTests
     {
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             TestAppBuilder.Services.SetLanguage("en");
             var vm = new MainViewModel(TestAppBuilder.Services);
             var window = new MainWindow { DataContext = vm, Width = 1200, Height = 900 };
@@ -85,6 +86,7 @@ public sealed class FormatPageTests
     {
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             TestAppBuilder.Services.SetLanguage("en");
             using var page = new FormatViewModel(TestAppBuilder.Services);
             page.SetActive(true);
@@ -118,6 +120,7 @@ public sealed class FormatPageTests
     {
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             TestAppBuilder.Services.SetLanguage("en");
             var backend = TestAppBuilder.Backend;
             var previous = backend.Helper;
@@ -167,6 +170,7 @@ public sealed class FormatPageTests
     {
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             TestAppBuilder.Services.SetLanguage("en");
             var backend = TestAppBuilder.Backend;
             var previous = backend.Helper;
@@ -231,6 +235,7 @@ public sealed class FormatPageTests
     {
         Ui.Run(() =>
         {
+            TestAppBuilder.Services.Tasks.ClearFinished(); // no task left over from another test
             TestAppBuilder.Services.SetLanguage("en");
             var backend = TestAppBuilder.Backend;
             var previous = backend.Helper;

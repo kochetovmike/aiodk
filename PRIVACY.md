@@ -62,6 +62,8 @@ None. No analytics, no crash reporting, no usage statistics.
 | File | Contents |
 | --- | --- |
 | `settings.json` | Theme and language. The portable exe stores it next to `aiodk.exe` (or in `%APPDATA%\aiodk\` if that folder is read-only); the installed app always uses `%APPDATA%\aiodk\`. |
+| `history.json` | Short summaries of the last 100 tests and tool runs: tool, target name, start and end time, result line. No logs or measurements. In `%LOCALAPPDATA%\aiodk\` (portable: next to `settings.json`). Never sent anywhere; **Clear history** deletes it. |
+| `audit.log` | One line per format, flash and cleanup step, in `%LOCALAPPDATA%\aiodk\` (see Storage tools above). |
 | Exported reports | Only where you save them. They contain hardware details such as disk serial numbers and machine name; review them before sharing. |
 
 Exported reports are never uploaded. If you attach one to a bug report, you choose what to share.

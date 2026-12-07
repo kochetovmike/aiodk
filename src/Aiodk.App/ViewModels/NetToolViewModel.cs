@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Net.Sockets;
 using Aiodk.App.Localization;
 using Aiodk.App.Services;
+using Aiodk.App.Tasks;
 using Aiodk.Core.Network;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -17,6 +18,15 @@ public sealed record NetRow(string C1, string C2, string C3, string C4, Tone Ton
     public bool IsMuted => Tone == Tone.Muted;
 }
 
+/// <summary>Rows and summary of one network tool task (changed on the UI thread only).</summary>
+internal sealed class NetRun(string host, decimal? port)
+{
+    public string Host { get; } = host;
+    public decimal? Port { get; } = port;
+    public ObservableCollection<NetRow> Rows { get; } = [];
+    public Func<string>? Summary { get; set; }
+}
+
 /// <summary>
 /// Ping, Traceroute, DNS lookup and Port check share one page layout: a host field (plus a port for Port check),
 /// Start/Stop, a result table and a summary line. No admin rights needed; traffic goes only to the host entered,
@@ -25,13 +35,24 @@ public sealed record NetRow(string C1, string C2, string C3, string C4, Tone Ton
 public sealed partial class NetToolViewModel : PageViewModel
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(2);
-    private CancellationTokenSource? _runCts;
-    private Func<string>? _summary;
+    private static readonly ObservableCollection<NetRow> NoRows = [];
+    private string? _ownError;
 
     public NetToolViewModel(AppServices services, PageKind kind) : base(services, kind)
     {
         Host = kind is PageKind.DnsLookup or PageKind.PortCheck ? "github.com" : "1.1.1.1";
+        if (Services.Tasks.Latest(kind) is { Data: NetRun run } task)
+        {
+            // Reopened during (or after) a run: show its host and rows again.
+            Host = run.Host;
+            Port = run.Port;
+            AttachTask(task);
+        }
     }
+
+    private NetRun? Run => RunTask?.Data as NetRun;
+
+    private Func<string>? SummaryText => Run?.Summary;
 
     protected override string TitleKey => Kind switch
     {
@@ -53,26 +74,21 @@ public sealed partial class NetToolViewModel : PageViewModel
     [ObservableProperty]
     public partial decimal? Port { get; set; } = 443;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsIdle))]
-    [NotifyCanExecuteChangedFor(nameof(StartCommand), nameof(StopCommand))]
-    public partial bool IsRunning { get; set; }
+    public bool IsRunning => RunTask?.IsRunning == true;
 
     public bool IsIdle => !IsRunning;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasError))]
-    public partial string? Error { get; set; }
+    public string? Error => _ownError ?? RunTask?.Error;
 
     public bool HasError => !string.IsNullOrEmpty(Error);
 
-    public ObservableCollection<NetRow> Rows { get; } = [];
+    public ObservableCollection<NetRow> Rows => Run?.Rows ?? NoRows;
 
     public bool HasRows => Rows.Count > 0;
 
-    public string Summary => _summary?.Invoke() ?? string.Empty;
+    public string Summary => SummaryText?.Invoke() ?? string.Empty;
 
-    public bool HasSummary => _summary is not null;
+    public bool HasSummary => SummaryText is not null;
 
     public string H1 => Headers[0];
     public string H2 => Headers[1];
@@ -92,71 +108,83 @@ public sealed partial class NetToolViewModel : PageViewModel
     [RelayCommand(CanExecute = nameof(IsIdle))]
     private async Task StartAsync()
     {
-        Error = null;
-        Rows.Clear();
-        SetSummary(null);
+        SetOwnError(null);
+        AttachTask(null);
         if (!NetDiagnostics.TryNormalizeHost(Host, out var host))
         {
-            Error = L["Net_BadHost"];
+            SetOwnError(L["Net_BadHost"]);
             return;
         }
 
         Host = host;
-        _runCts = new CancellationTokenSource();
-        var ct = _runCts.Token;
-        IsRunning = true;
+        var port = 0;
+        if (Kind == PageKind.PortCheck)
+        {
+            if (Port is not { } p || p < 1 || p > 65535 || p != decimal.Truncate(p))
+            {
+                SetOwnError(L["Net_BadPort"]);
+                return;
+            }
+
+            port = (int)p;
+        }
+
+        var kind = Kind;
+        var title = kind == PageKind.PortCheck ? $"{host}:{port}" : host;
+        var task = StartTask(title, (t, ct) => RunAsync(t, kind, host, port, ct), new NetRun(host, Port));
+        await task.Completion;
+    }
+
+    /// <summary>The tool run, on the thread pool; rows and summary go to the task.</summary>
+    private static async Task RunAsync(AppTask task, PageKind kind, string host, int port, CancellationToken ct)
+    {
         try
         {
-            switch (Kind)
+            switch (kind)
             {
                 case PageKind.Ping:
-                    await RunPingAsync(host, ct);
+                    await RunPingAsync(task, host, ct).ConfigureAwait(false);
                     break;
                 case PageKind.Traceroute:
-                    await RunTraceAsync(host, ct);
+                    await RunTraceAsync(task, host, ct).ConfigureAwait(false);
                     break;
                 case PageKind.DnsLookup:
-                    await RunDnsAsync(host, ct);
+                    await RunDnsAsync(task, host, ct).ConfigureAwait(false);
                     break;
                 default:
-                    await RunPortAsync(host, ct);
+                    await RunPortAsync(task, host, port, ct).ConfigureAwait(false);
                     break;
             }
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
-            SetSummary(() => L["Net_Stopped"]);
+            SetSummary(task, () => L["Net_Stopped"]);
+            throw;
         }
         catch (SocketException ex)
         {
-            Error = ex.SocketErrorCode is SocketError.HostNotFound or SocketError.NoData or SocketError.TryAgain
+            task.Fail(ex.SocketErrorCode is SocketError.HostNotFound or SocketError.NoData or SocketError.TryAgain
                 ? L.Format("Net_NotFound", host)
-                : L.Format("Net_Failed", ex.Message);
+                : L.Format("Net_Failed", ex.Message));
         }
         catch (Exception ex) when (ex is System.Net.NetworkInformation.PingException or InvalidOperationException or IOException)
         {
-            Error = L.Format("Net_Failed", (ex.InnerException ?? ex).Message);
-        }
-        finally
-        {
-            IsRunning = false;
-            _runCts?.Dispose();
-            _runCts = null;
-            OnPropertyChanged(nameof(HasRows));
+            task.Fail(L.Format("Net_Failed", (ex.InnerException ?? ex).Message));
         }
     }
 
+    /// <summary>Stops the run (also one started before this page was opened).</summary>
     [RelayCommand(CanExecute = nameof(IsRunning))]
-    private void Stop() => _runCts?.Cancel();
+    private void Stop() => RunTask?.Cancel();
 
-    private async Task RunPingAsync(string host, CancellationToken ct)
+    private static async Task RunPingAsync(AppTask task, string host, CancellationToken ct)
     {
-        var target = await NetDiagnostics.ResolveAsync(host, ct);
+        var target = await NetDiagnostics.ResolveAsync(host, ct).ConfigureAwait(false);
         var replies = new List<PingReply>();
         await foreach (var r in NetDiagnostics.PingAsync(target, 4, Timeout, TimeSpan.FromSeconds(1), ct))
         {
             replies.Add(r);
-            AddRow(new NetRow(
+            AddRow(task, new NetRow(
                 r.Sequence.ToString(L.Culture),
                 r.Outcome switch
                 {
@@ -171,21 +199,21 @@ public sealed partial class NetToolViewModel : PageViewModel
         }
 
         var s = NetDiagnostics.Summarize(replies);
-        SetSummary(() => s.Received == 0
+        SetSummary(task, () => s.Received == 0
             ? L.Format("Net_PingSummaryNone", s.Sent, target)
             : L.Format("Net_PingSummary", s.Sent, s.Received, s.LossPercent, Fmt.Ms(s.MinMs), Fmt.Ms(s.AvgMs), Fmt.Ms(s.MaxMs), target));
     }
 
-    private async Task RunTraceAsync(string host, CancellationToken ct)
+    private static async Task RunTraceAsync(AppTask task, string host, CancellationToken ct)
     {
-        var target = await NetDiagnostics.ResolveAsync(host, ct);
+        var target = await NetDiagnostics.ResolveAsync(host, ct).ConfigureAwait(false);
         var reached = false;
         var hops = 0;
         await foreach (var hop in NetDiagnostics.TraceRouteAsync(target, 30, Timeout, ct))
         {
             hops = hop.Hop;
             reached = hop.ReachedTarget;
-            AddRow(new NetRow(
+            AddRow(task, new NetRow(
                 hop.Hop.ToString(L.Culture),
                 hop.Address ?? L["Net_NoAnswer"],
                 hop.RoundTripMs is { } ms ? Fmt.Ms(ms) : Fmt.Missing,
@@ -193,32 +221,25 @@ public sealed partial class NetToolViewModel : PageViewModel
                 hop.Address is null ? Tone.Muted : Tone.Normal));
         }
 
-        SetSummary(() => reached ? L.Format("Net_TraceReached", target, hops) : L.Format("Net_TraceNotReached", target, hops));
+        SetSummary(task, () => reached ? L.Format("Net_TraceReached", target, hops) : L.Format("Net_TraceNotReached", target, hops));
     }
 
-    private async Task RunDnsAsync(string host, CancellationToken ct)
+    private static async Task RunDnsAsync(AppTask task, string host, CancellationToken ct)
     {
-        var answers = await NetDiagnostics.LookupAsync(host, ct);
+        var answers = await NetDiagnostics.LookupAsync(host, ct).ConfigureAwait(false);
         foreach (var a in answers)
         {
-            AddRow(new NetRow(a.Type, a.Value, string.Empty, string.Empty));
+            AddRow(task, new NetRow(a.Type, a.Value, string.Empty, string.Empty));
         }
 
         var servers = NetworkAdapterReader.Read().Where(n => n.IsUp).SelectMany(n => n.DnsServers).Distinct().ToList();
-        SetSummary(() => L.Format("Net_DnsSummary", answers.Count, servers.Count == 0 ? Fmt.Missing : string.Join(", ", servers)));
+        SetSummary(task, () => L.Format("Net_DnsSummary", answers.Count, servers.Count == 0 ? Fmt.Missing : string.Join(", ", servers)));
     }
 
-    private async Task RunPortAsync(string host, CancellationToken ct)
+    private static async Task RunPortAsync(AppTask task, string host, int port, CancellationToken ct)
     {
-        if (Port is not { } p || p < 1 || p > 65535 || p != decimal.Truncate(p))
-        {
-            Error = L["Net_BadPort"];
-            return;
-        }
-
-        var port = (int)p;
-        var target = await NetDiagnostics.ResolveAsync(host, ct);
-        var r = await NetDiagnostics.CheckPortAsync(target, port, TimeSpan.FromSeconds(4), ct);
+        var target = await NetDiagnostics.ResolveAsync(host, ct).ConfigureAwait(false);
+        var r = await NetDiagnostics.CheckPortAsync(target, port, TimeSpan.FromSeconds(4), ct).ConfigureAwait(false);
         var (stateKey, tone) = r.State switch
         {
             PortState.Open => ("Net_PortOpen", Tone.Success),
@@ -226,21 +247,45 @@ public sealed partial class NetToolViewModel : PageViewModel
             PortState.TimedOut => ("Net_PortTimedOut", Tone.Warning),
             _ => ("Net_PortUnreachable", Tone.Danger),
         };
-        AddRow(new NetRow(r.Address, port.ToString(L.Culture), L[stateKey], Fmt.Ms(r.ElapsedMs), tone));
-        SetSummary(() => L.Format(stateKey + "Summary", host, port));
+        AddRow(task, new NetRow(r.Address, port.ToString(L.Culture), L[stateKey], Fmt.Ms(r.ElapsedMs), tone));
+        SetSummary(task, () => L.Format(stateKey + "Summary", host, port));
     }
 
-    private void AddRow(NetRow row)
+    private static void AddRow(AppTask task, NetRow row) => task.Post(() => (task.Data as NetRun)?.Rows.Add(row));
+
+    /// <summary>Shows the summary on the page; History keeps the text in the language of the moment.</summary>
+    private static void SetSummary(AppTask task, Func<string> summary)
     {
-        Rows.Add(row);
-        OnPropertyChanged(nameof(HasRows));
+        task.Post(() =>
+        {
+            if (task.Data is NetRun run)
+            {
+                run.Summary = summary;
+            }
+        });
+        task.SetSummary(summary());
     }
 
-    private void SetSummary(Func<string>? summary)
+    protected override void OnTaskChanged()
     {
-        _summary = summary;
-        OnPropertyChanged(nameof(Summary));
-        OnPropertyChanged(nameof(HasSummary));
+        foreach (var name in new[]
+                 {
+                     nameof(IsRunning), nameof(IsIdle), nameof(Error), nameof(HasError), nameof(Rows), nameof(HasRows), nameof(Summary),
+                     nameof(HasSummary),
+                 })
+        {
+            OnPropertyChanged(name);
+        }
+
+        StartCommand.NotifyCanExecuteChanged();
+        StopCommand.NotifyCanExecuteChanged();
+    }
+
+    private void SetOwnError(string? error)
+    {
+        _ownError = error;
+        OnPropertyChanged(nameof(Error));
+        OnPropertyChanged(nameof(HasError));
     }
 
     protected override void Relocalize()
@@ -251,6 +296,4 @@ public sealed partial class NetToolViewModel : PageViewModel
         OnPropertyChanged(nameof(H4));
         OnPropertyChanged(nameof(Summary));
     }
-
-    protected override void DisposeCore() => _runCts?.Cancel();
 }

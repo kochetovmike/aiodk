@@ -208,8 +208,8 @@ public sealed record DeviceCheckOptions
 
     /// <summary>Rough duration in seconds for the start screen (measured on a mid-range laptop).</summary>
     public int EstimatedSeconds =>
-        (ReadOnlyChecks ? 15 : 0)
-        + (DiskSpeedTest ? (int)Math.Ceiling(4 * DiskPassDuration.TotalSeconds) + 4 : 0)
+        (ReadOnlyChecks ? 6 : 0)
+        + (DiskSpeedTest ? (int)Math.Ceiling(4 * DiskPassDuration.TotalSeconds) + 2 : 0)
         + (CpuLoadTest ? (int)Math.Ceiling(CpuLoadDuration.TotalSeconds) + 3 : 0);
 }
 

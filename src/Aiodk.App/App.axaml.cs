@@ -40,7 +40,12 @@ public sealed class App : Application
             var window = new MainWindow { DataContext = main };
             Services.FileSaver = new StorageProviderFileSaver(window);
             desktop.MainWindow = window;
-            desktop.ShutdownRequested += (_, _) => main.Dispose();
+            desktop.ShutdownRequested += (_, _) =>
+            {
+                Services.Tasks.CancelAll(); // the user confirmed (or Windows is shutting down): stop cleanly
+                main.Dispose();
+            };
+            desktop.Exit += (_, _) => Services.Tasks.CancelAll();
 
             // Leftover installers from earlier in-app updates; local only, in the background, failures ignored.
             _ = Task.Run(() => Aiodk.Core.Updates.UpdateLeftovers.Sweep(Path.GetTempPath(), DateTime.UtcNow));

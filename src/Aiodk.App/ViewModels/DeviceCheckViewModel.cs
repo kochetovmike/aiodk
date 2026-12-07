@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using Aiodk.App.Localization;
 using Aiodk.App.Services;
+using Aiodk.App.Tasks;
+using Aiodk.Core.Abstractions;
 using Aiodk.Core.DeviceCheck;
 using Aiodk.Core.Reports;
 using Avalonia.Input;
@@ -39,6 +41,18 @@ public sealed partial class KeyCapViewModel(PhysicalKey key, string label, doubl
 
     [ObservableProperty]
     public partial bool IsPressed { get; set; }
+}
+
+/// <summary>Live state of a device check task, owned by the task and changed only on the UI thread (through AppTask.Post).</summary>
+internal sealed class DeviceCheckRun
+{
+    public List<DeviceCheckItem> Items { get; } = [];
+    public DeviceCheckStep? Step { get; set; }
+    public double Fraction { get; set; }
+    public CpuLoadSample? Sample { get; set; }
+
+    /// <summary>Checks by hand, kept with the run so they survive leaving and reopening the page.</summary>
+    public Dictionary<string, ManualResult> Manual { get; } = new(StringComparer.Ordinal);
 }
 
 /// <summary>A result group (Battery, Storage, ...).</summary>
@@ -105,14 +119,22 @@ public sealed partial class ManualCheckViewModel : ObservableObject
 /// </summary>
 public sealed partial class DeviceCheckViewModel : PageViewModel
 {
-    private CancellationTokenSource? _runCts;
     private DeviceCheckReport? _report;
-    private DeviceCheckStep? _step;
 
     public DeviceCheckViewModel(AppServices services) : base(services, PageKind.DeviceCheck)
     {
         ManualChecks = [.. DeviceCheckRules.ManualIds.Select(id => new ManualCheckViewModel(id, OnManualChanged))];
         KeyboardRows = BuildKeyboard();
+        if (Services.Tasks.Latest(Kind) is { Data: DeviceCheckRun run } task)
+        {
+            // Reopened during or after a run: show its live progress or result, and the checks by hand made so far.
+            foreach (var m in ManualChecks)
+            {
+                m.Result = run.Manual.GetValueOrDefault(m.Id);
+            }
+
+            AttachTask(task);
+        }
     }
 
     protected override string TitleKey => "Nav_DeviceCheck";
@@ -193,12 +215,11 @@ public sealed partial class DeviceCheckViewModel : PageViewModel
         DiskRoot = DiskRoot,
     };
 
-    // ---- Run state ------------------------------------------------------------------------------
+    // ---- Run state (owned by the app task, so leaving the page doesn't stop the check) -------
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsIdle), nameof(ShowStart), nameof(ShowResults))]
-    [NotifyCanExecuteChangedFor(nameof(StartCommand), nameof(CancelCommand), nameof(NewCheckCommand))]
-    public partial bool IsRunning { get; set; }
+    private DeviceCheckRun? Run => RunTask?.Data as DeviceCheckRun;
+
+    public bool IsRunning => RunTask?.IsRunning == true;
 
     public bool IsIdle => !IsRunning;
 
@@ -208,111 +229,104 @@ public sealed partial class DeviceCheckViewModel : PageViewModel
     public bool ShowResults => !IsRunning && _report is not null;
 
     /// <summary>0-100.</summary>
-    [ObservableProperty]
-    public partial double Progress { get; set; }
+    public double Progress => RunTask is { State: TaskState.Succeeded } ? 100 : 100 * (Run?.Fraction ?? 0);
 
-    public string StepText => _step is { } s && IsRunning ? L["Check_Step_" + s] : string.Empty;
+    public string StepText => Run?.Step is { } s && IsRunning ? L["Check_Step_" + s] : string.Empty;
 
     /// <summary>Latest CPU load sample while the load test runs ("Load 100 %, clock 87 % of base, 78 °C").</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasLiveSample))]
-    public partial string? LiveSample { get; set; }
+    public string? LiveSample => Run?.Sample is { } s
+        ? L.Format("Check_LiveSample", Fmt.Percent(s.LoadPercent), Fmt.Percent(s.PerformancePercent),
+            s.TemperatureCelsius is { } t ? t.ToString("0", L.Culture) + " °C" : Fmt.Missing)
+        : null;
 
     public bool HasLiveSample => IsRunning && !string.IsNullOrEmpty(LiveSample);
 
-    /// <summary>Items as they finish during a run, newest last.</summary>
+    /// <summary>Items as they finish during a run, in check order.</summary>
     public ObservableCollection<CheckItemViewModel> LiveItems { get; } = [];
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasError))]
-    public partial string? Error { get; set; }
+    public string? Error => RunTask is { State: TaskState.Failed } t ? L.Format("Check_Failed", t.Error ?? string.Empty) : null;
 
     public bool HasError => !string.IsNullOrEmpty(Error);
 
     private bool CanStart => !IsRunning && (IncludeReadOnly || IncludeDiskSpeed || IncludeCpuLoad);
 
-    /// <summary>
-    /// Runs the check with the chosen options. Kept in one method so it can later move into an app-level task unchanged:
-    /// everything it touches goes through <see cref="DeviceCheckRunner"/>, its progress and the cancellation token.
-    /// </summary>
     [RelayCommand(CanExecute = nameof(CanStart))]
     private async Task StartAsync()
     {
-        var cts = _runCts = new CancellationTokenSource();
-        var token = cts.Token;
-        var options = BuildOptions();
-        var runner = new DeviceCheckRunner(Services.Backend) { CpuLoadThreads = CpuThreads };
-        var progress = new Progress<DeviceCheckProgress>(p =>
+        var run = new DeviceCheckRun();
+        foreach (var m in ManualChecks)
         {
-            if (token.IsCancellationRequested || !ReferenceEquals(_runCts, cts))
-            {
-                return;
-            }
+            run.Manual[m.Id] = m.Result;
+        }
 
-            Progress = 100 * p.Fraction;
-            _step = p.Step;
-            foreach (var item in p.NewItems)
-            {
-                LiveItems.Add(new CheckItemViewModel(item));
-            }
+        var options = BuildOptions();
+        var backend = Services.Backend;
+        var threads = CpuThreads;
+        var task = StartTask(L["Nav_DeviceCheck"], (t, ct) => RunAsync(t, run, backend, options, threads, ct), run);
+        await task.Completion;
+    }
 
+    /// <summary>The whole check, on the thread pool; reports only through the task.</summary>
+    private static async Task RunAsync(AppTask task, DeviceCheckRun run, IPlatformBackend backend, DeviceCheckOptions options,
+        int? threads, CancellationToken token)
+    {
+        var progress = task.CreateProgress<DeviceCheckProgress>(p =>
+        {
+            run.Fraction = p.Fraction;
+            run.Step = p.Step;
+            run.Items.AddRange(p.NewItems);
             if (p.CpuSample is { Seconds: > 0 } s)
             {
-                LiveSample = L.Format("Check_LiveSample", Fmt.Percent(s.LoadPercent), Fmt.Percent(s.PerformancePercent),
-                    s.TemperatureCelsius is { } t ? t.ToString("0", L.Culture) + " °C" : Fmt.Missing);
+                run.Sample = s;
             }
 
-            OnPropertyChanged(nameof(StepText));
+            task.SetProgress(p.Fraction, L["Check_Step_" + p.Step]);
         });
-
-        Error = null;
-        LiveSample = null;
-        LiveItems.Clear();
-        Progress = 0;
-        _step = null;
-        SetReport(null);
-        IsRunning = true;
-        try
-        {
-            var report = await Task.Run(() => runner.RunAsync(options, progress, token), token);
-            Progress = 100;
-            SetReport(report);
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
-        {
-            Progress = 0;
-            ShowNotice(L["Check_Cancelled"], isError: false);
-        }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
-        {
-            Progress = 0;
-            Error = L.Format("Check_Failed", ex.Message);
-        }
-        finally
-        {
-            if (ReferenceEquals(_runCts, cts))
-            {
-                _runCts = null;
-            }
-
-            cts.Dispose();
-            IsRunning = false;
-            OnPropertyChanged(nameof(StepText));
-            OnPropertyChanged(nameof(HasLiveSample));
-            NotifyExport();
-        }
+        var report = await new DeviceCheckRunner(backend) { CpuLoadThreads = threads }.RunAsync(options, progress, token).ConfigureAwait(false);
+        task.SetResult(report, L.Format("Check_TaskSummary", report.Summary.Good, report.Summary.Attention, report.Summary.Problem));
     }
 
     [RelayCommand(CanExecute = nameof(IsRunning))]
-    private void Cancel() => _runCts?.Cancel();
+    private void Cancel() => RunTask?.Cancel();
 
-    /// <summary>Back to the start screen (the last result is dropped).</summary>
+    /// <summary>Back to the start screen (the last result stays in History).</summary>
     [RelayCommand(CanExecute = nameof(IsIdle))]
-    private void NewCheck()
+    private void NewCheck() => AttachTask(null);
+
+    protected override void OnTaskChanged()
     {
-        SetReport(null);
-        LiveItems.Clear();
-        Progress = 0;
+        var task = RunTask;
+        _report = task is { State: TaskState.Succeeded } ? task.Result as DeviceCheckReport : null;
+        var items = Run?.Items ?? [];
+        if (LiveItems.Count > items.Count)
+        {
+            LiveItems.Clear();
+        }
+
+        for (var i = LiveItems.Count; i < items.Count; i++)
+        {
+            LiveItems.Add(new CheckItemViewModel(items[i]));
+        }
+
+        if (task is { State: TaskState.Cancelled } && Notice is null)
+        {
+            ShowNotice(L["Check_Cancelled"], isError: false);
+        }
+
+        RebuildResults();
+        foreach (var name in new[]
+                 {
+                     nameof(IsRunning), nameof(IsIdle), nameof(ShowStart), nameof(ShowResults), nameof(Progress), nameof(StepText),
+                     nameof(LiveSample), nameof(HasLiveSample), nameof(Error), nameof(HasError),
+                 })
+        {
+            OnPropertyChanged(name);
+        }
+
+        StartCommand.NotifyCanExecuteChanged();
+        CancelCommand.NotifyCanExecuteChanged();
+        NewCheckCommand.NotifyCanExecuteChanged();
+        NotifyExport();
     }
 
     // ---- Results --------------------------------------------------------------------------------
@@ -347,16 +361,18 @@ public sealed partial class DeviceCheckViewModel : PageViewModel
 
     private DeviceCheckReport? ReportForExport() => Report is { } r ? (HideSerials ? r.WithoutSerialNumbers() : r) : null;
 
-    private void SetReport(DeviceCheckReport? report)
+    private void OnManualChanged()
     {
-        _report = report;
-        RebuildResults();
-        OnPropertyChanged(nameof(ShowStart));
-        OnPropertyChanged(nameof(ShowResults));
-        NotifyExport();
-    }
+        if (Run is { } run)
+        {
+            foreach (var m in ManualChecks)
+            {
+                run.Manual[m.Id] = m.Result;
+            }
+        }
 
-    private void OnManualChanged() => RebuildResults();
+        RebuildResults();
+    }
 
     private void RebuildResults()
     {
@@ -556,9 +572,6 @@ public sealed partial class DeviceCheckViewModel : PageViewModel
         }
     }
 
-    protected override void DisposeCore()
-    {
-        _runCts?.Cancel();
-        Services.Backend.Sound.Stop();
-    }
+    /// <summary>Leaving the page keeps a running check going (it is an app task); only the test tone stops.</summary>
+    protected override void DisposeCore() => Services.Backend.Sound.Stop();
 }

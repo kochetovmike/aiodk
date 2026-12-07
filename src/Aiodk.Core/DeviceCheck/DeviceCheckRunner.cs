@@ -190,89 +190,89 @@ public sealed class DeviceCheckRunner
             switch (step)
             {
                 case DeviceCheckStep.Identity:
-                {
-                    var r = await Probe(Backend.SystemIdentity).ConfigureAwait(false);
-                    return r.IsOk ? DeviceCheckRules.Identity(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Overview, "Model", "Activation");
-                }
-
-                case DeviceCheckStep.Security:
-                {
-                    var r = await Probe(Backend.Security).ConfigureAwait(false);
-                    return r.IsOk ? DeviceCheckRules.Security(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Security, "Tpm", "SecureBoot");
-                }
-
-                case DeviceCheckStep.Processor:
-                {
-                    var r = await Probe(Backend.Cpu).ConfigureAwait(false);
-                    return r.IsOk ? DeviceCheckRules.Cpu(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Overview, "SpecsCpu");
-                }
-
-                case DeviceCheckStep.Memory:
-                {
-                    var r = await Probe(Backend.Memory).ConfigureAwait(false);
-                    return r.IsOk ? DeviceCheckRules.Memory(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Memory, "MemorySize");
-                }
-
-                case DeviceCheckStep.Graphics:
-                {
-                    var r = await Probe(Backend.Gpu).ConfigureAwait(false);
-                    return r.IsOk ? DeviceCheckRules.Gpu(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Graphics, "Gpu");
-                }
-
-                case DeviceCheckStep.Displays:
-                {
-                    var r = await Probe(Backend.Displays).ConfigureAwait(false);
-                    return r.IsOk ? DeviceCheckRules.Displays(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Displays, "Display");
-                }
-
-                case DeviceCheckStep.Battery:
-                {
-                    _battery = await Probe(Backend.Battery).ConfigureAwait(false);
-                    var items = DeviceCheckRules.Battery(_battery).ToList();
-                    if (_battery.IsOk && _battery.Data!.Batteries.Count > 0)
                     {
-                        var history = await Probe(Backend.BatteryHistory).ConfigureAwait(false);
-                        items.Insert(Math.Min(2, items.Count), history.IsOk
-                            ? DeviceCheckRules.BatteryTrend(history.Data!)
-                            : DeviceCheckRules.FromStatus("BatteryTrend", CheckCategory.Battery, history.Status, history.Message));
+                        var r = await Probe(Backend.SystemIdentity).ConfigureAwait(false);
+                        return r.IsOk ? DeviceCheckRules.Identity(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Overview, "Model", "Activation");
                     }
 
-                    return items;
-                }
+                case DeviceCheckStep.Security:
+                    {
+                        var r = await Probe(Backend.Security).ConfigureAwait(false);
+                        return r.IsOk ? DeviceCheckRules.Security(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Security, "Tpm", "SecureBoot");
+                    }
+
+                case DeviceCheckStep.Processor:
+                    {
+                        var r = await Probe(Backend.Cpu).ConfigureAwait(false);
+                        return r.IsOk ? DeviceCheckRules.Cpu(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Overview, "SpecsCpu");
+                    }
+
+                case DeviceCheckStep.Memory:
+                    {
+                        var r = await Probe(Backend.Memory).ConfigureAwait(false);
+                        return r.IsOk ? DeviceCheckRules.Memory(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Memory, "MemorySize");
+                    }
+
+                case DeviceCheckStep.Graphics:
+                    {
+                        var r = await Probe(Backend.Gpu).ConfigureAwait(false);
+                        return r.IsOk ? DeviceCheckRules.Gpu(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Graphics, "Gpu");
+                    }
+
+                case DeviceCheckStep.Displays:
+                    {
+                        var r = await Probe(Backend.Displays).ConfigureAwait(false);
+                        return r.IsOk ? DeviceCheckRules.Displays(r.Data!) : DeviceCheckRules.FromStatus(r, CheckCategory.Displays, "Display");
+                    }
+
+                case DeviceCheckStep.Battery:
+                    {
+                        _battery = await Probe(Backend.Battery).ConfigureAwait(false);
+                        var items = DeviceCheckRules.Battery(_battery).ToList();
+                        if (_battery.IsOk && _battery.Data!.Batteries.Count > 0)
+                        {
+                            var history = await Probe(Backend.BatteryHistory).ConfigureAwait(false);
+                            items.Insert(Math.Min(2, items.Count), history.IsOk
+                                ? DeviceCheckRules.BatteryTrend(history.Data!)
+                                : DeviceCheckRules.FromStatus("BatteryTrend", CheckCategory.Battery, history.Status, history.Message));
+                        }
+
+                        return items;
+                    }
 
                 case DeviceCheckStep.Storage:
-                {
-                    _disks = await Probe(Backend.Disks).ConfigureAwait(false);
-                    var smart = await Probe(Backend.Smart).ConfigureAwait(false);
-                    return DeviceCheckRules.Storage(_disks, smart, DriveLetter(_options.DiskRoot));
-                }
+                    {
+                        _disks = await Probe(Backend.Disks).ConfigureAwait(false);
+                        var smart = await Probe(Backend.Smart).ConfigureAwait(false);
+                        return DeviceCheckRules.Storage(_disks, smart, DriveLetter(_options.DiskRoot));
+                    }
 
                 case DeviceCheckStep.DiskSpeed:
                     return await DiskSpeedAsync().ConfigureAwait(false);
 
                 case DeviceCheckStep.Connectivity:
-                {
-                    var wifi = await Probe(Backend.Wifi).ConfigureAwait(false);
-                    var usb = await Probe(Backend.Usb).ConfigureAwait(false);
-                    return
-                    [
-                        DeviceCheckRules.Wifi(wifi),
+                    {
+                        var wifi = await Probe(Backend.Wifi).ConfigureAwait(false);
+                        var usb = await Probe(Backend.Usb).ConfigureAwait(false);
+                        return
+                        [
+                            DeviceCheckRules.Wifi(wifi),
                         usb.IsOk ? DeviceCheckRules.Usb(usb.Data!) : DeviceCheckRules.FromStatus("Usb", CheckCategory.Connectivity, usb.Status, usb.Message),
                     ];
-                }
+                    }
 
                 case DeviceCheckStep.Stability:
-                {
-                    var crashes = await Probe(Backend.Crashes).ConfigureAwait(false);
-                    var startup = await Probe(Backend.Startup).ConfigureAwait(false);
-                    var items = crashes.IsOk
-                        ? DeviceCheckRules.Crashes(crashes.Data!).ToList()
-                        : [.. DeviceCheckRules.FromStatus(crashes, CheckCategory.Stability, "BlueScreens")];
-                    items.Add(startup.IsOk
-                        ? DeviceCheckRules.Startup(startup.Data!)
-                        : DeviceCheckRules.FromStatus("Startup", CheckCategory.Stability, startup.Status, startup.Message));
-                    return items;
-                }
+                    {
+                        var crashes = await Probe(Backend.Crashes).ConfigureAwait(false);
+                        var startup = await Probe(Backend.Startup).ConfigureAwait(false);
+                        var items = crashes.IsOk
+                            ? DeviceCheckRules.Crashes(crashes.Data!).ToList()
+                            : [.. DeviceCheckRules.FromStatus(crashes, CheckCategory.Stability, "BlueScreens")];
+                        items.Add(startup.IsOk
+                            ? DeviceCheckRules.Startup(startup.Data!)
+                            : DeviceCheckRules.FromStatus("Startup", CheckCategory.Stability, startup.Status, startup.Message));
+                        return items;
+                    }
 
                 case DeviceCheckStep.CpuLoad:
                     return await CpuLoadAsync().ConfigureAwait(false);
