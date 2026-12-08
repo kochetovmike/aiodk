@@ -5,6 +5,13 @@
              x:Class="Rigvet.App.Controls.DiskTargetPicker"
              x:DataType="s:DiskTargetPickerViewModel">
   <!-- Target disk list for Format and Flash. DataContext: DiskTargetPickerViewModel. System disks never appear. -->
+  <UserControl.Styles>
+    <!-- The chosen target will be erased: underline it with a red rule. -->
+    <Style Selector="ListBox#DiskList > ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+      <Setter Property="BorderThickness" Value="0,0,0,2" />
+    </Style>
+  </UserControl.Styles>
   <Border Classes="card">
     <StackPanel Spacing="8">
       <Grid ColumnDefinitions="*,Auto">

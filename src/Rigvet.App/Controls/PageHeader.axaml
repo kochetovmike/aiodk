@@ -8,6 +8,7 @@
     <Grid ColumnDefinitions="*,Auto">
       <StackPanel Spacing="4" VerticalAlignment="Center" Margin="0,0,16,0">
         <TextBlock Classes="h1" Text="{Binding Title}" />
+        <Border Classes="title-rule" Margin="0,2,0,2" />
         <TextBlock Classes="caption" Text="{Binding Subtitle}" IsVisible="{Binding HasSubtitle}" />
       </StackPanel>
 

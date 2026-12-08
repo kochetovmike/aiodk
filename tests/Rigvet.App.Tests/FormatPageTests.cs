@@ -1,16 +1,16 @@
 using System.Diagnostics;
 using System.IO.Pipes;
 using System.Text.Json;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Rigvet.App.ViewModels;
 using Rigvet.App.ViewModels.Storage;
 using Rigvet.App.Views;
 using Rigvet.Core.Abstractions;
 using Rigvet.Core.Format;
 using Rigvet.Core.Helper;
-using Avalonia.Controls;
-using Avalonia.Headless;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
 using Xunit;
 
 namespace Rigvet.App.Tests;

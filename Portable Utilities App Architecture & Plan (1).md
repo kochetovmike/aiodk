@@ -62,22 +62,23 @@ Dark mode by default, light mode one click away, neon violet accent, and the int
 
 - Avalonia's built-in **Fluent theme**, no third-party theme packages. The app starts with `RequestedThemeVariant = Dark`; the toggle flips `Application.Current.RequestedThemeVariant` at runtime, no restart.
 - Colours live in one file per mode (`Themes/Tokens.Dark.axaml`, `Themes/Tokens.Light.axaml`) as named tokens. Views never use raw hex values, so a palette change is one file.
-- **Violet is for focus and primary actions only.** Destructive buttons (Format, Flash, Delete) are red, never violet, so the accent never invites a risky click.
-- "Neon" comes from colour, not effects: no glow blur, acrylic or transparency, which cost GPU and RAM. A 2 px violet focus ring and a violet active-tab underline carry the look.
+- **Red is for focus and primary actions only.** Because red is the accent, destructive buttons (Format, Flash, Delete) look different from primary ones: outlined in the danger colour, red text, always with a warning icon, filled only while the pointer is on them.
+- **Flat pages, no floating boxes.** Sections have no card background or border box; they are separated by thin horizontal rules only. A rule is as wide as its section (tiles in a row get separate rules with gaps between them) and stops at the page margins; page titles get a short red rule. No vertical separators: the sidebar sits on the window background.
+- No glow, blur, acrylic or transparency, which cost GPU and RAM. A 2 px red focus ring, the red title rule and the red active-tab underline carry the look.
 
-Starting palette. Every text and accent pair below passes WCAG AA (4.5:1 or better), checked against its background.
+Palette (v0.4.0, Rigvet). Text pairs pass WCAG AA against their background; white on the dark-theme accent is 4.2:1 (button labels are semibold).
 
 | Token | Dark (default) | Light | Use |
 | --- | --- | --- | --- |
-| Background | `#0E0B14` | `#FAF8FD` | Window |
-| Surface | `#17121F` | `#FFFFFF` | Cards, panels |
-| Surface raised | `#211A2C` | `#F3EFF9` | Hover, menus |
-| Border | `#2E2540` | `#E2DCEC` | Dividers, card edges |
-| Text | `#ECE8F3` | `#1A1523` | Body text |
-| Text muted | `#A69DB5` | `#5E556B` | Labels, captions |
-| Accent | `#B14EFF` (neon violet, 5.0:1) | `#7A1FE0` (6.8:1) | Primary buttons, focus ring, active tab |
-| Accent hover | `#C77DFF` | `#6417BD` | Hover state |
-| Text on accent | `#0E0B14` | `#FFFFFF` | Label on a violet button |
+| Background | `#0F0F0F` | `#FFFFFF` | Window, sidebar, top bar |
+| Surface | `#171717` | `#F6F6F6` | Flyouts, menus, input fields |
+| Surface raised | `#222222` | `#EBEBEB` | Selected list row, menus |
+| Border | `#333333` | `#D4D4D4` | Horizontal rules |
+| Text | `#FFFFFF` | `#000000` | Body text |
+| Text muted | `#A3A3A3` | `#555555` | Labels, captions |
+| Accent | `#E5383B` (red, 4.5:1 on background) | `#C8102E` (5.9:1) | Primary buttons, focus ring, active tab, title rule |
+| Accent hover | `#F0454B` | `#A50D26` | Hover state |
+| Text on accent | `#FFFFFF` | `#FFFFFF` | Label on a red button |
 | Danger | `#FF5C70` | `#C62839` | Destructive actions, failing health |
 | Warning | `#FFB020` | `#A15C00` | Degraded health |
 | Success | `#3DDC97` | `#1C7C4F` | Healthy |
@@ -348,6 +349,6 @@ Release steps:
 
 - **License: MIT or GPL-3?** MIT invites the most reuse. GPL-3 stops someone repackaging it as closed adware, which happens to utilities like this. Bundling `smartctl` (GPL-2) as a separate program works with either.
 - **"Port report" means what?** This plan covers both physical USB ports and open network ports. Drop one if that's not what you meant.
-- **Name.** Decided: Rigvet, repo kochetovmike/rigvet. Check the short name is free on winget and Homebrew before the first release.
+- **Name.** Decided: Rigvet ("one tool to rule them all"; renamed from All-in-One Device Kit / aiodk in v0.4.0), repo kochetovmike/rigvet. Check the short name is free on winget and Homebrew before the first release.
 - **Who pays for signing?** SignPath Foundation (Windows) is free but has an application and review. macOS needs the $99/year Apple account before M5.
 - **Linux distros to support.** Proposed: current Ubuntu LTS and Fedora. Others best-effort.

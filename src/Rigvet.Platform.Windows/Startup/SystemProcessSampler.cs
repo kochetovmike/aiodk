@@ -1,9 +1,9 @@
 using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using Rigvet.Core.Startup;
 using global::Windows.Wdk;
 using global::Windows.Wdk.System.SystemInformation;
+using Rigvet.Core.Startup;
 
 namespace Rigvet.Platform.Windows.Startup;
 

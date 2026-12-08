@@ -1,12 +1,12 @@
 using System.Runtime.Versioning;
 using System.Text;
+using global::Windows.Win32;
+using global::Windows.Win32.Foundation;
+using global::Windows.Win32.NetworkManagement.WiFi;
 using Rigvet.Core.Abstractions;
 using Rigvet.Core.Models;
 using Rigvet.Core.Wifi;
 using Rigvet.Platform.Windows.Cim;
-using global::Windows.Win32;
-using global::Windows.Win32.Foundation;
-using global::Windows.Win32.NetworkManagement.WiFi;
 
 namespace Rigvet.Platform.Windows.Wifi;
 

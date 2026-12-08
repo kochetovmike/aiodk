@@ -3,7 +3,9 @@
 [![Latest release](https://img.shields.io/github/v/release/kochetovmike/rigvet?include_prereleases&label=release)](https://github.com/kochetovmike/rigvet/releases/latest)
 [![CI](https://github.com/kochetovmike/rigvet/actions/workflows/ci.yml/badge.svg)](https://github.com/kochetovmike/rigvet/actions/workflows/ci.yml)
 
-One set of utilities to rule them all. Check your battery, CPU, GPU, memory, disks, drive health, USB and network ports, and test your internet connection, in one light, portable app.
+**One tool to rule them all.** Vet your PC: battery, CPU, GPU, memory, disks, drive health, USB and network ports, OS details and your internet connection. Write disk images, format drives, clean up and much more, all in one light, portable app.
+
+Rigvet was called **aiodk** (All-in-One Device Kit) up to v0.3.2. Settings, history and the audit log move over automatically on the first start of v0.4.0.
 
 Made by [Michael Kochetov](https://kochetovmike.github.io/) in Austria.
 

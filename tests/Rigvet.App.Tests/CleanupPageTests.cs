@@ -1,3 +1,7 @@
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Rigvet.App.Services;
 using Rigvet.App.Settings;
 using Rigvet.App.ViewModels;
@@ -6,10 +10,6 @@ using Rigvet.App.Views;
 using Rigvet.App.Views.Storage;
 using Rigvet.Core.Cleanup;
 using Rigvet.Core.Safety;
-using Avalonia.Controls;
-using Avalonia.Headless;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
 using Xunit;
 
 namespace Rigvet.App.Tests;

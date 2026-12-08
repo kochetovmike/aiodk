@@ -1,10 +1,10 @@
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
 using Rigvet.App.Services;
 using Rigvet.App.Settings;
 using Rigvet.App.ViewModels;
 using Rigvet.App.Views;
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml;
 
 namespace Rigvet.App;
 

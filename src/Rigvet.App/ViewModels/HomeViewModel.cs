@@ -1,5 +1,5 @@
-using Rigvet.App.Services;
 using CommunityToolkit.Mvvm.Input;
+using Rigvet.App.Services;
 
 namespace Rigvet.App.ViewModels;
 

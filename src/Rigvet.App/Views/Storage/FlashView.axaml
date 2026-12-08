@@ -99,10 +99,7 @@
           <WrapPanel ItemSpacing="8" LineSpacing="8">
             <Button Name="FlashButton" Classes="danger" Command="{Binding FlashCommand}" MinWidth="140"
                     AutomationProperties.Name="{l:Tr Flash_Start}">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <PathIcon Data="{StaticResource Icon.Flash}" Width="14" Height="14" />
-                <TextBlock Text="{l:Tr Flash_Start}" />
-              </StackPanel>
+              <TextBlock Text="{l:Tr Flash_Start}" />
             </Button>
           </WrapPanel>
           <TextBlock Classes="caption" Text="{l:Tr Flash_SafetyNote}" />

@@ -1,13 +1,13 @@
-using Rigvet.App.Localization;
-using Rigvet.App.ViewModels;
-using Rigvet.App.Views;
-using Rigvet.Core.Models;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Rigvet.App.Localization;
+using Rigvet.App.ViewModels;
+using Rigvet.App.Views;
+using Rigvet.Core.Models;
 using Xunit;
 
 namespace Rigvet.App.Tests;
@@ -423,6 +423,9 @@ public sealed class MainWindowTests
     [InlineData(PageKind.Storage, "ru")]
     [InlineData(PageKind.Memory, "de")]
     [InlineData(PageKind.Dashboard, "de")]
+    [InlineData(PageKind.Home, "en")]
+    [InlineData(PageKind.Format, "en")]
+    [InlineData(PageKind.Flash, "ru")]
     public void Render_full_height(PageKind page, string language)
     {
         Ui.Run(() =>

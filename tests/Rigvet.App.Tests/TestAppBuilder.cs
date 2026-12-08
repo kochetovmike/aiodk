@@ -1,8 +1,8 @@
+using Avalonia;
+using Avalonia.Headless;
 using Rigvet.App.Services;
 using Rigvet.App.Settings;
 using Rigvet.App.Tests;
-using Avalonia;
-using Avalonia.Headless;
 
 [assembly: AvaloniaTestApplication(typeof(TestAppBuilder))]
 

@@ -3,10 +3,10 @@ using System.IO.Pipes;
 using System.Runtime.Versioning;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using global::Windows.Win32;
 using Rigvet.Core.Helper;
 using Rigvet.Core.Safety;
 using Rigvet.Platform.Windows.Elevation;
-using global::Windows.Win32;
 
 namespace Rigvet.Platform.Windows.Helper;
 

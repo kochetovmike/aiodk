@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using Microsoft.Win32.SafeHandles;
 using Rigvet.Core.DiskIo;
 using Rigvet.Core.Helper;
 using Rigvet.Platform.Windows.Native;
-using Microsoft.Win32.SafeHandles;
 
 namespace Rigvet.Platform.Windows.DiskAccess;
 

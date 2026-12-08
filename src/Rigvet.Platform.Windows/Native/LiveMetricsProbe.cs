@@ -1,9 +1,9 @@
 using System.Runtime.InteropServices.ComTypes;
 using System.Runtime.Versioning;
-using Rigvet.Core.Abstractions;
-using Rigvet.Core.Models;
 using global::Windows.Win32;
 using global::Windows.Win32.System.SystemInformation;
+using Rigvet.Core.Abstractions;
+using Rigvet.Core.Models;
 
 namespace Rigvet.Platform.Windows.Native;
 

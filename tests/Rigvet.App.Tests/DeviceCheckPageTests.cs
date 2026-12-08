@@ -1,13 +1,13 @@
-using Rigvet.App.Localization;
-using Rigvet.App.ViewModels;
-using Rigvet.App.Views;
-using Rigvet.Core.DeviceCheck;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Rigvet.App.Localization;
+using Rigvet.App.ViewModels;
+using Rigvet.App.Views;
+using Rigvet.Core.DeviceCheck;
 using Xunit;
 
 namespace Rigvet.App.Tests;

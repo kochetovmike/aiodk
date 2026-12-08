@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Runtime.Versioning;
+using Microsoft.Management.Infrastructure;
 using Rigvet.Core.Format;
 using Rigvet.Core.Helper;
 using Rigvet.Platform.Windows.Cim;
-using Microsoft.Management.Infrastructure;
 
 namespace Rigvet.Platform.Windows.Format;
 

@@ -1,10 +1,10 @@
 using System.Runtime.Versioning;
-using Rigvet.Core.Models;
 using global::Windows.Win32;
 using global::Windows.Win32.Devices.Display;
 using global::Windows.Win32.Foundation;
 using global::Windows.Win32.Graphics.Gdi;
 using global::Windows.Win32.UI.HiDpi;
+using Rigvet.Core.Models;
 
 namespace Rigvet.Platform.Windows.Displays;
 

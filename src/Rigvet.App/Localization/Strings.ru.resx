@@ -16,7 +16,7 @@
     <value>Rigvet</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
-    <value>Rigvet</value>
+    <value>Один инструмент для всего: проверка ПК, запись образов, форматирование дисков и многое другое.</value>
   </data>
   <data name="Language_ButtonTip" xml:space="preserve">
     <value>Сменить язык</value>
@@ -805,7 +805,7 @@
     <value>Добро пожаловать в Rigvet</value>
   </data>
   <data name="Home_Subtitle" xml:space="preserve">
-    <value>Rigvet - небольшое портативное приложение для Windows для проверки оборудования и сети.</value>
+    <value>Проверьте свой ПК: диагностика, инструменты ОС, запись образов, форматирование дисков и многое другое - всё в одном месте.</value>
   </data>
   <data name="Home_WhatTitle" xml:space="preserve">
     <value>Что умеет</value>

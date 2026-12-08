@@ -1,8 +1,8 @@
 using System.Runtime.Versioning;
-using Rigvet.Core.Benchmark;
 using global::Windows.Win32;
 using global::Windows.Win32.Foundation;
 using Microsoft.Win32.SafeHandles;
+using Rigvet.Core.Benchmark;
 
 namespace Rigvet.Platform.Windows.Benchmark;
 

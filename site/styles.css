@@ -1,4 +1,5 @@
-/* Rigvet website. Mirrors the app: neutral greys, violet as the only accent, 2 px corners, tight spacing. */
+/* Rigvet website. Mirrors the app: neutral greys, red as the only accent, 2 px corners, tight spacing.
+   Flat: no card boxes or panels; sections are separated by thin horizontal rules that stop at the content edges. */
 
 :root {
   --bg: #0F0F0F;
@@ -7,9 +8,9 @@
   --border: #333333;
   --text: #FFFFFF;
   --muted: #A3A3A3;
-  --accent: #B14EFF;
-  --accent-hover: #C77DFF;
-  --on-accent: #0F0F0F;
+  --accent: #E5383B;
+  --accent-hover: #F0454B;
+  --on-accent: #FFFFFF;
   --success: #3DDC97;
   --warning: #FFB020;
   --danger: #FF5C70;
@@ -29,8 +30,8 @@
     --border: #D4D4D4;
     --text: #000000;
     --muted: #555555;
-    --accent: #7A1FE0;
-    --accent-hover: #6417BD;
+    --accent: #C8102E;
+    --accent-hover: #A50D26;
     --on-accent: #FFFFFF;
     --success: #1C7C4F;
     --warning: #A15C00;
@@ -67,15 +68,14 @@ a:hover { color: var(--accent-hover); }
 code, pre { font-family: var(--mono); font-size: 0.9em; }
 code {
   background: var(--raised);
-  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.05em 0.35em;
 }
 pre {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.75rem 1rem;
+  background: transparent;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
   overflow-x: auto;
   max-width: 100%;
 }
@@ -84,6 +84,15 @@ pre code { background: none; border: 0; padding: 0; }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
 h2 { font-size: 1.35rem; }
 h3 { font-size: 1rem; }
+/* Short red rule under page and section titles, like the app's page headers. */
+.hero h1::after, .section h2::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-top: 0.45rem;
+  background: var(--accent);
+}
 
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 16px; }
 .muted { color: var(--muted); font-weight: normal; }
@@ -105,7 +114,7 @@ h3 { font-size: 1rem; }
 .layout { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
 .content { min-width: 0; }
 .sidenav {
-  background: var(--surface);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   padding: 0.75rem 16px;
   display: flex;
@@ -124,6 +133,7 @@ h3 { font-size: 1rem; }
   font-size: 1.15rem;
   text-decoration: none;
 }
+.brand-accent { color: var(--accent); }
 .nav-list { display: flex; flex-wrap: wrap; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .nav-list a {
   position: relative;
@@ -136,7 +146,7 @@ h3 { font-size: 1rem; }
   color: var(--muted);
   text-decoration: none;
 }
-.nav-list a:hover { background: var(--raised); color: var(--text); }
+.nav-list a:hover { color: var(--text); }
 .nav-list a { border-radius: 0; }
 .nav-icon { width: 16px; height: 16px; flex: none; }
 .nav-caption { display: none; }
@@ -152,9 +162,8 @@ h3 { font-size: 1rem; }
     align-items: stretch;
     justify-content: flex-start;
     gap: 0.85rem;
-    padding: 0.75rem 8px;
+    padding: 0.9rem 8px;
     border-bottom: 0;
-    border-right: 1px solid var(--border);
   }
   .nav-list { flex-direction: column; }
   /* Section caption, like the app's collapsible sidebar headers. */
@@ -166,15 +175,23 @@ h3 { font-size: 1rem; }
     font-size: 0.75rem;
     font-weight: 600;
   }
-  /* Violet bar on the left of the hovered item, as on the app's selected page. */
+  /* Short red mark on the left of the hovered item, as on the app's selected page. */
   .nav-list a:hover::before {
     content: "";
     position: absolute;
     left: 0;
     top: 8px;
     bottom: 8px;
-    width: 3px;
+    width: 2px;
     background: var(--accent);
+  }
+  /* A short rule between sidebar sections (not the full sidebar width). */
+  .sidenav nav > .nav-group::before {
+    content: "";
+    display: block;
+    width: 40px;
+    margin: 0.6rem 0 0.6rem 0.65rem;
+    border-top: 1px solid var(--border);
   }
 }
 
@@ -194,23 +211,23 @@ h3 { font-size: 1rem; }
   border-radius: var(--radius);
 }
 .nav-group > summary::-webkit-details-marker { display: none; }
-.nav-group > summary:hover { color: var(--text); background: var(--raised); }
+.nav-group > summary:hover { color: var(--text); }
 .nav-group .chev { width: 10px; height: 10px; flex: none; transition: transform 0.15s; }
 .nav-group[open] .chev { transform: rotate(90deg); }
-.nav-list a[aria-current="page"] { color: var(--text); background: var(--raised); }
+.nav-list a[aria-current="page"] { color: var(--text); font-weight: 600; }
 .nav-list a[aria-current="page"]::before {
   content: "";
   position: absolute;
   left: 0;
   top: 8px;
   bottom: 8px;
-  width: 3px;
+  width: 2px;
   background: var(--accent);
 }
 @media (min-width: 760px) { .nav-group { flex-basis: auto; } }
 
-/* Web tool cards on the home page */
-.webtool-grid { display: grid; gap: 0.75rem; }
+/* Web tools on the home page */
+.webtool-grid { display: grid; gap: 0.75rem 1.5rem; }
 @media (min-width: 720px) { .webtool-grid { grid-template-columns: 1fr 1fr; } }
 .webtool-grid .dl-card h3 { margin-bottom: 0.4rem; }
 .webtool-grid .points { margin-bottom: 0.9rem; font-size: 0.9rem; }
@@ -219,11 +236,12 @@ h3 { font-size: 1rem; }
 .hero { padding-top: 2rem; padding-bottom: 1.75rem; }
 .hero > * { max-width: 46rem; }
 .hero h1 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem); margin-bottom: 0.5rem; }
+.tagline { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.35rem; }
 .lead { font-size: 1.05rem; color: var(--muted); margin: 0 0 0.75rem; }
 .hero-note { color: var(--muted); font-size: 0.95rem; margin: 0; }
 .points { margin: 0 0 1rem; padding: 0; list-style: none; max-width: 46rem; }
 .points li { position: relative; padding: 0.2rem 0 0.2rem 1.1rem; }
-/* Square violet bullets, like the app's Home page. */
+/* Square red bullets, like the app's Home page. */
 .points li::before { content: ""; position: absolute; left: 0.1rem; top: 0.75em; width: 5px; height: 5px; background: var(--accent); }
 .about { max-width: 46rem; }
 .about > p { margin: 0 0 0.75rem; }
@@ -246,13 +264,13 @@ h3 { font-size: 1rem; }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); }
 .btn-secondary, .btn-ghost {
-  background: var(--surface);
+  background: transparent;
   color: var(--text);
   border-color: var(--border);
 }
-.btn-secondary:hover, .btn-ghost:hover { background: var(--raised); color: var(--text); }
+.btn-secondary:hover, .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
 .btn-disabled {
-  background: var(--raised);
+  background: transparent;
   color: var(--muted);
   border: 1px dashed var(--border);
   cursor: not-allowed;
@@ -261,20 +279,26 @@ h3 { font-size: 1rem; }
 .btn-meta { font-weight: 400; font-size: 0.85rem; opacity: 0.85; }
 .btn-meta:empty { display: none; }
 
-/* Sections */
-.section { padding: 2rem 0; border-top: 1px solid var(--border); }
+/* Sections: the rule sits on the content column (inset by the page padding), never edge to edge. */
+.section { padding: 0; }
+.section > .wrap { padding-top: 2rem; padding-bottom: 2rem; }
+.section > .wrap::before {
+  content: "";
+  display: block;
+  margin: -2rem 0 2rem;
+  border-top: 1px solid var(--border);
+}
 .section-lead { color: var(--muted); margin: 0 0 1.25rem; }
 
 /* Download */
-.download-grid { display: grid; gap: 0.75rem; }
+.download-grid { display: grid; gap: 0.75rem 1.5rem; }
 @media (min-width: 720px) { .download-grid { grid-template-columns: 1fr 1fr; } }
+/* A download or tool entry: no box, just a rule above it as wide as the entry. */
 .dl-card {
   display: flex;
   flex-direction: column;
-  padding: 0.9rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: 0.9rem 0 0.25rem;
+  border-top: 1px solid var(--border);
   min-width: 0;
 }
 .dl-card p { margin: 0 0 0.75rem; }
@@ -315,19 +339,15 @@ h3 { font-size: 1rem; }
 
 .node, .leaf { display: inline-block; max-width: 100%; }
 .node {
-  padding: 0.1rem 0.6rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: 0.1rem 0;
   font-weight: 600;
 }
 .node-root { font-size: 1.05rem; }
 .tag {
   display: inline-block;
   margin-left: 0.4rem;
-  padding: 0 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: 0;
+  border-bottom: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 600;
@@ -337,8 +357,8 @@ h3 { font-size: 1rem; }
 
 
 /* Footer */
-.site-footer { border-top: 1px solid var(--border); padding: 1.25rem 0; color: var(--muted); font-size: 0.9rem; }
-.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+.site-footer { padding: 0 0 1.25rem; color: var(--muted); font-size: 0.9rem; }
+.footer-inner { border-top: 1px solid var(--border); padding-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
 .footer-inner p { margin: 0; }
 .generated { flex-basis: 100%; font-size: 0.8rem; opacity: 0.8; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }

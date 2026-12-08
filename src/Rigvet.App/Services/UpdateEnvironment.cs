@@ -1,8 +1,8 @@
 using System.Diagnostics;
-using Rigvet.App.Settings;
-using Rigvet.Core.Updates;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
+using Rigvet.App.Settings;
+using Rigvet.Core.Updates;
 
 namespace Rigvet.App.Services;
 

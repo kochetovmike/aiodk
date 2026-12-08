@@ -54,7 +54,7 @@
   <aside class="sidenav">
     <a class="brand" href="../../" aria-label="Rigvet home">
       <img src="../../favicon.svg" alt="" width="24" height="24">
-      <span>Rigvet</span>
+      <span>Rig<span class="brand-accent">vet</span></span>
     </a>
     <nav aria-label="Sections">
       <p class="nav-caption" aria-hidden="true">Sections</p>
@@ -195,7 +195,7 @@ function fmtBytes(b) {
   return (b / 1e9).toFixed(2) + ' GB';
 }
 
-/* ---------- Gauge: a plain arc, violet fill, no glow ---------- */
+/* ---------- Gauge: a plain arc, red fill, no glow ---------- */
 const G = { CX: 120, CY: 118, R: 92, A0: -120, A1: 120 };
 const SVGNS = 'http://www.w3.org/2000/svg';
 function polar(r, deg) { const a = (deg * Math.PI) / 180; return [G.CX + r * Math.sin(a), G.CY - r * Math.cos(a)]; }

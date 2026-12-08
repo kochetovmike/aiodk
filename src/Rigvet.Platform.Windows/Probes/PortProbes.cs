@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Runtime.Versioning;
+using Microsoft.Win32;
 using Rigvet.Core.Abstractions;
 using Rigvet.Core.Models;
 using Rigvet.Platform.Windows.Cim;
 using Rigvet.Platform.Windows.Native;
-using Microsoft.Win32;
 
 namespace Rigvet.Platform.Windows.Probes;
 

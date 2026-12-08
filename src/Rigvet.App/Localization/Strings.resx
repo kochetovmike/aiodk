@@ -16,7 +16,7 @@
     <value>Rigvet</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
-    <value>Rigvet</value>
+    <value>One tool to rule them all: vet your PC, write images, format disks and more.</value>
   </data>
   <data name="Language_ButtonTip" xml:space="preserve">
     <value>Change language</value>
@@ -805,7 +805,7 @@
     <value>Welcome to Rigvet</value>
   </data>
   <data name="Home_Subtitle" xml:space="preserve">
-    <value>Rigvet: a small, portable Windows app for checking your hardware and network.</value>
+    <value>Vet your PC: diagnostics, OS tools, image writing, disk formatting and much more, all in one place.</value>
   </data>
   <data name="Home_WhatTitle" xml:space="preserve">
     <value>What it does</value>

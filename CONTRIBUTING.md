@@ -70,6 +70,6 @@ Guidance for maintainers:
 
 1. When the release branch has everything planned, a maintainer bumps `<Version>` in `Directory.Build.props` (and the version in README and the docs), finalizes `CHANGELOG.md` ([git-cliff](https://git-cliff.org/) helps: `git cliff --tag vX.Y.Z`), and checks the published exe with `rigvet.exe --self-test`.
 2. Pull request `release/X.Y.Z` → `main`, titled `chore(release): vX.Y.Z`, squash-merged.
-3. Signed tag on that `main` commit: `git tag -s vX.Y.Z -m "rigvet X.Y.Z"`, then push it. The tag must match `<Version>` (`release.yml` checks this).
+3. Signed tag on that `main` commit: `git tag -s vX.Y.Z -m "Rigvet X.Y.Z"`, then push it. The tag must match `<Version>` (`release.yml` checks this).
 4. `release.yml` builds, attests, and uploads to a **draft** GitHub Release. A maintainer checks it and publishes it as **Latest**; the website follows automatically. Betas (`vX.Y.Z-beta.N`, from `release/X.Y.Z-beta.N`) are published as pre-releases.
 5. The release branch stays as the record of that release. A fix after a release goes on the next patch release branch, created from `main`.

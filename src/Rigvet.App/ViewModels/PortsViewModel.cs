@@ -1,9 +1,9 @@
 using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Rigvet.App.Localization;
 using Rigvet.App.Services;
 using Rigvet.Core.Models;
 using Rigvet.Core.Reports;
-using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Rigvet.App.ViewModels;
 

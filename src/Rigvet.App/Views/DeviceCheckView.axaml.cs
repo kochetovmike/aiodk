@@ -1,8 +1,8 @@
-using Rigvet.App.ViewModels;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Rigvet.App.ViewModels;
 
 namespace Rigvet.App.Views;
 

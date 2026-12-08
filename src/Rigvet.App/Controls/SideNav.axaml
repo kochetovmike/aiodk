@@ -6,24 +6,17 @@
              x:Class="Rigvet.App.Controls.SideNav"
              x:DataType="vm:MainViewModel">
   <!-- Vertical page navigation on the left. Fixed width, the same in every language: sized for the longest (Russian) labels. -->
-  <Border Background="{DynamicResource SurfaceBrush}"
-          BorderBrush="{DynamicResource BorderBrush}"
-          BorderThickness="0,0,1,0"
+  <!-- No panel: the sidebar sits on the window background; only spacing separates it from the page. -->
+  <Border Background="Transparent"
           Width="230"
-          Padding="8,12">
+          Padding="8,14,8,12">
     <DockPanel>
-      <!-- Brand: the app icon (same geometry as Assets/rigvet.ico and site/favicon.svg) + name -->
-      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="8,0,0,14">
-        <Viewbox Width="24" Height="24">
-          <Canvas Width="32" Height="32">
-            <Rectangle Width="32" Height="32" RadiusX="7" RadiusY="7" Fill="#0E0B14" />
-            <Rectangle Canvas.Left="6" Canvas.Top="6" Width="9" Height="9" RadiusX="2" RadiusY="2" Fill="#B14EFF" />
-            <Rectangle Canvas.Left="17" Canvas.Top="6" Width="9" Height="9" RadiusX="2" RadiusY="2" Stroke="#B14EFF" StrokeThickness="2" />
-            <Rectangle Canvas.Left="6" Canvas.Top="17" Width="9" Height="9" RadiusX="2" RadiusY="2" Stroke="#B14EFF" StrokeThickness="2" />
-            <Rectangle Canvas.Left="17" Canvas.Top="17" Width="9" Height="9" RadiusX="2" RadiusY="2" Stroke="#ECE8F3" StrokeThickness="2" />
-          </Canvas>
-        </Viewbox>
-        <TextBlock Text="rigvet" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+      <!-- Brand: the logo (same geometry as Assets/rigvet.ico and site/favicon.svg) + wordmark, "vet" in red. -->
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="10,0,0,16">
+        <Image Source="{StaticResource Logo}" Width="24" Height="24" />
+        <TextBlock Name="Wordmark" FontSize="18" FontWeight="Bold" VerticalAlignment="Center">
+          <Run Text="Rig" /><Run Text="vet" Foreground="{DynamicResource AccentBrush}" />
+        </TextBlock>
       </StackPanel>
 
       <!-- Home (standalone link, no header), then collapsible sections: Diagnostics and the tool sections. Each is its own list. -->
@@ -37,6 +30,8 @@
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:NavGroup">
               <StackPanel Spacing="2">
+                <!-- A short rule above each section header (not the full sidebar width). -->
+                <Border Classes="divider" IsVisible="{Binding HasHeader}" Margin="10,0,0,6" Width="40" HorizontalAlignment="Left" />
                 <ToggleButton Theme="{StaticResource SideNavGroupHeader}"
                               IsVisible="{Binding HasHeader}"
                               IsChecked="{Binding IsExpanded}"
@@ -48,6 +43,7 @@
                   </StackPanel>
                 </ToggleButton>
                 <ListBox Theme="{StaticResource SideNavList}"
+                         Classes="sidenav"
                          ItemContainerTheme="{StaticResource SideNavItem}"
                          ItemsSource="{Binding Items}"
                          SelectedItem="{Binding Selected}"

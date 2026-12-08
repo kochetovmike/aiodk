@@ -3,9 +3,9 @@ using System.Diagnostics;
 using System.IO.Pipes;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
+using global::Windows.Win32;
 using Rigvet.Core.Abstractions;
 using Rigvet.Core.Helper;
-using global::Windows.Win32;
 
 namespace Rigvet.Platform.Windows.Helper;
 

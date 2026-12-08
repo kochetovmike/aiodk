@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
-using Rigvet.App.ViewModels;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Rigvet.App.ViewModels;
 
 namespace Rigvet.App.Tasks;
 

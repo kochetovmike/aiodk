@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [Unreleased]
+
+aiodk is now **Rigvet**: one tool to rule them all. Vet your PC, write images, format disks and much more, all in one place. New name, logo, red theme and a flat look without boxes.
+
+### Changed
+
+- **New name: Rigvet** (was aiodk, All-in-One Device Kit). The app is now `rigvet.exe`, release files are `rigvet-X.Y.Z-win-x64-setup.exe` / `rigvet-X.Y.Z-win-x64-portable.exe`, the website is [kochetovmike.github.io/rigvet](https://kochetovmike.github.io/rigvet/) and the repository is [kochetovmike/rigvet](https://github.com/kochetovmike/rigvet). Report exports and their schemas say Rigvet.
+- **New logo:** a white bar (the rig) over a red check mark (vet), in the app, the window and taskbar icon, the installer and the website.
+- **Red accent** instead of violet, in dark and light themes, on the website and in exported HTML reports.
+- **Flat look:** no more card boxes. Sections are separated by thin horizontal rules that stop at the page margins, page titles get a short red rule, the sidebar and top bar sit on the window background, and plain buttons are outlined instead of filled.
+- **Destructive buttons** (Format, Flash, Clean up, Clear) are outlined in red with a warning icon, so they never look like a primary button.
+- New tagline in English, German and Russian.
+
+### Upgrading from aiodk
+
+- On the first start, Rigvet copies your settings, history and audit log from the old `aiodk` folders (`%APPDATA%\aiodk`, `%LOCALAPPDATA%\aiodk`) to the new `rigvet` folders. The old folders are left in place; delete them when you like.
+- The installer upgrades an installed aiodk in place and removes the old `aiodk.exe` and its shortcuts. Portable users just replace the exe; settings next to it are kept.
+- **aiodk 0.3.x can't install this update by itself** (it only trusts downloads from the old repository name). Download v0.4.0 once from the website or the release page; from then on, **Check for updates** works again.
+
 ## [0.3.2] - 2026-12-07
 
 Device check: a full check for buying or selling a laptop. Tests and tools keep running when you switch pages, with a History of running and finished runs.

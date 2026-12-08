@@ -55,6 +55,27 @@
   <StreamGeometry x:Key="Icon.Stick">M9,2 H15 V7 H9 Z M7,8 H17 V22 H7 Z M9,10 V20 H15 V10 Z M10.5,12 H13.5 V14 H10.5 Z</StreamGeometry>
 
   <!--
+    Rigvet logo (32×32 units): a dark tile, a white bar (the rig) over a red check (vet).
+    Same geometry as site/favicon.svg and packaging/icon/make_icon.py (Assets/rigvet.ico); change all three together.
+    Brand artwork, so the colours are fixed rather than theme tokens.
+  -->
+  <DrawingImage x:Key="Logo">
+    <DrawingGroup>
+      <GeometryDrawing Brush="#161616" Geometry="M6,0 H26 A6,6 0 0 1 32,6 V26 A6,6 0 0 1 26,32 H6 A6,6 0 0 1 0,26 V6 A6,6 0 0 1 6,0 Z" />
+      <GeometryDrawing Geometry="M8,9 H24">
+        <GeometryDrawing.Pen>
+          <Pen Brush="#F2F2F2" Thickness="2.5" LineCap="Round" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M8.5,17.5 L14,23 L24,13">
+        <GeometryDrawing.Pen>
+          <Pen Brush="#E5383B" Thickness="3.5" LineCap="Round" LineJoin="Round" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+    </DrawingGroup>
+  </DrawingImage>
+
+  <!--
     Flags (simplified, 21×14). Real flag colours are part of the artwork, not theme tokens.
     US: 7 stripes + plain canton. DE: black, red, gold. RU: white, blue, red.
   -->

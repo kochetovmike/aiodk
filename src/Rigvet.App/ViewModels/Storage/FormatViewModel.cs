@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text.Json;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Rigvet.App.Localization;
 using Rigvet.App.Services;
 using Rigvet.App.Tasks;
@@ -8,8 +10,6 @@ using Rigvet.Core.Format;
 using Rigvet.Core.Helper;
 using Rigvet.Core.Models;
 using Rigvet.Core.Safety;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 
 namespace Rigvet.App.ViewModels.Storage;
 

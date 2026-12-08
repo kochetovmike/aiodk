@@ -15,17 +15,17 @@
     .pgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
     .pgroup > span { width: 100%; color: var(--muted); font-size: 0.75rem; font-weight: 600; }
     .picker button {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
       color: var(--muted);
       padding: 0.25rem 0.65rem;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .picker button:hover { color: var(--text); background: var(--raised); }
-    .picker button[aria-pressed="true"] { color: var(--text); background: var(--raised); box-shadow: inset 0 -2px 0 var(--accent); }
+    .picker button:hover { color: var(--text); }
+    .picker button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
     .tool > h2 { font-size: 1.1rem; margin: 0 0 0.2rem; }
     .tool > .desc { color: var(--muted); margin: 0 0 0.75rem; }
     .preview { width: 100%; min-height: 220px; height: 320px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
@@ -40,7 +40,7 @@
   <aside class="sidenav">
     <a class="brand" href="../../" aria-label="Rigvet home">
       <img src="../../favicon.svg" alt="" width="24" height="24">
-      <span>Rigvet</span>
+      <span>Rig<span class="brand-accent">vet</span></span>
     </a>
     <nav aria-label="Sections">
       <p class="nav-caption" aria-hidden="true">Sections</p>
@@ -746,7 +746,7 @@ show(location.hash.slice(1));
   }
   function previewDoc(body) {
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    const [bg, fg, link, line] = dark ? ['#0F0F0F', '#FFFFFF', '#B14EFF', '#333333'] : ['#FFFFFF', '#000000', '#7A1FE0', '#D4D4D4'];
+    const [bg, fg, link, line] = dark ? ['#0F0F0F', '#FFFFFF', '#E5383B', '#333333'] : ['#FFFFFF', '#000000', '#C8102E', '#D4D4D4'];
     return `<!doctype html><meta charset="utf-8"><style>body{margin:12px;background:${bg};color:${fg};font:15px/1.55 "Segoe UI",system-ui,sans-serif}
       a{color:${link}}pre,code{font-family:Consolas,monospace;font-size:.9em}pre{border:1px solid ${line};padding:8px;overflow:auto}
       table{border-collapse:collapse}td,th{border:1px solid ${line};padding:4px 8px}img{max-width:100%}blockquote{border-left:3px solid ${line};margin-left:0;padding-left:12px}</style>${body}`;

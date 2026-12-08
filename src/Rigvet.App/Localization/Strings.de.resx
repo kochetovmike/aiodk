@@ -16,7 +16,7 @@
     <value>Rigvet</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
-    <value>Rigvet</value>
+    <value>Ein Werkzeug für alles: PC prüfen, Images schreiben, Laufwerke formatieren und mehr.</value>
   </data>
   <data name="Language_ButtonTip" xml:space="preserve">
     <value>Sprache ändern</value>
@@ -805,7 +805,7 @@
     <value>Willkommen bei Rigvet</value>
   </data>
   <data name="Home_Subtitle" xml:space="preserve">
-    <value>Rigvet: eine kleine, portable Windows-App, um Hardware und Netzwerk zu prüfen.</value>
+    <value>Prüfen Sie Ihren PC: Diagnose, OS-Werkzeuge, Images schreiben, Laufwerke formatieren und vieles mehr, alles an einem Ort.</value>
   </data>
   <data name="Home_WhatTitle" xml:space="preserve">
     <value>Was es kann</value>

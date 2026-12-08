@@ -1,7 +1,7 @@
 using System.Runtime.Versioning;
-using Rigvet.Core.Models;
 using global::Windows.Wdk;
 using global::Windows.Wdk.Graphics.Direct3D;
+using Rigvet.Core.Models;
 
 namespace Rigvet.Platform.Windows.Sensors;
 

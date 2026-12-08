@@ -1,7 +1,7 @@
-using Rigvet.App.Services;
-using Rigvet.Core.Models;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Rigvet.App.Services;
+using Rigvet.Core.Models;
 
 namespace Rigvet.App.ViewModels;
 

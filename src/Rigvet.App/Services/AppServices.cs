@@ -1,11 +1,11 @@
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Styling;
 using Rigvet.App.Localization;
 using Rigvet.App.Settings;
 using Rigvet.App.Tasks;
 using Rigvet.App.ViewModels;
 using Rigvet.Core.Abstractions;
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Styling;
 
 namespace Rigvet.App.Services;
 

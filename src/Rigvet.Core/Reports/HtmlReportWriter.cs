@@ -630,7 +630,7 @@ internal static class HtmlReportWriter
 
     private static void Header(StringBuilder sb, string title, string appVersion, string machine, string os, string osVersion, DateTimeOffset capturedAt)
     {
-        sb.Append("<header class=\"top\"><p class=\"brand\">Rigvet <span class=\"muted\">Rigvet</span></p>")
+        sb.Append("<header class=\"top\"><p class=\"brand\">Rig<span class=\"accent\">vet</span> <span class=\"muted\">vet your PC</span></p>")
           .Append("<h1>").Append(E(title)).Append("</h1><dl class=\"meta\">");
         Meta(sb, "Machine", machine);
         Meta(sb, "Operating system", string.IsNullOrWhiteSpace(osVersion) ? os : os + " " + osVersion);
@@ -647,9 +647,9 @@ internal static class HtmlReportWriter
 
     private const string Css = """
 
-:root{--bg:#0E0B14;--surface:#17121F;--border:#2E2540;--text:#ECE8F3;--muted:#A69DB5;--accent:#B14EFF;--danger:#FF5C70;--warning:#FFB020;--success:#3DDC97;color-scheme:dark}
-@media (prefers-color-scheme: light){:root{--bg:#FAF8FD;--surface:#FFFFFF;--border:#E2DCEC;--text:#1A1523;--muted:#5E556B;--accent:#7A1FE0;--danger:#C62839;--warning:#A15C00;--success:#1C7C4F;color-scheme:light}}
-@media print{:root{--bg:#FFFFFF;--surface:#FFFFFF;--border:#CCCCCC;--text:#000000;--muted:#444444;--accent:#5A16A8;--danger:#A01020;--warning:#7A4500;--success:#145C3A}details{display:block}details>*{display:block}}
+:root{--bg:#0F0F0F;--surface:#0F0F0F;--border:#333333;--text:#FFFFFF;--muted:#A3A3A3;--accent:#E5383B;--danger:#FF5C70;--warning:#FFB020;--success:#3DDC97;color-scheme:dark}
+@media (prefers-color-scheme: light){:root{--bg:#FFFFFF;--surface:#FFFFFF;--border:#D4D4D4;--text:#000000;--muted:#555555;--accent:#C8102E;--danger:#C62839;--warning:#A15C00;--success:#1C7C4F;color-scheme:light}}
+@media print{:root{--bg:#FFFFFF;--surface:#FFFFFF;--border:#CCCCCC;--text:#000000;--muted:#444444;--accent:#A50D26;--danger:#A01020;--warning:#7A4500;--success:#145C3A}details{display:block}details>*{display:block}}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
@@ -662,16 +662,18 @@ p{margin:8px 0}
 a{color:var(--accent)}
 code{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;font-size:12.5px;overflow-wrap:anywhere}
 .top{border-bottom:1px solid var(--border);margin-bottom:20px;padding-bottom:12px}
-.brand{margin:0;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.brand{margin:0;font-weight:700;letter-spacing:.02em}
+.brand .accent{color:var(--accent)}
 .brand .muted{font-weight:400;letter-spacing:0}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 24px;margin:0}
 .meta dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .meta dd{margin:0;overflow-wrap:anywhere}
-section,nav.summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin:0 0 16px}
+section,nav.summary{border-top:1px solid var(--border);padding:16px 0;margin:0 0 8px}
+h1::after{content:"";display:block;width:28px;height:2px;margin-top:6px;background:var(--accent)}
 nav.summary ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 16px}
 nav.summary a{color:var(--text);text-decoration:none}
 nav.summary a:hover{text-decoration:underline}
-.card{border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin:0 0 12px}
+.card{border-top:1px solid var(--border);padding:12px 0;margin:0 0 4px}
 .card:last-child{margin-bottom:0}
 .scroll{overflow-x:auto;margin:0 0 8px}
 table{border-collapse:collapse;width:100%}
@@ -682,14 +684,14 @@ th,td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px soli
 .kv tr:last-child th,.kv tr:last-child td{border-bottom:none}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .row-danger td{background:color-mix(in srgb,var(--danger) 10%,transparent)}
-.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.badge{display:inline-block;padding:0 0 1px;font-size:12px;font-weight:600;border-bottom:1px solid currentColor;white-space:nowrap}
 .badge.ok{color:var(--success)}
 .badge.warn{color:var(--warning)}
 .badge.danger{color:var(--danger)}
 .badge.muted{color:var(--muted)}
 .badge.accent{color:var(--accent)}
 .muted{color:var(--muted)}
-.note{border-left:3px solid var(--accent);padding:4px 10px;margin:10px 0 0}
+.note{border-top:2px solid var(--accent);padding:6px 0 0;margin:10px 0 0;max-width:60rem}
 .empty{color:var(--muted);font-style:italic}
 .status{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .status span{color:var(--muted)}

@@ -1,8 +1,8 @@
 using System.Buffers.Binary;
 using System.Runtime.Versioning;
 using System.Text;
-using Rigvet.Platform.Windows.Cim;
 using Microsoft.Win32.SafeHandles;
+using Rigvet.Platform.Windows.Cim;
 
 namespace Rigvet.Platform.Windows.Native;
 

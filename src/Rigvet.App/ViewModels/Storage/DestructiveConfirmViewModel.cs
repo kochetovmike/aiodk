@@ -1,7 +1,7 @@
-using Rigvet.App.Localization;
-using Rigvet.Core.Safety;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Rigvet.App.Localization;
+using Rigvet.Core.Safety;
 
 namespace Rigvet.App.ViewModels.Storage;
 

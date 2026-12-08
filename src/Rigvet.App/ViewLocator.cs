@@ -1,9 +1,9 @@
+using Avalonia.Controls;
+using Avalonia.Controls.Templates;
 using Rigvet.App.ViewModels;
 using Rigvet.App.ViewModels.Storage;
 using Rigvet.App.Views;
 using Rigvet.App.Views.Storage;
-using Avalonia.Controls;
-using Avalonia.Controls.Templates;
 
 namespace Rigvet.App;
 

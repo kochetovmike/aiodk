@@ -5,10 +5,12 @@
              xmlns:c="using:Rigvet.App.Controls"
              x:Class="Rigvet.App.Controls.TopBar"
              x:DataType="vm:MainViewModel">
-  <Border Background="{DynamicResource SurfaceBrush}"
+  <!-- No panel: a single rule under the bar, inset to the page margins so it never runs edge to edge. -->
+  <Border Background="Transparent"
           BorderBrush="{DynamicResource BorderBrush}"
           BorderThickness="0,0,0,1"
-          Padding="20,6">
+          Margin="20,0"
+          Padding="0,6">
     <StackPanel>
       <!-- Tagline left, language + theme switches right. Page navigation lives in the sidebar (SideNav). -->
       <Grid ColumnDefinitions="*,Auto">

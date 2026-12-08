@@ -1,7 +1,7 @@
 using System.Runtime.Versioning;
-using Rigvet.Core.Models;
 using Microsoft.Management.Infrastructure;
 using Microsoft.Management.Infrastructure.Options;
+using Rigvet.Core.Models;
 
 namespace Rigvet.Platform.Windows.Cim;
 

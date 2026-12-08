@@ -1,12 +1,12 @@
-using Rigvet.App.ViewModels;
-using Rigvet.App.Views;
-using Rigvet.Core.Abstractions;
-using Rigvet.Core.Models;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Rigvet.App.ViewModels;
+using Rigvet.App.Views;
+using Rigvet.Core.Abstractions;
+using Rigvet.Core.Models;
 using Xunit;
 
 namespace Rigvet.App.Tests;

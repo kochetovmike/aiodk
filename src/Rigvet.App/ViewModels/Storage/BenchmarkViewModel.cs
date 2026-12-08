@@ -1,12 +1,12 @@
 using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Rigvet.App.Localization;
 using Rigvet.App.Services;
 using Rigvet.App.Tasks;
 using Rigvet.Core.Benchmark;
 using Rigvet.Core.Models;
 using Rigvet.Core.Reports;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 
 namespace Rigvet.App.ViewModels.Storage;
 

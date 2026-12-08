@@ -1,8 +1,8 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using Rigvet.App.Localization;
 using Rigvet.App.Services;
 using Rigvet.Core.Crashes;
 using Rigvet.Core.Models;
-using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Rigvet.App.ViewModels;
 

@@ -1,12 +1,12 @@
 using System.Text;
-using Rigvet.App.ViewModels;
-using Rigvet.App.Views;
-using Rigvet.Core.Safety;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Rigvet.App.ViewModels;
+using Rigvet.App.Views;
+using Rigvet.Core.Safety;
 using Xunit;
 
 namespace Rigvet.App.Tests;

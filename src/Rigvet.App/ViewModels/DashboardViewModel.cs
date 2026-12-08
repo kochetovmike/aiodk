@@ -1,10 +1,10 @@
+using Avalonia.Threading;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Rigvet.App.Localization;
 using Rigvet.App.Services;
 using Rigvet.Core.Models;
 using Rigvet.Core.Reports;
-using Avalonia.Threading;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 
 namespace Rigvet.App.ViewModels;
 

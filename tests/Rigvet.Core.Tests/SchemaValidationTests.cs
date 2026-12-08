@@ -1,9 +1,9 @@
 using System.Text.Json;
+using Json.Schema;
 using Rigvet.Core.Models;
 using Rigvet.Core.Reports;
 using Rigvet.Core.Tests.Benchmark;
 using Rigvet.Core.Tests.Fakes;
-using Json.Schema;
 
 namespace Rigvet.Core.Tests;
 

@@ -1,14 +1,14 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using Rigvet.Core.Abstractions;
-using Rigvet.Core.Models;
-using Rigvet.Platform.Windows.Cim;
 using global::Windows.Win32;
 using global::Windows.Win32.Foundation;
 using global::Windows.Win32.Media.Audio;
 using global::Windows.Win32.System.SystemInformation;
 using global::Windows.Win32.System.TpmBaseServices;
 using Microsoft.Win32;
+using Rigvet.Core.Abstractions;
+using Rigvet.Core.Models;
+using Rigvet.Platform.Windows.Cim;
 
 namespace Rigvet.Platform.Windows.DeviceCheck;
 

@@ -3,13 +3,15 @@
   <!--
     App-wide styles. Colours always come from the tokens (Tokens.Dark/Light.axaml) via DynamicResource.
     No transitions, glow, blur, acrylic or transparency. Utilitarian: square-ish corners (2 px), tight spacing.
+    Flat pages: no card panels or floating boxes. Sections are separated by thin horizontal rules only
+    (tile-width, or a short red rule under page titles), never by vertical lines or filled surfaces.
   -->
 
   <Styles.Resources>
     <!-- Fluent's built-in controls (buttons, menus, combo boxes, flyouts) use these radii. -->
     <CornerRadius x:Key="ControlCornerRadius">2</CornerRadius>
     <CornerRadius x:Key="OverlayCornerRadius">2</CornerRadius>
-    <!-- Sub-page tab (Ports): text + icon, violet underline when selected. -->
+    <!-- Sub-page tab (Ports): text + icon, red underline when selected. -->
     <ControlTheme x:Key="NavTabItem" TargetType="TabStripItem">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
@@ -32,7 +34,6 @@
         </ControlTemplate>
       </Setter>
       <Style Selector="^:pointerover">
-        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
       </Style>
       <Style Selector="^:selected">
@@ -54,7 +55,7 @@
       </Setter>
     </ControlTheme>
 
-    <!-- Sidebar page link: full width, violet bar on the left when selected. -->
+    <!-- Sidebar page link: no box; brighter text on hover, a short red mark on the left when selected. -->
     <ControlTheme x:Key="SideNavItem" TargetType="ListBoxItem">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
@@ -65,8 +66,8 @@
       <Setter Property="Template">
         <ControlTemplate>
           <Border Name="PART_Root" Background="{TemplateBinding Background}">
-            <Grid ColumnDefinitions="3,*">
-              <Border Name="PART_Bar" Background="{DynamicResource AccentBrush}" IsVisible="False" />
+            <Grid ColumnDefinitions="2,*">
+              <Border Name="PART_Bar" Background="{DynamicResource AccentBrush}" Height="16" VerticalAlignment="Center" IsVisible="False" />
               <ContentPresenter Name="PART_ContentPresenter"
                                 Grid.Column="1"
                                 Margin="{TemplateBinding Padding}"
@@ -79,12 +80,11 @@
         </ControlTemplate>
       </Setter>
       <Style Selector="^:pointerover">
-        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
       </Style>
       <Style Selector="^:selected">
-        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
       </Style>
       <Style Selector="^:selected /template/ Border#PART_Bar">
         <Setter Property="IsVisible" Value="True" />
@@ -125,7 +125,7 @@
     </ControlTheme>
   </Styles.Resources>
 
-  <!-- 2 px violet focus ring for keyboard focus on every control. -->
+  <!-- 2 px red focus ring for keyboard focus on every control. -->
   <Style Selector=":is(Control)">
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
@@ -202,47 +202,63 @@
     <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
   </Style>
 
-  <!-- Cards -->
+  <!-- Sections ("card" for historical reasons): no box, no fill. A section opens with a thin rule as wide as the
+       section itself, so tiles in a row get separate rules with gaps between them, never one edge-to-edge line.
+       A status section (warning, error, healthy) gets a 2 px rule in its colour. -->
   <Style Selector="Border.card">
-    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="0,12,0,8" />
   </Style>
   <Style Selector="Border.card.warning">
     <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+    <Setter Property="BorderThickness" Value="0,2,0,0" />
   </Style>
   <Style Selector="Border.card.danger">
     <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="BorderThickness" Value="0,2,0,0" />
   </Style>
   <Style Selector="Border.card.success">
     <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+    <Setter Property="BorderThickness" Value="0,2,0,0" />
   </Style>
   <Style Selector="Border.divider">
     <Setter Property="Height" Value="1" />
     <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
   </Style>
+  <!-- Short red rule under a page title: the one brand mark on every page. -->
+  <Style Selector="Border.title-rule">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="2" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+  </Style>
 
-  <!-- Tree nodes (Home feature tree), like the website's tree: a bordered box. Clickable ones open their page. -->
+  <!-- Tree nodes (Home feature tree), like the website's tree: plain text, no boxes. Clickable ones open their page
+       and turn red on hover. -->
   <Style Selector="Border.node">
-    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0,2" />
+  </Style>
+  <Style Selector="Border.node > TextBlock">
+    <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
   <Style Selector="Button.node">
-    <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0,2" />
     <Setter Property="MinHeight" Value="0" />
     <Setter Property="Cursor" Value="Hand" />
   </Style>
   <Style Selector="Button.node:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="Button.node:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentHoverBrush}" />
   </Style>
   <Style Selector="HyperlinkButton.link">
     <Setter Property="Padding" Value="0,2" />
@@ -264,13 +280,13 @@
     <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
   </Style>
 
-  <!-- Badges -->
+  <!-- Badges: small text tags with a short underline, no box. -->
   <Style Selector="Border.badge">
-    <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Padding" Value="6,1" />
-    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="0,0,0,1" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="Background" Value="Transparent" />
   </Style>
   <Style Selector="Border.badge > TextBlock">
     <Setter Property="FontSize" Value="12" />
@@ -295,19 +311,38 @@
     <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
   </Style>
 
-  <!-- Notice / banner strips -->
+  <!-- Notice / banner strips: no box; a rule above and below (2 px and coloured for warnings and errors). -->
   <Style Selector="Border.banner">
-    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="BorderThickness" Value="0,1,0,1" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="0,8" />
   </Style>
   <Style Selector="Border.banner.danger">
     <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="BorderThickness" Value="0,2,0,1" />
   </Style>
   <Style Selector="Border.banner.warning">
     <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+    <Setter Property="BorderThickness" Value="0,2,0,1" />
+  </Style>
+
+  <!-- List selection (outside the sidebar): a quiet neutral row, not a red block. Red marks actions and focus. -->
+  <Style Selector="ListBox:not(.sidenav) > ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox:not(.sidenav) > ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+  </Style>
+  <Style Selector="ListBox:not(.sidenav) > ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+  </Style>
+  <Style Selector="ListBox:not(.sidenav) > ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
   </Style>
 
   <!-- Buttons -->
@@ -324,45 +359,82 @@
     <Setter Property="VerticalContentAlignment" Value="Center" />
   </Style>
   <Style Selector="Button.icon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
   </Style>
+  <Style Selector="Button.icon:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentHoverBrush}" />
+  </Style>
+  <!-- Top bar buttons (History, language, theme): text and icon only, red on hover. -->
   <Style Selector="Button.chrome">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="8,4" />
     <Setter Property="Height" Value="32" />
   </Style>
   <Style Selector="Button.chrome:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
   </Style>
-  <!-- Destructive actions (Format, Flash, Delete): red, never violet. -->
+  <Style Selector="Button.chrome:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentHoverBrush}" />
+  </Style>
+  <!-- Destructive actions (Format, Flash, Delete). Red is also the accent, so they look different from primary
+       buttons: outlined, red text, always with a warning icon; filled only while the pointer is on them. -->
   <Style Selector="Button.danger">
-    <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
-    <Setter Property="Foreground" Value="{DynamicResource TextOnAccentBrush}" />
-    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="12,5" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Border"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <StackPanel Orientation="Horizontal" Spacing="6"
+                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+            <PathIcon Name="PART_DangerIcon" Data="{StaticResource Icon.Warning}" Width="14" Height="14"
+                      Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+            <ContentPresenter Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Foreground="{TemplateBinding Foreground}"
+                              VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
   </Style>
-  <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="Button.danger:pointerover">
     <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource TextOnAccentBrush}" />
   </Style>
-  <Style Selector="Button.danger:pressed /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="Button.danger:pressed">
     <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource TextOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.danger:disabled">
+    <Setter Property="Opacity" Value="0.45" />
   </Style>
   <Style Selector="Button TextBlock">
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
 
-  <!-- Usage bars (neutral; violet is reserved for focus and primary actions) -->
+  <!-- Usage bars: a thin line on a rule-coloured track (neutral; red is reserved for focus and primary actions) -->
   <Style Selector="ProgressBar.usage">
     <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
-    <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+    <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
     <!-- Fluent's horizontal bar has a 200 px minimum width, which overflows narrow dashboard tiles. -->
     <Setter Property="MinWidth" Value="0" />
-    <Setter Property="MinHeight" Value="6" />
-    <Setter Property="Height" Value="6" />
+    <Setter Property="MinHeight" Value="4" />
+    <Setter Property="Height" Value="4" />
     <Setter Property="CornerRadius" Value="0" />
   </Style>
   <Style Selector="ProgressBar.usage.warning">

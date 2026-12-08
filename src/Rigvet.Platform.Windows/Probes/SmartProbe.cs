@@ -1,10 +1,10 @@
 using System.Runtime.Versioning;
+using Microsoft.Management.Infrastructure;
 using Rigvet.Core.Abstractions;
 using Rigvet.Core.Models;
 using Rigvet.Core.Smart;
 using Rigvet.Platform.Windows.Cim;
 using Rigvet.Platform.Windows.Native;
-using Microsoft.Management.Infrastructure;
 
 namespace Rigvet.Platform.Windows.Probes;
 

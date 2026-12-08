@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Globalization;
 using System.Resources;
-using Rigvet.App.Localization;
 using Avalonia.Controls;
+using Rigvet.App.Localization;
 using Xunit;
 
 // The localizer and theme are process-wide; run tests one at a time.

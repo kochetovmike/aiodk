@@ -1,8 +1,8 @@
+using Microsoft.Management.Infrastructure;
 using Rigvet.Core.Models;
 using Rigvet.Platform.Windows.Cim;
 using Rigvet.Platform.Windows.Native;
 using Rigvet.Platform.Windows.Probes;
-using Microsoft.Management.Infrastructure;
 using static Rigvet.Platform.Windows.Tests.Fixture;
 
 namespace Rigvet.Platform.Windows.Tests;

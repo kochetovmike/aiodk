@@ -1,12 +1,12 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using global::Windows.Win32;
+using global::Windows.Win32.Foundation;
+using global::Windows.Win32.System.EventLog;
 using Rigvet.Core.Abstractions;
 using Rigvet.Core.Crashes;
 using Rigvet.Core.Models;
 using Rigvet.Platform.Windows.Cim;
-using global::Windows.Win32;
-using global::Windows.Win32.Foundation;
-using global::Windows.Win32.System.EventLog;
 
 namespace Rigvet.Platform.Windows.Crashes;
 

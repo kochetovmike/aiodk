@@ -2,12 +2,12 @@ using System.Buffers.Binary;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using global::Windows.Win32;
+using Microsoft.Win32.SafeHandles;
 using Rigvet.Core.DiskIo;
 using Rigvet.Core.Helper;
 using Rigvet.Platform.Windows.Cim;
 using Rigvet.Platform.Windows.Native;
-using global::Windows.Win32;
-using Microsoft.Win32.SafeHandles;
 
 namespace Rigvet.Platform.Windows.DiskAccess;
 

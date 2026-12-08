@@ -1,13 +1,13 @@
 using System.Collections.ObjectModel;
+using Avalonia.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Rigvet.App.Localization;
 using Rigvet.App.Services;
 using Rigvet.App.Tasks;
 using Rigvet.Core.Abstractions;
 using Rigvet.Core.DeviceCheck;
 using Rigvet.Core.Reports;
-using Avalonia.Input;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 
 namespace Rigvet.App.ViewModels;
 

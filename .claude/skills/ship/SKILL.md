@@ -37,7 +37,7 @@ Never use `--force` on main.
 ```sh
 git switch main && git pull --ff-only origin main
 grep -o '<Version>[^<]*' Directory.Build.props        # X.Y.Z, or stop: the tag would fail the release check
-git tag -a vX.Y.Z -m "rigvet X.Y.Z"
+git tag -a vX.Y.Z -m "Rigvet X.Y.Z"
 git push origin vX.Y.Z
 ```
 
