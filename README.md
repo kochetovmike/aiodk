@@ -11,16 +11,16 @@ Made by [Michael Kochetov](https://kochetovmike.github.io/) in Austria.
 
 **Website:** [kochetovmike.github.io/rigvet](https://kochetovmike.github.io/rigvet/)
 
-## Download (v0.3.2, Windows 10/11 x64)
+## Download (v0.4.0, Windows 10/11 x64)
 
 | Package | File | Notes |
 | --- | --- | --- |
-| **Installer** | [rigvet-0.3.2-win-x64-setup.exe](https://github.com/kochetovmike/rigvet/releases/download/v0.3.2/rigvet-0.3.2-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\rigvet`. |
-| **Portable** | [rigvet-0.3.2-win-x64-portable.exe](https://github.com/kochetovmike/rigvet/releases/download/v0.3.2/rigvet-0.3.2-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
+| **Installer** | [rigvet-0.4.0-win-x64-setup.exe](https://github.com/kochetovmike/rigvet/releases/download/v0.4.0/rigvet-0.4.0-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\rigvet`. |
+| **Portable** | [rigvet-0.4.0-win-x64-portable.exe](https://github.com/kochetovmike/rigvet/releases/download/v0.4.0/rigvet-0.4.0-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
 
-Checksums: [SHA256SUMS](https://github.com/kochetovmike/rigvet/releases/download/v0.3.2/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/rigvet`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/rigvet/releases](https://github.com/kochetovmike/rigvet/releases).
+Checksums: [SHA256SUMS](https://github.com/kochetovmike/rigvet/releases/download/v0.4.0/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/rigvet`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/rigvet/releases](https://github.com/kochetovmike/rigvet/releases).
 
-> **Status: v0.3.** Windows only. Read-only reports, network tools and storage tools (benchmark, format, flash, cleanup). macOS and Linux are planned for later milestones.
+> **Status: v0.4.** Windows only. Read-only reports, network tools and storage tools (benchmark, format, flash, cleanup). macOS and Linux are planned for later milestones.
 
 ## No telemetry
 
@@ -95,7 +95,7 @@ Portable single-file Windows build, then the installer (needs [Inno Setup 6](htt
 
 ```sh
 dotnet publish src/Rigvet.App -c Release -r win-x64 -o artifacts/win-x64
-ISCC /DAppVersion=0.3.2 packaging/windows/rigvet.iss     # -> artifacts/installer/rigvet-0.3.2-win-x64-setup.exe
+ISCC /DAppVersion=0.4.0 packaging/windows/rigvet.iss     # -> artifacts/installer/rigvet-0.4.0-win-x64-setup.exe
 ```
 
 See [docs/architecture.md](docs/architecture.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

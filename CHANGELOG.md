@@ -2,9 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
-## [Unreleased]
+## [0.4.0] - 2026-12-09
 
 aiodk is now **Rigvet**: one tool to rule them all. Vet your PC, write images, format disks and much more, all in one place. New name, logo, red theme and a flat look without boxes.
+
+### Downloads
+
+- Installer: [rigvet-0.4.0-win-x64-setup.exe](https://github.com/kochetovmike/rigvet/releases/download/v0.4.0/rigvet-0.4.0-win-x64-setup.exe)
+- Portable: [rigvet-0.4.0-win-x64-portable.exe](https://github.com/kochetovmike/rigvet/releases/download/v0.4.0/rigvet-0.4.0-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/kochetovmike/rigvet/releases/download/v0.4.0/SHA256SUMS)
 
 ### Changed
 
