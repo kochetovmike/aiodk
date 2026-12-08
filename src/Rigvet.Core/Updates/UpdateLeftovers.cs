@@ -5,7 +5,7 @@ namespace Rigvet.Core.Updates;
 /// <summary>
 /// Removes <c>rigvet-update-&lt;guid&gt;</c> folders left in %TEMP% by earlier in-app updates (the installer runs from that
 /// folder, so it can't be deleted at the time). Called once at startup, in the background. Only folders that match the exact
-/// name pattern and are older than <see cref="MinAge"/> are touched; links are never followed; failures are ignored.
+/// name pattern (also aiodk-update-*, the name before 0.4.0) and are older than <see cref="MinAge"/> are touched; links are never followed; failures are ignored.
 /// </summary>
 public static partial class UpdateLeftovers
 {
@@ -19,7 +19,7 @@ public static partial class UpdateLeftovers
         IEnumerable<string> dirs;
         try
         {
-            dirs = Directory.EnumerateDirectories(tempRoot, "rigvet-update-*", SearchOption.TopDirectoryOnly).ToList();
+            dirs = Directory.EnumerateDirectories(tempRoot, "*-update-*", SearchOption.TopDirectoryOnly).ToList();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -56,6 +56,6 @@ public static partial class UpdateLeftovers
         return removed;
     }
 
-    [GeneratedRegex("^rigvet-update-[0-9a-f]{32}$")]
+    [GeneratedRegex("^(rigvet|aiodk)-update-[0-9a-f]{32}$")]
     private static partial Regex FolderName();
 }

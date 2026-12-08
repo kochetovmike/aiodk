@@ -19,7 +19,7 @@
 #endif
 
 #define AppName "Rigvet"
-#define AppFullName "Rigvet"
+#define AppFullName "Rigvet - vet your PC"
 #define AppPublisher "Michael Kochetov"
 #define AppUrl "https://github.com/kochetovmike/rigvet"
 #define AppExe "rigvet.exe"
@@ -73,6 +73,13 @@ Source: "..\..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignor
 Source: "..\..\THIRD_PARTY.md"; DestDir: "{app}"; DestName: "THIRD_PARTY.md"; Flags: ignoreversion
 ; Tells the app it is installed, so settings go to %APPDATA%\rigvet instead of next to the exe.
 Source: "installed.txt"; DestDir: "{app}"; Flags: ignoreversion
+
+; Up to 0.3.x the app was called aiodk. An upgrade (same AppId) installs into the previous folder, so remove the old
+; exe and shortcuts there; settings are migrated by the app itself (LegacyDataMigration).
+[InstallDelete]
+Type: files; Name: "{app}\aiodk.exe"
+Type: files; Name: "{autoprograms}\aiodk.lnk"
+Type: files; Name: "{autodesktop}\aiodk.lnk"
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "{#AppFullName}"

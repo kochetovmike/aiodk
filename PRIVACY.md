@@ -70,4 +70,6 @@ None. No analytics, no crash reporting, no usage statistics.
 | `audit.log` | One line per format, flash and cleanup step, in `%LOCALAPPDATA%\rigvet\` (see Storage tools above). |
 | Exported reports | Only where you save them. They contain hardware details such as disk serial numbers and machine name; review them before sharing. |
 
+Rigvet was called aiodk up to v0.3.2. On the first start of v0.4.0 it copies the old `%APPDATA%\aiodk\` and `%LOCALAPPDATA%\aiodk\` folders to the `rigvet` folders above, on your computer only, and leaves the old folders in place.
+
 Exported reports are never uploaded. If you attach one to a bug report, you choose what to share.

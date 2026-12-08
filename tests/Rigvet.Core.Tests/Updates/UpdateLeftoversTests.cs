@@ -27,9 +27,13 @@ public sealed class UpdateLeftoversTests
             var fresh = Make("rigvet-update-" + new string('b', 32), TimeSpan.FromMinutes(5));
             var wrongName = Make("rigvet-update-mine", TimeSpan.FromDays(2));
             var nested = Make("rigvet-update-" + new string('c', 32), TimeSpan.FromDays(2), withSubdir: true);
+            var legacy = Make("aiodk-update-" + new string('d', 32), TimeSpan.FromDays(2));
+            var other = Make("someapp-update-" + new string('e', 32), TimeSpan.FromDays(2));
 
-            Assert.Equal(1, UpdateLeftovers.Sweep(root, DateTime.UtcNow));
+            Assert.Equal(2, UpdateLeftovers.Sweep(root, DateTime.UtcNow));
             Assert.False(Directory.Exists(old));
+            Assert.False(Directory.Exists(legacy));
+            Assert.True(Directory.Exists(other));
             Assert.True(Directory.Exists(fresh));
             Assert.True(Directory.Exists(wrongName));
             Assert.True(Directory.Exists(nested));

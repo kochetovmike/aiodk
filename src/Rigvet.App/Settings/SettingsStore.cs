@@ -24,6 +24,7 @@ public sealed class SettingsStore
     /// <summary>Picks the settings location for this run.</summary>
     public static SettingsStore CreateDefault()
     {
+        LegacyDataMigration.Run();
         var exeDir = AppContext.BaseDirectory;
         var userDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "rigvet");
         return new SettingsStore(ResolvePath(exeDir, userDir));
