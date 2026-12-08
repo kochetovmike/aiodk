@@ -55,7 +55,7 @@ public sealed class FormatSandboxTests : IDisposable
     }
 
     [Theory]
-    [InlineData(FormatFileSystem.ExFat, PartitionScheme.Mbr, "RIGVET EXFAT", "exFAT")]
+    [InlineData(FormatFileSystem.ExFat, PartitionScheme.Mbr, "RIGVETEXFAT", "exFAT")] // exFAT and FAT32 labels: at most 11 characters
     [InlineData(FormatFileSystem.Ntfs, PartitionScheme.Gpt, "rigvet ntfs", "NTFS")]
     [InlineData(FormatFileSystem.Fat32, PartitionScheme.Mbr, "SMALLFAT", "FAT32")]
     public async Task Windows_formats_a_mounted_vhdx(FormatFileSystem fs, PartitionScheme scheme, string label, string expectedFs)
