@@ -4,7 +4,7 @@ Dec 6, 2026 · @Mikhail Kochetov
 
 ## Summary
 
-Build All-in-One Device Kit (aiodk) in **C# on .NET 10 with Avalonia 12**: one shared app (UI, data models, reports, safety layer) and a thin backend per OS behind common interfaces. It ships as three separate releases, Windows, macOS and Linux, with the same interface on each.
+Build Rigvet in **C# on .NET 10 with Avalonia 12**: one shared app (UI, data models, reports, safety layer) and a thin backend per OS behind common interfaces. It ships as three separate releases, Windows, macOS and Linux, with the same interface on each.
 
 Windows comes first and gets each tool's data from the same CIM/WMI classes the PowerShell cmdlets use, called directly from C#. macOS and Linux follow as planned milestones. `smartctl` provides drive health on all three.
 
@@ -27,9 +27,9 @@ Hard rule from day one: the app makes **no network calls on its own**. Traffic c
 
 ### How it fits together
 
-- **`Aiodk.Core`** holds everything shared and has no OS code: data models, interfaces (`IBatteryProbe`, `IDiskProbe`, `IDiskWriter`, ...), the safety layer, cleanup planner, benchmark engine, flash writer, `smartctl` JSON parser, and report export.
-- **`Aiodk.App`** is the Avalonia UI. It only talks to Core interfaces, never to an OS directly.
-- **`Aiodk.Platform.Windows` / `.MacOS` / `.Linux`** each implement the interfaces for one OS. Each release references only its own platform project, so the Windows build carries no macOS code.
+- **`Rigvet.Core`** holds everything shared and has no OS code: data models, interfaces (`IBatteryProbe`, `IDiskProbe`, `IDiskWriter`, ...), the safety layer, cleanup planner, benchmark engine, flash writer, `smartctl` JSON parser, and report export.
+- **`Rigvet.App`** is the Avalonia UI. It only talks to Core interfaces, never to an OS directly.
+- **`Rigvet.Platform.Windows` / `.MacOS` / `.Linux`** each implement the interfaces for one OS. Each release references only its own platform project, so the Windows build carries no macOS code.
 - **JSON schemas** (`schemas/`) define each report. They are the export format, and recorded outputs in `tests/fixtures/` let people send data from odd hardware for bug reports.
 
 ### How it gets Windows data (and the PowerShell question)
@@ -85,7 +85,7 @@ Starting palette. Every text and accent pair below passes WCAG AA (4.5:1 or bett
 ### Top-right switches
 
 ```
-┌─ aiodk ─────────────────────────────────── [🇺🇸 EN ▾] [☀] ─┐
+┌─ Rigvet ─────────────────────────────────── [🇺🇸 EN ▾] [☀] ─┐
 │ Dashboard · Battery · CPU · GPU · Storage · Ports · Tools          │
                                               ┌─────────┐
                                               │ 🇺🇸 EN  ✓ │
@@ -124,20 +124,20 @@ A .NET + Skia app has a floor of roughly 60 to 100 MB of RAM. It can't match a t
 One solution: a shared UI and core, plus one thin platform project per OS. Adding a tool means one interface in Core, one implementation per OS, one view.
 
 ```
-aiodk/                                # github.com/kochetovmike/aiodk
+rigvet/                                # github.com/kochetovmike/rigvet
 ├─ README.md                          # what it does, "no telemetry" statement, downloads
 ├─ PRIVACY.md                         # every network call that exists (none in the background)
 ├─ SECURITY.md                        # reporting issues; what destructive tools do
 ├─ LICENSE                            # MIT or GPL-3 (see open questions)
 ├─ THIRD_PARTY.md                     # smartmontools (GPL-2), Avalonia (MIT), ...
-├─ Aiodk.sln
+├─ Rigvet.sln
 ├─ Directory.Build.props              # .NET 10, nullable, warnings as errors
 ├─ schemas/                           # JSON Schema per report, shared by all OSes
 │  ├─ battery / cpu / gpu / memory .schema.json
 │  ├─ disks / smart / usb-ports / net-ports .schema.json
 │  └─ benchmark / cleanup-plan .schema.json
 ├─ src/
-│  ├─ Aiodk.App/                    # Avalonia UI, identical on every OS
+│  ├─ Rigvet.App/                    # Avalonia UI, identical on every OS
 │  │  ├─ Views/                       # Dashboard, Battery, Cpu, Gpu, Memory, Storage,
 │  │  │                               # Ports, Benchmark, Flash, Format, Cleanup, Settings
 │  │  ├─ ViewModels/
@@ -146,7 +146,7 @@ aiodk/                                # github.com/kochetovmike/aiodk
 │  │  ├─ Assets/Icons.axaml           # vector paths: flags US/DE/RU, sun, moon, tool icons
 │  │  ├─ Localization/                # Strings.resx, Strings.de.resx, Strings.ru.resx, Tr extension
 │  │  └─ Program.cs                   # wires in the platform backend
-│  ├─ Aiodk.Core/                   # shared logic, no OS calls
+│  ├─ Rigvet.Core/                   # shared logic, no OS calls
 │  │  ├─ Abstractions/                # IBatteryProbe, ICpuProbe, IGpuProbe, IMemoryProbe,
 │  │  │                               # IDiskProbe, ISmartProbe, IUsbProbe, INetPortProbe,
 │  │  │                               # IDiskWriter, ICleanupTargets, IElevation
@@ -157,23 +157,23 @@ aiodk/                                # github.com/kochetovmike/aiodk
 │  │  ├─ Flash/                       # .img/.iso/.zip/.xz reader, SHA-256 verify
 │  │  ├─ Smart/                       # smartctl --json runner + parser
 │  │  └─ Reports/                     # HTML/JSON export, local files only
-│  ├─ Aiodk.Platform.Windows/
+│  ├─ Rigvet.Platform.Windows/
 │  │  ├─ Cim/                         # Win32_*, root\wmi, MSFT_PhysicalDisk, MSFT_NetTCPConnection
 │  │  ├─ Native/                      # CsWin32: DeviceIoControl, NVMe log, USB IOCTLs, volume lock
 │  │  ├─ PowerShell/                  # out-of-process runner for the few cmdlet-only tasks
 │  │  └─ Elevation/                   # UAC relaunch + named pipe
-│  ├─ Aiodk.Platform.MacOS/
+│  ├─ Rigvet.Platform.MacOS/
 │  │  ├─ Commands/                    # system_profiler -json, diskutil -plist, ioreg, pmset, lsof
 │  │  ├─ Native/                      # IOKit P/Invoke where commands fall short
 │  │  └─ Elevation/                   # SMAppService privileged helper
-│  ├─ Aiodk.Platform.Linux/
+│  ├─ Rigvet.Platform.Linux/
 │  │  ├─ Sysfs/                       # /sys/class/power_supply, hwmon, drm, usb
 │  │  ├─ Commands/                    # lsblk -J, lscpu -J, ss, udevadm, mkfs.*
 │  │  └─ Elevation/                   # pkexec + polkit policy
-│  └─ Aiodk.Helper/                 # elevated helper: fixed command list, validates args
+│  └─ Rigvet.Helper/                 # elevated helper: fixed command list, validates args
 ├─ tests/
-│  ├─ Aiodk.Core.Tests/
-│  ├─ Aiodk.Platform.Windows.Tests/  (and .MacOS / .Linux)
+│  ├─ Rigvet.Core.Tests/
+│  ├─ Rigvet.Platform.Windows.Tests/  (and .MacOS / .Linux)
 │  ├─ fixtures/                       # recorded outputs from real machines, per OS
 │  └─ disk-sandbox/                   # virtual disks: VHDX (Win), hdiutil (Mac), loop (Linux)
 ├─ vendor/
@@ -320,7 +320,7 @@ Humans own every commit, AI can be credited, branches and commits follow one nam
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `feat(battery): show cycle count`, `fix(flash): re-check disk serial before write`. A `!` or `BREAKING CHANGE:` marks a breaking change. This is what lets release notes be generated automatically.
 - Pull requests are squash-merged, so each one becomes one clean commit on the release branch with a Conventional Commits title; the release branch then lands on `main` as one `chore(release): vX.Y.Z` commit.
 - A **ruleset on `main`** requires: a pull request, passing CI on all three OSes, signed commits, linear history, and no force pushes or deletions.
-- `CODEOWNERS` marks `src/Aiodk.Core/Safety/` and the Flash, Format and Cleanup code as needing review from a named maintainer.
+- `CODEOWNERS` marks `src/Rigvet.Core/Safety/` and the Flash, Format and Cleanup code as needing review from a named maintainer.
 - **One catch for a solo maintainer:** GitHub doesn't let you approve your own pull request. If the ruleset requires an approval, you can't merge alone. Either add a second maintainer (a colleague or your uncle) or require approvals only for the safety-critical paths and self-review the rest against the PR checklist.
 
 ### Versions and releases
@@ -332,13 +332,13 @@ Release steps:
 1. On the release branch, a maintainer runs [git-cliff](https://git-cliff.org/) locally to update `CHANGELOG.md` from the Conventional Commits, bumps the version in `Directory.Build.props`, and merges `release/X.Y.Z` into `main` by pull request. (Bot tools like release-please would commit as a bot, which breaks the humans-only rule.)
 2. The maintainer creates a signed tag on `main` (`git tag -s vX.Y.Z`) and pushes it.
 3. `release.yml` builds all three OSes from that tag, signs the binaries, and attaches build provenance (`actions/attest-build-provenance`), so anyone can verify a download came from this repo with `gh attestation verify`. CI builds files but never commits.
-4. CI uploads to a **draft** GitHub Release: `aiodk-X.Y.Z-win-x64-portable.exe`, `aiodk-X.Y.Z-win-x64-setup.exe`, `aiodk-X.Y.Z-linux-x64.AppImage`, `.deb`, `aiodk-X.Y.Z-macos-arm64.dmg`, and `SHA256SUMS`, with the changelog section as release notes.
+4. CI uploads to a **draft** GitHub Release: `rigvet-X.Y.Z-win-x64-portable.exe`, `rigvet-X.Y.Z-win-x64-setup.exe`, `rigvet-X.Y.Z-linux-x64.AppImage`, `.deb`, `rigvet-X.Y.Z-macos-arm64.dmg`, and `SHA256SUMS`, with the changelog section as release notes.
 5. A human checks the notes and assets, then publishes. Beta builds are published as pre-releases.
 
 ### Latest release on the main page
 
 - GitHub shows the newest release in the repo's right-hand sidebar automatically, as long as it is published as **Latest** (not a pre-release) and the "Releases" box is ticked in the repo's About settings.
-- The README starts with a version badge and a download button that links to `https://github.com/kochetovmike/aiodk/releases/latest`. That link always points to the newest stable release, so it never needs editing.
+- The README starts with a version badge and a download button that links to `https://github.com/kochetovmike/rigvet/releases/latest`. That link always points to the newest stable release, so it never needs editing.
 
 ### Files this adds to the repo
 
@@ -348,6 +348,6 @@ Release steps:
 
 - **License: MIT or GPL-3?** MIT invites the most reuse. GPL-3 stops someone repackaging it as closed adware, which happens to utilities like this. Bundling `smartctl` (GPL-2) as a separate program works with either.
 - **"Port report" means what?** This plan covers both physical USB ports and open network ports. Drop one if that's not what you meant.
-- **Name.** Decided: All-in-One Device Kit (aiodk), repo kochetovmike/aiodk. Check the short name is free on winget and Homebrew before the first release.
+- **Name.** Decided: Rigvet, repo kochetovmike/rigvet. Check the short name is free on winget and Homebrew before the first release.
 - **Who pays for signing?** SignPath Foundation (Windows) is free but has an application and review. macOS needs the $99/year Apple account before M5.
 - **Linux distros to support.** Proposed: current Ubuntu LTS and Fedora. Others best-effort.

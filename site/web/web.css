@@ -1,4 +1,4 @@
-/* aiodk web tools: controls shared by the speed test and the PDF & formatting pages.
+/* Rigvet web tools: controls shared by the speed test and the PDF & formatting pages.
    Loaded after ../../styles.css and uses its tokens; no colours are defined here. */
 
 .tool-page { padding-top: 1.5rem; padding-bottom: 2rem; }

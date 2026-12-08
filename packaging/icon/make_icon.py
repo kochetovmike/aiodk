@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Render the aiodk icon (same design as site/favicon.svg) to a multi-size Windows .ico.
+"""Render the Rigvet icon (same design as site/favicon.svg) to a multi-size Windows .ico.
 
-    python packaging/icon/make_icon.py            # -> src/Aiodk.App/Assets/aiodk.ico (+ aiodk-256.png preview)
+    python packaging/icon/make_icon.py            # -> src/Rigvet.App/Assets/rigvet.ico (+ rigvet-256.png preview)
 
 Needs Pillow. The geometry mirrors favicon.svg (32x32 units); keep the two in sync.
 """
@@ -11,8 +11,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_ICO = ROOT / "src" / "Aiodk.App" / "Assets" / "aiodk.ico"
-OUT_PNG = Path(__file__).resolve().parent / "aiodk-256.png"
+OUT_ICO = ROOT / "src" / "Rigvet.App" / "Assets" / "rigvet.ico"
+OUT_PNG = Path(__file__).resolve().parent / "rigvet-256.png"
 
 BG = "#0E0B14"
 ACCENT = "#B14EFF"

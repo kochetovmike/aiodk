@@ -1,6 +1,6 @@
 ---
 name: release-status
-description: Show where aiodk's releases stand - the version on main, open release branches, which tags exist and whether the latest one matches main, and the latest release build. Read-only. Use when asked "where are we with the release", before starting or shipping one, or when a release step failed.
+description: Show where Rigvet's releases stand - the version on main, open release branches, which tags exist and whether the latest one matches main, and the latest release build. Read-only. Use when asked "where are we with the release", before starting or shipping one, or when a release step failed.
 ---
 
 # Release status
@@ -21,8 +21,8 @@ echo "local branch: $(git branch --show-current), $(git status --short | wc -l) 
 
 Latest build and published release (public API, no token, 60 calls per hour):
 ```sh
-curl -s "https://api.github.com/repos/kochetovmike/aiodk/actions/workflows/release.yml/runs?per_page=1" | python -c "import json,sys; r=json.load(sys.stdin)['workflow_runs'][0]; print('release build:', r['head_branch'], r['status'], r['conclusion'], r['html_url'])"
-curl -s https://api.github.com/repos/kochetovmike/aiodk/releases/latest | python -c "import json,sys; r=json.load(sys.stdin); print('latest published:', r.get('tag_name'), [a['name'] for a in r.get('assets', [])])"
+curl -s "https://api.github.com/repos/kochetovmike/rigvet/actions/workflows/release.yml/runs?per_page=1" | python -c "import json,sys; r=json.load(sys.stdin)['workflow_runs'][0]; print('release build:', r['head_branch'], r['status'], r['conclusion'], r['html_url'])"
+curl -s https://api.github.com/repos/kochetovmike/rigvet/releases/latest | python -c "import json,sys; r=json.load(sys.stdin); print('latest published:', r.get('tag_name'), [a['name'] for a in r.get('assets', [])])"
 ```
 
 How to read it:

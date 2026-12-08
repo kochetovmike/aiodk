@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/kochetovmike/aiodk/schemas/system.schema.json",
-  "title": "aiodk full system report",
+  "$id": "https://github.com/kochetovmike/rigvet/schemas/system.schema.json",
+  "title": "Rigvet full system report",
   "description": "Every read-only report in one file (ReportExporter.ToJson(FullSystemReport)). Each section carries its own probe status; data is null unless status is Ok. Section data definitions are referenced from the per-report schemas in this folder.",
   "type": "object",
   "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "battery", "cpu", "gpu", "memory", "disks", "smart", "usb", "netPorts"],

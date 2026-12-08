@@ -1,11 +1,11 @@
 ---
 name: work-branch
-description: Start a work branch (feat/, fix/, docs/, ...) for aiodk. By convention it branches off the current release/X.Y.Z branch rather than main. Use before starting any change in this repo, or when asked which branch to work on.
+description: Start a work branch (feat/, fix/, docs/, ...) for Rigvet. By convention it branches off the current release/X.Y.Z branch rather than main. Use before starting any change in this repo, or when asked which branch to work on.
 ---
 
 # Start a work branch
 
-aiodk's working convention (guidance, not enforced; the only hard gate is CI passing on the PR): `type/short-description` → `release/X.Y.Z` → `main`. Work branches start from the open release branch.
+Rigvet's working convention (guidance, not enforced; the only hard gate is CI passing on the PR): `type/short-description` → `release/X.Y.Z` → `main`. Work branches start from the open release branch.
 
 1. Find the open release branch:
    ```sh

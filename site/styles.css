@@ -1,4 +1,4 @@
-/* aiodk website. Mirrors the app: neutral greys, violet as the only accent, 2 px corners, tight spacing. */
+/* Rigvet website. Mirrors the app: neutral greys, violet as the only accent, 2 px corners, tight spacing. */
 
 :root {
   --bg: #0F0F0F;
@@ -178,7 +178,7 @@ h3 { font-size: 1rem; }
   }
 }
 
-/* Expandable sidebar group ("AIODK web tools"), like the app's collapsible sidebar sections. */
+/* Expandable sidebar group ("Rigvet web tools"), like the app's collapsible sidebar sections. */
 .nav-group { flex-basis: 100%; }
 .nav-group > summary {
   list-style: none;

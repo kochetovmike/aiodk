@@ -1,28 +1,28 @@
-# aiodk: All-in-One Device Kit
+# Rigvet
 
-[![Latest release](https://img.shields.io/github/v/release/kochetovmike/aiodk?include_prereleases&label=release)](https://github.com/kochetovmike/aiodk/releases/latest)
-[![CI](https://github.com/kochetovmike/aiodk/actions/workflows/ci.yml/badge.svg)](https://github.com/kochetovmike/aiodk/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/kochetovmike/rigvet?include_prereleases&label=release)](https://github.com/kochetovmike/rigvet/releases/latest)
+[![CI](https://github.com/kochetovmike/rigvet/actions/workflows/ci.yml/badge.svg)](https://github.com/kochetovmike/rigvet/actions/workflows/ci.yml)
 
 One set of utilities to rule them all. Check your battery, CPU, GPU, memory, disks, drive health, USB and network ports, and test your internet connection, in one light, portable app.
 
 Made by [Michael Kochetov](https://kochetovmike.github.io/) in Austria.
 
-**Website:** [kochetovmike.github.io/aiodk](https://kochetovmike.github.io/aiodk/)
+**Website:** [kochetovmike.github.io/rigvet](https://kochetovmike.github.io/rigvet/)
 
 ## Download (v0.3.2, Windows 10/11 x64)
 
 | Package | File | Notes |
 | --- | --- | --- |
-| **Installer** | [aiodk-0.3.2-win-x64-setup.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/aiodk-0.3.2-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\aiodk`. |
-| **Portable** | [aiodk-0.3.2-win-x64-portable.exe](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/aiodk-0.3.2-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
+| **Installer** | [rigvet-0.3.2-win-x64-setup.exe](https://github.com/kochetovmike/rigvet/releases/download/v0.3.2/rigvet-0.3.2-win-x64-setup.exe) | Installs for the current user (no admin needed) with a Start menu entry and an uninstaller. Settings go to `%APPDATA%\rigvet`. |
+| **Portable** | [rigvet-0.3.2-win-x64-portable.exe](https://github.com/kochetovmike/rigvet/releases/download/v0.3.2/rigvet-0.3.2-win-x64-portable.exe) | One self-contained `.exe`, nothing to install. Run it from anywhere, even a USB stick; settings stay next to it. |
 
-Checksums: [SHA256SUMS](https://github.com/kochetovmike/aiodk/releases/download/v0.3.2/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/aiodk`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/aiodk/releases](https://github.com/kochetovmike/aiodk/releases).
+Checksums: [SHA256SUMS](https://github.com/kochetovmike/rigvet/releases/download/v0.3.2/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo kochetovmike/rigvet`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/kochetovmike/rigvet/releases](https://github.com/kochetovmike/rigvet/releases).
 
 > **Status: v0.3.** Windows only. Read-only reports, network tools and storage tools (benchmark, format, flash, cleanup). macOS and Linux are planned for later milestones.
 
 ## No telemetry
 
-aiodk makes **no network calls on its own** and never uploads anything. Network traffic happens only when you start a Network tool (speed test, ping, traceroute, DNS lookup, port check), and only to the server or host that tool names. Reports are exported only to files you choose. See [PRIVACY.md](PRIVACY.md).
+Rigvet makes **no network calls on its own** and never uploads anything. Network traffic happens only when you start a Network tool (speed test, ping, traceroute, DNS lookup, port check), and only to the server or host that tool names. Reports are exported only to files you choose. See [PRIVACY.md](PRIVACY.md).
 
 ## What's in it
 
@@ -63,7 +63,7 @@ Storage tools:
 | Clean up drives | macOS and Windows leftovers on USB sticks and SD cards (`.Trashes`, `._*`, `Thumbs.db`, ...) |
 | Audit log | Every format, flash and cleanup step the helper logged, with filters |
 
-Format and Flash never list the system disk, show internal and >2 TB disks only behind an Advanced switch, check the drive's serial and size again right before writing, and ask you to type its size before a 3-second countdown. Writing to disks and cleaning system folders run in a separate administrator helper (one UAC prompt per operation) that repeats every check and keeps a local audit log. Start `aiodk.exe --dry-run` to go through every step without writing anything. Driver tools are to be decided. The app opens on a Home page with an overview of everything above.
+Format and Flash never list the system disk, show internal and >2 TB disks only behind an Advanced switch, check the drive's serial and size again right before writing, and ask you to type its size before a 3-second countdown. Writing to disks and cleaning system folders run in a separate administrator helper (one UAC prompt per operation) that repeats every check and keeps a local audit log. Start `rigvet.exe --dry-run` to go through every step without writing anything. Driver tools are to be decided. The app opens on a Home page with an overview of everything above.
 
 Long runs (benchmarks, format, flash, cleanup, network tests, Device check) keep running when you switch pages; the **History** button in the top-right corner lists running and finished ones.
 
@@ -73,8 +73,8 @@ The UI comes in English, German and Russian. It starts in English with a dark th
 
 ### Known limits
 
-- **SMART** needs the app to run as administrator. Drives behind USB adapters often block SMART; aiodk then says so instead of showing a fake "OK". If `smartctl` ([smartmontools](https://www.smartmontools.org/)) is installed, aiodk uses it for richer data.
-- **Cable speed can't be read by any OS.** aiodk shows each USB device's negotiated link speed and flags devices that linked slower than they support.
+- **SMART** needs the app to run as administrator. Drives behind USB adapters often block SMART; Rigvet then says so instead of showing a fake "OK". If `smartctl` ([smartmontools](https://www.smartmontools.org/)) is installed, Rigvet uses it for richer data.
+- **Cable speed can't be read by any OS.** Rigvet shows each USB device's negotiated link speed and flags devices that linked slower than they support.
 - **No CPU package temperature or fan speed on Windows.** Windows has no built-in API for them without a kernel driver; GPU temperature appears only when the graphics driver reports it.
 
 More in [docs/known-limitations.md](docs/known-limitations.md). Plans are in [docs/roadmap.md](docs/roadmap.md).
@@ -84,16 +84,16 @@ More in [docs/known-limitations.md](docs/known-limitations.md). Plans are in [do
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```sh
-dotnet build Aiodk.sln
-dotnet test --solution Aiodk.sln
-dotnet run --project src/Aiodk.App
+dotnet build Rigvet.sln
+dotnet test --solution Rigvet.sln
+dotnet run --project src/Rigvet.App
 ```
 
 Portable single-file Windows build, then the installer (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)):
 
 ```sh
-dotnet publish src/Aiodk.App -c Release -r win-x64 -o artifacts/win-x64
-ISCC /DAppVersion=0.3.2 packaging/windows/aiodk.iss     # -> artifacts/installer/aiodk-0.3.2-win-x64-setup.exe
+dotnet publish src/Rigvet.App -c Release -r win-x64 -o artifacts/win-x64
+ISCC /DAppVersion=0.3.2 packaging/windows/rigvet.iss     # -> artifacts/installer/rigvet-0.3.2-win-x64-setup.exe
 ```
 
 See [docs/architecture.md](docs/architecture.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

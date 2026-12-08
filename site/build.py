@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the aiodk website from site/index.template.html and a GitHub release.
+"""Generate the Rigvet website from site/index.template.html and a GitHub release.
 
 Used by .github/workflows/pages.yml. Standard library only.
 
@@ -46,7 +46,7 @@ class NoRelease(Exception):
 
 
 def http_get(url: str, *, accept: str = "application/vnd.github+json", attempts: int = 3) -> bytes:
-    headers = {"Accept": accept, "User-Agent": "aiodk-site-build"}
+    headers = {"Accept": accept, "User-Agent": "rigvet-site-build"}
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if token and url.startswith("https://api.github.com/"):
         headers["Authorization"] = f"Bearer {token}"
@@ -174,7 +174,7 @@ def write_site(out_dir: Path, page: str) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="_site", help="output directory (default: _site)")
-    ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "kochetovmike/aiodk"))
+    ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "kochetovmike/rigvet"))
     ap.add_argument("--tag", default=None, help="build for this published release instead of the latest")
     ap.add_argument("--release-json", type=Path, help="offline: release object as returned by the GitHub API")
     ap.add_argument("--sums-file", type=Path, help="offline: SHA256SUMS contents to show hashes")

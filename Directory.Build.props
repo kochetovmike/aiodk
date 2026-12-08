@@ -9,10 +9,10 @@
     <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
 
     <Version>0.3.2</Version>
-    <Product>All-in-One Device Kit</Product>
+    <Product>Rigvet</Product>
     <Company>Michael Kochetov</Company>
     <Copyright>Copyright (c) 2026 Michael Kochetov</Copyright>
-    <RepositoryUrl>https://github.com/kochetovmike/aiodk</RepositoryUrl>
+    <RepositoryUrl>https://github.com/kochetovmike/rigvet</RepositoryUrl>
 
     <!-- Keep memory low: workstation GC, no concurrent GC. -->
     <ServerGarbageCollection>false</ServerGarbageCollection>

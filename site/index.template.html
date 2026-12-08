@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>aiodk: All-in-One Device Kit</title>
-  <meta name="description" content="aiodk is a light, portable Windows app that reports on your battery, CPU, GPU, memory, disks, drive health, USB and network ports, and tests your internet connection. Free, open source, no telemetry. By Michael Kochetov.">
+  <title>Rigvet</title>
+  <meta name="description" content="rigvet is a light, portable Windows app that reports on your battery, CPU, GPU, memory, disks, drive health, USB and network ports, and tests your internet connection. Free, open source, no telemetry. By Michael Kochetov.">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -15,9 +15,9 @@
   <div class="layout">
   <!-- Vertical side navigation, styled like the app's sidebar. Becomes a top bar on narrow screens. -->
   <aside class="sidenav">
-    <a class="brand" href="./" aria-label="aiodk home">
+    <a class="brand" href="./" aria-label="Rigvet home">
       <img src="favicon.svg" alt="" width="24" height="24">
-      <span>aiodk</span>
+      <span>Rigvet</span>
     </a>
     <nav aria-label="Sections">
       <p class="nav-caption" aria-hidden="true">Sections</p>
@@ -25,10 +25,10 @@
         <li><a href="#download"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a></li>
         <li><a href="#features"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Features</a></li>
         <li><a href="#about"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.6v.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About</a></li>
-        <li><a href="https://github.com/kochetovmike/aiodk"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></li>
+        <li><a href="https://github.com/kochetovmike/rigvet"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></li>
       </ul>
       <details class="nav-group">
-        <summary><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>AIODK web tools</summary>
+        <summary><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rigvet web tools</summary>
         <ul class="nav-list">
           <li><a href="web/speedtest/"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5a5.5 5.5 0 1 1 11 0M8 11.5l3-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Speed test &amp; diagnostics</a></li>
           <li><a href="web/pdf-tools/"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5zM9.5 1.5v3h3M6 8h4.5M6 10.5h4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>PDF &amp; formatting</a></li>
@@ -40,7 +40,7 @@
   <div class="content">
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <h1 id="hero-title">All-in-One Device Kit</h1>
+      <h1 id="hero-title">Rigvet</h1>
       <p class="lead">Check your battery, CPU, GPU, memory, disks, drive health, USB and network ports, and test your internet connection, in one small Windows app.</p>
       <ul class="points">
         <li><b>Hardware reports</b>: battery wear and cycles, CPU and GPU details, memory modules, disks, drive health (SMART), USB link speeds and open network ports.</li>
@@ -93,13 +93,13 @@
           <!-- if:portable_sha -->
           <p class="asset-hash"><span class="muted">{{PORTABLE_NAME}}</span><br><code>{{PORTABLE_SHA256}}</code></p>
           <!-- end:portable_sha -->
-          <p>SHA-256 hashes<!-- if:sums --> are also in <a href="{{SUMS_URL}}"><code>SHA256SUMS</code></a><!-- end:sums -->. Every file is built by GitHub Actions from <a href="{{SOURCE_URL}}">the tagged source</a> and can be checked with <code>gh attestation verify &lt;file&gt; --repo kochetovmike/aiodk</code>. Builds aren't code-signed yet, so SmartScreen may warn on first run.</p>
+          <p>SHA-256 hashes<!-- if:sums --> are also in <a href="{{SUMS_URL}}"><code>SHA256SUMS</code></a><!-- end:sums -->. Every file is built by GitHub Actions from <a href="{{SOURCE_URL}}">the tagged source</a> and can be checked with <code>gh attestation verify &lt;file&gt; --repo kochetovmike/rigvet</code>. Builds aren't code-signed yet, so SmartScreen may warn on first run.</p>
         </details>
         <!-- else:release -->
         <p class="section-lead">Windows 10/11, x64</p>
         <div class="dl-card no-release">
           <h3>No release published yet</h3>
-          <p>Downloads will appear here with the first release. Until then you can <a href="https://github.com/kochetovmike/aiodk#building-from-source">build aiodk from source</a>.</p>
+          <p>Downloads will appear here with the first release. Until then you can <a href="https://github.com/kochetovmike/rigvet#building-from-source">build Rigvet from source</a>.</p>
         </div>
         <!-- end:release -->
       </div>
@@ -107,12 +107,12 @@
 
     <section id="features" class="section" aria-labelledby="features-title">
       <div class="wrap">
-        <h2 id="features-title">What's in <!-- if:release -->{{TAG}}<!-- else:release -->aiodk<!-- end:release --></h2>
+        <h2 id="features-title">What's in <!-- if:release -->{{TAG}}<!-- else:release -->Rigvet<!-- end:release --></h2>
         <p class="section-lead">Diagnostics are read-only. Network tools send traffic only when you start them. Storage tools never show the system disk, ask you to type the drive size before erasing anything, and verify what they write.</p>
 
-        <ul class="tree" aria-label="aiodk feature tree">
+        <ul class="tree" aria-label="Rigvet feature tree">
           <li class="root">
-            <span class="node node-root">aiodk</span>
+            <span class="node node-root">Rigvet</span>
             <ul>
               <li><span class="node">Home</span> <span class="leaf">overview, feature map, about</span></li>
               <li><span class="node">Device check</span> <span class="leaf">full check before buying or selling a laptop, with a verdict per item</span></li>
@@ -168,7 +168,7 @@
 
     <section id="web-tools" class="section" aria-labelledby="web-tools-title">
       <div class="wrap">
-        <h2 id="web-tools-title">AIODK web tools</h2>
+        <h2 id="web-tools-title">Rigvet web tools</h2>
         <p class="section-lead">Small tools that run in your browser, for when you can't install anything. Same look as the app; nothing is sent anywhere until you press a button.</p>
         <div class="webtool-grid">
           <article class="dl-card" aria-labelledby="wt-speed-title">
@@ -197,12 +197,12 @@
       <div class="wrap">
         <h2 id="about-title">About</h2>
         <div class="about">
-          <p>aiodk is made by <a href="https://kochetovmike.github.io/">Michael Kochetov</a> in Austria. It started as one place for the checks you otherwise need a handful of separate utilities for.</p>
+          <p>Rigvet is made by <a href="https://kochetovmike.github.io/">Michael Kochetov</a> in Austria. It started as one place for the checks you otherwise need a handful of separate utilities for.</p>
           <ul class="points">
             <li><b>Author</b>: Michael Kochetov · <a href="https://kochetovmike.github.io/">kochetovmike.github.io</a></li>
             <li><b>License</b>: MIT. Free to use, change and share.</li>
-            <li><b>Source</b>: <a href="https://github.com/kochetovmike/aiodk">github.com/kochetovmike/aiodk</a>. Every release is built by GitHub Actions from the tagged source.</li>
-            <li><b>Privacy</b>: <a href="https://github.com/kochetovmike/aiodk/blob/main/PRIVACY.md">what aiodk sends, and when</a> (only what you start).</li>
+            <li><b>Source</b>: <a href="https://github.com/kochetovmike/rigvet">github.com/kochetovmike/rigvet</a>. Every release is built by GitHub Actions from the tagged source.</li>
+            <li><b>Privacy</b>: <a href="https://github.com/kochetovmike/rigvet/blob/main/PRIVACY.md">what Rigvet sends, and when</a> (only what you start).</li>
             <li><b>Also by the author</b>: <a href="https://kochetovmike.github.io/netspeedtest/">netspeedtest</a> and <a href="https://kochetovmike.github.io/browsertools/">OneTabTools</a>, which the web tools are based on.</li>
           </ul>
         </div>
@@ -214,9 +214,9 @@
     <div class="wrap footer-inner">
       <p>MIT license · © 2026 <a href="https://kochetovmike.github.io/">Michael Kochetov</a>, Austria</p>
       <ul class="footer-links">
-        <li><a href="https://github.com/kochetovmike/aiodk">Source</a></li>
-        <li><a href="https://github.com/kochetovmike/aiodk/releases">All releases</a></li>
-        <li><a href="https://github.com/kochetovmike/aiodk/blob/main/PRIVACY.md">Privacy</a></li>
+        <li><a href="https://github.com/kochetovmike/rigvet">Source</a></li>
+        <li><a href="https://github.com/kochetovmike/rigvet/releases">All releases</a></li>
+        <li><a href="https://github.com/kochetovmike/rigvet/blob/main/PRIVACY.md">Privacy</a></li>
       </ul>
       <p class="generated">Generated {{BUILT_AT}}<!-- if:release --> from {{TAG}}<!-- end:release --></p>
     </div>

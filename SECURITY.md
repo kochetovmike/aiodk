@@ -2,17 +2,17 @@
 
 ## Reporting a vulnerability
 
-Please report security issues privately through [GitHub Security Advisories](https://github.com/kochetovmike/aiodk/security/advisories/new). Don't open a public issue. You should get a reply within a week.
+Please report security issues privately through [GitHub Security Advisories](https://github.com/kochetovmike/rigvet/security/advisories/new). Don't open a public issue. You should get a reply within a week.
 
 ## Supported versions
 
-Only the latest release is supported. aiodk is pre-1.0, so expect breaking changes between minor versions.
+Only the latest release is supported. Rigvet is pre-1.0, so expect breaking changes between minor versions.
 
-## What aiodk does to your system
+## What Rigvet does to your system
 
-**aiodk is currently read-only (v0.2).** It queries hardware information (CIM/WMI, Windows device I/O controls, and `smartctl` if installed) and never writes to disks other than its own `settings.json` and the report files you export.
+**Rigvet is currently read-only (v0.2).** It queries hardware information (CIM/WMI, Windows device I/O controls, and `smartctl` if installed) and never writes to disks other than its own `settings.json` and the report files you export.
 
-The app runs as a normal user. Some data (SMART health, other users' network ports) needs administrator rights; aiodk then offers to restart itself elevated through the standard UAC prompt.
+The app runs as a normal user. Some data (SMART health, other users' network ports) needs administrator rights; Rigvet then offers to restart itself elevated through the standard UAC prompt.
 
 ### Later versions: destructive tools
 

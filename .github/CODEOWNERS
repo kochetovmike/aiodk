@@ -1,7 +1,7 @@
 # Safety-critical code needs review from a maintainer.
-/src/Aiodk.Core/Safety/      @kochetovmike
-/src/Aiodk.Core/Flash/       @kochetovmike
-/src/Aiodk.Core/Cleanup/     @kochetovmike
-/src/Aiodk.Helper/           @kochetovmike
+/src/Rigvet.Core/Safety/      @kochetovmike
+/src/Rigvet.Core/Flash/       @kochetovmike
+/src/Rigvet.Core/Cleanup/     @kochetovmike
+/src/Rigvet.Helper/           @kochetovmike
 **/Format/                   @kochetovmike
 /.github/                    @kochetovmike

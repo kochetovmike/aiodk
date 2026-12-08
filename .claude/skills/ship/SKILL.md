@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Ship a prepared aiodk release - merge release/X.Y.Z into main, tag vX.Y.Z on main, watch the release build, and check the draft has the installer, the portable exe and SHA256SUMS before it is published. Also fixes a tag on the wrong commit ("tag already exists", "tag does not match <Version>"). Use after the `release` skill's Finish step, or when tagging or publishing a release.
+description: Ship a prepared Rigvet release - merge release/X.Y.Z into main, tag vX.Y.Z on main, watch the release build, and check the draft has the installer, the portable exe and SHA256SUMS before it is published. Also fixes a tag on the wrong commit ("tag already exists", "tag does not match <Version>"). Use after the `release` skill's Finish step, or when tagging or publishing a release.
 ---
 
 # Ship a release
@@ -23,7 +23,7 @@ If `origin/main` is not an ancestor, someone merged into main meanwhile: `git me
 Preferred (keeps the PR record and CI on the PR):
 - Push: `git push -u origin release/X.Y.Z`
 - With `gh`: `gh pr create --base main --head release/X.Y.Z --title "chore(release): vX.Y.Z" --body-file <notes>` then, once checks pass, `gh pr merge --squash --delete-branch=false`.
-- Without `gh`: the user opens `https://github.com/kochetovmike/aiodk/compare/main...release/X.Y.Z?expand=1`, creates the PR and squash-merges it once CI is green.
+- Without `gh`: the user opens `https://github.com/kochetovmike/rigvet/compare/main...release/X.Y.Z?expand=1`, creates the PR and squash-merges it once CI is green.
 
 Direct (when the user asked the agent to do the whole release and no PR tooling is available): main must only move forward, never be rewritten.
 ```sh
@@ -37,7 +37,7 @@ Never use `--force` on main.
 ```sh
 git switch main && git pull --ff-only origin main
 grep -o '<Version>[^<]*' Directory.Build.props        # X.Y.Z, or stop: the tag would fail the release check
-git tag -a vX.Y.Z -m "aiodk X.Y.Z"
+git tag -a vX.Y.Z -m "rigvet X.Y.Z"
 git push origin vX.Y.Z
 ```
 
@@ -47,18 +47,18 @@ git push origin vX.Y.Z
 - With `gh`: `gh run watch $(gh run list --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId')`, then `gh release view vX.Y.Z --json isDraft,assets --jq '.isDraft, .assets[].name'`.
 - Without `gh` (public API, no token; sparingly):
   ```sh
-  curl -s "https://api.github.com/repos/kochetovmike/aiodk/actions/workflows/release.yml/runs?per_page=1" | python -c "import json,sys; r=json.load(sys.stdin)['workflow_runs'][0]; print(r['head_branch'], r['status'], r['conclusion'], r['html_url'])"
+  curl -s "https://api.github.com/repos/kochetovmike/rigvet/actions/workflows/release.yml/runs?per_page=1" | python -c "import json,sys; r=json.load(sys.stdin)['workflow_runs'][0]; print(r['head_branch'], r['status'], r['conclusion'], r['html_url'])"
   ```
-  Drafts are invisible without a token, so the user checks the assets on https://github.com/kochetovmike/aiodk/releases.
+  Drafts are invisible without a token, so the user checks the assets on https://github.com/kochetovmike/rigvet/releases.
 
-The draft must have exactly: `aiodk-X.Y.Z-win-x64-setup.exe`, `aiodk-X.Y.Z-win-x64-portable.exe`, `SHA256SUMS`. If the run failed, read the failing step in the run log, fix on the release branch, and see "Fix a tag".
+The draft must have exactly: `rigvet-X.Y.Z-win-x64-setup.exe`, `rigvet-X.Y.Z-win-x64-portable.exe`, `SHA256SUMS`. If the run failed, read the failing step in the run log, fix on the release branch, and see "Fix a tag".
 
 ## 5. Publish
 
 The user opens the draft (Releases page → Edit on vX.Y.Z), leaves "Set as a pre-release" unticked and "Set as the latest release" ticked, and presses **Publish release** (`gh release edit vX.Y.Z --draft=false --latest` does the same). Publishing triggers `pages.yml`, which updates the website's download links. Afterwards these must answer 200/302:
 ```sh
-curl -sI -o /dev/null -w "%{http_code}\n" https://github.com/kochetovmike/aiodk/releases/download/vX.Y.Z/aiodk-X.Y.Z-win-x64-setup.exe
-curl -sI -o /dev/null -w "%{http_code}\n" https://github.com/kochetovmike/aiodk/releases/download/vX.Y.Z/aiodk-X.Y.Z-win-x64-portable.exe
+curl -sI -o /dev/null -w "%{http_code}\n" https://github.com/kochetovmike/rigvet/releases/download/vX.Y.Z/rigvet-X.Y.Z-win-x64-setup.exe
+curl -sI -o /dev/null -w "%{http_code}\n" https://github.com/kochetovmike/rigvet/releases/download/vX.Y.Z/rigvet-X.Y.Z-win-x64-portable.exe
 ```
 Keep the `release/X.Y.Z` branch; it is the record of the release.
 

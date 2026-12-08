@@ -10,7 +10,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: aiodk version
+      label: Rigvet version
       placeholder: "0.1.0"
     validations:
       required: true
@@ -36,13 +36,13 @@ body:
   - type: dropdown
     id: elevated
     attributes:
-      label: Was aiodk running as administrator?
+      label: Was Rigvet running as administrator?
       options: ["No", "Yes", "Not sure"]
   - type: textarea
     id: what
     attributes:
       label: What's wrong?
-      description: What did aiodk show, and what did you expect?
+      description: What did Rigvet show, and what did you expect?
     validations:
       required: true
   - type: textarea

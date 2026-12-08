@@ -1,4 +1,4 @@
-Third-party libraries used by the aiodk web tools (site/web/). Each is a copy of the published file; see README.md.
+Third-party libraries used by the Rigvet web tools (site/web/). Each is a copy of the published file; see README.md.
 
 
 ==============================================================================
