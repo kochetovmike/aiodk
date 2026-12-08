@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/kochetovmike/aiodk/schemas/cleanup-plan.schema.json",
-  "title": "aiodk cleanup plan (DRAFT)",
-  "description": "DRAFT for a later milestone (cache cleanup). Not produced by aiodk v0.1; the layout may change before it ships. A plan is the user-reviewed output of a scan; the executor deletes only items listed (and selected) here.",
-  "$comment": "Draft. Keep in sync with Aiodk.Core/Cleanup models once they exist.",
+  "$id": "https://github.com/kochetovmike/rigvet/schemas/cleanup-plan.schema.json",
+  "title": "Rigvet cleanup plan (DRAFT)",
+  "description": "DRAFT for a later milestone (cache cleanup). Not produced by Rigvet v0.1; the layout may change before it ships. A plan is the user-reviewed output of a scan; the executor deletes only items listed (and selected) here.",
+  "$comment": "Draft. Keep in sync with Rigvet.Core/Cleanup models once they exist.",
   "type": "object",
   "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
   "additionalProperties": false,

@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/kochetovmike/aiodk/schemas/benchmark.schema.json",
-  "title": "aiodk disk benchmark result",
+  "$id": "https://github.com/kochetovmike/rigvet/schemas/benchmark.schema.json",
+  "title": "Rigvet disk benchmark result",
   "description": "Result of one finished, non-destructive disk benchmark run (temporary test file on a volume). Speeds are decimal MB/s (1 MB = 1,000,000 bytes).",
-  "$comment": "Keep in sync with Aiodk.Core/Models/BenchmarkReport.cs.",
+  "$comment": "Keep in sync with Rigvet.Core/Models/BenchmarkReport.cs.",
   "type": "object",
   "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
   "additionalProperties": false,

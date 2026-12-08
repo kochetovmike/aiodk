@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Speed test &amp; diagnostics · aiodk web tools</title>
-  <meta name="description" content="Browser network speed test (download, upload, ping, jitter) against Cloudflare, your public IP and network, DNS lookup over HTTPS, and network commands for Windows, macOS and Linux. Part of aiodk by Michael Kochetov.">
+  <title>Speed test &amp; diagnostics · Rigvet web tools</title>
+  <meta name="description" content="Browser network speed test (download, upload, ping, jitter) against Cloudflare, your public IP and network, DNS lookup over HTTPS, and network commands for Windows, macOS and Linux. Part of Rigvet by Michael Kochetov.">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../styles.css">
@@ -52,9 +52,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="layout">
   <aside class="sidenav">
-    <a class="brand" href="../../" aria-label="aiodk home">
+    <a class="brand" href="../../" aria-label="Rigvet home">
       <img src="../../favicon.svg" alt="" width="24" height="24">
-      <span>aiodk</span>
+      <span>Rig<span class="brand-accent">vet</span></span>
     </a>
     <nav aria-label="Sections">
       <p class="nav-caption" aria-hidden="true">Sections</p>
@@ -62,10 +62,10 @@
         <li><a href="../../#download"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a></li>
         <li><a href="../../#features"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Features</a></li>
         <li><a href="../../#about"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.6v.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About</a></li>
-        <li><a href="https://github.com/kochetovmike/aiodk"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></li>
+        <li><a href="https://github.com/kochetovmike/rigvet"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></li>
       </ul>
       <details class="nav-group" open>
-        <summary><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>AIODK web tools</summary>
+        <summary><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rigvet web tools</summary>
         <ul class="nav-list">
           <li><a href="./" aria-current="page"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5a5.5 5.5 0 1 1 11 0M8 11.5l3-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Speed test &amp; diagnostics</a></li>
           <li><a href="../pdf-tools/"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5zM9.5 1.5v3h3M6 8h4.5M6 10.5h4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>PDF &amp; formatting</a></li>
@@ -78,7 +78,7 @@
   <main id="main" class="wrap tool-page">
     <header>
       <h1>Speed test &amp; diagnostics</h1>
-      <p class="lead">Measures your connection against Cloudflare's network, the same way the aiodk app does. Results depend on this device, the browser and Wi-Fi as well as your line.</p>
+      <p class="lead">Measures your connection against Cloudflare's network, the same way the Rigvet app does. Results depend on this device, the browser and Wi-Fi as well as your line.</p>
     </header>
 
     <section class="card" aria-label="Speed test">
@@ -138,7 +138,7 @@
       </div>
       <p class="note" id="dns-status" hidden></p>
       <p class="err" id="dns-err" role="alert"></p>
-      <p class="note">Asks Cloudflare's public resolver (1.1.1.1) over HTTPS, so the answer can differ from what your own DNS server says. An IP address is looked up in reverse (PTR). Ping, traceroute and port checks need network access that browsers don't allow; the <a href="../../#download">aiodk app</a> has them.</p>
+      <p class="note">Asks Cloudflare's public resolver (1.1.1.1) over HTTPS, so the answer can differ from what your own DNS server says. An IP address is looked up in reverse (PTR). Ping, traceroute and port checks need network access that browsers don't allow; the <a href="../../#download">Rigvet app</a> has them.</p>
     </section>
 
     <section class="card" aria-labelledby="cmd-title">
@@ -153,16 +153,16 @@
       <ul class="cmds" id="cmds"></ul>
     </section>
 
-    <p class="note">Privacy: this page contacts <code>speed.cloudflare.com</code> only when you press Start or Look up, and <code>cloudflare-dns.com</code> only when you run a DNS lookup. No analytics, no geolocation services, nothing stored. Method and code: <a href="https://github.com/kochetovmike/aiodk/tree/main/site/web">site/web</a>.</p>
+    <p class="note">Privacy: this page contacts <code>speed.cloudflare.com</code> only when you press Start or Look up, and <code>cloudflare-dns.com</code> only when you run a DNS lookup. No analytics, no geolocation services, nothing stored. Method and code: <a href="https://github.com/kochetovmike/rigvet/tree/main/site/web">site/web</a>.</p>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>MIT license · © 2026 <a href="https://kochetovmike.github.io/">Michael Kochetov</a>, Austria</p>
       <ul class="footer-links">
-        <li><a href="../../">aiodk</a></li>
-        <li><a href="https://github.com/kochetovmike/aiodk">Source</a></li>
-        <li><a href="https://github.com/kochetovmike/aiodk/blob/main/PRIVACY.md">Privacy</a></li>
+        <li><a href="../../">Rigvet</a></li>
+        <li><a href="https://github.com/kochetovmike/rigvet">Source</a></li>
+        <li><a href="https://github.com/kochetovmike/rigvet/blob/main/PRIVACY.md">Privacy</a></li>
       </ul>
     </div>
   </footer>
@@ -171,7 +171,7 @@
 
 <script>
 'use strict';
-/* Speed test: same method as the aiodk app (src/Aiodk.Core/Network/SpeedTest.cs) and netspeedtest.
+/* Speed test: same method as the Rigvet app (src/Rigvet.Core/Network/SpeedTest.cs) and netspeedtest.
    Latency: 1 warm-up + 20 empty requests; ping = median, jitter = mean difference between consecutive samples.
    Download/upload: 10 s each over parallel streams, request size doubling while requests finish in under 1.5 s;
    the first 25 % of each phase is TCP ramp-up and left out of the result. */
@@ -195,7 +195,7 @@ function fmtBytes(b) {
   return (b / 1e9).toFixed(2) + ' GB';
 }
 
-/* ---------- Gauge: a plain arc, violet fill, no glow ---------- */
+/* ---------- Gauge: a plain arc, red fill, no glow ---------- */
 const G = { CX: 120, CY: 118, R: 92, A0: -120, A1: 120 };
 const SVGNS = 'http://www.w3.org/2000/svg';
 function polar(r, deg) { const a = (deg * Math.PI) / 180; return [G.CX + r * Math.sin(a), G.CY - r * Math.cos(a)]; }
@@ -605,7 +605,7 @@ function renderCommands(os) {
     li.querySelector('button').dataset.copy = c[os];
     list.appendChild(li);
   }
-  try { localStorage.setItem('aiodk-web-os', os); } catch (_) {}
+  try { localStorage.setItem('rigvet-web-os', os); } catch (_) {}
 }
 $('os-tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-os]'); if (b) renderCommands(b.dataset.os); });
 
@@ -629,7 +629,7 @@ document.addEventListener('click', (e) => {
 });
 
 let savedOS = null;
-try { savedOS = localStorage.getItem('aiodk-web-os'); } catch (_) {}
+try { savedOS = localStorage.getItem('rigvet-web-os'); } catch (_) {}
 renderCommands(['win', 'mac', 'linux'].includes(savedOS) ? savedOS : detectOS());
 </script>
 </body>

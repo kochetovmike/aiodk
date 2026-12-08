@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/kochetovmike/aiodk/schemas/device-check.schema.json",
-  "title": "aiodk device check",
+  "$id": "https://github.com/kochetovmike/rigvet/schemas/device-check.schema.json",
+  "title": "Rigvet device check",
   "description": "Result of one device check run: every check with its verdict and a plain-language reason, the short disk speed test and the optional CPU load test. Texts are English. Disk speeds are decimal MB/s (1 MB = 1,000,000 bytes).",
-  "$comment": "Keep in sync with Aiodk.Core/DeviceCheck/DeviceCheckModels.cs.",
+  "$comment": "Keep in sync with Rigvet.Core/DeviceCheck/DeviceCheckModels.cs.",
   "type": "object",
   "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
   "additionalProperties": false,

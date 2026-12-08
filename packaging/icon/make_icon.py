@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Render the aiodk icon (same design as site/favicon.svg) to a multi-size Windows .ico.
+"""Render the Rigvet icon (same design as site/favicon.svg) to a multi-size Windows .ico.
 
-    python packaging/icon/make_icon.py            # -> src/Aiodk.App/Assets/aiodk.ico (+ aiodk-256.png preview)
+    python packaging/icon/make_icon.py            # -> src/Rigvet.App/Assets/rigvet.ico (+ rigvet-256.png preview)
 
 Needs Pillow. The geometry mirrors favicon.svg (32x32 units); keep the two in sync.
 """
@@ -11,12 +11,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_ICO = ROOT / "src" / "Aiodk.App" / "Assets" / "aiodk.ico"
-OUT_PNG = Path(__file__).resolve().parent / "aiodk-256.png"
+OUT_ICO = ROOT / "src" / "Rigvet.App" / "Assets" / "rigvet.ico"
+OUT_PNG = Path(__file__).resolve().parent / "rigvet-256.png"
 
-BG = "#0E0B14"
-ACCENT = "#B14EFF"
-LIGHT = "#ECE8F3"
+BG = "#161616"
+ACCENT = "#E5383B"
+LIGHT = "#F2F2F2"
 SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 
 
@@ -27,21 +27,23 @@ def render(px: int) -> Image.Image:
     img = Image.new("RGBA", (ss, ss), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
 
-    def box(x, y, w, h):
-        return [x * u, y * u, (x + w) * u - 1, (y + h) * u - 1]
+    def pt(x, y):
+        return (x * u, y * u)
 
-    # <rect width="32" height="32" rx="7" fill=BG/>
-    d.rounded_rectangle(box(0, 0, 32, 32), radius=7 * u, fill=BG)
-    # filled square, top left
-    d.rounded_rectangle(box(6, 6, 9, 9), radius=2 * u, fill=ACCENT)
+    def stroke(points, width, colour):
+        """A polyline with round caps and joins, like stroke-linecap/linejoin="round" in the SVG."""
+        w = width * u
+        d.line([pt(*p) for p in points], fill=colour, width=round(w), joint="curve")
+        for x, y in points:
+            cx, cy = pt(x, y)
+            d.ellipse([cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2], fill=colour)
 
-    # outlined squares: SVG strokes are centred on the edge (width 2 -> 1 unit outside, 1 inside)
-    def outlined(x, y, colour):
-        d.rounded_rectangle(box(x - 1, y - 1, 11, 11), radius=3 * u, outline=colour, width=round(2 * u))
-
-    outlined(17, 6, ACCENT)
-    outlined(6, 17, ACCENT)
-    outlined(17, 17, LIGHT)
+    # <rect width="32" height="32" rx="6" fill=BG/>
+    d.rounded_rectangle([0, 0, ss - 1, ss - 1], radius=6 * u, fill=BG)
+    # the rig: <path d="M8 9H24" stroke-width="2.5"/>
+    stroke([(8, 9), (24, 9)], 2.5, LIGHT)
+    # the check: <path d="M8.5 17.5 14 23 24 13" stroke-width="3.5"/>
+    stroke([(8.5, 17.5), (14, 23), (24, 13)], 3.5, ACCENT)
     return img.resize((px, px), Image.LANCZOS)
 
 
